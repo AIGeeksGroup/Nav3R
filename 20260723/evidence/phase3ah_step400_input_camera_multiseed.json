@@ -1,0 +1,257 @@
+{
+  "aggregate_incremental_improvement_at_least_0_5_percent": true,
+  "aggregate_raw_improvement_vs_same_policy_phase1": {
+    "raw_acc": 0.03190000323283231,
+    "raw_comp": 0.04390255477112604
+  },
+  "aggregate_seed_metrics": {
+    "metric_acc": 0.42966902878063906,
+    "metric_comp": 0.8515635339989127,
+    "metric_nc": 0.6660532602666678,
+    "raw_acc": 0.5203682651108806,
+    "raw_comp": 0.770411817315486,
+    "raw_nc": 0.6434988921616501
+  },
+  "all_seeds_eligible": true,
+  "baseline_provenance": {
+    "metrics_path": "experiments/recon_phase3_20260721/val_phase1_fixed_binary_scale_metrics/HM3D/metrics.json",
+    "metrics_sha256": "76aa8a5ae471ccb9fab6527a2e92ca960850f3ef5b8376c6845bc70b89b78483",
+    "run_config_path": "experiments/recon_phase3_20260721/val_phase1_fixed_binary_scale_metrics/HM3D/run_config.json",
+    "run_config_sha256": "56db1fdd9be4edc45a41ffb228b1337b966904e7dfed542371da5414cba82d80",
+    "weights_path": "/root/userdata/Nav3R/experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+    "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed"
+  },
+  "camera_policy": "input_both",
+  "geometry_numerical_calibration": {
+    "fixed_minimum_limits": {
+      "geometry_trajectory_ate_sim3": 0.003,
+      "geometry_trajectory_global_log_scale_error": 0.003,
+      "geometry_trajectory_log_scale_drift": 0.003,
+      "geometry_trajectory_rpe_rotation_deg": 0.02,
+      "geometry_trajectory_rpe_translation": 0.003
+    },
+    "legacy_camera_head_trajectory_is_diagnostic_only": true,
+    "reason": "Clean input poses have a measured float32 inversion/decomposition floor.",
+    "same_policy_phase1_reference": {
+      "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+      "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+      "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+      "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+      "geometry_trajectory_rpe_translation": 0.0009342389748780988
+    }
+  },
+  "official_test_set_used": false,
+  "phase1_same_policy_system_gate": {
+    "depth_average_ratio": 1.0,
+    "depth_ratios": {
+      "depth_global_log_scale_error": 1.0,
+      "depth_scale_consistency": 1.0
+    },
+    "geometry_pose_gate": true,
+    "geometry_pose_limits": {
+      "geometry_trajectory_ate_sim3": 0.003,
+      "geometry_trajectory_global_log_scale_error": 0.003,
+      "geometry_trajectory_log_scale_drift": 0.003,
+      "geometry_trajectory_rpe_rotation_deg": 0.02,
+      "geometry_trajectory_rpe_translation": 0.003
+    },
+    "geometry_trajectory": {
+      "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+      "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+      "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+      "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+      "geometry_trajectory_rpe_translation": 0.0009342389748780988
+    },
+    "passed": true,
+    "precalibration_strict_geometry_gate": false,
+    "relative_improvement": {
+      "metric_acc": 0.19303965161260547,
+      "metric_comp": 0.6255589560791649,
+      "metric_nc": 0.13228037335907705,
+      "raw_acc": 0.6431082025721181,
+      "raw_comp": 0.36592326613895454,
+      "raw_nc": 0.15216663140793668
+    }
+  },
+  "recovery_scope": "depth_global_selected_step400_new_gpu_evaluation",
+  "required_seeds": [
+    42,
+    123,
+    777
+  ],
+  "same_policy_phase1_provenance": {
+    "metrics_path": "experiments/recon_phase3_20260721/val_phase3ae_phase1_input_both/HM3D/metrics.json",
+    "metrics_sha256": "781876e1d1e8916047c949e32152a15e837b157d8ee7538c4c8ad92354af7a10",
+    "run_config_path": "experiments/recon_phase3_20260721/val_phase3ae_phase1_input_both/HM3D/run_config.json",
+    "run_config_sha256": "b8400cfe0bf5b3f60cf1c86e380a8e71dec063be857d44ce15a8763ce98b4872",
+    "weights_path": "/root/userdata/Nav3R/experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+    "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed"
+  },
+  "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+  "seed_artifact_provenance": {
+    "123": {
+      "metrics_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed123_n500_step400_input_both/HM3D/metrics.json",
+      "metrics_sha256": "1d207c294bf2bf20c1fa7546def63237df02a61edc5e4a1bfc24a92f9746e58c",
+      "run_config_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed123_n500_step400_input_both/HM3D/run_config.json",
+      "run_config_sha256": "0e959d2d2ff6684a76e09246b6ea78825f860a2aaa1b2e76883eff11705814ae",
+      "weights_path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed123_n500_step400/model.safetensors",
+      "weights_sha256": "9291c6f91db822ddd653cc972382cdab4879c8e7f9a80f99d3c4dcea8442877f"
+    },
+    "42": {
+      "metrics_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed42_n500_step400_input_both/HM3D/metrics.json",
+      "metrics_sha256": "029477b2366879ced53266e69a5da5402f38047cc926af1ed62937d5936a8102",
+      "run_config_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed42_n500_step400_input_both/HM3D/run_config.json",
+      "run_config_sha256": "8c4aa1724301edf2f3912649cf52af7b81c05edb0c200578ef2329989cded76c",
+      "weights_path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+      "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1"
+    },
+    "777": {
+      "metrics_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed777_n500_step400_input_both/HM3D/metrics.json",
+      "metrics_sha256": "2bffd6811a767f39961dfb384fddda17861a63176e20635d0a31be0e09e30e0c",
+      "run_config_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed777_n500_step400_input_both/HM3D/run_config.json",
+      "run_config_sha256": "3648c6bf1165328b7fc924c38b300abed2c43e39fe8fa5c2e587a3b71593b713",
+      "weights_path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed777_n500_step400/model.safetensors",
+      "weights_sha256": "88855c84175d4cd30190926852f550e21070190e69c3ec9791d3fb24972c5609"
+    }
+  },
+  "seeds": {
+    "123": {
+      "same_policy_incremental_gate": {
+        "passed": true,
+        "relative_improvement": {
+          "metric_acc": 0.010143887505552483,
+          "metric_comp": 0.04432874481890613,
+          "metric_nc": 0.006864803413587581,
+          "raw_acc": 0.031455338574368226,
+          "raw_comp": 0.04522048681691551,
+          "raw_nc": 0.006380867655476086
+        }
+      },
+      "system_gate": {
+        "depth_average_ratio": 0.9372245146632732,
+        "depth_ratios": {
+          "depth_global_log_scale_error": 0.9524497832703533,
+          "depth_scale_consistency": 0.9219992460561929
+        },
+        "geometry_pose_gate": true,
+        "geometry_pose_limits": {
+          "geometry_trajectory_ate_sim3": 0.003,
+          "geometry_trajectory_global_log_scale_error": 0.003,
+          "geometry_trajectory_log_scale_drift": 0.003,
+          "geometry_trajectory_rpe_rotation_deg": 0.02,
+          "geometry_trajectory_rpe_translation": 0.003
+        },
+        "geometry_trajectory": {
+          "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+          "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+          "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+          "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+          "geometry_trajectory_rpe_translation": 0.0009342389748780988
+        },
+        "passed": true,
+        "precalibration_strict_geometry_gate": false,
+        "relative_improvement": {
+          "metric_acc": 0.20122536660808862,
+          "metric_comp": 0.6421574575648564,
+          "metric_nc": 0.14005325553125067,
+          "raw_acc": 0.654334354894627,
+          "raw_comp": 0.39459652472343076,
+          "raw_nc": 0.15951845420000643
+        }
+      }
+    },
+    "42": {
+      "same_policy_incremental_gate": {
+        "passed": true,
+        "relative_improvement": {
+          "metric_acc": 0.0178803482130438,
+          "metric_comp": 0.05123698790731605,
+          "metric_nc": 0.007441774912443167,
+          "raw_acc": 0.03705822237086127,
+          "raw_comp": 0.051534402962469354,
+          "raw_nc": -0.0028629979319633185
+        }
+      },
+      "system_gate": {
+        "depth_average_ratio": 0.9328338425445055,
+        "depth_ratios": {
+          "depth_global_log_scale_error": 0.9357682720625573,
+          "depth_scale_consistency": 0.9298994130264536
+        },
+        "geometry_pose_gate": true,
+        "geometry_pose_limits": {
+          "geometry_trajectory_ate_sim3": 0.003,
+          "geometry_trajectory_global_log_scale_error": 0.003,
+          "geometry_trajectory_log_scale_drift": 0.003,
+          "geometry_trajectory_rpe_rotation_deg": 0.02,
+          "geometry_trajectory_rpe_translation": 0.003
+        },
+        "geometry_trajectory": {
+          "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+          "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+          "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+          "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+          "geometry_trajectory_rpe_translation": 0.0009342389748780988
+        },
+        "passed": true,
+        "precalibration_strict_geometry_gate": false,
+        "relative_improvement": {
+          "metric_acc": 0.2074683836358912,
+          "metric_comp": 0.6447441873185396,
+          "metric_nc": 0.1407065490353924,
+          "raw_acc": 0.656333978163537,
+          "raw_comp": 0.3986000320508761,
+          "raw_nc": 0.14886798072493862
+        }
+      }
+    },
+    "777": {
+      "same_policy_incremental_gate": {
+        "passed": true,
+        "relative_improvement": {
+          "metric_acc": 0.007303265430853373,
+          "metric_comp": 0.032315702374022606,
+          "metric_nc": 0.004278912425965561,
+          "raw_acc": 0.02718644875326766,
+          "raw_comp": 0.03495277453399312,
+          "raw_nc": -0.0016082735601469153
+        }
+      },
+      "system_gate": {
+        "depth_average_ratio": 0.9330736648186878,
+        "depth_ratios": {
+          "depth_global_log_scale_error": 0.9626298831965171,
+          "depth_scale_consistency": 0.9035174464408585
+        },
+        "geometry_pose_gate": true,
+        "geometry_pose_limits": {
+          "geometry_trajectory_ate_sim3": 0.003,
+          "geometry_trajectory_global_log_scale_error": 0.003,
+          "geometry_trajectory_log_scale_drift": 0.003,
+          "geometry_trajectory_rpe_rotation_deg": 0.02,
+          "geometry_trajectory_rpe_translation": 0.003
+        },
+        "geometry_trajectory": {
+          "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+          "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+          "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+          "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+          "geometry_trajectory_rpe_translation": 0.0009342389748780988
+        },
+        "passed": true,
+        "precalibration_strict_geometry_gate": false,
+        "relative_improvement": {
+          "metric_acc": 0.1989330972290525,
+          "metric_comp": 0.6376592814111288,
+          "metric_nc": 0.13712530191832012,
+          "raw_acc": 0.6528108231333528,
+          "raw_comp": 0.3880860072548504,
+          "raw_nc": 0.15031363227775976
+        }
+      }
+    }
+  },
+  "source_report": "reports/phase3ae_input_camera_global_multiseed_calibrated.json",
+  "source_report_sha256": "4069a0a54c3b941d89e4ad2db41cef3ed42c559ea0a7ccd83972d5fb07b2570c",
+  "status": "complete"
+}

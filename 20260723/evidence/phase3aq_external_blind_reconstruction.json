@@ -1,0 +1,254 @@
+{
+  "status": "complete_candidate",
+  "accepted": true,
+  "decision": "Phase3am external generalization supported on both datasets.",
+  "dataset_results": {
+    "7scenes": {
+      "sequence_count": 18,
+      "candidate_over_baseline_ratios": {
+        "raw_acc": 0.9712323276870701,
+        "raw_comp": 0.9446843036061786,
+        "metric_acc": 0.9715843510223406,
+        "metric_comp": 0.9717683004684358,
+        "raw_nc": 1.0155902274522488,
+        "metric_nc": 1.0255737362431927
+      },
+      "gates": {
+        "raw_acc": true,
+        "raw_comp": true,
+        "metric_acc": true,
+        "metric_comp": true,
+        "raw_nc": true,
+        "metric_nc": true
+      },
+      "passed": true,
+      "baseline_metrics": {
+        "raw_acc": {
+          "mean": 0.3279697995191904,
+          "population_std": 0.1961117039538173,
+          "min": 0.030316197168681936,
+          "max": 0.6977294379004132
+        },
+        "raw_comp": {
+          "mean": 0.3703423994024583,
+          "population_std": 0.20242081391481645,
+          "min": 0.022371984796958507,
+          "max": 0.8131876353670853
+        },
+        "metric_acc": {
+          "mean": 0.48906005605785424,
+          "population_std": 0.20857940187183915,
+          "min": 0.04338592643550766,
+          "max": 1.0291887913252264
+        },
+        "metric_comp": {
+          "mean": 0.7654042797553398,
+          "population_std": 0.34811347740075643,
+          "min": 0.030473449267110594,
+          "max": 1.520792869391267
+        },
+        "raw_nc": {
+          "mean": 0.5954998620733715,
+          "population_std": 0.06209260207402091,
+          "min": 0.490908125317691,
+          "max": 0.7356907969525319
+        },
+        "metric_nc": {
+          "mean": 0.5881874433149754,
+          "population_std": 0.06230100703092825,
+          "min": 0.4826965628209473,
+          "max": 0.7554093269294679
+        }
+      },
+      "candidate_metrics": {
+        "raw_acc": {
+          "mean": 0.31853487179808504,
+          "population_std": 0.19121155864545727,
+          "min": 0.02701266158184813,
+          "max": 0.674647679018032
+        },
+        "raw_comp": {
+          "mean": 0.34985665167535257,
+          "population_std": 0.19350869725970693,
+          "min": 0.019227532810439686,
+          "max": 0.764577582822242
+        },
+        "metric_acc": {
+          "mean": 0.47516309717591987,
+          "population_std": 0.2071120338026369,
+          "min": 0.030519162406807958,
+          "max": 1.003452180240198
+        },
+        "metric_comp": {
+          "mean": 0.7437956161091137,
+          "population_std": 0.3506839262887316,
+          "min": 0.02065988166365677,
+          "max": 1.488200538813283
+        },
+        "raw_nc": {
+          "mean": 0.6047838403708781,
+          "population_std": 0.06381258963538017,
+          "min": 0.5011619402863506,
+          "max": 0.7717935033539166
+        },
+        "metric_nc": {
+          "mean": 0.6032295938518705,
+          "population_std": 0.05980503263013123,
+          "min": 0.48889489152888,
+          "max": 0.7657005786807117
+        }
+      },
+      "baseline_artifact": {
+        "metrics_path": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/7scenes/metrics.json",
+        "metrics_sha256": "eea46e3744ba866cb9ed92ec2525a83407d5708ef785cb1acd4d83d7f4a2f067"
+      },
+      "candidate_artifact": {
+        "metrics_path": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/phase3am/7scenes/metrics.json",
+        "metrics_sha256": "8a77b0302bf198f6128df5bb307521e70ecf06fa62f64d4eb08b9f87f7fc3cc9"
+      }
+    },
+    "NRGBD": {
+      "sequence_count": 9,
+      "candidate_over_baseline_ratios": {
+        "raw_acc": 0.9582991091101951,
+        "raw_comp": 0.9608297799215899,
+        "metric_acc": 0.9775317612619223,
+        "metric_comp": 0.9811376025445907,
+        "raw_nc": 1.0112768401129644,
+        "metric_nc": 1.021989312067612
+      },
+      "gates": {
+        "raw_acc": true,
+        "raw_comp": true,
+        "metric_acc": true,
+        "metric_comp": true,
+        "raw_nc": true,
+        "metric_nc": true
+      },
+      "passed": true,
+      "baseline_metrics": {
+        "raw_acc": {
+          "mean": 0.7932631456582061,
+          "population_std": 0.46771805036596414,
+          "min": 0.18338953854836615,
+          "max": 1.7842584079411463
+        },
+        "raw_comp": {
+          "mean": 0.8238917749962738,
+          "population_std": 0.5800405336506951,
+          "min": 0.171901034597642,
+          "max": 2.190579283185355
+        },
+        "metric_acc": {
+          "mean": 1.0480015543511518,
+          "population_std": 0.4423024631102529,
+          "min": 0.2671478521498899,
+          "max": 1.807588913376059
+        },
+        "metric_comp": {
+          "mean": 1.3860042079602821,
+          "population_std": 0.5194248939408947,
+          "min": 0.30762945584758333,
+          "max": 2.12795187480417
+        },
+        "raw_nc": {
+          "mean": 0.5835620982984854,
+          "population_std": 0.15284349683002904,
+          "min": 0.4003024260656689,
+          "max": 0.8694162893902004
+        },
+        "metric_nc": {
+          "mean": 0.5773122804278695,
+          "population_std": 0.06597877382840066,
+          "min": 0.5064577433062042,
+          "max": 0.7343425724890336
+        }
+      },
+      "candidate_metrics": {
+        "raw_acc": {
+          "mean": 0.7601833657742099,
+          "population_std": 0.45378056254295374,
+          "min": 0.16773187433240128,
+          "max": 1.743975398261815
+        },
+        "raw_comp": {
+          "mean": 0.7916197528488778,
+          "population_std": 0.5588390943093119,
+          "min": 0.1569707099179175,
+          "max": 2.099344192244026
+        },
+        "metric_acc": {
+          "mean": 1.0244548052301137,
+          "population_std": 0.4370516846955721,
+          "min": 0.25751552453209375,
+          "max": 1.7698336008326352
+        },
+        "metric_comp": {
+          "mean": 1.3598608457148655,
+          "population_std": 0.5191494329053945,
+          "min": 0.2759950279157067,
+          "max": 2.0774691554612783
+        },
+        "raw_nc": {
+          "mean": 0.5901428347769834,
+          "population_std": 0.15871378532384653,
+          "min": 0.401377291584001,
+          "max": 0.8796636120984077
+        },
+        "metric_nc": {
+          "mean": 0.5900069803226627,
+          "population_std": 0.07067005598283427,
+          "min": 0.5085087753980397,
+          "max": 0.7483893741222061
+        }
+      },
+      "baseline_artifact": {
+        "metrics_path": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/NRGBD/metrics.json",
+        "metrics_sha256": "556a4d21ca8c7b22afa8f9c3373a8e215e3da572c3be5b58279c4c479525bd72"
+      },
+      "candidate_artifact": {
+        "metrics_path": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/phase3am/NRGBD/metrics.json",
+        "metrics_sha256": "3e7acc4b705703e53384bbdc477214eac1dbb27233079db62af57e34402c833e"
+      }
+    }
+  },
+  "aggregate_candidate_over_baseline_ratios": {
+    "raw_acc": 0.9641529554671915,
+    "raw_comp": 0.9531863643952818,
+    "metric_acc": 0.9746606199743008,
+    "metric_comp": 0.9762203833199727,
+    "raw_nc": 1.0141717762409979,
+    "metric_nc": 1.0243937469419668
+  },
+  "aggregate_raw_accuracy_improvement_fraction": 0.035847044532808514,
+  "aggregate_raw_completeness_improvement_fraction": 0.046813635604718185,
+  "artifacts": {
+    "policy": {
+      "path": "/root/userdata/Nav3R/reports/phase3aq_external_blind_reconstruction_policy.json",
+      "sha256": "bb7e7e366893201165e6ec9533d8a2f354d76db348daa9acb95e787295da1bfd"
+    },
+    "manifest": {
+      "path": "/root/userdata/Nav3R/configs/data_splits/nav3r_external_blind_v1.json",
+      "sha256": "7dec5cad207be8a42220f461e782b7fae8b5756cad7c4883488b6b12628d3046"
+    },
+    "baseline": {
+      "run_config": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/run_config.json",
+      "run_config_sha256": "f9da2dc9731af2d4a3cef1421db39ffe972ffbbf366f85e7d57a669982d10eb1",
+      "completed": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/completed.json",
+      "completed_sha256": "a684d5dca528a0c260155166f92f0745fcf530aa83b9d08e6cfb7d37bbff1fe0",
+      "weights": "/root/userdata/Nav3R/experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+      "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed"
+    },
+    "candidate": {
+      "run_config": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/phase3am/run_config.json",
+      "run_config_sha256": "4773742bd1d6d228841f48cc5da02cf3f1a369230bc33cda174925b5e7552192",
+      "completed": "/root/userdata/Nav3R/experiments/external_blind_phase3aq/phase3am/completed.json",
+      "completed_sha256": "9ff877e5cf0cb907fbed4a015cf854602deaf29b81a082a24f704863547de504",
+      "weights": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+      "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1"
+    }
+  },
+  "phase3am_weights_changed": false,
+  "official_hm3d_test_set_used": false,
+  "navigation_used": false
+}

@@ -1,0 +1,35 @@
+{
+  "status": "predeclared_reporting_only_fix_after_all_model_evaluations",
+  "created_at": "2026-07-23",
+  "scientific_results_changed": false,
+  "model_evaluation_rerun_allowed": false,
+  "training_or_tuning_allowed": false,
+  "navigation_allowed": false,
+  "reason": "When --scene_list_file is used, nav3r/eval/in_domain.py records run_config.scene_ids as null while the actual metrics.scenes list contains the resolved manifest scenes. The original reporting script incorrectly required run_config.scene_ids to duplicate the resolved list. All three model evaluations completed before this reporting-only fix, and their metrics and run configs are frozen below.",
+  "fix": {
+    "old_check": "run_config.scene_ids must equal the resolved scene list",
+    "new_check": "run_config.scene_ids may be null for manifest-driven evaluation; if it is non-null it must equal the resolved list",
+    "unchanged_checks": [
+      "metrics.scenes exactly equals the frozen official scene manifest in order",
+      "scene_list_file path equals the frozen policy path",
+      "scene manifest SHA-256 is verified",
+      "all common evaluation fields match",
+      "model-specific input fields match",
+      "all three weight SHA-256 values match",
+      "all reported means are independently recomputed"
+    ],
+    "old_summary_sha256": "9aedc92e22f1ab446b2c5699826a96f3fb794168debf77f3a805aa8a403bf784",
+    "fixed_summary_sha256": "a840525798259fb2adb7dcf2b5bfcb01576728d5469d6ba5aa68b56b292be53e",
+    "fixed_test_sha256": "343200fa7ee04f141ee8470f674512e76448f9d026eb5fce00b0b83a13091f57"
+  },
+  "frozen_inputs": {
+    "evaluation_policy_sha256": "6659a497619398576d0bc2ea665c0cb9d79205fc36a0519cb59f0bb54d39f3dd",
+    "evaluation_core_manifest_sha256": "5fca12ab8de26c576e3a74ce4cacb13ac4ec29d731e54a1c68b8cff8c68b2076",
+    "original_github_import_metrics_sha256": "f1804dc3ce5d5608da07cd570c20d0c87be831d4fc37235bf2f7ba07121bf785",
+    "original_github_import_run_config_sha256": "57008f8db4df3631b5f9d52f6981c35efe382d960beeef2d80e1cd6c50e937a7",
+    "project_phase1_baseline_metrics_sha256": "8267a78fbb4cc6de8353b03ff0be881ce4af3b1cfb3193404585e027d6355f94",
+    "project_phase1_baseline_run_config_sha256": "c311d23c61532624ab138344d5ea172aef3740b86404a82a7774e08cde2197f1",
+    "best_phase3am_metrics_sha256": "93dfb2aa7e8144361eb290cff26b8e563af4ee518b39c93b0c630b7f1db8741d",
+    "best_phase3am_run_config_sha256": "73f55c8a9d3c0c65e14c7cb9c081963025771a3ba1e8a09b080786287b6437ab"
+  }
+}

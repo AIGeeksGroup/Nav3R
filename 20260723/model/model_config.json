@@ -1,0 +1,73 @@
+{
+  "artifact_name": "Nav3R Phase3am reconstruction candidate",
+  "artifact_date": "2026-07-23",
+  "scope": "reconstruction_only",
+  "weights_file": "model.safetensors",
+  "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+  "source_weights": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+  "model": {
+    "in_chans": 6,
+    "input_channels": [
+      "rgb_r",
+      "rgb_g",
+      "rgb_b",
+      "mvsplat_sparse_depth",
+      "mvsplat_valid_mask",
+      "mvsplat_confidence"
+    ],
+    "hint_confidence_mode": "mask_confidence",
+    "local_hint_fusion": true,
+    "local_hint_hidden_dim": 64
+  },
+  "reconstruction": {
+    "geometry_camera_policy": "input_both",
+    "prior_source": "mvsplat",
+    "mvsplat_checkpoint": "../dependencies/mvsplat/re10k.ckpt",
+    "source_mvsplat_checkpoint": "mvsplat/checkpoints/re10k.ckpt",
+    "mvsplat_checkpoint_sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a",
+    "mvsplat_encoder_config": "../dependencies/mvsplat/costvolume_re10k.yaml",
+    "source_mvsplat_encoder_config": "mvsplat/config/model/encoder/costvolume_re10k.yaml",
+    "mvsplat_encoder_config_sha256": "0d527ab4f77c4c892ceca23341ec6cafebc1b8f51881812104e36a9eaa414f7d",
+    "mvsplat_near": 0.5,
+    "mvsplat_far": 20.0,
+    "mvsplat_adaptive_depth": false,
+    "point_outlier_quantile": 0.99,
+    "max_views": 8,
+    "mode": "causal"
+  },
+  "training": {
+    "training_seed": 42,
+    "full_training_horizon_steps": 500,
+    "selected_checkpoint_step": 400,
+    "validated_training_seeds": [
+      42,
+      123,
+      777
+    ],
+    "freeze_mode": "hint_camera_depth_no_local",
+    "base_learning_rate": 0.000005,
+    "camera_lr_multiplier": 0.3,
+    "scheduler_preserve_group_ratios": true,
+    "warmup_fraction": 0.1,
+    "warmup_start_lr": 0.0000005,
+    "eta_min": 0.0000005,
+    "anti_forgetting_mode": "relative_rms",
+    "anti_forgetting_weight": 500.0,
+    "coverage_weight": 0.1,
+    "coverage_normalization": "origin_scale",
+    "pose_global_scale_weight": 0.5,
+    "depth_global_scale_weight": 0.1,
+    "surface_normal_weight": 0.05
+  },
+  "provenance": {
+    "initial_github_source_commit": "a994cd9fcc861ff6391886ae246abfb78c7bb716",
+    "workspace_commit_at_threeway_test": "37154d372f3e867ee5af86256bb5a83e4190926d",
+    "phase1_parent_weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed",
+    "frozen_candidate_manifest": "../evidence/frozen_reconstruction_candidate_phase3am.json",
+    "official_threeway_policy": "../evidence/official_threeway_20260723_policy.json"
+  },
+  "disabled_by_default": {
+    "pose_uncertainty_fusion_enabled": false,
+    "reason": "Phase3an and Phase3ap did not pass the predeclared no-regression gate."
+  }
+}

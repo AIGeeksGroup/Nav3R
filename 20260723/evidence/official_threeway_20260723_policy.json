@@ -1,0 +1,81 @@
+{
+  "status": "predeclared_before_threeway_official_evaluation",
+  "created_at": "2026-07-23",
+  "purpose": "Compare the GitHub-imported original Nav3R, the reconstruction Phase1 baseline, and the already-frozen Phase3am best model under one identical official HM3D reconstruction protocol.",
+  "comparison_is_reporting_only": true,
+  "model_selection_allowed": false,
+  "training_or_tuning_after_results_allowed": false,
+  "why_a_new_official_run_is_required": "The original GitHub Nav3R weight had only early validation/ablation results with a different split, keyframe interval, camera policy, depth range, and point filtering. The user explicitly requested a unified official comparison. All three model identities and the best candidate were frozen before this run.",
+  "original_github_import": {
+    "source_commit": "a994cd9fcc861ff6391886ae246abfb78c7bb716",
+    "source_commit_subject": "baseline: imported Nav3R source",
+    "repository": "https://github.com/AIGeeksGroup/Nav3R",
+    "weights": "weights/nav3r/model_mvsplat_prior.safetensors",
+    "weights_sha256": "112dd82a913d97201c130151513cf2a50bf82f43cde218b3a748c395aeaa471c",
+    "in_chans": 5,
+    "hint_confidence_mode": "binary",
+    "local_hint_fusion": false
+  },
+  "project_phase1_baseline": {
+    "weights": "experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+    "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed",
+    "in_chans": 5,
+    "hint_confidence_mode": "binary",
+    "local_hint_fusion": false
+  },
+  "best_phase3am": {
+    "frozen_manifest": "reports/frozen_reconstruction_candidate_phase3am.json",
+    "frozen_manifest_sha256": "c2a435ca78261fe7dc634b26f4dbf488d07ae9b7c8f875181c27587fe36c5e9b",
+    "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+    "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+    "in_chans": 6,
+    "hint_confidence_mode": "mask_confidence",
+    "local_hint_fusion": true,
+    "was_frozen_before_this_comparison": true
+  },
+  "fixed_official_evaluation": {
+    "dataset": "HM3D",
+    "data_root": "data/processed_hm3d",
+    "split": "test",
+    "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_test.txt",
+    "scene_manifest_sha256": "2127b38638185a8e77c241490174c60cd0268ef131d22e0dcde8c217d6f3839d",
+    "scene_count": 6,
+    "kf_every": 1,
+    "max_views": 8,
+    "prior_source": "mvsplat",
+    "mvsplat_checkpoint": "mvsplat/checkpoints/re10k.ckpt",
+    "mvsplat_checkpoint_sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a",
+    "mvsplat_encoder_config": "mvsplat/config/model/encoder/costvolume_re10k.yaml",
+    "mvsplat_encoder_config_sha256": "0d527ab4f77c4c892ceca23341ec6cafebc1b8f51881812104e36a9eaa414f7d",
+    "mvsplat_near": 0.5,
+    "mvsplat_far": 20.0,
+    "mvsplat_adaptive_depth": false,
+    "point_outlier_quantile": 0.99,
+    "geometry_camera_policy": "input_both",
+    "save_artifacts": false,
+    "pose_noise": false,
+    "one_run_per_model": true,
+    "no_checkpoint_search": true,
+    "no_hyperparameter_sweep": true
+  },
+  "primary_metrics": {
+    "lower_is_better": ["raw_acc", "raw_comp"],
+    "secondary_lower_is_better": [
+      "metric_acc",
+      "metric_comp",
+      "depth_scale_consistency",
+      "depth_global_log_scale_error"
+    ],
+    "higher_is_better": ["raw_nc", "metric_nc"]
+  },
+  "existing_formal_result_is_not_reused_as_scientific_input": {
+    "path": "reports/phase3_final_reconstruction_test.json",
+    "sha256": "920920513744801a700059725bdbe09be36a1c8e6c449c4280e5e915d31b6399",
+    "reason": "All three models are rerun with the same current evaluator so the comparison is strictly uniform. The prior report is retained only as historical provenance."
+  },
+  "output": {
+    "experiment_root": "experiments/official_threeway_20260723",
+    "report": "reports/official_threeway_comparison_20260723.json"
+  },
+  "navigation_allowed": false
+}
