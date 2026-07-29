@@ -1,0 +1,65 @@
+{
+  "status": "predeclared_before_external_evaluator_changes_or_first_model_evaluation",
+  "purpose": "Measure whether the already-frozen Phase3am reconstruction improvement generalizes beyond HM3D, using two external RGB-D datasets that have never been used by the Nav3R optimization loop.",
+  "external_manifest": "configs/data_splits/nav3r_external_blind_v1.json",
+  "external_manifest_sha256": "7dec5cad207be8a42220f461e782b7fae8b5756cad7c4883488b6b12628d3046",
+  "models": {
+    "same_policy_phase1_baseline": {
+      "weights": "experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+      "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed",
+      "in_chans": 5,
+      "hint_confidence_mode": "binary",
+      "local_hint_fusion": false
+    },
+    "phase3am_candidate": {
+      "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+      "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+      "in_chans": 6,
+      "hint_confidence_mode": "mask_confidence",
+      "local_hint_fusion": true
+    }
+  },
+  "fixed_evaluation": {
+    "datasets": ["7scenes", "NRGBD"],
+    "sequence_count": 27,
+    "geometry_camera_policy": "input_both",
+    "prior_source": "mvsplat",
+    "mvsplat_checkpoint": "mvsplat/checkpoints/re10k.ckpt",
+    "mvsplat_checkpoint_sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a",
+    "mvsplat_encoder_config": "mvsplat/config/model/encoder/costvolume_re10k.yaml",
+    "mvsplat_encoder_config_sha256": "0d527ab4f77c4c892ceca23341ec6cafebc1b8f51881812104e36a9eaa414f7d",
+    "mvsplat_near": 0.5,
+    "mvsplat_far": 20.0,
+    "mvsplat_adaptive_depth": false,
+    "point_outlier_quantile": 0.99,
+    "icp_threshold": 0.1,
+    "pose_noise": false,
+    "one_evaluation_per_model": true,
+    "no_checkpoint_search": true,
+    "no_hyperparameter_sweep": true
+  },
+  "metrics": {
+    "primary": ["raw_acc", "raw_comp"],
+    "physical_scale_guardrails": ["metric_acc", "metric_comp"],
+    "normal_guardrails": ["raw_nc", "metric_nc"],
+    "diagnostic_only": ["acc", "comp", "nc"]
+  },
+  "acceptance": {
+    "both_datasets_must_pass": true,
+    "raw_accuracy_candidate_over_baseline_max": 1.0,
+    "raw_completeness_candidate_over_baseline_max": 1.0,
+    "metric_accuracy_candidate_over_baseline_max": 1.01,
+    "metric_completeness_candidate_over_baseline_max": 1.01,
+    "raw_normal_min_retention": 0.99,
+    "metric_normal_min_retention": 0.99,
+    "all_27_sequences_must_be_present": true,
+    "aggregate_mean_population_std_min_max_required": true
+  },
+  "promotion_policy": {
+    "this_is_external_validation_of_an_already_frozen_candidate": true,
+    "phase3am_weights_and_configuration_cannot_change_after_results": true,
+    "phase3an_and_phase3ap_are_not_evaluated_in_this_first_blind_run": true
+  },
+  "official_hm3d_test_set_used": false,
+  "navigation_allowed": false
+}

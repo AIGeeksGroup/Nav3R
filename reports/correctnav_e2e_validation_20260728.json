@@ -1,0 +1,70 @@
+{
+  "schema": "nav3r-correctnav-plan/v1",
+  "instruction": "Walk forward through the room and stop before the obstacle.",
+  "is_correctnav_policy_output": true,
+  "correctnav_model_path": "/root/userdata/Nav3R/CorrectNav/deploy/correctnav-checkpoint-1400-localvision",
+  "model_text": "Final Answer: Turn right,Turn right,Move forward,Turn right,Move forward,Move forward",
+  "parsed_actions": [
+    "TURN_RIGHT",
+    "TURN_RIGHT",
+    "MOVE_FORWARD",
+    "TURN_RIGHT"
+  ],
+  "action_space": [
+    "MOVE_FORWARD",
+    "TURN_LEFT",
+    "TURN_RIGHT",
+    "STOP"
+  ],
+  "first_action_review": {
+    "raw_first_action": "TURN_RIGHT",
+    "approved_action": "TURN_RIGHT",
+    "overridden": false,
+    "decision": "approved_non_forward_action",
+    "forward_step_m": 0.25,
+    "safety_margin_m": 0.2,
+    "required_clearance_m": 0.45,
+    "geometry": {
+      "camera_convention": "OpenCV world_to_camera; +z is forward",
+      "roi_xyxy_pixels": [
+        155,
+        98,
+        363,
+        294
+      ],
+      "confidence_percentile": 50.0,
+      "confidence_threshold": 7.153692245483398,
+      "trusted_pixels": 35357,
+      "roi_pixels": 40768,
+      "trusted_fraction": 0.8672733516483516,
+      "geometry_reliable": true,
+      "near_depth_m": 0.666423499584198,
+      "median_depth_m": 0.8311203718185425,
+      "near_quantile": 0.1
+    },
+    "execution_policy": "execute_one_action_then_reobserve_and_reconstruct",
+    "deferred_unexecuted_actions": [
+      "TURN_RIGHT",
+      "MOVE_FORWARD",
+      "TURN_RIGHT"
+    ]
+  },
+  "approved_action": "TURN_RIGHT",
+  "limitations": "This bridge validates only the first action against the latest reconstruction. Closed-loop execution must acquire a new RGB observation and rerun reconstruction before the next action.",
+  "runtime": {
+    "torch_version": "2.13.0+cu130",
+    "context_length": 32768,
+    "frames": 4,
+    "pixel_values_shape": [
+      4,
+      3,
+      384,
+      384
+    ],
+    "model_load_seconds": 9.780944529920816,
+    "inference_seconds": 1.9764469470828772,
+    "device_map": "auto",
+    "attention_implementation": "sdpa",
+    "torch_dtype": "bfloat16"
+  }
+}

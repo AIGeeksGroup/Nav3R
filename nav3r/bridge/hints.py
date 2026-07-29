@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Optional, Sequence, Tuple
+from typing import Optional, Sequence, Tuple, Union
 
 import torch
 
@@ -14,7 +14,11 @@ def build_depth_hints_from_sparse_points_batch(
     image_hw: Tuple[int, int],
     point_weights_per_batch: Optional[Sequence[torch.Tensor]] = None,
     min_weight: Optional[float] = None,
-) -> Tuple[torch.Tensor, torch.Tensor]:
+    return_confidence: bool = False,
+) -> Union[
+    Tuple[torch.Tensor, torch.Tensor],
+    Tuple[torch.Tensor, torch.Tensor, torch.Tensor],
+]:
     """
     Build sparse depth hints for all frames in a batch.
 
@@ -29,6 +33,7 @@ def build_depth_hints_from_sparse_points_batch(
     Returns:
         depth_hints: [B, S, 1, H, W].
         depth_hint_masks: [B, S, 1, H, W].
+        confidence_hints: optional [B, S, 1, H, W].
     """
     if poses_c2w.ndim != 4 or poses_c2w.shape[-2:] != (4, 4):
         raise ValueError(f"Expected poses_c2w as [B, S, 4, 4], got {poses_c2w.shape}")
@@ -56,6 +61,9 @@ def build_depth_hints_from_sparse_points_batch(
 
     depth_hints = torch.zeros((bsz, seq_len, 1, h, w), device=device, dtype=dtype)
     depth_masks = torch.zeros((bsz, seq_len, 1, h, w), device=device, dtype=torch.bool)
+    confidence_hints = torch.zeros(
+        (bsz, seq_len, 1, h, w), device=device, dtype=dtype
+    )
 
     for b_idx in range(bsz):
         sparse_points = sparse_points_per_batch[b_idx]
@@ -71,16 +79,23 @@ def build_depth_hints_from_sparse_points_batch(
             )
 
         for s_idx in range(seq_len):
-            hint, mask = rasterize_sparse_depth(
+            rasterized = rasterize_sparse_depth(
                 points_world=sparse_points,
                 intrinsics=intrinsics[b_idx, s_idx],
                 pose_c2w=poses_c2w[b_idx, s_idx],
                 image_hw=image_hw,
                 point_weights=point_weights,
                 min_weight=min_weight,
+                return_confidence=return_confidence,
             )
+            if return_confidence:
+                hint, mask, confidence = rasterized
+                confidence_hints[b_idx, s_idx, 0] = confidence
+            else:
+                hint, mask = rasterized
             depth_hints[b_idx, s_idx, 0] = hint
             depth_masks[b_idx, s_idx, 0] = mask
 
+    if return_confidence:
+        return depth_hints, depth_masks, confidence_hints
     return depth_hints, depth_masks
-

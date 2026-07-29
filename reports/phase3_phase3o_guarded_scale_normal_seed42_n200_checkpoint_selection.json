@@ -1,0 +1,169 @@
+{
+  "selection_split": "HM3D scans_train held-out validation scenes",
+  "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+  "baseline": {
+    "name": "phase1_fixed",
+    "metrics": {
+      "trajectory_ate_sim3": 2.033879763926197,
+      "depth_global_log_scale_error": 0.810323437054952,
+      "raw_comp": 1.27080513236115,
+      "raw_nc": 0.5581567175456991,
+      "trajectory_rpe_rotation_deg": 74.20480155944824,
+      "trajectory_rpe_translation": 2.1461212833722434,
+      "trajectory_log_scale_drift": 2.7702433864275613,
+      "depth_scale_consistency": 0.06662540882825851,
+      "trajectory_global_log_scale_error": 0.5488109776633792,
+      "raw_acc": 1.506100725960013
+    }
+  },
+  "policy": {
+    "metric_weights": {
+      "raw_acc": 0.18,
+      "raw_comp": 0.18,
+      "trajectory_ate_sim3": 0.1,
+      "trajectory_rpe_translation": 0.1,
+      "trajectory_rpe_rotation_deg": 0.07,
+      "trajectory_log_scale_drift": 0.1,
+      "trajectory_global_log_scale_error": 0.08,
+      "depth_scale_consistency": 0.1,
+      "depth_global_log_scale_error": 0.09
+    },
+    "raw_metric_tolerance": 0.005,
+    "raw_nc_tolerance": 0.01,
+    "per_consistency_metric_tolerance": 0.05,
+    "minimum_raw_accuracy_or_completeness_improvement": 0.02,
+    "consistency_must_not_regress_on_average": true,
+    "test_set_used_for_selection": false
+  },
+  "candidates": [
+    {
+      "name": "step100",
+      "metrics": {
+        "trajectory_ate_sim3": 2.0979144313047127,
+        "depth_global_log_scale_error": 0.820895920197169,
+        "raw_comp": 1.2757795742860265,
+        "raw_nc": 0.5493791156000948,
+        "trajectory_rpe_rotation_deg": 73.33642959594727,
+        "trajectory_rpe_translation": 2.1508597433567047,
+        "trajectory_log_scale_drift": 2.7762542565663657,
+        "depth_scale_consistency": 0.06406085255245368,
+        "trajectory_global_log_scale_error": 0.6191752863427004,
+        "raw_acc": 1.49583529118643
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9931840981173158,
+        "raw_comp": 1.0039144018214925,
+        "trajectory_ate_sim3": 1.0314839984714255,
+        "trajectory_rpe_translation": 1.0022079180804804,
+        "trajectory_rpe_rotation_deg": 0.988297631079772,
+        "trajectory_log_scale_drift": 1.0021697985701379,
+        "trajectory_global_log_scale_error": 1.1282122835423312,
+        "depth_scale_consistency": 0.961507834309647,
+        "depth_global_log_scale_error": 1.0130472384960771
+      },
+      "consistency_ratio": 1.018132386078553,
+      "raw_nc_ratio": 0.9842739473168024,
+      "best_raw_improvement": 0.006815901882684217,
+      "consistency_metric_gate": false,
+      "score": 1.009826753255772,
+      "eligible": false
+    },
+    {
+      "name": "step150",
+      "metrics": {
+        "trajectory_ate_sim3": 2.0904741088334355,
+        "depth_global_log_scale_error": 0.8177756269772848,
+        "raw_comp": 1.2489026849071327,
+        "raw_nc": 0.5452728996349842,
+        "trajectory_rpe_rotation_deg": 71.90233103434245,
+        "trajectory_rpe_translation": 2.1660700937112174,
+        "trajectory_log_scale_drift": 2.9237520893414817,
+        "depth_scale_consistency": 0.061796908577283226,
+        "trajectory_global_log_scale_error": 0.7375417922933897,
+        "raw_acc": 1.5153489897780619
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 1.0061405347322663,
+        "raw_comp": 0.9827649047865249,
+        "trajectory_ate_sim3": 1.0278258065747155,
+        "trajectory_rpe_translation": 1.009295285636247,
+        "trajectory_rpe_rotation_deg": 0.9689714078237754,
+        "trajectory_log_scale_drift": 1.0554134353920006,
+        "trajectory_global_log_scale_error": 1.3438903781290088,
+        "depth_scale_consistency": 0.9275276454449713,
+        "depth_global_log_scale_error": 1.0091965622386747
+      },
+      "consistency_ratio": 1.0488743601770563,
+      "raw_nc_ratio": 0.9769172035277708,
+      "best_raw_improvement": 0.017235095213475105,
+      "consistency_metric_gate": false,
+      "score": 1.0261761158176417,
+      "eligible": false
+    },
+    {
+      "name": "step200",
+      "metrics": {
+        "trajectory_ate_sim3": 2.0658591489395723,
+        "depth_global_log_scale_error": 0.8307908475399017,
+        "raw_comp": 1.253917736690017,
+        "raw_nc": 0.5479630319096181,
+        "trajectory_rpe_rotation_deg": 70.32562255859375,
+        "trajectory_rpe_translation": 2.1975563764572144,
+        "trajectory_log_scale_drift": 3.0600618422031403,
+        "depth_scale_consistency": 0.06189120498796304,
+        "trajectory_global_log_scale_error": 0.8278798659642538,
+        "raw_acc": 1.5599815119350866
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 1.035775021581461,
+        "raw_comp": 0.9867112626152553,
+        "trajectory_ate_sim3": 1.015723340966647,
+        "trajectory_rpe_translation": 1.0239665360403816,
+        "trajectory_rpe_rotation_deg": 0.9477233424342933,
+        "trajectory_log_scale_drift": 1.1046184090522537,
+        "trajectory_global_log_scale_error": 1.508497278041048,
+        "depth_scale_consistency": 0.9289429675020995,
+        "depth_global_log_scale_error": 1.0252583222315976
+      },
+      "consistency_ratio": 1.0792471708954745,
+      "raw_nc_ratio": 0.9817368754766509,
+      "best_raw_improvement": 0.013288737384744675,
+      "consistency_metric_gate": false,
+      "score": 1.0506663217260752,
+      "eligible": false
+    },
+    {
+      "name": "step50",
+      "metrics": {
+        "trajectory_ate_sim3": 2.076359770522824,
+        "depth_global_log_scale_error": 0.8254797458648682,
+        "raw_comp": 1.268820149102933,
+        "raw_nc": 0.5537965508966346,
+        "trajectory_rpe_rotation_deg": 73.67646916707356,
+        "trajectory_rpe_translation": 2.150558809439341,
+        "trajectory_log_scale_drift": 2.831983079512914,
+        "depth_scale_consistency": 0.06458633827666442,
+        "trajectory_global_log_scale_error": 0.5596167924813926,
+        "raw_acc": 1.479139384788602
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9820985803228895,
+        "raw_comp": 0.998438011298767,
+        "trajectory_ate_sim3": 1.0208861936433369,
+        "trajectory_rpe_translation": 1.0020676958480765,
+        "trajectory_rpe_rotation_deg": 0.9928800780910193,
+        "trajectory_log_scale_drift": 1.0222867396373323,
+        "trajectory_global_log_scale_error": 1.0196895019557013,
+        "depth_scale_consistency": 0.9693950012847165,
+        "depth_global_log_scale_error": 1.0187040237476044
+      },
+      "consistency_ratio": 1.006558462029684,
+      "raw_nc_ratio": 0.9921882752424144,
+      "best_raw_improvement": 0.017901419677110453,
+      "consistency_metric_gate": true,
+      "score": 1.0007202772933563,
+      "eligible": false
+    }
+  ],
+  "selected": null
+}

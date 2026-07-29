@@ -24,6 +24,14 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
         embed_dim=1024,
         in_chans=3,
         freeze="none",
+        hint_adapter_init_scale=0.0,
+        local_hint_fusion=False,
+        local_hint_hidden_dim=64,
+        pose_uncertainty_fusion=False,
+        pose_uncertainty_mass_preserving=False,
+        pose_uncertainty_translation_reference=0.626469722201914,
+        pose_uncertainty_rotation_reference_deg=16.9579819781286,
+        pose_uncertainty_min_scale=0.2,
     ):
         super().__init__()
 
@@ -35,7 +43,20 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
             embed_dim=embed_dim,
             in_chans=3,
             hint_in_chans=self.hint_in_chans,
-            hint_adapter_init_scale=0.0,
+            hint_adapter_init_scale=hint_adapter_init_scale,
+            local_hint_fusion=local_hint_fusion,
+            local_hint_hidden_dim=local_hint_hidden_dim,
+            pose_uncertainty_fusion=pose_uncertainty_fusion,
+            pose_uncertainty_mass_preserving=(
+                pose_uncertainty_mass_preserving
+            ),
+            pose_uncertainty_translation_reference=(
+                pose_uncertainty_translation_reference
+            ),
+            pose_uncertainty_rotation_reference_deg=(
+                pose_uncertainty_rotation_reference_deg
+            ),
+            pose_uncertainty_min_scale=pose_uncertainty_min_scale,
         )
         self.camera_head = CameraHead(dim_in=2 * embed_dim)
         self.point_head = DPTHead(dim_in=2 * embed_dim, output_dim=4, activation="inv_log", conf_activation="expp1")
@@ -53,10 +74,25 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
             freeze_all_params([self.aggregator.patch_embed])
             return
 
-        if freeze == "backbone":
-            # Freeze the whole model first, then only unfreeze Nav3R hint branch.
-            # This prevents catastrophic forgetting in camera/depth/point heads.
+        selective_freeze_modes = {
+            "backbone",
+            "hint_depth",
+            "hint_camera",
+            "hint_camera_depth",
+            "hint_camera_depth_no_local",
+            "local_hint_gate",
+        }
+        if freeze in selective_freeze_modes:
+            # Freeze the whole model first, then selectively unfreeze Nav3R.
             freeze_all_params([self])
+
+            if freeze == "local_hint_gate":
+                if getattr(self.aggregator, "hint_local_gate", None) is None:
+                    raise ValueError(
+                        "local_hint_gate freeze mode requires local hint fusion"
+                    )
+                self.aggregator.hint_local_gate.requires_grad_(True)
+                return
 
             if getattr(self.aggregator, "hint_patch_embed", None) is not None:
                 self.aggregator.hint_patch_embed.requires_grad_(True)
@@ -64,15 +100,33 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
                 self.aggregator.hint_norm.requires_grad_(True)
             if getattr(self.aggregator, "hint_gate", None) is not None:
                 self.aggregator.hint_gate.requires_grad_(True)
+            if (
+                freeze != "hint_camera_depth_no_local"
+                and getattr(self.aggregator, "hint_local_gate", None) is not None
+            ):
+                self.aggregator.hint_local_gate.requires_grad_(True)
+            if freeze in {
+                "hint_camera",
+                "hint_camera_depth",
+                "hint_camera_depth_no_local",
+            }:
+                self.camera_head.requires_grad_(True)
+            if freeze in {
+                "hint_depth",
+                "hint_camera_depth",
+                "hint_camera_depth_no_local",
+            }:
+                self.depth_head.requires_grad_(True)
             return
 
-        if freeze not in {"none", "encoder", "backbone"}:
+        if freeze not in {"none", "encoder", *selective_freeze_modes}:
             raise ValueError(f"Unsupported freeze mode: {freeze}")
 
     def forward(
         self,
         images: torch.Tensor,
         depth_hints: torch.Tensor = None,
+        pose_uncertainty: torch.Tensor = None,
         mode: str = "causal",
         aggregator_kv_cache_list: List[List[torch.Tensor]] = None,
         camera_head_kv_cache_list: List[List[List[torch.Tensor]]] = None,
@@ -85,6 +139,8 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
                 B: batch size, S: sequence length, 3: RGB channels, H: height, W: width
             depth_hints (torch.Tensor): Optional sparse geometric hints with shape
                 [S, C_hint, H, W] or [B, S, C_hint, H, W], in the same resolution as input images.
+            pose_uncertainty (torch.Tensor): Optional calibrated translation
+                and rotation uncertainty with shape [B, S, 2].
             mode (str): Global attention mode, could be either "causal", "window", "full"
             aggregator_kv_cache_list (List[List[torch.Tensor]]): List of cached key-value pairs for
                 each global attention layer of the aggregator
@@ -100,12 +156,16 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
                 - world_points_conf (torch.Tensor): Confidence scores for world points with shape [B, S, H, W]
                 - images (torch.Tensor): Original input images, preserved for visualization
         """
-        if self.training:
-            # Keep backward compatibility with the existing list-of-views training input.
-            if not isinstance(images, torch.Tensor):
-                if depth_hints is None and len(images) > 0 and "depth_hint" in images[0]:
-                    depth_hints = torch.stack([view["depth_hint"] for view in images], dim=1)
-                images = torch.stack([view["img"] for view in images], dim=1)
+        list_of_views_input = not isinstance(images, torch.Tensor)
+        if list_of_views_input:
+            # The dataset returns normalized list-of-view dictionaries during both
+            # training and Lightning validation. Conversion must not depend on
+            # ``self.training`` because Lightning sets the model to eval mode.
+            if depth_hints is None and len(images) > 0 and "depth_hint" in images[0]:
+                depth_hints = torch.stack([view["depth_hint"] for view in images], dim=1)
+            images = torch.stack([view["img"] for view in images], dim=1)
+
+        if self.training or list_of_views_input:
             images = (images + 1.) / 2.
 
         # If without batch dimension, add it
@@ -169,12 +229,14 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
                 mode=mode,
                 kv_cache_list=aggregator_kv_cache_list,
                 hint_channels=hint_channels,
+                pose_uncertainty=pose_uncertainty,
             )
         else:
             aggregated_tokens_list, patch_start_idx = self.aggregator(
                 rgb_images,
                 mode=mode,
                 hint_channels=hint_channels,
+                pose_uncertainty=pose_uncertainty,
             )
 
         predictions = {}
@@ -186,7 +248,7 @@ class STream3R(nn.Module, PyTorchModelHubMixin):
                 else:
                     pose_enc_list = self.camera_head(aggregated_tokens_list, mode=mode)
                 predictions["pose_enc"] = pose_enc_list[-1]  # pose encoding of the last iteration
-                if self.training:
+                if self.training or list_of_views_input:
                     predictions["pose_enc_list"] = pose_enc_list
 
             if self.point_head is not None:

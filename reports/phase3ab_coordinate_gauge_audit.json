@@ -1,0 +1,35 @@
+{
+  "status": "complete_invalid_coordinate_gauge",
+  "phase3ab_execution": {
+    "status": "completed_without_runtime_error",
+    "report": "reports/phase3ab_step350_input_pose_oracle.json",
+    "report_sha256": "bddeaa276b64fcd73b04e65018d552cd696c2ddfb5375f16a58859b45bab7501",
+    "supplied_absolute_metrics": "reports/phase3ab_supplied_absolute_metrics.json",
+    "supplied_absolute_metrics_sha256": "44c638fce57137d98608a9a245e52c2fa1d634524793bef9c4905edd4c3cb51f",
+    "supplied_absolute_run_config": "reports/phase3ab_supplied_absolute_run_config.json",
+    "supplied_absolute_run_config_sha256": "47f362cc65dbd0babd17e9b33b8005227855dd973038cf656cd74d2f8479b441",
+    "default_repeat_max_scientific_absolute_difference": 0.0,
+    "model_depth_metric_max_absolute_difference": 0.0,
+    "official_test_set_used": false
+  },
+  "observed_contradiction": {
+    "metric_accuracy_improvement_percent": 18.87426023206475,
+    "metric_completeness_improvement_percent": 64.23837728857481,
+    "raw_accuracy_regression_percent": 85.52460826195478,
+    "raw_completeness_regression_percent": 160.08158317840242,
+    "interpretation": "The same unchanged depth prediction becomes much better in the explicitly first-camera-anchored metric pair but catastrophically worse in the legacy Raw pair. This is a coordinate-gauge mismatch, not credible evidence that ideal camera poses damage geometry."
+  },
+  "root_cause": {
+    "legacy_raw_contract": "Regr3D_t transforms ground-truth world points with inverse(first_gt_camera_pose) and assumes prediction points are already expressed in the first-camera coordinate system.",
+    "phase3ab_bug": "The first supplied-pose implementation unprojected depth with absolute dataset camera-to-world poses, so prediction points remained in the dataset world coordinate system when passed to the legacy Raw criterion.",
+    "why_metric_metrics_were_sensible": "The metric path explicitly calls points_to_first_camera_frame on both prediction and ground truth, so it removed the accidental absolute-world gauge before scoring.",
+    "phase3ab_common_py_sha256": "b91b35602e4cc8def446c19e4827b8727d055808bfb70680148c534e11dfd65e"
+  },
+  "scientific_decision": {
+    "phase3ab_pose_is_dominant_flag_is_usable": false,
+    "phase3ab_is_a_candidate_evaluation": false,
+    "next_action": "Repeat exactly one supplied-camera diagnostic after converting every supplied camera pose to the first supplied camera gauge: T_rel_i = inverse(T_0) @ T_i. Keep the checkpoint, scenes, depth predictions, intrinsics, evaluator formulas, and all other settings fixed.",
+    "allowed_change": "supplied camera coordinate gauge only",
+    "random_hyperparameter_search_allowed": false
+  }
+}

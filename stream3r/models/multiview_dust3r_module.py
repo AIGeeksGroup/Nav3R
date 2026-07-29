@@ -10,6 +10,7 @@ import roma
 import torch
 from safetensors.torch import load_file
 from torch.distributed import all_gather_object, barrier
+from torch.optim.lr_scheduler import LambdaLR
 from lightning import LightningModule
 from lightning.pytorch.loggers.wandb import WandbLogger
 from torchmetrics import MaxMetric, MeanMetric, MinMetric, SumMetric, Metric
@@ -19,7 +20,32 @@ from pl_bolts.optimizers.lr_scheduler import LinearWarmupCosineAnnealingLR
 from stream3r.dust3r.model import FlashDUSt3R
 from stream3r.models.stream3r import STream3R
 from stream3r.utils import pylogger
-from nav3r.bridge import MVSplatPriorBridge, build_depth_hints_from_sparse_points_batch
+from nav3r.bridge import (
+    MVSplatPriorBridge,
+    build_depth_hints_from_sparse_points_batch,
+    perturb_camera_poses,
+)
+from nav3r.bridge.empirical_pose import (
+    load_pose_residual_bank,
+    perturb_camera_poses_empirical,
+)
+from nav3r.consistency import (
+    depth_pose_to_world_points,
+    depth_global_scale_loss,
+    depth_scale_consistency_loss,
+    deterministic_median,
+    global_pose_consistency_loss,
+    point_coverage_consistency_loss,
+    surface_normal_consistency_loss,
+)
+from nav3r.training_controls import (
+    ANCHOR_LOSS_MODES,
+    parameter_anchor_loss,
+    resolve_warmup_steps,
+    scaled_submodule_parameter_groups,
+    warmup_cosine_multiplier,
+)
+from nav3r.confidence import local_gate_calibration_loss
 
 log = pylogger.RankedLogger(__name__, rank_zero_only=True)
 
@@ -52,6 +78,7 @@ class MultiViewDUSt3RLitModule(LightningModule):
         scheduler: torch.optim.lr_scheduler,
         compile: bool,
         pretrained: Optional[str] = None,
+        pretrained_hint_gate_override: Optional[float] = None,
         resume_from_checkpoint: Optional[str] = None,
         eval_use_pts3d_from_local_head: bool = True,
         use_nav3r: bool = False,
@@ -62,12 +89,50 @@ class MultiViewDUSt3RLitModule(LightningModule):
         nav3r_anchor_eval_candidates: int = 16,
         nav3r_max_points: int = 120000,
         nav3r_min_point_weight: float = 0.2,
-        nav3r_point_outlier_quantile: float = 0.995,
+        nav3r_point_outlier_quantile: float = 0.99,
         nav3r_hint_dropout_prob: float = 0.2,
+        nav3r_hint_confidence_mode: str = "binary",
         nav3r_mvsplat_ckpt: Optional[str] = None,
         nav3r_mvsplat_encoder_cfg: str = "mvsplat/config/model/encoder/costvolume_re10k.yaml",
         nav3r_mvsplat_resolution: Tuple[int, int] = (256, 256),
+        nav3r_mvsplat_near: float = 0.5,
+        nav3r_mvsplat_far: float = 20.0,
+        nav3r_mvsplat_adaptive_depth: bool = False,
+        nav3r_mvsplat_reference_baseline: float = 1.0,
+        nav3r_mvsplat_depth_scale_min: float = 0.5,
+        nav3r_mvsplat_depth_scale_max: float = 2.0,
+        nav3r_mvsplat_depth_adaptation_lower_ratio: float = 0.0,
+        nav3r_mvsplat_depth_adaptation_upper_ratio: float = float("inf"),
+        nav3r_pose_noise_translation_std: float = 0.0,
+        nav3r_pose_noise_rotation_deg_std: float = 0.0,
+        nav3r_pose_noise_probability: float = 0.0,
+        nav3r_pose_residual_bank: Optional[str] = None,
+        nav3r_pose_residual_scale: float = 1.0,
+        nav3r_pose_residual_sampling: str = "iid",
+        nav3r_pose_uncertainty_fusion: bool = False,
+        nav3r_pose_uncertainty_mass_preserving: bool = False,
+        nav3r_pose_uncertainty_translation_reference: float = 0.626469722201914,
+        nav3r_pose_uncertainty_rotation_reference_deg: float = 16.9579819781286,
+        nav3r_pose_uncertainty_min_scale: float = 0.2,
+        nav3r_global_pose_consistency_weight: float = 0.0,
+        nav3r_pose_scale_drift_loss_weight: float = 0.0,
+        nav3r_pose_global_scale_loss_weight: float = 0.0,
+        nav3r_depth_scale_consistency_weight: float = 0.0,
+        nav3r_depth_global_scale_weight: float = 0.0,
+        nav3r_point_coverage_weight: float = 0.0,
+        nav3r_surface_normal_weight: float = 0.0,
+        nav3r_point_coverage_samples: int = 1024,
+        nav3r_point_coverage_normalization: str = "evaluator",
+        nav3r_point_coverage_direction: str = "completion",
         anti_forgetting_weight: float = 0.0,
+        anti_forgetting_mode: str = "absolute",
+        anti_forgetting_scale_floor: float = 1e-3,
+        camera_head_lr_multiplier: float = 1.0,
+        scheduler_warmup_fraction: Optional[float] = None,
+        nav3r_local_gate_calibration_weight: float = 0.0,
+        nav3r_local_gate_reliability_scale: float = 0.1,
+        nav3r_local_gate_target_aggregation: str = "mean_pixel_reliability",
+        scheduler_preserve_group_ratios: bool = False,
     ) -> None:
         super().__init__()
 
@@ -77,6 +142,7 @@ class MultiViewDUSt3RLitModule(LightningModule):
         self.train_criterion = train_criterion
         self.validation_criterion = validation_criterion
         self.pretrained = pretrained
+        self.pretrained_hint_gate_override = pretrained_hint_gate_override
         self.resume_from_checkpoint = resume_from_checkpoint
         self.eval_use_pts3d_from_local_head = eval_use_pts3d_from_local_head
         self.use_nav3r = use_nav3r
@@ -89,15 +155,83 @@ class MultiViewDUSt3RLitModule(LightningModule):
         self.nav3r_min_point_weight = nav3r_min_point_weight
         self.nav3r_point_outlier_quantile = nav3r_point_outlier_quantile
         self.nav3r_hint_dropout_prob = nav3r_hint_dropout_prob
+        self.nav3r_hint_confidence_mode = nav3r_hint_confidence_mode
         self.nav3r_mvsplat_ckpt = nav3r_mvsplat_ckpt
         self.nav3r_mvsplat_encoder_cfg = nav3r_mvsplat_encoder_cfg
         self.nav3r_mvsplat_resolution = nav3r_mvsplat_resolution
+        self.nav3r_mvsplat_near = nav3r_mvsplat_near
+        self.nav3r_mvsplat_far = nav3r_mvsplat_far
+        self.nav3r_mvsplat_adaptive_depth = nav3r_mvsplat_adaptive_depth
+        self.nav3r_mvsplat_reference_baseline = nav3r_mvsplat_reference_baseline
+        self.nav3r_mvsplat_depth_scale_min = nav3r_mvsplat_depth_scale_min
+        self.nav3r_mvsplat_depth_scale_max = nav3r_mvsplat_depth_scale_max
+        self.nav3r_mvsplat_depth_adaptation_lower_ratio = (
+            nav3r_mvsplat_depth_adaptation_lower_ratio
+        )
+        self.nav3r_mvsplat_depth_adaptation_upper_ratio = (
+            nav3r_mvsplat_depth_adaptation_upper_ratio
+        )
+        self.nav3r_pose_noise_translation_std = nav3r_pose_noise_translation_std
+        self.nav3r_pose_noise_rotation_deg_std = nav3r_pose_noise_rotation_deg_std
+        self.nav3r_pose_noise_probability = nav3r_pose_noise_probability
+        self.nav3r_pose_residual_bank = nav3r_pose_residual_bank
+        self.nav3r_pose_residual_scale = nav3r_pose_residual_scale
+        self.nav3r_pose_residual_sampling = nav3r_pose_residual_sampling
+        self.nav3r_pose_uncertainty_fusion = bool(
+            nav3r_pose_uncertainty_fusion
+        )
+        self.nav3r_pose_uncertainty_mass_preserving = bool(
+            nav3r_pose_uncertainty_mass_preserving
+        )
+        self.nav3r_pose_uncertainty_translation_reference = float(
+            nav3r_pose_uncertainty_translation_reference
+        )
+        self.nav3r_pose_uncertainty_rotation_reference_deg = float(
+            nav3r_pose_uncertainty_rotation_reference_deg
+        )
+        self.nav3r_pose_uncertainty_min_scale = float(
+            nav3r_pose_uncertainty_min_scale
+        )
+        self.nav3r_global_pose_consistency_weight = nav3r_global_pose_consistency_weight
+        self.nav3r_pose_scale_drift_loss_weight = nav3r_pose_scale_drift_loss_weight
+        self.nav3r_pose_global_scale_loss_weight = nav3r_pose_global_scale_loss_weight
+        self.nav3r_depth_scale_consistency_weight = nav3r_depth_scale_consistency_weight
+        self.nav3r_depth_global_scale_weight = nav3r_depth_global_scale_weight
+        self.nav3r_point_coverage_weight = nav3r_point_coverage_weight
+        self.nav3r_surface_normal_weight = nav3r_surface_normal_weight
+        self.nav3r_point_coverage_samples = nav3r_point_coverage_samples
+        self.nav3r_point_coverage_normalization = nav3r_point_coverage_normalization
+        self.nav3r_point_coverage_direction = nav3r_point_coverage_direction
+        self._pose_residual_bank = (
+            load_pose_residual_bank(
+                nav3r_pose_residual_bank,
+                sampling_mode=nav3r_pose_residual_sampling,
+            )
+            if nav3r_pose_residual_bank
+            else None
+        )
         self.anti_forgetting_weight = anti_forgetting_weight
+        self.anti_forgetting_mode = anti_forgetting_mode
+        self.anti_forgetting_scale_floor = anti_forgetting_scale_floor
+        self.camera_head_lr_multiplier = camera_head_lr_multiplier
+        self.scheduler_warmup_fraction = scheduler_warmup_fraction
+        self.nav3r_local_gate_calibration_weight = nav3r_local_gate_calibration_weight
+        self.nav3r_local_gate_reliability_scale = nav3r_local_gate_reliability_scale
+        self.nav3r_local_gate_target_aggregation = (
+            nav3r_local_gate_target_aggregation
+        )
+        self.scheduler_preserve_group_ratios = bool(scheduler_preserve_group_ratios)
         self._nav3r_bridge: Optional[MVSplatPriorBridge] = None
         self._parameter_anchor: Dict[str, torch.Tensor] = {}
         self._last_nav3r_prior_source: str = self.nav3r_prior_source
         self._last_nav3r_anchor_pairs: int = 1
         self._last_nav3r_anchor_overlap: float = 0.0
+        self._last_nav3r_hint_confidence: float = 0.0
+        self._last_nav3r_pose_uncertainty: Optional[torch.Tensor] = None
+        self._last_nav3r_anchor_baseline: float = 0.0
+        self._last_nav3r_depth_scale: float = 1.0
+        self._last_nav3r_used_near: float = self.nav3r_mvsplat_near
+        self._last_nav3r_used_far: float = self.nav3r_mvsplat_far
 
         # use register_buffer to save these with checkpoints
         # so that when we resume training, these bookkeeping variables are preserved
@@ -120,8 +254,13 @@ class MultiViewDUSt3RLitModule(LightningModule):
         self,
         views: List[Dict[str, torch.Tensor]],
         depth_hints: Optional[torch.Tensor] = None,
+        pose_uncertainty: Optional[torch.Tensor] = None,
     ) -> Any:
-        return self.net(views, depth_hints=depth_hints)
+        return self.net(
+            views,
+            depth_hints=depth_hints,
+            pose_uncertainty=pose_uncertainty,
+        )
 
     def on_load_checkpoint(self, checkpoint: Dict[str, Any]) -> None:
         # Legacy: if the checkpoint does not contain the epoch_fraction, train_total_samples, and train_total_images
@@ -161,6 +300,115 @@ class MultiViewDUSt3RLitModule(LightningModule):
             raise ValueError(
                 f"nav3r_point_outlier_quantile must be in [0.5,1.0], got {self.nav3r_point_outlier_quantile}"
             )
+        if self.nav3r_hint_confidence_mode not in {
+            "binary",
+            "continuous",
+            "mask_confidence",
+        }:
+            raise ValueError(
+                "nav3r_hint_confidence_mode must be 'binary', 'continuous', or "
+                "'mask_confidence', got "
+                f"{self.nav3r_hint_confidence_mode}"
+            )
+        if self.nav3r_pose_noise_translation_std < 0 or self.nav3r_pose_noise_rotation_deg_std < 0:
+            raise ValueError("Nav3R pose-noise standard deviations must be non-negative")
+        if not 0.0 <= self.nav3r_pose_noise_probability <= 1.0:
+            raise ValueError("nav3r_pose_noise_probability must be in [0,1]")
+        if self.nav3r_pose_residual_scale < 0:
+            raise ValueError("nav3r_pose_residual_scale must be non-negative")
+        if self.nav3r_pose_residual_sampling not in {"iid", "trajectory"}:
+            raise ValueError(
+                "nav3r_pose_residual_sampling must be 'iid' or 'trajectory'"
+            )
+        if self.nav3r_pose_uncertainty_translation_reference <= 0:
+            raise ValueError(
+                "nav3r_pose_uncertainty_translation_reference must be positive"
+            )
+        if self.nav3r_pose_uncertainty_rotation_reference_deg <= 0:
+            raise ValueError(
+                "nav3r_pose_uncertainty_rotation_reference_deg must be positive"
+            )
+        if not 0.0 <= self.nav3r_pose_uncertainty_min_scale <= 1.0:
+            raise ValueError(
+                "nav3r_pose_uncertainty_min_scale must be in [0,1]"
+            )
+        if self.nav3r_pose_uncertainty_fusion != bool(
+            getattr(self.net.aggregator, "pose_uncertainty_fusion", False)
+        ):
+            raise ValueError(
+                "model and aggregator pose-uncertainty fusion settings differ"
+            )
+        if self.nav3r_pose_uncertainty_mass_preserving != bool(
+            getattr(
+                self.net.aggregator,
+                "pose_uncertainty_mass_preserving",
+                False,
+            )
+        ):
+            raise ValueError(
+                "model and aggregator mass-preserving pose-uncertainty "
+                "settings differ"
+            )
+        if (
+            self.nav3r_pose_uncertainty_mass_preserving
+            and not self.nav3r_pose_uncertainty_fusion
+        ):
+            raise ValueError(
+                "nav3r_pose_uncertainty_mass_preserving requires "
+                "nav3r_pose_uncertainty_fusion"
+            )
+        if self.nav3r_global_pose_consistency_weight < 0:
+            raise ValueError("nav3r_global_pose_consistency_weight must be non-negative")
+        if self.nav3r_pose_scale_drift_loss_weight < 0:
+            raise ValueError("nav3r_pose_scale_drift_loss_weight must be non-negative")
+        if self.nav3r_pose_global_scale_loss_weight < 0:
+            raise ValueError("nav3r_pose_global_scale_loss_weight must be non-negative")
+        if self.nav3r_depth_scale_consistency_weight < 0:
+            raise ValueError("nav3r_depth_scale_consistency_weight must be non-negative")
+        if self.nav3r_depth_global_scale_weight < 0:
+            raise ValueError("nav3r_depth_global_scale_weight must be non-negative")
+        if self.nav3r_point_coverage_weight < 0:
+            raise ValueError("nav3r_point_coverage_weight must be non-negative")
+        if self.nav3r_surface_normal_weight < 0:
+            raise ValueError("nav3r_surface_normal_weight must be non-negative")
+        if self.nav3r_point_coverage_samples < 32:
+            raise ValueError("nav3r_point_coverage_samples must be at least 32")
+        if self.nav3r_point_coverage_normalization not in {"origin_scale", "evaluator"}:
+            raise ValueError(
+                "nav3r_point_coverage_normalization must be 'origin_scale' or 'evaluator'"
+            )
+        if self.nav3r_point_coverage_direction not in {"completion", "bidirectional"}:
+            raise ValueError(
+                "nav3r_point_coverage_direction must be 'completion' or 'bidirectional'"
+            )
+        if self.anti_forgetting_mode not in ANCHOR_LOSS_MODES:
+            raise ValueError(
+                f"anti_forgetting_mode must be one of {sorted(ANCHOR_LOSS_MODES)}"
+            )
+        if self.anti_forgetting_scale_floor <= 0:
+            raise ValueError("anti_forgetting_scale_floor must be positive")
+        if self.camera_head_lr_multiplier <= 0:
+            raise ValueError("camera_head_lr_multiplier must be positive")
+        if self.scheduler_warmup_fraction is not None and not (
+            0.0 <= self.scheduler_warmup_fraction < 1.0
+        ):
+            raise ValueError("scheduler_warmup_fraction must be in [0, 1)")
+        if self.nav3r_local_gate_calibration_weight < 0:
+            raise ValueError("nav3r_local_gate_calibration_weight must be non-negative")
+        if self.nav3r_local_gate_reliability_scale <= 0:
+            raise ValueError("nav3r_local_gate_reliability_scale must be positive")
+        if self.nav3r_local_gate_target_aggregation not in {
+            "mean_pixel_reliability",
+            "patch_mean_error",
+        }:
+            raise ValueError(
+                "nav3r_local_gate_target_aggregation must be "
+                "'mean_pixel_reliability' or 'patch_mean_error'"
+            )
+        if self.scheduler_preserve_group_ratios and self.scheduler_warmup_fraction is None:
+            raise ValueError(
+                "scheduler_preserve_group_ratios requires scheduler_warmup_fraction"
+            )
         valid_prior_sources = {"gt", "mvsplat", "none"}
         if self.nav3r_prior_source not in valid_prior_sources:
             raise ValueError(
@@ -172,6 +420,32 @@ class MultiViewDUSt3RLitModule(LightningModule):
                 "nav3r_mvsplat_ckpt must be set when nav3r_prior_source is 'mvsplat'"
             )
         if self.use_nav3r and self.nav3r_prior_source == "mvsplat":
+            if not (0.0 < float(self.nav3r_mvsplat_near) < float(self.nav3r_mvsplat_far)):
+                raise ValueError(
+                    "Expected 0 < nav3r_mvsplat_near < nav3r_mvsplat_far, got "
+                    f"{self.nav3r_mvsplat_near}, {self.nav3r_mvsplat_far}"
+                )
+            if self.nav3r_mvsplat_reference_baseline <= 0:
+                raise ValueError("nav3r_mvsplat_reference_baseline must be positive")
+            if not (
+                0
+                < self.nav3r_mvsplat_depth_scale_min
+                <= self.nav3r_mvsplat_depth_scale_max
+            ):
+                raise ValueError(
+                    "Expected 0 < nav3r_mvsplat_depth_scale_min <= "
+                    "nav3r_mvsplat_depth_scale_max"
+                )
+            if not (
+                0.0
+                <= self.nav3r_mvsplat_depth_adaptation_lower_ratio
+                < 1.0
+                < self.nav3r_mvsplat_depth_adaptation_upper_ratio
+            ):
+                raise ValueError(
+                    "Expected 0 <= nav3r_mvsplat_depth_adaptation_lower_ratio "
+                    "< 1 < nav3r_mvsplat_depth_adaptation_upper_ratio"
+                )
             mvs_hw = tuple(int(x) for x in self.nav3r_mvsplat_resolution)
             if mvs_hw != (256, 256):
                 log.warning(
@@ -200,6 +474,7 @@ class MultiViewDUSt3RLitModule(LightningModule):
             self.trainer.train_dataloader.sampler.set_epoch(self.current_epoch)
 
     def on_validation_epoch_start(self) -> None:
+        self.val_loss.reset()
         # our custom dataset and sampler has to have epoch set by calling set_epoch
         for loader in self.trainer.val_dataloaders:
             if hasattr(loader, "dataset") and hasattr(loader.dataset, "set_epoch"):
@@ -221,14 +496,180 @@ class MultiViewDUSt3RLitModule(LightningModule):
         views = batch
 
         depth_hints = None
+        pose_uncertainty = None
         if self.use_nav3r:
             depth_hints = self._build_nav3r_depth_hints(views)
+            if self.nav3r_pose_uncertainty_fusion:
+                pose_uncertainty = self._last_nav3r_pose_uncertainty
 
-        preds = self.forward(views, depth_hints=depth_hints)
+        preds = self.forward(
+            views,
+            depth_hints=depth_hints,
+            pose_uncertainty=pose_uncertainty,
+        )
 
         # Compute the loss in higher precision
         with torch.autocast(device_type=self.device.type, dtype=torch.float32):
             loss, loss_details = criterion(views, preds) if criterion is not None else None
+            if loss is not None and (
+                self.nav3r_global_pose_consistency_weight > 0
+                or self.nav3r_depth_scale_consistency_weight > 0
+                or self.nav3r_depth_global_scale_weight > 0
+                or self.nav3r_point_coverage_weight > 0
+                or self.nav3r_surface_normal_weight > 0
+            ):
+                pose_terms = global_pose_consistency_loss(
+                    preds["pose_enc"],
+                    torch.stack([view["camera_pose"] for view in views], dim=1),
+                    scale_drift_weight=self.nav3r_pose_scale_drift_loss_weight,
+                    global_scale_weight=self.nav3r_pose_global_scale_loss_weight,
+                )
+                scale_term = depth_scale_consistency_loss(
+                    preds["depth"],
+                    torch.stack([view["depthmap"] for view in views], dim=1),
+                    torch.stack([view["valid_mask"] for view in views], dim=1),
+                )
+                global_depth_scale_term = depth_global_scale_loss(
+                    preds["depth"],
+                    torch.stack([view["depthmap"] for view in views], dim=1),
+                    torch.stack([view["valid_mask"] for view in views], dim=1),
+                )
+                weighted_pose = (
+                    self.nav3r_global_pose_consistency_weight * pose_terms["total"]
+                )
+                weighted_scale = (
+                    self.nav3r_depth_scale_consistency_weight * scale_term
+                )
+                weighted_global_depth_scale = (
+                    self.nav3r_depth_global_scale_weight * global_depth_scale_term
+                )
+                coverage_term = loss.new_zeros(())
+                weighted_coverage = loss.new_zeros(())
+                normal_term = loss.new_zeros(())
+                weighted_normal = loss.new_zeros(())
+                if (
+                    self.nav3r_point_coverage_weight > 0
+                    or self.nav3r_surface_normal_weight > 0
+                ):
+                    gt_world_points = torch.stack(
+                        [view["pts3d"] for view in views], dim=1
+                    ).float()
+                    gt_poses = torch.stack(
+                        [view["camera_pose"] for view in views], dim=1
+                    ).float()
+                    anchor_w2c = torch.linalg.inv(gt_poses[:, 0])
+                    gt_anchor_points = torch.einsum(
+                        "bij,bshwj->bshwi",
+                        anchor_w2c[:, :3, :3],
+                        gt_world_points,
+                    ) + anchor_w2c[:, None, None, None, :3, 3]
+                    reconstructed_points = depth_pose_to_world_points(
+                        preds["depth"], preds["pose_enc"]
+                    )
+                    point_valid = torch.stack(
+                        [view["valid_mask"] for view in views], dim=1
+                    )
+                    if self.nav3r_point_coverage_weight > 0:
+                        coverage_term = point_coverage_consistency_loss(
+                            reconstructed_points,
+                            gt_anchor_points,
+                            point_valid,
+                            max_points=self.nav3r_point_coverage_samples,
+                            normalization_mode=self.nav3r_point_coverage_normalization,
+                            direction=self.nav3r_point_coverage_direction,
+                        )
+                        weighted_coverage = (
+                            self.nav3r_point_coverage_weight * coverage_term
+                        )
+                    if self.nav3r_surface_normal_weight > 0:
+                        normal_term = surface_normal_consistency_loss(
+                            reconstructed_points, gt_anchor_points, point_valid
+                        )
+                        weighted_normal = self.nav3r_surface_normal_weight * normal_term
+                loss = (
+                    loss
+                    + weighted_pose
+                    + weighted_scale
+                    + weighted_global_depth_scale
+                    + weighted_coverage
+                    + weighted_normal
+                )
+                if loss_details is None:
+                    loss_details = {}
+                loss_details.update(
+                    {
+                        "Nav3RConsistency_pose_translation/00": float(
+                            pose_terms["translation"].detach()
+                        ),
+                        "Nav3RConsistency_pose_rotation/00": float(
+                            pose_terms["rotation"].detach()
+                        ),
+                        "Nav3RConsistency_pose_scale_drift/00": float(
+                            pose_terms["scale_drift"].detach()
+                        ),
+                        "Nav3RConsistency_pose_global_scale/00": float(
+                            pose_terms["global_scale"].detach()
+                        ),
+                        "Nav3RConsistency_depth_scale/00": float(scale_term.detach()),
+                        "Nav3RConsistency_depth_global_scale/00": float(
+                            global_depth_scale_term.detach()
+                        ),
+                        "Nav3RConsistency_point_coverage/00": float(
+                            coverage_term.detach()
+                        ),
+                        "Nav3RConsistency_surface_normal/00": float(
+                            normal_term.detach()
+                        ),
+                        "Nav3RConsistency_weighted/00": float(
+                            (
+                                weighted_pose
+                                + weighted_scale
+                                + weighted_global_depth_scale
+                                + weighted_coverage
+                                + weighted_normal
+                            ).detach()
+                        ),
+                    }
+                )
+
+            local_gate_for_loss = getattr(
+                getattr(self.net, "aggregator", None),
+                "last_hint_local_gate_for_loss",
+                None,
+            )
+            if (
+                loss is not None
+                and self.nav3r_local_gate_calibration_weight > 0
+                and depth_hints is not None
+                and local_gate_for_loss is not None
+            ):
+                calibration_term = local_gate_calibration_loss(
+                    depth_hints,
+                    torch.stack([view["depthmap"] for view in views], dim=1),
+                    local_gate_for_loss,
+                    patch_size=int(self.net.aggregator.patch_size),
+                    reliability_scale=self.nav3r_local_gate_reliability_scale,
+                    target_aggregation=self.nav3r_local_gate_target_aggregation,
+                )
+                if calibration_term is not None:
+                    weighted_calibration = (
+                        self.nav3r_local_gate_calibration_weight * calibration_term
+                    )
+                    loss = loss + weighted_calibration
+                    if loss_details is None:
+                        loss_details = {}
+                    loss_details.update(
+                        {
+                            "Nav3RConsistency_local_gate_calibration/00": float(
+                                calibration_term.detach()
+                            ),
+                            "Nav3RConsistency_local_gate_calibration_weighted/00": float(
+                                weighted_calibration.detach()
+                            ),
+                        }
+                    )
+            if getattr(self.net, "aggregator", None) is not None:
+                self.net.aggregator.last_hint_local_gate_for_loss = None
 
         return views, preds, loss, loss_details
 
@@ -439,16 +880,15 @@ class MultiViewDUSt3RLitModule(LightningModule):
             weights = weights[finite_w]
             if self.nav3r_min_point_weight is not None:
                 keep_w = weights > float(self.nav3r_min_point_weight)
-                if keep_w.any():
-                    points = points[keep_w]
-                    weights = weights[keep_w]
+                points = points[keep_w]
+                weights = weights[keep_w]
 
         if points.shape[0] >= 64 and self.nav3r_point_outlier_quantile < 1.0:
             # quantile() only supports float32/float64; mixed precision may feed bf16/fp16 here.
             points_stats = points
             if points_stats.dtype not in (torch.float32, torch.float64):
                 points_stats = points_stats.float()
-            center = points_stats.median(dim=0).values
+            center = deterministic_median(points_stats, dim=0)
             dist = torch.norm(points_stats - center, dim=-1)
             radius = torch.quantile(dist, float(self.nav3r_point_outlier_quantile))
             keep = dist <= radius
@@ -508,13 +948,20 @@ class MultiViewDUSt3RLitModule(LightningModule):
             if not param.requires_grad:
                 continue
             if torch.is_floating_point(param):
-                anchor_dtype = torch.float16
+                anchor_dtype = (
+                    torch.float32
+                    if self.anti_forgetting_mode == "relative_rms"
+                    else torch.float16
+                )
             else:
                 anchor_dtype = param.dtype
             anchor[name] = param.detach().clone().to(dtype=anchor_dtype)
         self._parameter_anchor = anchor
         log.info(
-            f"Initialized anti-forgetting parameter anchor for {len(self._parameter_anchor)} trainable tensors."
+            "Initialized anti-forgetting parameter anchor for "
+            f"{len(self._parameter_anchor)} trainable tensors "
+            f"(mode={self.anti_forgetting_mode}, "
+            f"scale_floor={self.anti_forgetting_scale_floor})."
         )
 
     def _compute_anti_forgetting_loss(self) -> Optional[torch.Tensor]:
@@ -523,22 +970,12 @@ class MultiViewDUSt3RLitModule(LightningModule):
         if len(self._parameter_anchor) == 0:
             return None
 
-        loss = torch.zeros((), device=self.device, dtype=torch.float32)
-        count = 0
-        for name, param in self.net.named_parameters():
-            if not param.requires_grad:
-                continue
-            if name not in self._parameter_anchor:
-                continue
-            anchor = self._parameter_anchor[name].to(
-                device=param.device, dtype=param.dtype
-            )
-            loss = loss + torch.mean((param - anchor) ** 2)
-            count += 1
-
-        if count == 0:
-            return None
-        return loss / float(count)
+        return parameter_anchor_loss(
+            self.net.named_parameters(),
+            self._parameter_anchor,
+            mode=self.anti_forgetting_mode,
+            scale_floor=self.anti_forgetting_scale_floor,
+        )
 
     def _collect_gt_sparse_points(self, views: List[Dict[str, torch.Tensor]]) -> List[torch.Tensor]:
         batch_size = views[0]["img"].shape[0]
@@ -583,6 +1020,10 @@ class MultiViewDUSt3RLitModule(LightningModule):
 
         sparse_points_per_batch: List[torch.Tensor] = []
         point_weights_per_batch: List[torch.Tensor] = []
+        anchor_baselines: List[float] = []
+        depth_scales: List[float] = []
+        used_nears: List[float] = []
+        used_fars: List[float] = []
         for b_idx in range(batch_size):
             anchor0, anchor1 = self._select_anchor_pair_for_sample(
                 views=views,
@@ -603,6 +1044,14 @@ class MultiViewDUSt3RLitModule(LightningModule):
                 k0_pixel=k0,
                 k1_pixel=k1,
                 mvs_image_hw=self.nav3r_mvsplat_resolution,
+                near=self.nav3r_mvsplat_near,
+                far=self.nav3r_mvsplat_far,
+                adaptive_depth=self.nav3r_mvsplat_adaptive_depth,
+                reference_baseline=self.nav3r_mvsplat_reference_baseline,
+                depth_scale_min=self.nav3r_mvsplat_depth_scale_min,
+                depth_scale_max=self.nav3r_mvsplat_depth_scale_max,
+                depth_adaptation_lower_ratio=self.nav3r_mvsplat_depth_adaptation_lower_ratio,
+                depth_adaptation_upper_ratio=self.nav3r_mvsplat_depth_adaptation_upper_ratio,
                 min_opacity=self.nav3r_min_point_weight,
                 max_points=self.nav3r_max_points,
             )
@@ -622,6 +1071,15 @@ class MultiViewDUSt3RLitModule(LightningModule):
 
             sparse_points_per_batch.append(points_world)
             point_weights_per_batch.append(point_weights)
+            anchor_baselines.append(float(prior["anchor_baseline"].detach().cpu()))
+            depth_scales.append(float(prior["depth_scale"].detach().cpu()))
+            used_nears.append(float(prior["used_near"].detach().cpu()))
+            used_fars.append(float(prior["used_far"].detach().cpu()))
+        if anchor_baselines:
+            self._last_nav3r_anchor_baseline = sum(anchor_baselines) / len(anchor_baselines)
+            self._last_nav3r_depth_scale = sum(depth_scales) / len(depth_scales)
+            self._last_nav3r_used_near = sum(used_nears) / len(used_nears)
+            self._last_nav3r_used_far = sum(used_fars) / len(used_fars)
         return sparse_points_per_batch, point_weights_per_batch
 
     def _build_nav3r_depth_hints(
@@ -633,39 +1091,99 @@ class MultiViewDUSt3RLitModule(LightningModule):
 
         poses_c2w = torch.stack([view["camera_pose"] for view in views], dim=1)
         intrinsics = torch.stack([view["camera_intrinsics"] for view in views], dim=1)
+        self._last_nav3r_pose_uncertainty = torch.zeros(
+            poses_c2w.shape[0],
+            poses_c2w.shape[1],
+            2,
+            device=poses_c2w.device,
+            dtype=poses_c2w.dtype,
+        )
+
+        hint_views = views
+        if self.training and self._pose_residual_bank is not None:
+            perturbed = perturb_camera_poses_empirical(
+                poses_c2w,
+                self._pose_residual_bank,
+                probability=self.nav3r_pose_noise_probability,
+                residual_scale=self.nav3r_pose_residual_scale,
+                keep_first=True,
+                return_uncertainty=self.nav3r_pose_uncertainty_fusion,
+            )
+            if self.nav3r_pose_uncertainty_fusion:
+                poses_c2w, self._last_nav3r_pose_uncertainty = perturbed
+            else:
+                poses_c2w = perturbed
+            hint_views = [
+                {**view, "camera_pose": poses_c2w[:, view_idx]}
+                for view_idx, view in enumerate(views)
+            ]
+        elif self.training and (
+            self.nav3r_pose_noise_translation_std > 0
+            or self.nav3r_pose_noise_rotation_deg_std > 0
+        ):
+            perturbed = perturb_camera_poses(
+                poses_c2w,
+                translation_std=self.nav3r_pose_noise_translation_std,
+                rotation_std_deg=self.nav3r_pose_noise_rotation_deg_std,
+                probability=self.nav3r_pose_noise_probability,
+                keep_first=True,
+                return_uncertainty=self.nav3r_pose_uncertainty_fusion,
+            )
+            if self.nav3r_pose_uncertainty_fusion:
+                poses_c2w, self._last_nav3r_pose_uncertainty = perturbed
+            else:
+                poses_c2w = perturbed
+            hint_views = [
+                {**view, "camera_pose": poses_c2w[:, view_idx]}
+                for view_idx, view in enumerate(views)
+            ]
 
         if prior_source == "none":
             return None
 
         if prior_source == "mvsplat":
-            sparse_points, point_weights = self._collect_mvsplat_sparse_points(views)
-            depth_hints, depth_masks = build_depth_hints_from_sparse_points_batch(
+            sparse_points, point_weights = self._collect_mvsplat_sparse_points(hint_views)
+            depth_hints, depth_masks, depth_confidence = build_depth_hints_from_sparse_points_batch(
                 sparse_points_per_batch=sparse_points,
                 poses_c2w=poses_c2w,
                 intrinsics=intrinsics,
                 image_hw=image_hw,
                 point_weights_per_batch=point_weights,
                 min_weight=self.nav3r_min_point_weight,
+                return_confidence=True,
             )
         else:
-            sparse_points = self._collect_gt_sparse_points(views)
-            depth_hints, depth_masks = build_depth_hints_from_sparse_points_batch(
+            sparse_points = self._collect_gt_sparse_points(hint_views)
+            depth_hints, depth_masks, depth_confidence = build_depth_hints_from_sparse_points_batch(
                 sparse_points_per_batch=sparse_points,
                 poses_c2w=poses_c2w,
                 intrinsics=intrinsics,
                 image_hw=image_hw,
+                return_confidence=True,
             )
 
-        depth_hints, depth_masks = self._apply_hint_dropout(depth_hints, depth_masks)
+        valid_confidence = depth_confidence[depth_masks]
+        self._last_nav3r_hint_confidence = (
+            float(valid_confidence.float().mean().detach().cpu())
+            if valid_confidence.numel() > 0
+            else 0.0
+        )
+        if self.nav3r_hint_confidence_mode == "binary":
+            hint_aux = depth_masks
+        elif self.nav3r_hint_confidence_mode == "continuous":
+            hint_aux = depth_confidence
+        else:
+            hint_aux = torch.cat([depth_masks, depth_confidence], dim=2)
+        depth_hints, hint_aux = self._apply_hint_dropout(depth_hints, hint_aux)
         depth_hints = depth_hints.to(dtype=views[0]["img"].dtype)
-        depth_masks = depth_masks.to(dtype=views[0]["img"].dtype)
+        hint_aux = hint_aux.to(dtype=views[0]["img"].dtype)
 
         extra_channels = max(getattr(self.net, "in_chans", 3) - 3, 0)
         if extra_channels <= 0:
             return None
         if extra_channels == 1:
             return depth_hints
-        return torch.cat([depth_hints, depth_masks], dim=2)
+        return torch.cat([depth_hints, hint_aux], dim=2)
 
     def training_step(
         self, batch: List[Dict[str, torch.Tensor]], batch_idx: int
@@ -686,7 +1204,10 @@ class MultiViewDUSt3RLitModule(LightningModule):
 
         anti_forgetting_loss = self._compute_anti_forgetting_loss()
         if anti_forgetting_loss is not None:
-            loss = loss + self.anti_forgetting_weight * anti_forgetting_loss
+            weighted_anti_forgetting_loss = (
+                self.anti_forgetting_weight * anti_forgetting_loss
+            )
+            loss = loss + weighted_anti_forgetting_loss
             self.log(
                 "train/anti_forgetting_loss",
                 anti_forgetting_loss,
@@ -701,11 +1222,27 @@ class MultiViewDUSt3RLitModule(LightningModule):
                 on_epoch=False,
                 prog_bar=False,
             )
+            self.log(
+                "train/anti_forgetting_weighted",
+                weighted_anti_forgetting_loss,
+                on_step=True,
+                on_epoch=False,
+                prog_bar=False,
+            )
 
         self.epoch_fraction = torch.tensor(self.trainer.current_epoch + batch_idx / self.trainer.num_training_batches, device=self.device)
 
         self.log("trainer/epoch", self.epoch_fraction, on_step=True, on_epoch=False, prog_bar=True)
-        self.log("trainer/lr", self.trainer.lr_scheduler_configs[0].scheduler.get_last_lr()[0], on_step=True, on_epoch=False, prog_bar=True)
+        current_lrs = self.trainer.lr_scheduler_configs[0].scheduler.get_last_lr()
+        self.log("trainer/lr", current_lrs[0], on_step=True, on_epoch=False, prog_bar=True)
+        if len(current_lrs) > 1:
+            self.log(
+                "trainer/lr_camera",
+                current_lrs[1],
+                on_step=True,
+                on_epoch=False,
+                prog_bar=False,
+            )
         self.log("train/loss", loss, on_step=True, on_epoch=False, prog_bar=True)
         if self.use_nav3r:
             source_code = {"gt": 0.0, "mvsplat": 1.0, "none": 2.0}.get(
@@ -732,6 +1269,76 @@ class MultiViewDUSt3RLitModule(LightningModule):
                 on_epoch=False,
                 prog_bar=False,
             )
+            self.log(
+                "train/nav3r_hint_confidence_mean",
+                torch.tensor(self._last_nav3r_hint_confidence, device=self.device),
+                on_step=True,
+                on_epoch=False,
+                prog_bar=False,
+            )
+            local_gate_mean = getattr(
+                getattr(self.net, "aggregator", None),
+                "last_hint_local_gate_mean",
+                None,
+            )
+            local_gate_coverage = getattr(
+                getattr(self.net, "aggregator", None),
+                "last_hint_local_gate_coverage",
+                None,
+            )
+            if local_gate_mean is not None:
+                self.log(
+                    "train/nav3r_local_gate_mean",
+                    local_gate_mean,
+                    on_step=True,
+                    on_epoch=False,
+                    prog_bar=False,
+                )
+            if local_gate_coverage is not None:
+                self.log(
+                    "train/nav3r_local_gate_coverage",
+                    local_gate_coverage,
+                    on_step=True,
+                    on_epoch=False,
+                    prog_bar=False,
+                )
+            for attribute, metric_name in (
+                (
+                    "last_hint_local_gate_low_confidence_mean",
+                    "train/nav3r_local_gate_low_confidence_mean",
+                ),
+                (
+                    "last_hint_local_gate_high_confidence_mean",
+                    "train/nav3r_local_gate_high_confidence_mean",
+                ),
+                (
+                    "last_hint_local_confidence_gate_correlation",
+                    "train/nav3r_local_confidence_gate_correlation",
+                ),
+            ):
+                value = getattr(getattr(self.net, "aggregator", None), attribute, None)
+                if value is not None:
+                    self.log(
+                        metric_name,
+                        value,
+                        on_step=True,
+                        on_epoch=False,
+                        prog_bar=False,
+                    )
+            if self._last_nav3r_prior_source == "mvsplat":
+                for metric_name, metric_value in (
+                    ("anchor_baseline", self._last_nav3r_anchor_baseline),
+                    ("depth_scale", self._last_nav3r_depth_scale),
+                    ("used_near", self._last_nav3r_used_near),
+                    ("used_far", self._last_nav3r_used_far),
+                ):
+                    self.log(
+                        f"train/nav3r_{metric_name}",
+                        torch.tensor(metric_value, device=self.device),
+                        on_step=True,
+                        on_epoch=False,
+                        prog_bar=False,
+                    )
 
         # log the details of the loss
         if loss_details is not None:
@@ -811,7 +1418,32 @@ class MultiViewDUSt3RLitModule(LightningModule):
 
     def configure_optimizers(self) -> Dict[str, Any]:
         trainable_params = [p for p in self.trainer.model.parameters() if p.requires_grad]
-        optimizer = self.hparams.optimizer(params=trainable_params)
+        if self.camera_head_lr_multiplier == 1.0:
+            optimizer_params = trainable_params
+        else:
+            optimizer_keywords = getattr(self.hparams.optimizer, "keywords", {})
+            if "lr" not in optimizer_keywords:
+                raise ValueError(
+                    "Differential camera-head LR requires an optimizer partial with an explicit lr"
+                )
+            optimizer_params = scaled_submodule_parameter_groups(
+                self.trainer.model,
+                self.net.camera_head,
+                base_lr=float(optimizer_keywords["lr"]),
+                lr_multiplier=self.camera_head_lr_multiplier,
+            )
+        optimizer = self.hparams.optimizer(params=optimizer_params)
+        optimizer_group_summary = [
+            {
+                "tensor_count": len(group["params"]),
+                "parameter_count": sum(
+                    parameter.numel() for parameter in group["params"]
+                ),
+                "lr": float(group["lr"]),
+            }
+            for group in optimizer.param_groups
+        ]
+        log.info(f"Optimizer parameter groups: {optimizer_group_summary}")
 
         if self.hparams.scheduler is not None:
             scheduler_config = self.hparams.scheduler
@@ -829,20 +1461,64 @@ class MultiViewDUSt3RLitModule(LightningModule):
                 total_steps = self.trainer.estimated_stepping_batches  # total number of total steps in all training epochs
 
                 # Scale warmup_epochs and max_epochs
-                scaled_warmup_epochs = int(original_warmup_epochs * total_steps / original_max_epochs)
+                if self.scheduler_warmup_fraction is None:
+                    scaled_warmup_epochs = int(
+                        original_warmup_epochs * total_steps / original_max_epochs
+                    )
+                else:
+                    scaled_warmup_epochs = resolve_warmup_steps(
+                        total_steps, self.scheduler_warmup_fraction
+                    )
                 scaled_max_epochs = total_steps
 
-                # Update the kwargs with scaled values
-                scheduler_kwargs.update({
-                    'warmup_epochs': scaled_warmup_epochs,
-                    'max_epochs': scaled_max_epochs
-                })
-
-                # Re-initialize the scheduler with updated parameters
-                scheduler = LinearWarmupCosineAnnealingLR(
-                    optimizer=optimizer,
-                    **scheduler_kwargs
+                log.info(
+                    "Resolved step LR schedule: "
+                    f"total_steps={total_steps}, "
+                    f"warmup_steps={scaled_warmup_epochs}, "
+                    f"camera_head_lr_multiplier={self.camera_head_lr_multiplier}"
                 )
+
+                if self.scheduler_preserve_group_ratios:
+                    base_lr = float(optimizer.param_groups[0]["lr"])
+                    warmup_start_factor = float(
+                        scheduler_kwargs["warmup_start_lr"]
+                    ) / base_lr
+                    eta_min_factor = float(scheduler_kwargs["eta_min"]) / base_lr
+                    if not 0.0 <= warmup_start_factor <= 1.0:
+                        raise ValueError(
+                            "scheduler warmup_start_lr must be in [0, base_lr] "
+                            "when preserving group ratios"
+                        )
+                    if not 0.0 <= eta_min_factor <= 1.0:
+                        raise ValueError(
+                            "scheduler eta_min must be in [0, base_lr] when "
+                            "preserving group ratios"
+                        )
+                    scheduler = LambdaLR(
+                        optimizer,
+                        lr_lambda=lambda step: warmup_cosine_multiplier(
+                            step,
+                            total_steps=scaled_max_epochs,
+                            warmup_steps=scaled_warmup_epochs,
+                            warmup_start_factor=warmup_start_factor,
+                            eta_min_factor=eta_min_factor,
+                        ),
+                    )
+                    log.info(
+                        "Using group-ratio-preserving warmup/cosine schedule: "
+                        f"warmup_start_factor={warmup_start_factor}, "
+                        f"eta_min_factor={eta_min_factor}"
+                    )
+                else:
+                    # Preserve historical absolute warmup/floor semantics.
+                    scheduler_kwargs.update({
+                        'warmup_epochs': scaled_warmup_epochs,
+                        'max_epochs': scaled_max_epochs
+                    })
+                    scheduler = LinearWarmupCosineAnnealingLR(
+                        optimizer=optimizer,
+                        **scheduler_kwargs
+                    )
             else:
                 scheduler = scheduler_config(optimizer=optimizer)
 
@@ -881,6 +1557,8 @@ class MultiViewDUSt3RLitModule(LightningModule):
             checkpoint = torch.load(self.pretrained, map_location='cpu')
             if 'model' in checkpoint:
                 state_dict = checkpoint['model']
+            elif 'state_dict' in checkpoint:
+                state_dict = checkpoint['state_dict']
             else:
                 state_dict = checkpoint
         else:
@@ -893,10 +1571,58 @@ class MultiViewDUSt3RLitModule(LightningModule):
         elif isinstance(self.net, STream3R):
             # if the checkpoint is also STream3R, load all weights
             log.info(f"Loading pretrained weights from {self.pretrained}")
+            state_dict, source_prefix, overlap = self._select_pretrained_net_state_dict(
+                state_dict
+            )
+            log.info(
+                f"Selected pretrained prefix '{source_prefix}' with "
+                f"{overlap}/{len(self.net.state_dict())} model tensors matched"
+            )
+            if overlap == 0:
+                raise RuntimeError(
+                    f"No STream3R tensors in pretrained checkpoint: {self.pretrained}"
+                )
             state_dict = self._adapt_state_dict_for_input_channels(state_dict)
             missing_keys, unexpected_keys = self.net.load_state_dict(state_dict, strict=False)
             log.info(f"Missing keys: {missing_keys}")
             log.info(f"Unexpected keys: {unexpected_keys}")
+            if self.pretrained_hint_gate_override is not None:
+                hint_gate = getattr(self.net.aggregator, "hint_gate", None)
+                if hint_gate is None:
+                    raise ValueError(
+                        "pretrained_hint_gate_override requires net.in_chans > 3"
+                    )
+                with torch.no_grad():
+                    hint_gate.fill_(float(self.pretrained_hint_gate_override))
+                log.info(
+                    "Overrode loaded hint gate with "
+                    f"{self.pretrained_hint_gate_override} "
+                    f"(effective tanh scale {torch.tanh(hint_gate.detach()).item():.6f})"
+                )
+
+    def _select_pretrained_net_state_dict(
+        self, state_dict: Dict[str, torch.Tensor]
+    ) -> Tuple[Dict[str, torch.Tensor], str, int]:
+        """Select and strip the wrapper prefix with the best STream3R key overlap."""
+        model_keys = set(self.net.state_dict())
+        prefixes = ("", "net.", "model.", "module.", "module.net.", "model.net.")
+        best_prefix = ""
+        best_overlap = -1
+        best_state: Dict[str, torch.Tensor] = {}
+
+        for prefix in prefixes:
+            candidate = {
+                (key[len(prefix) :] if prefix else key): value
+                for key, value in state_dict.items()
+                if not prefix or key.startswith(prefix)
+            }
+            overlap = len(model_keys.intersection(candidate))
+            if overlap > best_overlap:
+                best_prefix = prefix
+                best_overlap = overlap
+                best_state = candidate
+
+        return best_state, best_prefix, max(best_overlap, 0)
 
     def _adapt_state_dict_for_input_channels(
         self, state_dict: Dict[str, torch.Tensor]
@@ -921,11 +1647,11 @@ class MultiViewDUSt3RLitModule(LightningModule):
                 continue
 
             same_kernel = source_tensor.shape[0] == target_tensor.shape[0] and source_tensor.shape[2:] == target_tensor.shape[2:]
-            need_expand_channels = source_tensor.shape[1] == 3 and target_tensor.shape[1] > 3
+            need_expand_channels = source_tensor.shape[1] < target_tensor.shape[1]
             need_trim_channels = source_tensor.shape[1] > target_tensor.shape[1]
             if same_kernel and need_expand_channels:
                 expanded = torch.zeros_like(target_tensor)
-                expanded[:, :3] = source_tensor
+                expanded[:, : source_tensor.shape[1]] = source_tensor
                 adapted[key] = expanded
                 log.info(
                     f"Expanded pretrained conv input channels for {key}: "

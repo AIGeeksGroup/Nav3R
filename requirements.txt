@@ -41,6 +41,7 @@ scipy
 seaborn
 pyglet<2
 huggingface-hub[torch]>=0.22
+safetensors>=0.4
 
 # --------- eval --------- #
 accelerate

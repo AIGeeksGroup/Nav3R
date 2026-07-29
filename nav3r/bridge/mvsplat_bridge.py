@@ -12,6 +12,7 @@ from omegaconf import OmegaConf
 
 from .geometry import scale_intrinsics
 from .hints import build_depth_hints_from_sparse_points_batch
+from .adaptive_depth import resolve_adaptive_depth_bounds
 
 
 def _resolve_repo_root(repo_root: Optional[Path]) -> Path:
@@ -207,8 +208,14 @@ class MVSplatPriorBridge:
         k0_pixel: torch.Tensor,
         k1_pixel: torch.Tensor,
         mvs_image_hw: Tuple[int, int] = (256, 256),
-        near: float = 0.1,
-        far: float = 100.0,
+        near: float = 0.5,
+        far: float = 20.0,
+        adaptive_depth: bool = False,
+        reference_baseline: float = 1.0,
+        depth_scale_min: float = 0.5,
+        depth_scale_max: float = 2.0,
+        depth_adaptation_lower_ratio: float = 0.0,
+        depth_adaptation_upper_ratio: float = float("inf"),
         min_opacity: float = 0.2,
         max_points: Optional[int] = 120_000,
     ) -> Dict[str, torch.Tensor]:
@@ -222,7 +229,6 @@ class MVSplatPriorBridge:
         """
         if image0.ndim != 3 or image1.ndim != 3:
             raise ValueError("image0/image1 must have shape [3, H, W]")
-
         # MVSplat uses matrix inverse internally; force fp32 to avoid bf16 inverse failures.
         image0 = image0.to(dtype=torch.float32)
         image1 = image1.to(dtype=torch.float32)
@@ -230,6 +236,18 @@ class MVSplatPriorBridge:
         pose1_c2w = self._sanitize_pose_c2w(pose1_c2w.to(dtype=torch.float32))
         k0_pixel = k0_pixel.to(dtype=torch.float32)
         k1_pixel = k1_pixel.to(dtype=torch.float32)
+        used_near, used_far, anchor_baseline, depth_scale = resolve_adaptive_depth_bounds(
+            pose0_c2w,
+            pose1_c2w,
+            near=near,
+            far=far,
+            enabled=adaptive_depth,
+            reference_baseline=reference_baseline,
+            min_scale=depth_scale_min,
+            max_scale=depth_scale_max,
+            lower_ratio=depth_adaptation_lower_ratio,
+            upper_ratio=depth_adaptation_upper_ratio,
+        )
 
         raw_h, raw_w = image0.shape[-2:]
         target_h, target_w = mvs_image_hw
@@ -262,8 +280,8 @@ class MVSplatPriorBridge:
             "intrinsics": torch.stack([k0_norm, k1_norm], dim=0)
             .unsqueeze(0)
             .to(self.device, dtype=torch.float32),
-            "near": torch.full((1, 2), near, device=self.device, dtype=torch.float32),
-            "far": torch.full((1, 2), far, device=self.device, dtype=torch.float32),
+            "near": torch.full((1, 2), used_near, device=self.device, dtype=torch.float32),
+            "far": torch.full((1, 2), used_far, device=self.device, dtype=torch.float32),
         }
 
         rot_det = torch.linalg.det(context["extrinsics"][..., :3, :3])
@@ -322,6 +340,10 @@ class MVSplatPriorBridge:
             "depth_anchors": depth,
             "k_resized_pixel": torch.stack([k0_rs, k1_rs], dim=0),
             "image_hw": torch.tensor([target_h, target_w], device=self.device),
+            "used_near": torch.tensor(used_near, device=self.device),
+            "used_far": torch.tensor(used_far, device=self.device),
+            "anchor_baseline": torch.tensor(anchor_baseline, device=self.device),
+            "depth_scale": torch.tensor(depth_scale, device=self.device),
         }
 
     @torch.no_grad()

@@ -1,0 +1,122 @@
+{
+  "schema": "nav3r-reconstruction-correctnav-smoke/v1",
+  "status": "complete",
+  "images": [
+    "/root/userdata/Nav3R/examples/static_room/00.png",
+    "/root/userdata/Nav3R/examples/static_room/01.png"
+  ],
+  "instruction": "Walk forward through the room toward the far wall, then stop.",
+  "image_batch_shape": [
+    2,
+    384,
+    512,
+    3
+  ],
+  "geometry_runtime": {
+    "seconds": 114.02148485905491,
+    "frames": 2,
+    "mvsplat_pairs": 1,
+    "hint_coverage": 0.30085787177085876,
+    "camera_policy": "estimated_from_zplusm_first_pass",
+    "single_frame_bootstrap": false
+  },
+  "point_map_shape": [
+    392,
+    518,
+    3
+  ],
+  "confidence_shape": [
+    392,
+    518
+  ],
+  "correctnav": {
+    "text": "Final Answer: Turn right,Turn right,Turn right,Move forward,Move forward,Move forward",
+    "actions": [
+      "TURN_RIGHT",
+      "TURN_RIGHT",
+      "TURN_RIGHT",
+      "MOVE_FORWARD",
+      "MOVE_FORWARD",
+      "MOVE_FORWARD"
+    ],
+    "runtime": {
+      "inference_seconds": 7.600495244143531,
+      "frames": 2,
+      "pixel_values_shape": [
+        2,
+        3,
+        384,
+        384
+      ],
+      "model_load_seconds": 97.37063933489844,
+      "device_map": "auto",
+      "attention_implementation": "sdpa",
+      "torch_dtype": "bfloat16"
+    }
+  },
+  "policy_first_action_review": {
+    "raw_first_action": "TURN_RIGHT",
+    "approved_action": "TURN_RIGHT",
+    "overridden": false,
+    "decision": "approved_non_forward_action",
+    "forward_step_m": 0.25,
+    "safety_margin_m": 0.2,
+    "required_clearance_m": 0.45,
+    "geometry": {
+      "camera_convention": "OpenCV world_to_camera; +z is forward",
+      "roi_xyxy_pixels": [
+        155,
+        98,
+        363,
+        294
+      ],
+      "confidence_percentile": 50.0,
+      "confidence_threshold": 5.627701759338379,
+      "trusted_pixels": 30261,
+      "roi_pixels": 40768,
+      "trusted_fraction": 0.7422733516483516,
+      "geometry_reliable": true,
+      "near_depth_m": 0.7732988595962524,
+      "median_depth_m": 1.0283665657043457,
+      "near_quantile": 0.1
+    },
+    "execution_policy": "execute_one_action_then_reobserve_and_reconstruct",
+    "deferred_unexecuted_actions": [
+      "TURN_RIGHT",
+      "TURN_RIGHT",
+      "MOVE_FORWARD",
+      "MOVE_FORWARD",
+      "MOVE_FORWARD"
+    ]
+  },
+  "real_geometry_forward_review": {
+    "raw_first_action": "MOVE_FORWARD",
+    "approved_action": "MOVE_FORWARD",
+    "overridden": false,
+    "decision": "approved_forward",
+    "forward_step_m": 0.25,
+    "safety_margin_m": 0.2,
+    "required_clearance_m": 0.45,
+    "geometry": {
+      "camera_convention": "OpenCV world_to_camera; +z is forward",
+      "roi_xyxy_pixels": [
+        155,
+        98,
+        363,
+        294
+      ],
+      "confidence_percentile": 50.0,
+      "confidence_threshold": 5.627701759338379,
+      "trusted_pixels": 30261,
+      "roi_pixels": 40768,
+      "trusted_fraction": 0.7422733516483516,
+      "geometry_reliable": true,
+      "near_depth_m": 0.7732988595962524,
+      "median_depth_m": 1.0283665657043457,
+      "near_quantile": 0.1
+    },
+    "execution_policy": "execute_one_action_then_reobserve_and_reconstruct",
+    "deferred_unexecuted_actions": []
+  },
+  "elapsed_seconds": 294.1873052539304
+}

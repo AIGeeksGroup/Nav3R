@@ -1,0 +1,70 @@
+{
+  "status": "predeclared_before_implementation_or_evaluation",
+  "purpose": "Test the structural Phase3al diagnosis with one controlled change: provide the local hint gate an explicit per-frame pose-uncertainty signal instead of asking RGB and hint appearance to infer camera reliability implicitly.",
+  "parent": {
+    "label": "Phase3ah seed42 step400",
+    "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+    "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1"
+  },
+  "single_variable_change": {
+    "name": "explicit_pose_uncertainty_local_fusion",
+    "parent_value": false,
+    "candidate_value": true,
+    "implementation": "Multiply the patchwise MVSplat base confidence by a per-frame reliability before the existing learned residual logit. Do not change the existing local-gate tensor shapes or parent weights.",
+    "clean_identity": "Zero pose uncertainty maps exactly to reliability 1, so the clean forward path is unchanged."
+  },
+  "uncertainty_signal": {
+    "shape": "[batch, sequence, 2]",
+    "channels": ["translation_std_m", "rotation_std_deg"],
+    "training_and_validation_source": "Cumulative root-sum-square uncertainty of the sampled empirical trajectory residuals. This emulates accumulated odometry covariance and does not use validation ground-truth depth.",
+    "production_contract": "A real pose estimator must provide calibrated translation and rotation uncertainty in the same units. The empirical-residual signal is a development proxy, not a claim that production covariance already exists.",
+    "translation_reference_m": 0.626469722201914,
+    "rotation_reference_deg": 16.9579819781286,
+    "reference_derivation": "Medians of the 84 non-reference cumulative root-sum-square uncertainty states from the 12 trajectory sequences in the training-only residual bank at the already accepted residual scale 0.1.",
+    "reliability_formula": "max(0.2, 2 ** (-0.5 * ((translation/reference_translation)^2 + (rotation/reference_rotation)^2)))",
+    "no_scalar_sweep": true
+  },
+  "stage_a_no_training_diagnostic": {
+    "training": "none",
+    "validation_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+    "camera_policy": "input_both",
+    "pose_residual_sampling": "trajectory",
+    "pose_residual_scale": 0.1,
+    "noise_seed": 20260721,
+    "baseline_reuse": "experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+    "requirements": {
+      "candidate_correlation_must_be_negative": true,
+      "candidate_high_minus_low_error_must_be_negative": true,
+      "minimum_correlation_improvement": 0.02,
+      "minimum_gap_improvement": 0.005,
+      "raw_accuracy_max_regression_fraction": 0.005,
+      "raw_completeness_max_regression_fraction": 0.005,
+      "metric_accuracy_max_regression_fraction": 0.005,
+      "metric_completeness_max_regression_fraction": 0.005,
+      "shared_geometry_trajectory_must_match": true
+    },
+    "decision": "Only if every requirement passes may Stage B training start. Otherwise stop without a learning-rate, loss-weight, reliability-reference, or checkpoint sweep."
+  },
+  "stage_b_conditional_training": {
+    "enabled_only_if_stage_a_passes": true,
+    "parent": "Phase3ah seed42 step400",
+    "training_seed": 42,
+    "training_batches": 100,
+    "evaluated_checkpoint": 100,
+    "checkpoint_search": false,
+    "learning_rate": 0.0001,
+    "freeze_mode": "local_hint_gate",
+    "scheduler_preserve_group_ratios": true,
+    "calibration_weight": 0.05,
+    "reliability_scale": 0.1,
+    "calibration_target_aggregation": "patch_mean_error",
+    "pose_noise_probability": 0.5,
+    "pose_residual_sampling": "trajectory",
+    "pose_residual_scale": 0.1,
+    "validation_noise_seeds": [20260721, 20260722, 20260723],
+    "all_noise_seeds_must_pass": true,
+    "acceptance_gate": "Reuse the complete Phase3al clean/noisy geometry and material-reliability gate without relaxation."
+  },
+  "official_test_set_used": false,
+  "navigation_allowed": false
+}

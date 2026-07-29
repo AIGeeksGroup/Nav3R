@@ -1,14 +1,97 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import torch
-from safetensors.torch import load_file
 
 from nav3r.bridge.hints import build_depth_hints_from_sparse_points_batch
+from nav3r.bridge.pose_noise import perturb_camera_poses
+from nav3r.bridge.empirical_pose import perturb_camera_poses_empirical
 
 if TYPE_CHECKING:
     from nav3r.bridge.mvsplat_bridge import MVSplatPriorBridge
+
+
+def resolve_geometry_camera_mode(
+    *,
+    diagnostic_input_pose_geometry: bool,
+    diagnostic_camera_component: Optional[str],
+    geometry_camera_policy: str,
+) -> str:
+    if diagnostic_input_pose_geometry and diagnostic_camera_component is not None:
+        raise ValueError(
+            "Use either --diagnostic_input_pose_geometry or "
+            "--diagnostic_camera_component, not both"
+        )
+    if (
+        geometry_camera_policy != "predicted"
+        and (diagnostic_input_pose_geometry or diagnostic_camera_component is not None)
+    ):
+        raise ValueError(
+            "Production --geometry_camera_policy cannot be combined with a diagnostic camera flag"
+        )
+    return (
+        diagnostic_camera_component
+        or ("supplied_both" if diagnostic_input_pose_geometry else None)
+        or geometry_camera_policy
+    )
+
+
+def select_reconstruction_cameras(
+    predicted_w2c: torch.Tensor,
+    predicted_intrinsics: torch.Tensor,
+    supplied_c2w: torch.Tensor,
+    supplied_intrinsics: torch.Tensor,
+    *,
+    use_supplied_pose: bool,
+    use_supplied_intrinsics: Optional[bool] = None,
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Select camera matrices used only for final depth unprojection.
+
+    The default path preserves Stream3R's predicted camera. The supplied-pose
+    path is an explicit diagnostic for pipelines where the same external pose
+    already feeds MVSplat; it must never become implicit evaluator behaviour.
+
+    ``Regr3D_t`` expects predicted points in the first camera's coordinate
+    system and independently transforms ground truth into that same gauge.
+    Supplied dataset poses are absolute camera-to-world matrices, so they must
+    first be expressed relative to frame zero. Returning absolute supplied
+    poses here would silently compare two different coordinate systems in the
+    legacy Raw metrics even though the metric-anchored metrics look sensible.
+    """
+    if predicted_w2c.shape[-2:] != (3, 4):
+        raise ValueError("predicted_w2c must end in [3,4]")
+    if supplied_c2w.shape[-2:] != (4, 4):
+        raise ValueError("supplied_c2w must end in [4,4]")
+    if predicted_w2c.shape[:2] != supplied_c2w.shape[:2]:
+        raise ValueError("predicted and supplied cameras must share [B,S]")
+    if predicted_intrinsics.shape != supplied_intrinsics.shape:
+        raise ValueError("predicted and supplied intrinsics must share shape")
+    if predicted_intrinsics.shape[:2] != predicted_w2c.shape[:2]:
+        raise ValueError("intrinsics must share the camera [B,S] dimensions")
+
+    # Backwards compatibility: the original diagnostic flag selected the full
+    # supplied camera (extrinsics and intrinsics). Component ablations can now
+    # override the intrinsic source without changing that established path.
+    if use_supplied_intrinsics is None:
+        use_supplied_intrinsics = use_supplied_pose
+    selected_intrinsics = (
+        supplied_intrinsics if use_supplied_intrinsics else predicted_intrinsics
+    )
+
+    if use_supplied_pose:
+        anchor_w2c = torch.linalg.inv(supplied_c2w[:, :1])
+        relative_c2w = anchor_w2c @ supplied_c2w
+        relative_w2c = torch.linalg.inv(relative_c2w)
+        return relative_w2c[..., :3, :], selected_intrinsics, relative_c2w
+
+    predicted_w2c_h = torch.eye(
+        4,
+        device=predicted_w2c.device,
+        dtype=predicted_w2c.dtype,
+    ).expand(*predicted_w2c.shape[:2], 4, 4).clone()
+    predicted_w2c_h[..., :3, :] = predicted_w2c
+    return predicted_w2c, selected_intrinsics, torch.linalg.inv(predicted_w2c_h)
 
 
 def select_best_prefix(
@@ -55,6 +138,8 @@ def load_stream3r_weights(
     strict: bool = True,
 ) -> Tuple[str, torch.nn.modules.module._IncompatibleKeys]:
     if weights_path.endswith(".safetensors"):
+        from safetensors.torch import load_file
+
         state_dict = load_file(weights_path)
     elif weights_path.endswith(".pt") or weights_path.endswith(".ckpt"):
         state_dict = torch.load(weights_path, map_location="cpu")
@@ -259,9 +344,8 @@ def merge_and_filter_sparse_points(
         points = points[finite_w]
         weights = weights[finite_w]
         keep_w = weights > float(min_point_weight)
-        if keep_w.any():
-            points = points[keep_w]
-            weights = weights[keep_w]
+        points = points[keep_w]
+        weights = weights[keep_w]
 
     if points.shape[0] >= 64 and point_outlier_quantile < 1.0:
         points_stats = points
@@ -345,17 +429,27 @@ def collect_mvsplat_sparse_points(
     anchor_indices: Sequence[int],
     bridge: "MVSplatPriorBridge",
     mvsplat_resolution_hw: Tuple[int, int],
+    mvsplat_near: float,
+    mvsplat_far: float,
+    mvsplat_adaptive_depth: bool,
+    mvsplat_reference_baseline: float,
+    mvsplat_depth_scale_min: float,
+    mvsplat_depth_scale_max: float,
+    mvsplat_depth_adaptation_lower_ratio: float,
+    mvsplat_depth_adaptation_upper_ratio: float,
     min_point_weight: float,
     max_points: int,
     anchor_overlap_min: float = 0.18,
     anchor_overlap_points: int = 4096,
     anchor_eval_candidates: int = 16,
     point_outlier_quantile: float = 0.995,
+    debug_collector: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[torch.Tensor], List[torch.Tensor]]:
     batch_size = views[0]["img"].shape[0]  # type: ignore[index]
 
     sparse_points_per_batch: List[torch.Tensor] = []
     point_weights_per_batch: List[torch.Tensor] = []
+    adaptive_stats: List[Dict[str, float]] = []
 
     for b_idx in range(batch_size):
         anchor0, anchor1 = select_anchor_pair(
@@ -381,6 +475,14 @@ def collect_mvsplat_sparse_points(
             k0_pixel=k0,
             k1_pixel=k1,
             mvs_image_hw=mvsplat_resolution_hw,
+            near=mvsplat_near,
+            far=mvsplat_far,
+            adaptive_depth=mvsplat_adaptive_depth,
+            reference_baseline=mvsplat_reference_baseline,
+            depth_scale_min=mvsplat_depth_scale_min,
+            depth_scale_max=mvsplat_depth_scale_max,
+            depth_adaptation_lower_ratio=mvsplat_depth_adaptation_lower_ratio,
+            depth_adaptation_upper_ratio=mvsplat_depth_adaptation_upper_ratio,
             min_opacity=min_point_weight,
             max_points=max_points,
         )
@@ -400,8 +502,69 @@ def collect_mvsplat_sparse_points(
             )
         sparse_points_per_batch.append(merged_points)
         point_weights_per_batch.append(merged_weights)
+        adaptive_stats.append(
+            {
+                key: float(prior[key].detach().cpu())
+                for key in ("anchor_baseline", "depth_scale", "used_near", "used_far")
+            }
+        )
+
+    if debug_collector is not None:
+        debug_collector["mvsplat_adaptive_stats"] = adaptive_stats
 
     return sparse_points_per_batch, point_weights_per_batch
+
+
+def prepare_nav3r_input_poses(
+    views: List[Dict[str, object]],
+    *,
+    pose_noise_translation_std: float = 0.0,
+    pose_noise_rotation_deg_std: float = 0.0,
+    pose_noise_probability: float = 1.0,
+    pose_noise_generator: Optional[torch.Generator] = None,
+    pose_residual_bank: Optional[torch.Tensor] = None,
+    pose_residual_scale: float = 1.0,
+    return_pose_uncertainty: bool = False,
+) -> Union[torch.Tensor, Tuple[torch.Tensor, torch.Tensor]]:
+    """Return the single external-pose realization used by Nav3R.
+
+    Keeping this operation outside hint construction lets evaluation reuse the
+    exact same clean/noisy pose tensor for both MVSplat hint generation and
+    final point-cloud unprojection. Sampling those paths independently would
+    create a physically inconsistent reconstruction and an unpaired robustness
+    experiment.
+    """
+    poses_c2w = torch.stack([view["camera_pose"] for view in views], dim=1)  # type: ignore[index]
+    if pose_residual_bank is not None:
+        return perturb_camera_poses_empirical(
+            poses_c2w,
+            pose_residual_bank,
+            probability=pose_noise_probability,
+            residual_scale=pose_residual_scale,
+            keep_first=True,
+            generator=pose_noise_generator,
+            return_uncertainty=return_pose_uncertainty,
+        )
+    if pose_noise_translation_std > 0 or pose_noise_rotation_deg_std > 0:
+        return perturb_camera_poses(
+            poses_c2w,
+            translation_std=pose_noise_translation_std,
+            rotation_std_deg=pose_noise_rotation_deg_std,
+            probability=pose_noise_probability,
+            keep_first=True,
+            generator=pose_noise_generator,
+            return_uncertainty=return_pose_uncertainty,
+        )
+    if not return_pose_uncertainty:
+        return poses_c2w
+    uncertainty = torch.zeros(
+        poses_c2w.shape[0],
+        poses_c2w.shape[1],
+        2,
+        device=poses_c2w.device,
+        dtype=poses_c2w.dtype,
+    )
+    return poses_c2w, uncertainty
 
 
 @torch.no_grad()
@@ -417,7 +580,23 @@ def build_nav3r_depth_hints(
     min_point_weight: float,
     point_outlier_quantile: float,
     mvsplat_resolution_hw: Tuple[int, int],
+    mvsplat_near: float,
+    mvsplat_far: float,
     bridge: Optional["MVSplatPriorBridge"],
+    hint_confidence_mode: str = "binary",
+    mvsplat_adaptive_depth: bool = False,
+    mvsplat_reference_baseline: float = 1.0,
+    mvsplat_depth_scale_min: float = 0.5,
+    mvsplat_depth_scale_max: float = 2.0,
+    mvsplat_depth_adaptation_lower_ratio: float = 0.0,
+    mvsplat_depth_adaptation_upper_ratio: float = float("inf"),
+    pose_noise_translation_std: float = 0.0,
+    pose_noise_rotation_deg_std: float = 0.0,
+    pose_noise_probability: float = 1.0,
+    pose_noise_generator: Optional[torch.Generator] = None,
+    pose_residual_bank: Optional[torch.Tensor] = None,
+    pose_residual_scale: float = 1.0,
+    prepared_input_poses_c2w: Optional[torch.Tensor] = None,
     debug_collector: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Optional[torch.Tensor], float]:
     extra_channels = max(in_chans - 3, 0)
@@ -425,38 +604,81 @@ def build_nav3r_depth_hints(
         return None, 0.0
 
     image_hw = tuple(views[0]["img"].shape[-2:])  # type: ignore[index]
-    poses_c2w = torch.stack([view["camera_pose"] for view in views], dim=1)  # type: ignore[index]
     intrinsics = torch.stack([view["camera_intrinsics"] for view in views], dim=1)  # type: ignore[index]
+    if hint_confidence_mode not in {"binary", "continuous", "mask_confidence"}:
+        raise ValueError(
+            "hint_confidence_mode must be 'binary', 'continuous', or "
+            f"'mask_confidence', got {hint_confidence_mode}"
+        )
+    expected_pose_shape = (
+        views[0]["img"].shape[0],  # type: ignore[index]
+        len(views),
+        4,
+        4,
+    )
+    if prepared_input_poses_c2w is None:
+        poses_c2w = prepare_nav3r_input_poses(
+            views,
+            pose_noise_translation_std=pose_noise_translation_std,
+            pose_noise_rotation_deg_std=pose_noise_rotation_deg_std,
+            pose_noise_probability=pose_noise_probability,
+            pose_noise_generator=pose_noise_generator,
+            pose_residual_bank=pose_residual_bank,
+            pose_residual_scale=pose_residual_scale,
+        )
+    else:
+        poses_c2w = prepared_input_poses_c2w
+        if tuple(poses_c2w.shape) != expected_pose_shape:
+            raise ValueError(
+                "prepared_input_poses_c2w must have shape "
+                f"{expected_pose_shape}, got {tuple(poses_c2w.shape)}"
+            )
+    hint_views = [
+        {**view, "camera_pose": poses_c2w[:, view_idx]}
+        for view_idx, view in enumerate(views)
+    ]
+    if debug_collector is not None:
+        debug_collector["effective_input_poses_c2w"] = poses_c2w
 
     if prior_source == "mvsplat":
         if bridge is None:
             raise ValueError("bridge must be provided when prior_source='mvsplat'")
         sparse_points, point_weights = collect_mvsplat_sparse_points(
-            views=views,
+            views=hint_views,
             anchor_indices=anchor_indices,
             anchor_overlap_min=anchor_overlap_min,
             anchor_overlap_points=anchor_overlap_points,
             anchor_eval_candidates=anchor_eval_candidates,
             bridge=bridge,
             mvsplat_resolution_hw=mvsplat_resolution_hw,
+            mvsplat_near=mvsplat_near,
+            mvsplat_far=mvsplat_far,
+            mvsplat_adaptive_depth=mvsplat_adaptive_depth,
+            mvsplat_reference_baseline=mvsplat_reference_baseline,
+            mvsplat_depth_scale_min=mvsplat_depth_scale_min,
+            mvsplat_depth_scale_max=mvsplat_depth_scale_max,
+            mvsplat_depth_adaptation_lower_ratio=mvsplat_depth_adaptation_lower_ratio,
+            mvsplat_depth_adaptation_upper_ratio=mvsplat_depth_adaptation_upper_ratio,
             min_point_weight=min_point_weight,
             max_points=max_points,
             point_outlier_quantile=point_outlier_quantile,
+            debug_collector=debug_collector,
         )
         if debug_collector is not None:
             debug_collector["sparse_points_per_batch"] = sparse_points
             debug_collector["point_weights_per_batch"] = point_weights
-        depth_hints, depth_masks = build_depth_hints_from_sparse_points_batch(
+        depth_hints, depth_masks, depth_confidence = build_depth_hints_from_sparse_points_batch(
             sparse_points_per_batch=sparse_points,
             poses_c2w=poses_c2w,
             intrinsics=intrinsics,
             image_hw=image_hw,  # type: ignore[arg-type]
             point_weights_per_batch=point_weights,
             min_weight=min_point_weight,
+            return_confidence=True,
         )
     elif prior_source == "gt":
         sparse_points = collect_gt_sparse_points(
-            views=views,
+            views=hint_views,
             anchor_indices=anchor_indices,
             max_points=max_points,
             anchor_overlap_min=anchor_overlap_min,
@@ -467,23 +689,39 @@ def build_nav3r_depth_hints(
         if debug_collector is not None:
             debug_collector["sparse_points_per_batch"] = sparse_points
             debug_collector["point_weights_per_batch"] = None
-        depth_hints, depth_masks = build_depth_hints_from_sparse_points_batch(
+        depth_hints, depth_masks, depth_confidence = build_depth_hints_from_sparse_points_batch(
             sparse_points_per_batch=sparse_points,
             poses_c2w=poses_c2w,
             intrinsics=intrinsics,
             image_hw=image_hw,  # type: ignore[arg-type]
+            return_confidence=True,
         )
     else:
         raise ValueError(f"Unsupported prior_source: {prior_source}")
 
     depth_hints = depth_hints.float()
-    depth_masks = depth_masks.float()
-    hint_coverage = depth_masks.mean().item()
+    depth_masks_bool = depth_masks.bool()
+    hint_coverage = depth_masks_bool.float().mean().item()
+    depth_masks = depth_masks_bool.float()
+    if hint_confidence_mode == "binary":
+        hint_aux = depth_masks
+    elif hint_confidence_mode == "continuous":
+        hint_aux = depth_confidence
+    else:
+        hint_aux = torch.cat([depth_masks, depth_confidence], dim=2)
+    if debug_collector is not None:
+        valid_confidence = depth_confidence[depth_masks_bool]
+        debug_collector["hint_confidence_mean"] = (
+            float(valid_confidence.float().mean().cpu())
+            if valid_confidence.numel() > 0
+            else 0.0
+        )
+        debug_collector["hint_confidence_map"] = depth_confidence
 
     if extra_channels == 1:
         return depth_hints, hint_coverage
 
-    hint_channels = torch.cat([depth_hints, depth_masks], dim=2)
+    hint_channels = torch.cat([depth_hints, hint_aux.float()], dim=2)
     if hint_channels.shape[2] < extra_channels:
         pad_channels = extra_channels - hint_channels.shape[2]
         pad = torch.zeros(

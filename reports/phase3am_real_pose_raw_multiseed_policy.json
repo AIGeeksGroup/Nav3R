@@ -1,0 +1,41 @@
+{
+  "status": "predeclared_before_evaluation",
+  "purpose": "Replicate the accepted Phase3ah global reconstruction candidate across all three long-training seeds under fixed empirical trajectory pose residuals, using Raw Accuracy and Raw Completeness as the primary decision metrics.",
+  "source_global_report": "reports/phase3ah_step400_input_camera_multiseed.json",
+  "activation_evidence": {
+    "phase3ak": "reports/phase3ak_phase3ah_real_pose_acceptance_scale_rejection.json",
+    "phase3al": "reports/phase3al_trajectory_local_confidence_seed42.json"
+  },
+  "fixed_candidates": {
+    "training_seeds": [42, 123, 777],
+    "training_horizon": 500,
+    "checkpoint": 400,
+    "camera_policy": "input_both"
+  },
+  "fixed_pose_evaluation": {
+    "sampling": "trajectory",
+    "residual_scale": 0.1,
+    "noise_probability": 1.0,
+    "noise_seeds": [20260721, 20260722, 20260723],
+    "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt"
+  },
+  "acceptance": {
+    "all_training_seed_noise_seed_pairs_required": true,
+    "shared_geometry_trajectory_must_match": true,
+    "maximum_pairwise_distance_metric_regression_fraction": 0.005,
+    "minimum_per_training_seed_mean_raw_accuracy_improvement_fraction": 0.005,
+    "minimum_per_training_seed_mean_raw_completeness_improvement_fraction": 0.005,
+    "minimum_overall_mean_raw_accuracy_improvement_fraction": 0.005,
+    "minimum_overall_mean_raw_completeness_improvement_fraction": 0.005,
+    "raw_accuracy_and_completeness_are_primary": true,
+    "local_gate_reliability_is_diagnostic_not_a_selection_gate": true
+  },
+  "selection_policy": {
+    "no_training": true,
+    "no_checkpoint_search": true,
+    "no_hyperparameter_sweep": true,
+    "no_pose_scale_sweep": true
+  },
+  "official_test_set_used": false,
+  "navigation_allowed": false
+}

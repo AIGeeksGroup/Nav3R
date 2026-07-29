@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import argparse
 import cv2
 import gc
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -17,6 +19,8 @@ if str(REPO_ROOT) not in sys.path:
 
 from stream3r.models.components.utils.pose_enc import pose_encoding_to_extri_intri
 from stream3r.utils.visual_utils import predictions_to_glb
+from nav3r.integration.correctnav_bridge import prepare_correctnav_scene_package
+from nav3r.integration.navr1_bridge import prepare_navr1_scene_package
 from nav3r.stream_session import StreamSession
 
 from nav3r.visualization.utils import (
@@ -37,14 +41,31 @@ from nav3r.visualization.utils import (
     weights_to_colors01,
 )
 
-DEFAULT_STAGE1_CKPT = "mvsplat/checkpoints/re10k.ckpt"
-DEFAULT_STAGE1_CFG = "mvsplat/config/model/encoder/costvolume_re10k.yaml"
-DEFAULT_STREAM3R_BOOTSTRAP = "weights/stream3r/model.safetensors"
-DEFAULT_NAV3R_WEIGHTS = "weights/nav3r/model_mvsplat_prior.safetensors"
+DEFAULT_STAGE1_CKPT = os.getenv(
+    "NAV3R_MVSPLAT_CHECKPOINT",
+    "20260723/dependencies/mvsplat/re10k.ckpt",
+)
+DEFAULT_STAGE1_CFG = os.getenv(
+    "NAV3R_MVSPLAT_CONFIG",
+    "20260723/dependencies/mvsplat/costvolume_re10k.yaml",
+)
+DEFAULT_NAV3R_WEIGHTS = os.getenv(
+    "NAV3R_ZPLUSM_WEIGHTS",
+    "20260723/model/model.safetensors",
+)
+DEFAULT_NAV3R_MODEL_CONFIG = os.getenv(
+    "NAV3R_ZPLUSM_CONFIG",
+    "20260723/model/model_config.json",
+)
+DEFAULT_STREAM3R_BOOTSTRAP = os.getenv(
+    "NAV3R_STREAM3R_BOOTSTRAP",
+    DEFAULT_NAV3R_WEIGHTS,
+)
 
 APP_RUN_DIR = REPO_ROOT / "nav3r" / "visualization" / "runs"
 APP_RUN_DIR.mkdir(parents=True, exist_ok=True)
 STREAM3R_PATCH_SIZE = 14
+ZPLUSM_WEIGHTS_SHA256 = "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1"
 
 
 def _resolve_repo_path(path_str: str) -> str:
@@ -139,6 +160,18 @@ def _collect_input_images(
 
     copied_paths = sorted(copied_paths)
     return copied_paths, run_dir, image_count, frame_count
+
+
+def _uniformly_limit_image_paths(image_paths: Sequence[str], max_frames: int) -> List[str]:
+    paths = list(image_paths)
+    limit = int(max_frames)
+    if limit <= 0 or len(paths) <= limit:
+        return paths
+    if limit < 2:
+        raise ValueError("max_frames must be 0 (unlimited) or at least 2.")
+    last = len(paths) - 1
+    indices = [round(i * last / (limit - 1)) for i in range(limit)]
+    return [paths[i] for i in indices]
 
 
 def _preview_uploads(
@@ -413,6 +446,14 @@ def _run_nav3r_full(
     min_opacity: float,
     max_points: int,
     outlier_quantile: float,
+    max_frames: int = 8,
+    hint_confidence_mode: str = "mask_confidence",
+    local_hint_fusion: bool = True,
+    local_hint_hidden_dim: int = 64,
+    nav_instruction: str = "",
+    nav_goal_view: int = -1,
+    prepare_navr1_package: bool = True,
+    prepare_correctnav_package: bool = True,
 ) -> Tuple[Optional[str], Optional[str], Optional[str], Optional[str], str]:
     try:
         image_paths, run_dir, image_count, frame_count = _collect_input_images(
@@ -421,6 +462,8 @@ def _run_nav3r_full(
             run_prefix="nav3r",
             video_sample_fps=float(video_sample_fps),
         )
+        input_frame_count = len(image_paths)
+        image_paths = _uniformly_limit_image_paths(image_paths, int(max_frames))
         if len(image_paths) < 2:
             return None, None, None, None, "Need at least 2 frames (images and/or extracted video frames)."
 
@@ -455,6 +498,10 @@ def _run_nav3r_full(
             in_chans=int(in_chans),
             device=device,
             strict=False,
+            local_hint_fusion=bool(local_hint_fusion and int(in_chans) > 3),
+            local_hint_hidden_dim=int(local_hint_hidden_dim),
+            pose_uncertainty_fusion=False,
+            pose_uncertainty_mass_preserving=False,
         )
 
         first_predictions = _forward_stream3r(
@@ -540,6 +587,7 @@ def _run_nav3r_full(
                     image_hw=image_hw,
                     in_chans=int(in_chans),
                     min_weight=float(min_opacity),
+                    hint_confidence_mode=hint_confidence_mode,
                 )
                 if depth_hints is not None:
                     depth_hints = depth_hints.to(device=device, dtype=b_images.dtype)
@@ -592,12 +640,41 @@ def _run_nav3r_full(
             out_path=str(run_dir / "nav3r_reconstruction.ply"),
         )
 
+        navr1_artifacts: Dict[str, str] = {}
+        if prepare_navr1_package:
+            navr1_artifacts = prepare_navr1_scene_package(
+                export_dict=export_dict,
+                output_dir=str(run_dir),
+                instruction=nav_instruction,
+                max_points=8192,
+                max_views=8,
+                image_size=224,
+                start_view=0,
+                goal_view=int(nav_goal_view),
+                zplusm_weights_sha256=ZPLUSM_WEIGHTS_SHA256,
+            )
+        correctnav_artifacts: Dict[str, str] = {}
+        if prepare_correctnav_package:
+            correctnav_artifacts = prepare_correctnav_scene_package(
+                export_dict=export_dict,
+                output_dir=str(run_dir),
+                instruction=nav_instruction,
+                max_views=12,
+                image_size=384,
+                zplusm_weights_sha256=ZPLUSM_WEIGHTS_SHA256,
+            )
+
         summary = {
             "num_images": int(seq_len),
+            "input_frames_before_limit": int(input_frame_count),
+            "max_frames": int(max_frames),
             "uploaded_images": int(image_count),
             "video_frames": int(frame_count),
             "prior_source": prior_source,
+            "hint_confidence_mode": hint_confidence_mode,
             "hint_coverage": float(hint_coverage),
+            "local_hint_fusion": bool(local_hint_fusion),
+            "local_hint_hidden_dim": int(local_hint_hidden_dim),
             "load_prefix": prefix,
             "missing_keys": len(load_msg.missing_keys),
             "unexpected_keys": len(load_msg.unexpected_keys),
@@ -610,6 +687,37 @@ def _run_nav3r_full(
             "requested_image_resolution_wh": [req_w, req_h],
             "actual_image_resolution_wh": [load_w, load_h],
             "stage1_resolution_wh": [int(mvsplat_width), int(mvsplat_height)],
+            "camera_policy": "estimated_from_first_pass",
+            "official_metric_compatible": False,
+            "official_metric_note": (
+                "The delivered Raw Acc/Raw Completeness evaluation uses input_both "
+                "ground-truth cameras. This interactive demo estimates cameras from "
+                "the uploaded images, so its visual output is not directly comparable."
+            ),
+            "navr1_bridge": {
+                "enabled": bool(prepare_navr1_package),
+                "instruction": nav_instruction,
+                "goal_view": int(nav_goal_view),
+                "artifacts": navr1_artifacts,
+                "semantic_policy_executed": False,
+                "note": (
+                    "The public Nav-R1 checkpoint must be structurally verified before "
+                    "semantic policy inference. The generated offline plan only validates "
+                    "the geometry-to-action contract."
+                ),
+            },
+            "correctnav_bridge": {
+                "enabled": bool(prepare_correctnav_package),
+                "instruction": nav_instruction,
+                "artifacts": correctnav_artifacts,
+                "semantic_policy_executed": False,
+                "execution_policy": "one_action_then_reobserve_and_reconstruct",
+                "note": (
+                    "CorrectNav consumes the RGB history and instruction. zplusm "
+                    "geometry is used as a confidence/clearance gate for the first "
+                    "action; the point cloud is not injected into the language model."
+                ),
+            },
         }
         summary_path = run_dir / "summary_nav3r.json"
         summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -622,10 +730,14 @@ def _run_nav3r_full(
             )
 
         msg = (
-            f"Nav3R done. frames={seq_len} (images={image_count}, video_frames={frame_count}), "
+            f"Nav3R done. frames={seq_len}/{input_frame_count} selected "
+            f"(images={image_count}, video_frames={frame_count}), "
             f"mode={run_mode}, "
             f"prior={prior_source}, stage1_pairs={stage1_used_pairs}, "
             f"hint_coverage={hint_coverage:.4f}, export_points={int(export_stats['points_kept'])}. "
+            f"weights=zplusm, hint_channels=depth+mask+confidence. "
+            f"navr1_bridge={'ready' if navr1_artifacts else 'disabled'}. "
+            f"correctnav_bridge={'ready' if correctnav_artifacts else 'disabled'}. "
             f"Saved to: {run_dir}.{resize_msg}{mode_note}{pair_limit_note}"
         )
         return recon_glb_path, recon_glb_path, recon_ply_path, stage1_sparse_ply, msg
@@ -881,7 +993,7 @@ def _build_app() -> gr.Blocks:
                         )
                     with gr.Row():
                         nav_weights = gr.Textbox(value=DEFAULT_NAV3R_WEIGHTS, label="Nav3R Weights")
-                        nav_in_chans = gr.Number(value=5, label="Model in_chans", precision=0)
+                        nav_in_chans = gr.Number(value=6, label="Model in_chans", precision=0)
                     with gr.Row():
                         nav_w = gr.Number(value=518, label="Input Width", precision=0)
                         nav_h = gr.Number(value=392, label="Input Height", precision=0)
@@ -908,7 +1020,7 @@ def _build_app() -> gr.Blocks:
                         nav_max_pairs = gr.Number(value=4, label="Stage-1 Max Pairs (0=all)", precision=0)
                         nav_min_opacity = gr.Number(value=0.2, label="Min Opacity")
                         nav_max_points = gr.Number(value=120000, label="Stage-1 Max Points", precision=0)
-                        nav_outlier_q = gr.Number(value=0.995, label="Outlier Quantile")
+                        nav_outlier_q = gr.Number(value=0.99, label="Outlier Quantile")
 
                 nav_preview_btn.click(
                     _preview_uploads,
@@ -949,12 +1061,18 @@ def _build_app() -> gr.Blocks:
     return demo
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Nav3R expert visualization app")
+    parser.add_argument("--server-name", default=os.getenv("NAV3R_SERVER_NAME", "127.0.0.1"))
+    parser.add_argument("--server-port", type=int, default=int(os.getenv("NAV3R_SERVER_PORT", "7870")))
+    parser.add_argument("--share", action="store_true", default=False)
+    args = parser.parse_args()
+
     demo = _build_app()
     demo.queue(max_size=20).launch(
-        server_name="127.0.0.1",
-        server_port=7870,
+        server_name=args.server_name,
+        server_port=args.server_port,
         show_error=True,
-        share=False,
+        share=args.share,
     )
 
 
