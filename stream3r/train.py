@@ -5,6 +5,8 @@
 # LICENSE file in the root directory of this source tree.
 
 from typing import Any, Dict, List, Optional, Tuple
+from pathlib import Path
+import sys
 
 import hydra
 import lightning as L
@@ -17,6 +19,15 @@ from omegaconf import DictConfig, OmegaConf
 
 
 rootutils.setup_root(__file__, indicator=".project-root", pythonpath=True)
+# When this file is executed as ``python stream3r/train.py``, Python places the
+# nested upstream project directory before the Nav3R repository root.  That
+# silently imports ``stream3r/stream3r`` (the untouched upstream package)
+# instead of Nav3R's integrated ``stream3r`` package.  Put the repository root
+# first before importing any local modules.
+project_root = str(Path(__file__).resolve().parents[1])
+if project_root in sys.path:
+    sys.path.remove(project_root)
+sys.path.insert(0, project_root)
 # ------------------------------------------------------------------------------------ #
 # the setup_root above is equivalent to:
 # - adding project root dir to PYTHONPATH

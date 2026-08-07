@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Union
 
 import torch
 
@@ -184,13 +184,18 @@ def rasterize_sparse_depth(
     image_hw: Tuple[int, int],
     point_weights: Optional[torch.Tensor] = None,
     min_weight: Optional[float] = None,
-) -> Tuple[torch.Tensor, torch.Tensor]:
+    return_confidence: bool = False,
+) -> Union[
+    Tuple[torch.Tensor, torch.Tensor],
+    Tuple[torch.Tensor, torch.Tensor, torch.Tensor],
+]:
     """
     Rasterize sparse world points into a sparse depth map for one camera.
 
     Returns:
         depth_hint: [H, W], zero where no projected point exists.
         valid_mask: [H, W], True where depth_hint is valid.
+        confidence: optional [H, W] weight of the nearest rasterized point.
     """
     h, w = image_hw
     device = points_world.device
@@ -205,6 +210,7 @@ def rasterize_sparse_depth(
     depth_hint_flat = torch.full(
         (h * w,), float("inf"), device=device, dtype=compute_dtype
     )
+    confidence_flat = torch.zeros((h * w,), device=device, dtype=compute_dtype)
 
     uv, depth, valid = project_points_world(
         points_world=points_world,
@@ -213,17 +219,24 @@ def rasterize_sparse_depth(
         image_hw=image_hw,
     )
 
-    if point_weights is not None and min_weight is not None:
+    if point_weights is not None:
         if point_weights.shape[0] != points_world.shape[0]:
             raise ValueError(
                 "point_weights length must match number of points: "
                 f"{point_weights.shape[0]} vs {points_world.shape[0]}"
             )
-        valid = valid & (point_weights > min_weight)
+        valid = valid & torch.isfinite(point_weights)
+        if min_weight is not None:
+            valid = valid & (point_weights > min_weight)
 
     if valid.any():
         uv_valid = uv[valid].to(dtype=compute_dtype)
         depth_valid = depth[valid].to(dtype=compute_dtype)
+        confidence_valid = (
+            point_weights[valid].to(dtype=compute_dtype).clamp(0.0, 1.0)
+            if point_weights is not None
+            else torch.ones_like(depth_valid)
+        )
 
         # Use floor for deterministic pixel assignment, then re-check bounds.
         u = torch.floor(uv_valid[:, 0]).to(torch.long)
@@ -241,12 +254,14 @@ def rasterize_sparse_depth(
             u = u[in_bounds]
             v = v[in_bounds]
             depth_valid = depth_valid[in_bounds]
+            confidence_valid = confidence_valid[in_bounds]
             linear_idx = v * w + u
             linear_in_bounds = (linear_idx >= 0) & (linear_idx < h * w)
 
             if linear_in_bounds.any():
                 linear_idx = linear_idx[linear_in_bounds]
                 depth_valid = depth_valid[linear_in_bounds]
+                confidence_valid = confidence_valid[linear_in_bounds]
 
                 # Prefer the nearest point for each pixel.
                 if hasattr(depth_hint_flat, "scatter_reduce_"):
@@ -263,6 +278,31 @@ def rasterize_sparse_depth(
                         if z < depth_hint_flat[idx]:
                             depth_hint_flat[idx] = z
 
+                if return_confidence:
+                    nearest = torch.isclose(
+                        depth_valid,
+                        depth_hint_flat[linear_idx],
+                        rtol=1e-5,
+                        atol=1e-6,
+                    )
+                    nearest_idx = linear_idx[nearest]
+                    nearest_confidence = confidence_valid[nearest]
+                    if nearest_idx.numel() > 0:
+                        if hasattr(confidence_flat, "scatter_reduce_"):
+                            confidence_flat.scatter_reduce_(
+                                0,
+                                nearest_idx,
+                                nearest_confidence,
+                                reduce="amax",
+                                include_self=True,
+                            )
+                        else:
+                            for idx, weight in zip(
+                                nearest_idx.tolist(), nearest_confidence.tolist()
+                            ):
+                                if weight > confidence_flat[idx]:
+                                    confidence_flat[idx] = weight
+
     valid_mask = torch.isfinite(depth_hint_flat)
     depth_hint_flat = torch.where(
         valid_mask, depth_hint_flat, torch.zeros_like(depth_hint_flat)
@@ -270,4 +310,8 @@ def rasterize_sparse_depth(
 
     depth_hint = depth_hint_flat.view(h, w).to(dtype=dtype)
     valid_mask = valid_mask.view(h, w)
+    if return_confidence:
+        confidence = confidence_flat.view(h, w).to(dtype=dtype)
+        confidence = torch.where(valid_mask, confidence, torch.zeros_like(confidence))
+        return depth_hint, valid_mask, confidence
     return depth_hint, valid_mask

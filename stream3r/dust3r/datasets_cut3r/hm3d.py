@@ -14,23 +14,83 @@ from stream3r.dust3r.utils.image import imread_cv2
 
 import pickle
 
+from nav3r.hm3d_split import (
+    choose_scene_subset,
+    filter_hm3d_cached_index,
+    read_scene_list,
+)
+
 class HM3D_Multi(BaseMultiViewDataset):
-    def __init__(self, *args, ROOT, **kwargs):
+    def __init__(
+        self,
+        *args,
+        ROOT,
+        scene_list_file=None,
+        exclude_scene_list_file=None,
+        one_sequence_per_scene=False,
+        **kwargs,
+    ):
         self.ROOT = ROOT
+        self.scene_list_file = scene_list_file
+        self.exclude_scene_list_file = exclude_scene_list_file
+        self.one_sequence_per_scene = bool(one_sequence_per_scene)
         self.video = True
         self.is_metric = True
         self.max_interval = 30
         super().__init__(*args, **kwargs)
 
         self.loaded_data = self._load_data(self.split)
+        self._apply_scene_manifests()
+
+    def _apply_scene_manifests(self):
+        include_scenes = read_scene_list(self.scene_list_file)
+        exclude_scenes = read_scene_list(self.exclude_scene_list_file)
+        if include_scenes is None and exclude_scenes is None:
+            return
+
+        selected_scenes = choose_scene_subset(
+            self.scenes,
+            include_scenes=include_scenes,
+            exclude_scenes=exclude_scenes,
+        )
+        (
+            self.scenes,
+            self.sceneids,
+            self.images,
+            self.start_img_ids,
+            self.scene_img_list,
+        ) = filter_hm3d_cached_index(
+            scenes=self.scenes,
+            sceneids=self.sceneids,
+            images=self.images,
+            start_img_ids=self.start_img_ids,
+            scene_img_list=self.scene_img_list,
+            selected_scenes=selected_scenes,
+        )
+        if self.one_sequence_per_scene:
+            starts_by_scene = {idx: [] for idx in range(len(self.scenes))}
+            for start_id in self.start_img_ids:
+                starts_by_scene[self.sceneids[start_id]].append(start_id)
+            self.start_img_ids = [
+                scene_starts[len(scene_starts) // 2]
+                for scene_idx in range(len(self.scenes))
+                for scene_starts in [starts_by_scene[scene_idx]]
+                if scene_starts
+            ]
+        print(
+            f"HM3D scene partition: split={self.split}, scenes={len(self.scenes)}, "
+            f"sequences={len(self.start_img_ids)}, include={self.scene_list_file}, "
+            f"exclude={self.exclude_scene_list_file}, "
+            f"one_sequence_per_scene={self.one_sequence_per_scene}"
+        )
 
     def _load_data(self, split):
         self.scene_root = osp.join(
             self.ROOT, "scans_train" if split == "train" else "scans_test"
         )
-        self.scenes = [
+        self.scenes = sorted(
             scene for scene in os.listdir(self.scene_root) if scene.startswith("hm3d")
-        ]
+        )
 
         if os.path.exists(osp.join(self.ROOT, f'{split}-pre-calculated-loaddata-{self.num_views}.pkl')):
             with open(osp.join(self.ROOT, f'{split}-pre-calculated-loaddata-{self.num_views}.pkl'), 'rb') as f:

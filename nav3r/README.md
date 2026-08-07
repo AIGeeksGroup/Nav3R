@@ -129,31 +129,41 @@ python nav3r/eval/out_of_domain_mv_recon.py \
 
 ## Web Visualization App
 
-Start app:
+### zplusm reconstruction demo (recommended)
 
 ```bash
-python nav3r/visualization/app.py
+python demo_nav3r.py
 ```
 
 Default local URL:
 
 ```text
-http://127.0.0.1:7870
+http://127.0.0.1:7860
 ```
 
-Tab `Stage1 MVSplat Sparse`:
+On the provided Windows workspace, this command does not install local ML
+dependencies. It automatically starts the app on the remote L40S and keeps an
+SSH tunnel open while the PowerShell process is running.
 
-- Upload 2+ images
-- Click `Preview Uploads`
-- Click `Reconstruct Stage-1`
-- View reconstructed sparse cloud in browser
-- Download `stage1_sparse.ply` and `stage1_sparse.glb`
+This beginner-facing single-page demo follows the STream3R demo workflow:
 
-Tab `Nav3R Full Two-Stage`:
+- upload a video or 2+ images;
+- run MVSplat sparse-prior generation and Nav3R reconstruction with one button;
+- inspect the colored point cloud and camera frustums in the browser;
+- download the final GLB/PLY and the diagnostic MVSplat sparse PLY.
 
-- Upload 2+ images
-- Set Nav3R weights (default: `weights/nav3r/model_mvsplat_prior.safetensors`)
-- Click `Preview Uploads`
-- Click `Reconstruct Nav3R`
-- View full reconstruction in browser
-- Download reconstructed `ply/glb` (and Stage-1 sparse `ply` when prior is `mvsplat`)
+It is locked to the delivered `20260723` zplusm configuration: six input
+channels (`RGB + sparse depth + valid mask + continuous confidence`) with
+local hint fusion. See
+[`visualization/README_ZPLUSM_DEMO.md`](visualization/README_ZPLUSM_DEMO.md)
+for the Chinese guide and remote SSH-tunnel instructions.
+
+### Expert diagnostics app
+
+The original two-tab Stage-1/Full diagnostic interface remains available:
+
+```bash
+python nav3r/visualization/app.py
+```
+
+Its default local URL is `http://127.0.0.1:7870`.

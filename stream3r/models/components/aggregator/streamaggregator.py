@@ -7,6 +7,7 @@
 import logging
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from typing import Tuple, List
 from torch.utils.checkpoint import checkpoint
 
@@ -14,11 +15,53 @@ from stream3r.models.components.layers import PatchEmbed
 from stream3r.models.components.layers.block import Block
 from stream3r.models.components.layers.rope import RotaryPositionEmbedding2D, PositionGetter
 from stream3r.models.components.layers.vision_transformer import vit_small, vit_base, vit_large, vit_giant2
+from nav3r.bridge.pose_uncertainty import (
+    calibrate_mass_preserving_pose_reliability,
+    fuse_pose_reliability_into_confidence,
+)
 
 logger = logging.getLogger(__name__)
 
 _RESNET_MEAN = [0.485, 0.456, 0.406]
 _RESNET_STD = [0.229, 0.224, 0.225]
+
+
+@torch.no_grad()
+def summarize_local_hint_gate(
+    confidence: torch.Tensor,
+    local_gate: torch.Tensor,
+    present: torch.Tensor,
+) -> dict[str, torch.Tensor]:
+    """Summarize whether local fusion actually follows sparse-hint confidence."""
+    if confidence.shape != local_gate.shape or confidence.shape != present.shape:
+        raise ValueError("confidence, local_gate and present must share a shape")
+    valid = present.bool()
+    zero = local_gate.detach().sum() * 0.0
+    if not valid.any():
+        return {"mean": zero, "low": zero, "high": zero, "correlation": zero}
+
+    valid_confidence = confidence.detach().float()[valid]
+    valid_gate = local_gate.detach().float()[valid]
+    order = torch.argsort(valid_confidence)
+    quartile_size = max(1, int(order.numel()) // 4)
+    low = valid_gate[order[:quartile_size]].mean()
+    high = valid_gate[order[-quartile_size:]].mean()
+    centered_confidence = valid_confidence - valid_confidence.mean()
+    centered_gate = valid_gate - valid_gate.mean()
+    denominator = torch.sqrt(
+        centered_confidence.square().sum() * centered_gate.square().sum()
+    )
+    correlation = (
+        (centered_confidence * centered_gate).sum() / denominator.clamp_min(1e-8)
+        if denominator > 1e-8
+        else zero
+    )
+    return {
+        "mean": valid_gate.mean(),
+        "low": low,
+        "high": high,
+        "correlation": correlation,
+    }
 
 
 class STreamAggregator(nn.Module):
@@ -39,6 +82,13 @@ class STreamAggregator(nn.Module):
         in_chans=3,
         hint_in_chans=0,
         hint_adapter_init_scale=0.0,
+        local_hint_fusion=False,
+        local_hint_hidden_dim=64,
+        pose_uncertainty_fusion=False,
+        pose_uncertainty_mass_preserving=False,
+        pose_uncertainty_translation_reference=0.626469722201914,
+        pose_uncertainty_rotation_reference_deg=16.9579819781286,
+        pose_uncertainty_min_scale=0.2,
         aa_order=["frame", "global"],
         aa_block_size=1,
         qk_norm=True,
@@ -49,6 +99,40 @@ class STreamAggregator(nn.Module):
 
         self.in_chans = in_chans
         self.hint_in_chans = max(int(hint_in_chans), 0)
+        self.local_hint_fusion = bool(local_hint_fusion)
+        self.pose_uncertainty_fusion = bool(pose_uncertainty_fusion)
+        self.pose_uncertainty_mass_preserving = bool(
+            pose_uncertainty_mass_preserving
+        )
+        self.pose_uncertainty_translation_reference = float(
+            pose_uncertainty_translation_reference
+        )
+        self.pose_uncertainty_rotation_reference_deg = float(
+            pose_uncertainty_rotation_reference_deg
+        )
+        self.pose_uncertainty_min_scale = float(pose_uncertainty_min_scale)
+        if self.pose_uncertainty_fusion and not self.local_hint_fusion:
+            raise ValueError(
+                "pose_uncertainty_fusion requires local_hint_fusion"
+            )
+        if (
+            self.pose_uncertainty_mass_preserving
+            and not self.pose_uncertainty_fusion
+        ):
+            raise ValueError(
+                "pose_uncertainty_mass_preserving requires "
+                "pose_uncertainty_fusion"
+            )
+        if self.pose_uncertainty_translation_reference <= 0:
+            raise ValueError(
+                "pose_uncertainty_translation_reference must be positive"
+            )
+        if self.pose_uncertainty_rotation_reference_deg <= 0:
+            raise ValueError(
+                "pose_uncertainty_rotation_reference_deg must be positive"
+            )
+        if not 0.0 <= self.pose_uncertainty_min_scale <= 1.0:
+            raise ValueError("pose_uncertainty_min_scale must be in [0,1]")
         self.__build_patch_embed__(
             patch_embed,
             img_size,
@@ -68,10 +152,37 @@ class STreamAggregator(nn.Module):
             )
             self.hint_norm = nn.LayerNorm(embed_dim)
             self.hint_gate = nn.Parameter(torch.tensor(float(hint_adapter_init_scale)))
+            if self.local_hint_fusion:
+                hidden_dim = max(8, int(local_hint_hidden_dim))
+                self.hint_local_gate = nn.Sequential(
+                    nn.LayerNorm(2 * embed_dim),
+                    nn.Linear(2 * embed_dim, hidden_dim),
+                    nn.GELU(),
+                    nn.Linear(hidden_dim, 1),
+                )
+                # The first forward pass is confidence-calibrated and does not
+                # contain a random learned residual. Training then learns local
+                # visual corrections without disturbing a pretrained backbone.
+                nn.init.zeros_(self.hint_local_gate[-1].weight)
+                nn.init.zeros_(self.hint_local_gate[-1].bias)
+            else:
+                self.hint_local_gate = None
         else:
             self.hint_patch_embed = None
             self.hint_norm = None
             self.hint_gate = None
+            self.hint_local_gate = None
+        self.last_hint_local_gate_mean = None
+        self.last_hint_local_gate_coverage = None
+        self.last_hint_local_gate = None
+        self.last_hint_local_gate_for_loss = None
+        self.last_hint_local_gate_low_confidence_mean = None
+        self.last_hint_local_gate_high_confidence_mean = None
+        self.last_hint_local_confidence_gate_correlation = None
+        self.last_pose_hint_reliability_mean = None
+        self.last_pose_hint_reliability_min = None
+        self.last_pose_hint_reliability_max = None
+        self.last_pose_hint_gate_mass_relative_error = None
 
         # Initialize rotary position embedding if frequency > 0
         self.rope = RotaryPositionEmbedding2D(frequency=rope_freq) if rope_freq > 0 else None
@@ -223,6 +334,7 @@ class STreamAggregator(nn.Module):
         mode: str = "causal",
         kv_cache_list: List[List[torch.Tensor]] = None,
         hint_channels: torch.Tensor = None,
+        pose_uncertainty: torch.Tensor = None,
     ) -> Tuple[List[torch.Tensor], int]:
         """
         Args:
@@ -231,6 +343,8 @@ class STreamAggregator(nn.Module):
             mode (str): Global attention mode, could be either "causal", "window" or "full"
             kv_cache_list (List[List[torch.Tensor]]): List of cached key-value pairs for
                 each global attention layer of the aggregator
+            pose_uncertainty (torch.Tensor): Optional calibrated translation
+                and rotation uncertainty with shape [B, S, 2].
 
         Returns:
             (list[torch.Tensor], int):
@@ -238,6 +352,12 @@ class STreamAggregator(nn.Module):
                 and the patch_start_idx indicating where patch tokens begin.
         """
         B, S, C_in, H, W = images.shape
+        self.last_hint_local_gate = None
+        self.last_hint_local_gate_for_loss = None
+        self.last_pose_hint_reliability_mean = None
+        self.last_pose_hint_reliability_min = None
+        self.last_pose_hint_reliability_max = None
+        self.last_pose_hint_gate_mass_relative_error = None
 
         if C_in != self.in_chans:
             raise ValueError(f"Expected {self.in_chans} input channels, got {C_in}")
@@ -290,6 +410,118 @@ class STreamAggregator(nn.Module):
                     f"{tuple(hint_tokens.shape)} vs {tuple(patch_tokens.shape)}"
                 )
             hint_tokens = self.hint_norm(hint_tokens)
+            if self.hint_local_gate is not None:
+                if self.hint_in_chans >= 3:
+                    validity = hints[:, 1:2].clamp(0.0, 1.0)
+                    confidence = hints[:, 2:3].clamp(0.0, 1.0)
+                elif self.hint_in_chans == 2:
+                    validity = (hints[:, :1] > 0).to(hints.dtype)
+                    confidence = hints[:, 1:2].clamp(0.0, 1.0)
+                else:
+                    validity = (hints[:, :1] > 0).to(hints.dtype)
+                    confidence = validity
+
+                pooled_validity = F.avg_pool2d(
+                    validity.float(), kernel_size=self.patch_size, stride=self.patch_size
+                ).flatten(2).transpose(1, 2)
+                pooled_confidence = F.avg_pool2d(
+                    (validity * confidence).float(),
+                    kernel_size=self.patch_size,
+                    stride=self.patch_size,
+                ).flatten(2).transpose(1, 2)
+                pooled_confidence = pooled_confidence / pooled_validity.clamp_min(1e-6)
+                present = (pooled_validity > 0).to(pooled_confidence.dtype)
+                if pooled_confidence.shape[1] != hint_tokens.shape[1]:
+                    raise ValueError(
+                        "Local hint-gate patch count mismatch: "
+                        f"{pooled_confidence.shape[1]} vs {hint_tokens.shape[1]}"
+                    )
+                features = torch.cat(
+                    [patch_tokens.float(), hint_tokens.float()], dim=-1
+                )
+                residual_logit = self.hint_local_gate(features)
+                base = pooled_confidence.clamp(1e-4, 1.0 - 1e-4)
+                if self.pose_uncertainty_fusion:
+                    if pose_uncertainty is None:
+                        raise ValueError(
+                            "pose_uncertainty_fusion requires pose_uncertainty [B,S,2]"
+                        )
+                    if tuple(pose_uncertainty.shape) != (B, S, 2):
+                        raise ValueError(
+                            "pose_uncertainty must have shape "
+                            f"{(B, S, 2)}, got {tuple(pose_uncertainty.shape)}"
+                        )
+                    effective_uncertainty = pose_uncertainty.to(
+                        device=base.device,
+                        dtype=base.dtype,
+                    )
+                    if self.pose_uncertainty_mass_preserving:
+                        (
+                            calibrated,
+                            pose_reliability,
+                            mass_relative_error,
+                        ) = calibrate_mass_preserving_pose_reliability(
+                            base,
+                            residual_logit,
+                            present,
+                            effective_uncertainty,
+                            translation_reference=(
+                                self.pose_uncertainty_translation_reference
+                            ),
+                            rotation_reference_deg=(
+                                self.pose_uncertainty_rotation_reference_deg
+                            ),
+                            min_scale=self.pose_uncertainty_min_scale,
+                        )
+                        self.last_pose_hint_gate_mass_relative_error = (
+                            mass_relative_error.detach()
+                        )
+                    else:
+                        base, pose_reliability = (
+                            fuse_pose_reliability_into_confidence(
+                                base,
+                                effective_uncertainty,
+                                translation_reference=(
+                                    self.pose_uncertainty_translation_reference
+                                ),
+                                rotation_reference_deg=(
+                                    self.pose_uncertainty_rotation_reference_deg
+                                ),
+                                min_scale=self.pose_uncertainty_min_scale,
+                            )
+                        )
+                    self.last_pose_hint_reliability_mean = (
+                        pose_reliability.detach().mean()
+                    )
+                    self.last_pose_hint_reliability_min = (
+                        pose_reliability.detach().min()
+                    )
+                    self.last_pose_hint_reliability_max = (
+                        pose_reliability.detach().max()
+                    )
+                if not (
+                    self.pose_uncertainty_fusion
+                    and self.pose_uncertainty_mass_preserving
+                ):
+                    calibrated = torch.sigmoid(
+                        torch.logit(base) + residual_logit
+                    )
+                # A confidence of 0.5 preserves the global-gate magnitude;
+                # high/low confidence can amplify/attenuate individual patches.
+                local_gate = present * (2.0 * calibrated)
+                self.last_hint_local_gate = local_gate.detach()
+                self.last_hint_local_gate_for_loss = local_gate
+                hint_tokens = hint_tokens * local_gate.to(hint_tokens.dtype)
+                gate_summary = summarize_local_hint_gate(
+                    pooled_confidence, local_gate, present
+                )
+                self.last_hint_local_gate_mean = gate_summary["mean"]
+                self.last_hint_local_gate_coverage = present.detach().mean()
+                self.last_hint_local_gate_low_confidence_mean = gate_summary["low"]
+                self.last_hint_local_gate_high_confidence_mean = gate_summary["high"]
+                self.last_hint_local_confidence_gate_correlation = gate_summary[
+                    "correlation"
+                ]
             gate = torch.tanh(self.hint_gate).to(dtype=patch_tokens.dtype)
             patch_tokens = patch_tokens + gate * hint_tokens.to(dtype=patch_tokens.dtype)
 

@@ -69,6 +69,13 @@ def parse_args() -> argparse.Namespace:
         default=5,
         help="Model input channels used for strict verification.",
     )
+    parser.add_argument(
+        "--local_hint_fusion",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Enable the phase-3 local confidence gate during strict verification.",
+    )
+    parser.add_argument("--local_hint_hidden_dim", type=int, default=64)
     return parser.parse_args()
 
 
@@ -178,7 +185,13 @@ def _load_checkpoint_with_pytorch_compat(path: Path) -> Any:
         return torch.load(path, weights_only=False, **load_kwargs)
 
 
-def _verify_strict_load(weights_path: Path, in_chans: int) -> None:
+def _verify_strict_load(
+    weights_path: Path,
+    in_chans: int,
+    *,
+    local_hint_fusion: bool,
+    local_hint_hidden_dim: int,
+) -> None:
     import sys
 
     repo_root = Path(__file__).resolve().parents[1]
@@ -188,7 +201,11 @@ def _verify_strict_load(weights_path: Path, in_chans: int) -> None:
     from nav3r.eval.common import load_stream3r_weights
     from stream3r.models.stream3r import STream3R
 
-    model = STream3R(in_chans=in_chans)
+    model = STream3R(
+        in_chans=in_chans,
+        local_hint_fusion=local_hint_fusion,
+        local_hint_hidden_dim=local_hint_hidden_dim,
+    )
     prefix, load_msg = load_stream3r_weights(model, str(weights_path), strict=True)
     print(
         f"[verify] strict load OK | prefix='{prefix}' "
@@ -242,7 +259,12 @@ def main() -> None:
 
     if args.verify_strict:
         print("[step3] running strict load verification ...")
-        _verify_strict_load(output_safetensors, in_chans=args.in_chans)
+        _verify_strict_load(
+            output_safetensors,
+            in_chans=args.in_chans,
+            local_hint_fusion=args.local_hint_fusion,
+            local_hint_hidden_dim=args.local_hint_hidden_dim,
+        )
 
     size_mb = output_safetensors.stat().st_size / (1024 * 1024)
     print(f"[done] export finished | size={size_mb:.2f} MB")

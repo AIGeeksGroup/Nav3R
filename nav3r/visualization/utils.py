@@ -176,13 +176,36 @@ def get_stream3r_model(
     in_chans: int,
     device: torch.device,
     strict: bool = False,
+    hint_adapter_init_scale: float = 0.0,
+    local_hint_fusion: bool = False,
+    local_hint_hidden_dim: int = 64,
+    pose_uncertainty_fusion: bool = False,
+    pose_uncertainty_mass_preserving: bool = False,
 ) -> Tuple[STream3R, torch.nn.modules.module._IncompatibleKeys, str]:
-    cache_key = f"{Path(weights_path).resolve()}|{in_chans}|{device.type}:{device.index}"
+    cache_key = "|".join(
+        [
+            str(Path(weights_path).resolve()),
+            str(in_chans),
+            f"{device.type}:{device.index}",
+            f"hint_scale={hint_adapter_init_scale}",
+            f"local={int(local_hint_fusion)}",
+            f"local_dim={local_hint_hidden_dim}",
+            f"pose_unc={int(pose_uncertainty_fusion)}",
+            f"pose_unc_mass={int(pose_uncertainty_mass_preserving)}",
+        ]
+    )
     if cache_key in _STREAM3R_CACHE:
         model = _STREAM3R_CACHE[cache_key]
         return model, torch.nn.modules.module._IncompatibleKeys([], []), "cached"
 
-    model = STream3R(in_chans=in_chans).to(device)
+    model = STream3R(
+        in_chans=in_chans,
+        hint_adapter_init_scale=hint_adapter_init_scale,
+        local_hint_fusion=local_hint_fusion,
+        local_hint_hidden_dim=local_hint_hidden_dim,
+        pose_uncertainty_fusion=pose_uncertainty_fusion,
+        pose_uncertainty_mass_preserving=pose_uncertainty_mass_preserving,
+    ).to(device)
     state_dict = _load_state_dict(weights_path)
     prefix = _select_best_prefix(state_dict, model.state_dict())
     if prefix:
@@ -278,9 +301,8 @@ def merge_sparse_points(
         weights = weights[finite_w]
         if min_weight is not None:
             keep = weights > float(min_weight)
-            if keep.any():
-                points = points[keep]
-                weights = weights[keep]
+            points = points[keep]
+            weights = weights[keep]
 
     if points.shape[0] >= 64 and outlier_quantile < 1.0:
         center = points.median(dim=0).values
@@ -387,6 +409,52 @@ def save_point_cloud_glb(
     return str(out.resolve())
 
 
+def compose_depth_hint_channels(
+    depth_hints: torch.Tensor,
+    depth_masks: torch.Tensor,
+    depth_confidence: torch.Tensor,
+    in_chans: int,
+    hint_confidence_mode: str = "mask_confidence",
+) -> Optional[torch.Tensor]:
+    """Compose Nav3R hint channels exactly as the training/evaluation pipeline does."""
+    extra_channels = max(int(in_chans) - 3, 0)
+    if extra_channels <= 0:
+        return None
+    if hint_confidence_mode not in {"binary", "continuous", "mask_confidence"}:
+        raise ValueError(
+            "hint_confidence_mode must be 'binary', 'continuous', or "
+            f"'mask_confidence', got {hint_confidence_mode}"
+        )
+
+    depth_hints = depth_hints.float()
+    depth_masks = depth_masks.float()
+    depth_confidence = depth_confidence.float()
+    if extra_channels == 1:
+        return depth_hints[:, :, :1]
+
+    if hint_confidence_mode == "binary":
+        hint_aux = depth_masks
+    elif hint_confidence_mode == "continuous":
+        hint_aux = depth_confidence
+    else:
+        hint_aux = torch.cat([depth_masks, depth_confidence], dim=2)
+
+    hint_channels = torch.cat([depth_hints, hint_aux], dim=2)
+    if hint_channels.shape[2] < extra_channels:
+        pad_channels = extra_channels - hint_channels.shape[2]
+        pad = torch.zeros(
+            hint_channels.shape[0],
+            hint_channels.shape[1],
+            pad_channels,
+            hint_channels.shape[3],
+            hint_channels.shape[4],
+            device=hint_channels.device,
+            dtype=hint_channels.dtype,
+        )
+        hint_channels = torch.cat([hint_channels, pad], dim=2)
+    return hint_channels[:, :, :extra_channels]
+
+
 def sparse_points_to_hints(
     sparse_points: torch.Tensor,
     point_weights: Optional[torch.Tensor],
@@ -395,41 +463,31 @@ def sparse_points_to_hints(
     image_hw: Tuple[int, int],
     in_chans: int,
     min_weight: float = 0.2,
+    hint_confidence_mode: str = "mask_confidence",
 ) -> Tuple[Optional[torch.Tensor], float]:
     extra = max(in_chans - 3, 0)
     if extra <= 0 or sparse_points.numel() == 0:
         return None, 0.0
 
     pw_batch = [point_weights] if point_weights is not None else None
-    hints, masks = build_depth_hints_from_sparse_points_batch(
+    hints, masks, confidence = build_depth_hints_from_sparse_points_batch(
         sparse_points_per_batch=[sparse_points],
         poses_c2w=poses_c2w.unsqueeze(0),
         intrinsics=intrinsics.unsqueeze(0),
         image_hw=image_hw,
         point_weights_per_batch=pw_batch,
         min_weight=min_weight,
+        return_confidence=True,
     )
-    hints = hints.float()
-    masks = masks.float()
-    coverage = float(masks.mean().item())
-
-    if extra == 1:
-        return hints[:, :, :1], coverage
-
-    hint_ch = torch.cat([hints, masks], dim=2)
-    if hint_ch.shape[2] < extra:
-        pad_n = extra - hint_ch.shape[2]
-        pad = torch.zeros(
-            hint_ch.shape[0],
-            hint_ch.shape[1],
-            pad_n,
-            hint_ch.shape[3],
-            hint_ch.shape[4],
-            device=hint_ch.device,
-            dtype=hint_ch.dtype,
-        )
-        hint_ch = torch.cat([hint_ch, pad], dim=2)
-    return hint_ch[:, :, :extra], coverage
+    coverage = float(masks.float().mean().item())
+    hint_channels = compose_depth_hint_channels(
+        depth_hints=hints,
+        depth_masks=masks,
+        depth_confidence=confidence,
+        in_chans=in_chans,
+        hint_confidence_mode=hint_confidence_mode,
+    )
+    return hint_channels, coverage
 
 
 def predictions_to_export_dict(
