@@ -42,6 +42,8 @@ v179 使用与旧 b64 同构、针对修正后 `official_world` 坐标系重新�
 
 远程数据与视频使用 [`scripts/upload_hf_v179_from_h100.sh`](scripts/upload_hf_v179_from_h100.sh)
 从 H100-1 直接发布到 Hugging Face；脚本在上传前后均做清单审计，不经本地中转。
+2026-08-23 最终 Hub 审计通过：离线证据、v179 原始记录/视频和三个 adapter 均已存在，
+审计结果见 [`eval/objectnav_hm3d_v179/results/hf_upload_audit_20260822.json`](eval/objectnav_hm3d_v179/results/hf_upload_audit_20260822.json)。
 
 ## 目录
 

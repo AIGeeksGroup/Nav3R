@@ -31,7 +31,7 @@ run_one_shard.sh                         去除机器绝对路径的便携单分
 
 `code_snapshot/SHA256SUMS.txt` 固定了 33 个实际运行源文件。仓库根目录中相应 Nav3R/MTU3D 文件已同步为该快照版本，快照目录仍保留用于论文 provenance。
 
-HF 数据根的全量清单包含 314 个文件，`controller/HF_PUBLICATION_SHA256SUMS.txt` 自身 SHA256 为 `e6026024d1034e693f6c9288f4beedbb534f33f6056ca3b90c9153fe32d689f6`。其中 264 个文件是逐 episode MP4，其余为原始 JSONL、selection、预注册、provenance、审计、日志和汇总。
+HF 数据根的全量清单包含 316 个文件，`controller/HF_PUBLICATION_SHA256SUMS.txt` 自身 SHA256 为 `48c0def8e78ee48a711197d562e23ba51041008da9ad779e724695e1d02f5674`。其中 264 个文件是逐 episode MP4，其余为原始 JSONL、selection、预注册、provenance、审计、日志和修正后的汇总。最终 Hub API 审计通过，仓库列出 342 个文件；离线清单、v179 清单与三个 adapter 检查均为 true，完整列表和 listing SHA 见 [`results/hf_upload_audit_20260822.json`](results/hf_upload_audit_20260822.json)。
 
 ## 数据与权重
 
