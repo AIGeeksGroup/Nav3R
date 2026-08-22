@@ -2,6 +2,11 @@
 
 该目录提供 v179 的冻结代码快照、便携运行入口、预注册 selection、逐 episode 汇总、审计与完整中文报告。原始 JSONL 和 264 个 MP4 不进入 Git，发布在 [AIGeeksGroup/Nav3R](https://huggingface.co/AIGeeksGroup/Nav3R) 的 `experiments/objectnav_v179_global_semantic_b64_large66/` 目录。
 
+H100-1 上的远程直传入口为
+[`scripts/upload_hf_v179_from_h100.sh`](../../scripts/upload_hf_v179_from_h100.sh)。
+它先校验旧离线包、v179 316 个文件及三个 adapter SHA，再从远程直接上传并用 Hub API
+复核文件清单；脚本不接收 token 参数，也不会把模型、数据或 token 下载到本机。
+
 ## 先读结论
 
 - 规模：66 个 HM3D ObjectNav-v2 episode、13 个场景，baseline 与 seed42/123/777 共 264 条轨迹和 264 个视频。

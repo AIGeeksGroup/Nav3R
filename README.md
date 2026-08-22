@@ -40,6 +40,9 @@ v179 使用与旧 b64 同构、针对修正后 `official_world` 坐标系重新�
 
 注意：v179 与旧离线 `+4.58pp` 版本是同一架构谱系，不是同一 checkpoint。两组权重的文件 SHA 和张量指纹见 [`eval/objectnav_hm3d_v179/checkpoint_provenance.json`](eval/objectnav_hm3d_v179/checkpoint_provenance.json)。
 
+远程数据与视频使用 [`scripts/upload_hf_v179_from_h100.sh`](scripts/upload_hf_v179_from_h100.sh)
+从 H100-1 直接发布到 Hugging Face；脚本在上传前后均做清单审计，不经本地中转。
+
 ## 目录
 
 ```text
