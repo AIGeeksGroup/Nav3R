@@ -1,0 +1,30 @@
+{
+  "schema": "nav3r-v179-derived-metric-correction/v1",
+  "date": "2026-08-22",
+  "scope": "derived SR@0.25m and SPL@0.25m aggregation only",
+  "reason": "The first analyzer reused the Habitat SR@0.10m STOP requirement when deriving the MTU3D hm3d-online 0.25m compatibility metrics.",
+  "correct_conventions": {
+    "SR@0.10m": "STOP called and final geodesic DTG <= 0.10m",
+    "SPL@0.10m": "STOP-required success multiplied by shortest/max(shortest,path)",
+    "SR@0.25m": "final geodesic DTG <= 0.25m; STOP not required",
+    "SPL@0.25m": "non-STOP-required 0.25m success multiplied by shortest/max(shortest,path)"
+  },
+  "raw_experiment_unchanged": true,
+  "raw_episode_record_count": 264,
+  "raw_video_count": 264,
+  "bootstrap_samples": 100000,
+  "old_analyzer_sha256": "a87e6ead829a92f93e193d47fedcad5e6ae58407f3a8269612dd55854b16f553",
+  "corrected_analyzer_sha256": "7632532b58430236b3048e0c2fdb47ef94ba3ce12df4ffc4b14e0735581e6cd4",
+  "corrected_outputs": {
+    "v179_large66_analysis.json": "e62a7b9ef818be08742394fcc4650bf4c8cc5cb2bf05d315495cdce1a30bb057",
+    "v179_large66_episodes.csv": "efa3a8702eefdaa764ce9e77edf073d21f6f8091c1e3ce0ffbf4e48a20abc831"
+  },
+  "corrected_main_effect": {
+    "baseline_SR@0.25m": 0.6515151515151515,
+    "three_seed_mean_SR@0.25m": 0.6717171717171717,
+    "three_seed_mean_minus_baseline_SR@0.25m": 0.0202020202020202,
+    "baseline_SPL@0.25m": 0.1819015533584085,
+    "three_seed_mean_SPL@0.25m": 0.18962847150894164,
+    "three_seed_mean_minus_baseline_SPL@0.25m": 0.00772691815053314
+  }
+}

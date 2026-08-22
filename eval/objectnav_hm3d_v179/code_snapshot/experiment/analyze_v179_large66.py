@@ -56,12 +56,25 @@ def stopped(row: dict[str, Any]) -> bool:
     return bool(row.get("stop_called"))
 
 
-def success_at(row: dict[str, Any], threshold: float) -> float:
-    return float(stopped(row) and float(row["final_dtg_m"]) <= threshold)
+def success_at(
+    row: dict[str, Any], threshold: float, *, require_stop: bool
+) -> float:
+    """Evaluate the explicitly named ObjectNav success convention.
+
+    Habitat SR@0.10 m requires STOP.  The MTU3D hm3d-online convention at
+    0.25 m only thresholds the final geodesic DTG and does not require STOP.
+    Keeping the convention explicit prevents the two reported metrics from
+    silently collapsing to the same evaluator.
+    """
+
+    inside = float(row["final_dtg_m"]) <= threshold
+    return float(inside and (stopped(row) or not require_stop))
 
 
-def spl_at(row: dict[str, Any], threshold: float) -> float:
-    success = success_at(row, threshold)
+def spl_at(
+    row: dict[str, Any], threshold: float, *, require_stop: bool
+) -> float:
+    success = success_at(row, threshold, require_stop=require_stop)
     if not success:
         return 0.0
     shortest = float(row["initial_dtg_m"])
@@ -71,10 +84,18 @@ def spl_at(row: dict[str, Any], threshold: float) -> float:
 
 Metric = tuple[str, bool, Callable[[dict[str, Any]], float]]
 METRICS: tuple[Metric, ...] = (
-    ("success_010m", True, lambda row: success_at(row, 0.10)),
-    ("spl_010m", True, lambda row: spl_at(row, 0.10)),
-    ("success_025m", True, lambda row: success_at(row, 0.25)),
-    ("spl_025m", True, lambda row: spl_at(row, 0.25)),
+    (
+        "success_010m",
+        True,
+        lambda row: success_at(row, 0.10, require_stop=True),
+    ),
+    ("spl_010m", True, lambda row: spl_at(row, 0.10, require_stop=True)),
+    (
+        "success_025m",
+        True,
+        lambda row: success_at(row, 0.25, require_stop=False),
+    ),
+    ("spl_025m", True, lambda row: spl_at(row, 0.25, require_stop=False)),
     ("soft_spl", True, lambda row: float(row["soft_spl"])),
     ("final_dtg_m", False, lambda row: float(row["final_dtg_m"])),
     ("collision_rate", False, lambda row: float(row["collisions"]) / max(int(row["steps"]), 1)),

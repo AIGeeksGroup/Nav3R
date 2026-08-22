@@ -36,7 +36,7 @@
 
 ## v179 闭环 ObjectNav 结果
 
-v179 使用与旧 b64 同构、针对修正后 `official_world` 坐标系重新训练的三个冻结 adapter，在 66 个 episode、13 个场景上比较同一 MTU3D+Habitat GreedyGeodesicFollower 基线。三种子逐 episode 均值相对基线为：SR@0.10 `+1.01pp`、SPL@0.10 `+0.46pp`、SR@0.25 `+1.52pp`、SPL@0.25 `+0.73pp`、SoftSPL `+1.00pp`、最终 DTG `-0.237m`。原始记录和 264 个视频发布在 Hugging Face；冻结代码、selection、审计和轻量结果见 [`eval/objectnav_hm3d_v179/`](eval/objectnav_hm3d_v179/)。
+v179 使用与旧 b64 同构、针对修正后 `official_world` 坐标系重新训练的三个冻结 adapter，在 66 个 episode、13 个场景上比较同一 MTU3D+Habitat GreedyGeodesicFollower 基线。三种子逐 episode 均值相对基线为：SR@0.10 `+1.01pp`、SPL@0.10 `+0.46pp`、按 MTU3D 不要求 STOP 的 SR@0.25 `+2.02pp`、SPL@0.25 `+0.77pp`、SoftSPL `+1.00pp`、最终 DTG `-0.237m`。原始记录和 264 个视频发布在 Hugging Face；冻结代码、selection、审计和轻量结果见 [`eval/objectnav_hm3d_v179/`](eval/objectnav_hm3d_v179/)。
 
 注意：v179 与旧离线 `+4.58pp` 版本是同一架构谱系，不是同一 checkpoint。两组权重的文件 SHA 和张量指纹见 [`eval/objectnav_hm3d_v179/checkpoint_provenance.json`](eval/objectnav_hm3d_v179/checkpoint_provenance.json)。
 
