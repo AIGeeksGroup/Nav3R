@@ -53,8 +53,11 @@ def percentile(values: list[float], fraction: float) -> float | None:
     return float(ordered[index])
 
 
-def success(row: dict[str, Any], threshold: float) -> int:
-    return int(bool(row.get("stop_called")) and float(row["final_dtg_m"]) <= threshold)
+def success(
+    row: dict[str, Any], threshold: float, *, require_stop: bool
+) -> int:
+    inside = float(row["final_dtg_m"]) <= threshold
+    return int(inside and (bool(row.get("stop_called")) or not require_stop))
 
 
 def action_signature(item: dict[str, Any]) -> tuple[Any, ...]:
@@ -108,10 +111,18 @@ def audit_seed(
                 "first_action_step": first[0],
                 "first_decision_index": first[1],
                 "final_dtg_treatment_minus_baseline_m": delta,
-                "baseline_success_010m": success(base, 0.10),
-                "treatment_success_010m": success(point, 0.10),
-                "baseline_success_025m": success(base, 0.25),
-                "treatment_success_025m": success(point, 0.25),
+                "baseline_success_010m": success(
+                    base, 0.10, require_stop=True
+                ),
+                "treatment_success_010m": success(
+                    point, 0.10, require_stop=True
+                ),
+                "baseline_success_025m": success(
+                    base, 0.25, require_stop=False
+                ),
+                "treatment_success_025m": success(
+                    point, 0.25, require_stop=False
+                ),
             }
         )
 

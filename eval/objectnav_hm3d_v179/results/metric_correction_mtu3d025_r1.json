@@ -15,9 +15,12 @@
   "bootstrap_samples": 100000,
   "old_analyzer_sha256": "a87e6ead829a92f93e193d47fedcad5e6ae58407f3a8269612dd55854b16f553",
   "corrected_analyzer_sha256": "7632532b58430236b3048e0c2fdb47ef94ba3ce12df4ffc4b14e0735581e6cd4",
+  "old_mechanism_analyzer_sha256": "c84884de7557a605644db9b31768d136be6cb26fcaead3818de5d2d7df7c3089",
+  "corrected_mechanism_analyzer_sha256": "ac725bd50d76cceeac2d03ecffa88414e8354498f4614ea615d7fee5a03652dd",
   "corrected_outputs": {
     "v179_large66_analysis.json": "e62a7b9ef818be08742394fcc4650bf4c8cc5cb2bf05d315495cdce1a30bb057",
-    "v179_large66_episodes.csv": "efa3a8702eefdaa764ce9e77edf073d21f6f8091c1e3ce0ffbf4e48a20abc831"
+    "v179_large66_episodes.csv": "efa3a8702eefdaa764ce9e77edf073d21f6f8091c1e3ce0ffbf4e48a20abc831",
+    "v179_large66_mechanism_audit.json": "09ad196e94fd5d6c76263401d9e0c14b1b51c09879895e27017aa6eb01574711"
   },
   "corrected_main_effect": {
     "baseline_SR@0.25m": 0.6515151515151515,
