@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, Mapping, MutableMapping, Optional
+from typing import Any, Dict, Iterable, Mapping, MutableMapping, Optional
 
 import torch
 import torch.nn as nn
@@ -15,6 +15,12 @@ from .ptv3_token_encoder import PTV3TokenEncoder
 MTU3D_COMMIT = "c10335ce8effd881e481a5f669add7d040aec947"
 MTU3D_HIDDEN_SIZE = 768
 MTU3D_ORIGINAL_MEMORIES = ("prompt", "mv", "vocab")
+MTU3D_OVON_TEXT_GOAL_ALLOWED_MISSING_KEYS = (
+    "image_encoder.input_feat_proj.0.bias",
+    "image_encoder.input_feat_proj.0.weight",
+    "image_encoder.input_feat_proj.1.bias",
+    "image_encoder.input_feat_proj.1.weight",
+)
 
 
 def habitat_opengl_c2w_to_agent_transform(
@@ -294,9 +300,40 @@ class SpatialPointResidualAdapter(nn.Module):
             self.query_value[1].in_features,
         ):
             raise ValueError("query_features do not align with candidates")
-        token_value = self.token_value(point_tokens)
-        query_value = self.query_value(query_features.detach())
-        delta = query_locs[:, :, None, :3] - point_token_locs[:, None, :, :]
+        # MTU3D/HM3D batches may use non-finite sentinels in padded candidate
+        # locations.  Multiplying a derived NaN by a false mask does not remove
+        # it, so sanitize padded rows before any distance or attention math.
+        safe_point_tokens = torch.where(
+            point_token_mask.unsqueeze(-1),
+            point_tokens,
+            torch.zeros_like(point_tokens),
+        )
+        safe_query_features = torch.where(
+            query_valid.unsqueeze(-1),
+            query_features.detach(),
+            torch.zeros_like(query_features),
+        )
+        safe_point_locs = torch.where(
+            point_token_mask.unsqueeze(-1),
+            point_token_locs,
+            torch.zeros_like(point_token_locs),
+        )
+        safe_query_locs = torch.where(
+            query_valid.unsqueeze(-1),
+            query_locs[..., :3],
+            torch.zeros_like(query_locs[..., :3]),
+        )
+        if not torch.isfinite(safe_point_tokens).all():
+            raise ValueError("Valid PTv3 point tokens must be finite")
+        if not torch.isfinite(safe_query_features).all():
+            raise ValueError("Valid MTU3D query features must be finite")
+        if not torch.isfinite(safe_point_locs).all():
+            raise ValueError("Valid PTv3 point locations must be finite")
+        if not torch.isfinite(safe_query_locs).all():
+            raise ValueError("Valid MTU3D query locations must be finite")
+        token_value = self.token_value(safe_point_tokens)
+        query_value = self.query_value(safe_query_features)
+        delta = safe_query_locs[:, :, None, :] - safe_point_locs[:, None, :, :]
         distance_sq = delta.float().square().sum(dim=-1)
         radius = self.log_radius_m.exp().clamp(0.1, 10.0)
         attention_logits = -0.5 * distance_sq / radius.square()
@@ -318,7 +355,7 @@ class SpatialPointResidualAdapter(nn.Module):
         has_point = point_token_mask.any(dim=1, keepdim=True)
         nearest_distance = distance_sq.masked_fill(
             point_token_mask[:, None, :].logical_not(), float("inf")
-        ).amin(dim=-1).clamp_max(100.0).sqrt().to(local_value.dtype)
+        ).amin(dim=-1).clamp(1.0e-12, 100.0).sqrt().to(local_value.dtype)
         nearest_distance = torch.where(
             has_point, nearest_distance, torch.zeros_like(nearest_distance)
         )
@@ -332,7 +369,9 @@ class SpatialPointResidualAdapter(nn.Module):
         # this analytic gate makes the residual decay smoothly to the exact
         # baseline when no nearby reconstructed geometry exists.
         local_value = local_value * coverage.unsqueeze(-1)
-        distance = distance_sq.clamp_max(10000.0).sqrt().to(local_value.dtype)
+        distance = distance_sq.clamp(1.0e-12, 10000.0).sqrt().to(
+            local_value.dtype
+        )
         local_offset = torch.einsum(
             "bnt,bntd->bnd", attention, delta.to(attention.dtype)
         ) / radius.to(attention.dtype)
@@ -342,7 +381,7 @@ class SpatialPointResidualAdapter(nn.Module):
         )
         local_distance_std = (
             local_distance_second - local_distance_mean.square()
-        ).clamp_min(0.0).sqrt()
+        ).clamp_min(1.0e-8).sqrt()
         local_query_interaction = local_value * query_value
         ground_input = torch.cat(
             (
@@ -613,6 +652,8 @@ class FixedLogitCalibrator(nn.Module):
 def load_original_mtu3d_checkpoint(
     model: nn.Module,
     checkpoint_path: str | Path,
+    *,
+    allowed_missing_keys: Iterable[str] = (),
 ) -> Dict[str, Any]:
     """Load the original checkpoint and fail on any old-model incompatibility.
 
@@ -633,16 +674,26 @@ def load_original_mtu3d_checkpoint(
     incompatible = model.load_state_dict(payload, strict=False)
     missing = list(incompatible.missing_keys)
     unexpected = list(incompatible.unexpected_keys)
-    if missing or unexpected:
+    allowed_missing = sorted(set(allowed_missing_keys))
+    disallowed_missing = sorted(set(missing) - set(allowed_missing))
+    unused_allowance = sorted(set(allowed_missing) - set(missing))
+    if disallowed_missing or unexpected or unused_allowance:
         raise RuntimeError(
             "Original MTU3D checkpoint is not strictly compatible with the "
-            f"navigation model: missing={missing}, unexpected={unexpected}"
+            "navigation model: "
+            f"missing={missing}, allowed_missing={allowed_missing}, "
+            f"disallowed_missing={disallowed_missing}, "
+            f"unused_allowance={unused_allowance}, unexpected={unexpected}"
         )
     return {
         "loaded_tensor_count": len(payload),
         "missing_keys": missing,
+        "allowed_missing_keys": allowed_missing,
+        "disallowed_missing_keys": disallowed_missing,
+        "unused_allowed_missing_keys": unused_allowance,
         "unexpected_keys": unexpected,
-        "strict_original_coverage": True,
+        "strict_original_coverage": not missing,
+        "strict_text_goal_coverage": not disallowed_missing and not unexpected,
     }
 
 
@@ -670,6 +721,8 @@ class MTU3DPTV3System(nn.Module):
         enable_global_semantic_residual: bool = False,
         append_point_tokens: bool = True,
         point_decision_residual_enabled: bool = True,
+        global_semantic_decision_residual_enabled: bool = True,
+        require_aligned_spatial_query_locs: bool = False,
         local_spatial_decision_only: bool = False,
         global_semantic_bottleneck_size: int = 128,
         initial_residual_fusion_scale: float = 0.35,
@@ -681,6 +734,12 @@ class MTU3DPTV3System(nn.Module):
         self.append_point_tokens = bool(append_point_tokens)
         self.point_decision_residual_enabled = bool(
             point_decision_residual_enabled
+        )
+        self.global_semantic_decision_residual_enabled = bool(
+            global_semantic_decision_residual_enabled
+        )
+        self.require_aligned_spatial_query_locs = bool(
+            require_aligned_spatial_query_locs
         )
         self.global_semantic_residual = (
             GlobalPointSemanticAdapter(
@@ -784,8 +843,9 @@ class MTU3DPTV3System(nn.Module):
             semantic_residuals = {
                 "ground_logits": semantic_ground,
                 "og3d_logits": semantic_ground,
-                "decision_logits": semantic_decision,
             }
+            if self.global_semantic_decision_residual_enabled:
+                semantic_residuals["decision_logits"] = semantic_decision
             output["ptv3_semantic_ground_residual"] = semantic_ground
             output["ptv3_semantic_decision_residual"] = semantic_decision
 
@@ -796,6 +856,8 @@ class MTU3DPTV3System(nn.Module):
                 "query_pad_masks",
                 "real_obj_pad_masks",
             )
+            if self.require_aligned_spatial_query_locs:
+                required = (*required, "ptv3_query_locs")
             missing = [key for key in required if key not in fused_batch]
             if missing:
                 raise KeyError(
@@ -805,7 +867,9 @@ class MTU3DPTV3System(nn.Module):
                 point_tokens=point_output["spatial_point_tokens"],
                 point_token_mask=point_output["spatial_point_token_mask"],
                 point_token_locs=point_output["spatial_point_token_locs"],
-                query_locs=fused_batch["query_locs"],
+                query_locs=fused_batch.get(
+                    "ptv3_query_locs", fused_batch["query_locs"]
+                ),
                 query_valid=fused_batch["query_pad_masks"].bool(),
                 real_object_mask=fused_batch["real_obj_pad_masks"].bool(),
                 query_features=baseline_output["mtu3d_query_features"],
@@ -885,6 +949,14 @@ class MTU3DPTV3System(nn.Module):
         output["ptv3_point_memory_append_enabled"] = self.append_point_tokens
         output["ptv3_point_decision_residual_enabled"] = (
             self.point_decision_residual_enabled
+        )
+        output["ptv3_global_semantic_decision_residual_enabled"] = (
+            self.global_semantic_decision_residual_enabled
+        )
+        output["ptv3_spatial_query_locs_source"] = (
+            "explicit_aligned_ptv3_query_locs"
+            if "ptv3_query_locs" in fused_batch
+            else "shared_mtu3d_query_locs"
         )
         output["ptv3_gate_mode"] = (
             "independent_global_semantic_spatial_residual_gates"

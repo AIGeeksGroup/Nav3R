@@ -1,0 +1,47 @@
+{
+  "schema": "nav3r-objectnav-global-semantic-b64-large-retest-preregistration/v1",
+  "experiment_id": "v179_global_semantic_b64_large66_r2_20260822",
+  "purpose": "Test whether the old 12-episode ObjectNav conclusion was dominated by small-sample instability.",
+  "frozen_protocol": "nav3r-hm3d-objectnav-mtu3d-ggf/v16",
+  "selection": {
+    "path": "runtime/staging/v179_global_semantic_b64_large_objectnav_20260822/selection_large66_v16_compatible.json",
+    "file_sha256": "3b83f0df74191430b0377a139868101ef685ce4b034e919e0f6ab34281a59515",
+    "selection_sha256": "60976b27c6794f23b088e91619387d11220cc3afa00924940e97e3ca8c4a18b0",
+    "episode_count": 66,
+    "scene_count": 13,
+    "identity_overlap_with_original_12": 0,
+    "scene_overlap_with_original_12": 5,
+    "maximum_start_navmesh_snap_m": 0.0001,
+    "note": "All 66 identities are new and satisfy the unchanged v16 <=0.1mm start/navmesh gate. Selection used category round-robin and scene-count balancing on frozen metadata only. Results will be stratified by the 5 overlapping versus 8 non-overlapping scenes."
+  },
+  "groups": [
+    "mtu3d_baseline",
+    "global_semantic_b64_seed42",
+    "global_semantic_b64_seed123",
+    "global_semantic_b64_seed777"
+  ],
+  "adapter_sha256": {
+    "42": "8b5900673461ccfdce00413563a983a38da480e1d73979dc33a93aafa96fe707",
+    "123": "ae602f9747d02f466926df03c0c0b506764c57e2b47d56e0f4ee0b5a52643526",
+    "777": "886e454edef9a947fa18b426c0197959af79ac62f42e109974e837ad21673e3c"
+  },
+  "primary_metrics": [
+    "SR@0.10m",
+    "SPL@0.10m",
+    "SR@0.25m",
+    "SoftSPL",
+    "final_DTG_m"
+  ],
+  "analysis": [
+    "same-episode paired deltas",
+    "three-seed macro average",
+    "episode bootstrap confidence interval",
+    "scene-cluster bootstrap confidence interval",
+    "overlapping-scene versus new-scene strata",
+    "rescue/harm counts at both success thresholds"
+  ],
+  "analysis_code_sha256": "a87e6ead829a92f93e193d47fedcad5e6ae58407f3a8269612dd55854b16f553",
+  "interpretation_rule": "A positive conclusion requires directionally positive three-seed mean SR@0.10 and no material SR@0.25 regression; all uncertainty intervals and seed heterogeneity must be reported without post-hoc threshold changes.",
+  "videos_required": true,
+  "formal_validation_touched": true
+}

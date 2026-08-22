@@ -149,6 +149,7 @@ def prepare_ptv3_point_dict(
         )
 
     points_camera = world_to_agent_points(points_world, extrinsic_w2c).reshape(-1, 3)
+    source_indices = np.arange(len(points_camera), dtype=np.int64)
     # OpenCV camera axes are x-right, y-down, z-forward. PTv3 indoor pretraining
     # uses a gravity-aligned z-up frame, so expose x-right, y-forward, z-up.
     points_agent = np.stack(
@@ -175,6 +176,7 @@ def prepare_ptv3_point_dict(
     colors_float = colors_float[valid]
     conf = conf[valid]
     radius = radius[valid]
+    source_indices = source_indices[valid]
 
     grid_origin = points_agent.min(axis=0)
     grid_coord = np.floor((points_agent - grid_origin) / cfg.grid_size_m).astype(np.int32)
@@ -192,6 +194,7 @@ def prepare_ptv3_point_dict(
     conf = conf[selected]
     radius = radius[selected]
     grid_coord = grid_coord[selected]
+    source_indices = source_indices[selected]
     if len(points_agent) < cfg.min_points:
         raise ValueError(
             f"Only {len(points_agent)} trusted voxels remain; at least {cfg.min_points} are required"
@@ -219,6 +222,11 @@ def prepare_ptv3_point_dict(
         "offset": np.asarray([point_count], dtype=np.int64),
         "confidence": conf.astype(np.float32),
         "confidence_feature": confidence_feature.astype(np.float32),
+        # Stable indices into the caller's flattened input cloud.  Auxiliary
+        # per-point observations (same-frame semantics, observation counts,
+        # age) use this map after the exact same confidence/range/voxel filters;
+        # they are never independently sampled or spatially realigned.
+        "source_indices": source_indices.astype(np.int64),
         "metadata": {
             "schema": "nav3r-ptv3-input/v1",
             "coordinate_frame": "current_agent_metric_x_right_y_forward_z_up",

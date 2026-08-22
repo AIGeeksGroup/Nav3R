@@ -4,8 +4,6 @@ import numpy as np
 from common.eval_det import calc_iou
 from data.datasets.constant import CLASS_LABELS_200
 from scipy.optimize import linear_sum_assignment
-import numpy as np
-import open3d as o3d
 from tqdm import tqdm
 
 def mask_matrix_nms(masks,

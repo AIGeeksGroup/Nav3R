@@ -84,6 +84,53 @@ class StreamSession:
                 last_predictions[k] = self.predictions[k][:, -1:]
         return last_predictions
 
+    def retain_last_prediction(self):
+        """Drop old exported tensors without touching the streaming KV cache.
+
+        Long navigation episodes only need the latest point/depth prediction.
+        The temporal model state lives in the aggregator/camera KV caches, so
+        retaining every dense point map would waste GPU memory without adding
+        temporal context.
+        """
+        self.predictions = self.get_last_prediction()
+
+    def snapshot_state(self):
+        """Capture a cheap transactional view of predictions and KV caches.
+
+        Model forward creates replacement tensors rather than modifying cache
+        tensors in place.  Copying only the nested containers therefore keeps
+        the last accepted state alive without duplicating several GB of GPU
+        storage; a rejected candidate can restore these references exactly.
+        """
+
+        return {
+            "predictions": dict(self.predictions),
+            "aggregator_kv_cache_list": [
+                list(pair) for pair in self.aggregator_kv_cache_list
+            ],
+            "camera_head_kv_cache_list": [
+                [list(pair) for pair in iteration]
+                for iteration in self.camera_head_kv_cache_list
+            ],
+        }
+
+    def restore_state(self, snapshot):
+        required = {
+            "predictions",
+            "aggregator_kv_cache_list",
+            "camera_head_kv_cache_list",
+        }
+        if set(snapshot) != required:
+            raise ValueError("invalid StreamSession transactional snapshot")
+        self.predictions = dict(snapshot["predictions"])
+        self.aggregator_kv_cache_list = [
+            list(pair) for pair in snapshot["aggregator_kv_cache_list"]
+        ]
+        self.camera_head_kv_cache_list = [
+            [list(pair) for pair in iteration]
+            for iteration in snapshot["camera_head_kv_cache_list"]
+        ]
+
     def clear(self):
         self._clear_predictions()
         self._clear_cache()

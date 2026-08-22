@@ -1,0 +1,18 @@
+{
+  "schema": "nav3r-checkpoint-provenance/v1",
+  "audit_date": "2026-08-22",
+  "finding": "The legacy offline confirmatory4 checkpoints and the v179 official_world checkpoints share the same b64/no-append architecture but have different tensors.",
+  "legacy_offline_confirmatory4": {
+    "stage2_coordinate_frame": null,
+    "seed42": {"file_sha256": "5e1f360483acff9b43d4e42ab28faea5b133c4965acc42646912312e101c713b", "state_dict_sha256": "248c2450763854560ed7d734aab2ebf9be4597ac77be38607da7f2ec4a2ab022", "best_step": 1632},
+    "seed123": {"file_sha256": "1cc590fc4280a81b265ddada7831a89f29a72233b849d3a03906a0189110a94e", "state_dict_sha256": "13ef19b1d4f939595f10a012774cb7885641a11071b47843682393307e7af427", "best_step": 2176},
+    "seed777": {"file_sha256": "5c620c3e4722b148f474642a71b7c04f7e0d9de415acc436f6f1f91f8eb89de3", "state_dict_sha256": "bc6990478d62d1125b9a4ff01d9997a01cb2739fa61dc268948b8e638723ea3b", "best_step": 2176}
+  },
+  "v179_official_ovon_world_v10": {
+    "stage2_coordinate_frame": "official_world",
+    "mtu3d_stage2_checkpoint_sha256": "cf3dd7762e3078407eea4a544cbac9d3df09b2bc60c8770b0eee320df2a03254",
+    "seed42": {"file_sha256": "8b5900673461ccfdce00413563a983a38da480e1d73979dc33a93aafa96fe707", "state_dict_sha256": "b24a237bd3d339ac73ac54e64cbc2f87f9a371962f86aa6abeffd464ed809b4e", "best_step": 1632},
+    "seed123": {"file_sha256": "ae602f9747d02f466926df03c0c0b506764c57e2b47d56e0f4ee0b5a52643526", "state_dict_sha256": "2bfcc0b3be4133c55b7dfa4715158533c12f496d72ec2c9afadfc70596726433", "best_step": 2176},
+    "seed777": {"file_sha256": "886e454edef9a947fa18b426c0197959af79ac62f42e109974e837ad21673e3c", "state_dict_sha256": "61dd5efb65baa69035823a684ecd263b56da70699ce1dbcdbed5f25824b92d1c", "best_step": 2176}
+  }
+}

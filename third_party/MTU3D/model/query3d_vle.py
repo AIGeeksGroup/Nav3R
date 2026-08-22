@@ -122,6 +122,12 @@ class Query3DVLE(BaseModel):
         
     def forward(self, data_dict):
         input_dict = {}
+        point_memory_adapter = data_dict.get('nav3r_point_memory_adapter')
+        point_memory = data_dict.get('nav3r_point_memory')
+        if (point_memory_adapter is None) != (point_memory is None):
+            raise ValueError(
+                'Nav3R independent point-memory adapter and payload must be supplied together'
+            )
         # build query
         mask = data_dict['query_pad_masks'].logical_not()
         query_locs = data_dict['query_locs'][:, :, :self.dim_loc]
@@ -167,6 +173,27 @@ class Query3DVLE(BaseModel):
             else:
                 raise NotImplementedError(f'{input} is not implemented')
             input_dict[input] = [feat, mask, pos]
+        # Expose the exact frozen MTU3D prompt representation for causal cache
+        # capture and instruction-conditioned point fusion.  These tensors are
+        # forward activations, not checkpoint state, and the original query
+        # path below consumes the same ``input_dict`` unchanged.  Prompt masks
+        # use PyTorch semantics (True is padding), hence the inverse validity.
+        data_dict['mtu3d_goal_tokens'] = input_dict['prompt'][0]
+        data_dict['mtu3d_goal_valid'] = input_dict['prompt'][1].logical_not()
+        if point_memory_adapter is not None:
+            # Independent memory: these private entries are consumed only by
+            # QueryMaskEncoder at explicitly configured layers. They are never
+            # appended to ``mv`` and are ignored by the original memory loop.
+            # The encoded prompt is attached here, after the ordinary frozen
+            # MTU3D prompt encoder.  Candidate-local PTv3 attention can therefore
+            # be goal conditioned without a second language model or target
+            # coordinates.  The payload is per-forward and is not checkpoint
+            # state, so original MTU3D weights remain strictly load-compatible.
+            point_memory = dict(point_memory)
+            point_memory['goal_tokens'] = data_dict['mtu3d_goal_tokens']
+            point_memory['goal_valid'] = data_dict['mtu3d_goal_valid']
+            input_dict['_nav3r_point_memory_adapter'] = point_memory_adapter
+            input_dict['_nav3r_point_memory'] = point_memory
         mask_head_partial = None
         # generate features for spatial attention
         if self.unified_encoder.spatial_selfattn:

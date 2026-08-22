@@ -72,6 +72,15 @@ class QueryMaskEncoder(nn.Module):
         
         query = input_dict['query'][0]
         voxel_feat = input_dict['voxel'][0] if 'voxel' in input_dict.keys() else None
+        # Nav3R independent point-memory hook. The hook is deliberately not a
+        # member of MTU3D, so all original checkpoint keys and parameters stay
+        # unchanged. With no hook this is the byte-for-byte upstream path.
+        point_memory_adapter = input_dict.get('_nav3r_point_memory_adapter')
+        point_memory = input_dict.get('_nav3r_point_memory')
+        if (point_memory_adapter is None) != (point_memory is None):
+            raise ValueError(
+                'Nav3R point-memory adapter and payload must be supplied together'
+            )
 
         for block_counter in range(self.num_blocks):
             for i, layer in enumerate(self.unified_encoder):
@@ -85,13 +94,15 @@ class QueryMaskEncoder(nn.Module):
                     attn_mask[attn_mask.all(-1)] = False # prevent query to attend to no point
                     attn_mask = attn_mask.repeat_interleave(self.num_heads, 0)
                     for memory in input_dict.keys():
-                        if memory in ['query', 'prompt']:
+                        if memory in ['query', 'prompt'] or memory.startswith('_'):
                             continue
                         input_dict[memory][1] = attn_mask
                         
                 if isinstance(voxel_feat, list):
                     input_dict['voxel'][0] = voxel_feat[i]  # select voxel features from multi-scale
                 query = layer(query, input_dict, pairwise_locs)
+                if point_memory_adapter is not None:
+                    query = point_memory_adapter(i, query, point_memory)
 
         return query, predictions_score, predictions_class, predictions_mask, predictions_box
 

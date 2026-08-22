@@ -51,6 +51,33 @@ def estimate_oriented_normals(
     return normals.astype(np.float32)
 
 
+def prepare_sonata_from_ptv3_point_dict(
+    point_dict: Mapping[str, Any],
+    *,
+    config: PTV3PreprocessConfig,
+    normal_neighbors: int = 16,
+) -> Dict[str, Any]:
+    """Convert the canonical 6-D navigation input to Sonata's verified 9-D input."""
+
+    required = {
+        "coord",
+        "feat",
+        "batch",
+        "offset",
+        "confidence",
+        "confidence_feature",
+        "metadata",
+    }
+    missing = sorted(required.difference(point_dict))
+    if missing:
+        raise KeyError(f"Missing canonical PTv3 fields for Sonata: {missing}")
+    return _prepare_sonata_from_base(
+        point_dict,
+        config=config,
+        normal_neighbors=normal_neighbors,
+    )
+
+
 def prepare_sonata_from_navr1_package(
     package: Mapping[str, np.ndarray],
     *,
@@ -318,5 +345,9 @@ def _prepare_sonata_from_base(
         "confidence": np.asarray(base["confidence"], dtype=np.float32),
         "confidence_feature": np.asarray(base["confidence_feature"], dtype=np.float32),
         "agent_coord": agent_coord,
+        "source_indices": np.asarray(
+            base.get("source_indices", np.arange(agent_coord.shape[0])),
+            dtype=np.int64,
+        ),
         "metadata": metadata,
     }

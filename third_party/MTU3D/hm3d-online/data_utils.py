@@ -3,30 +3,57 @@
 import gc
 import os
 import numpy as np
-import quaternion
-from sklearn.cluster import KMeans
 import torch
 from torch_scatter import scatter_mean
 from transformers import AutoModel, AutoImageProcessor, AutoTokenizer
 import cv2
-from FastSAM.fastsam import FastSAM
+try:
+    from ultralytics import FastSAM
+except ModuleNotFoundError as ultralytics_error:
+    if ultralytics_error.name != "ultralytics":
+        raise
+    try:
+        from fastsam import FastSAM
+    except ModuleNotFoundError as fastsam_error:
+        if fastsam_error.name != "fastsam":
+            raise
+        from FastSAM.fastsam import FastSAM
 from data.datasets.constant import PromptType
 from model.embodied_pq3d_instseg import EmbodiedPQ3DInstSegModel
 from model.query3d_vle import Query3DVLE
 import hydra
 from hydra.core.global_hydra import GlobalHydra
 from omegaconf import OmegaConf
-import open3d as o3d
 import torch.nn.functional as F
-import albumentations as A
 import MinkowskiEngine as ME
-from data.datasets.embodied_instseg_wrapper import EmbodiedInstSegDatasetWrapper
 from data.data_utils import pad_sequence
 from torch.utils.data import default_collate
 from merge_utils import RepresentationManager
 import time
 
 from model.query3d_vle import Query3DVLE
+
+
+def rotation_matrix(rotation):
+    """Return a 3x3 matrix for either Habitat quaternions or matrices."""
+    value = np.asarray(rotation)
+    if value.shape == (3, 3):
+        return value.astype(np.float64, copy=False)
+    real = float(rotation.real)
+    imag = np.asarray(rotation.imag, dtype=np.float64)
+    x, y, z = imag
+    norm = real * real + float(imag @ imag)
+    if norm <= np.finfo(np.float64).eps:
+        return np.eye(3, dtype=np.float64)
+    scale = 2.0 / norm
+    return np.asarray(
+        [
+            [1.0 - scale * (y * y + z * z), scale * (x * y - z * real), scale * (x * z + y * real)],
+            [scale * (x * y + z * real), 1.0 - scale * (x * x + z * z), scale * (y * z - x * real)],
+            [scale * (x * z - y * real), scale * (y * z + x * real), 1.0 - scale * (x * x + y * y)],
+        ],
+        dtype=np.float64,
+    )
 
 def timeit(func):
     def wrapper(*args, **kwargs):
@@ -37,24 +64,40 @@ def timeit(func):
         return result
     return wrapper
 
-def make_intrinsic_hfov(hfov, aspect_ratio):
+def make_intrinsic_hfov(hfov, height_over_width):
+    """Build MTU3D's normalized intrinsic from horizontal FOV.
+
+    ``convert_from_uvd`` uses independently normalized ``[-1, 1]`` pixel
+    coordinates.  The vertical focal term is therefore ``fx * width/height``;
+    the upstream helper expresses that as ``fx / (height/width)``.
+    """
     intrinsic = np.eye(4)
     hfov = np.radians(hfov)
     intrinsic[0][0] = 1 / np.tan(hfov / 2.0)
-    intrinsic[1][1] = 1 / np.tan(hfov / 2.0) / aspect_ratio
+    intrinsic[1][1] = 1 / np.tan(hfov / 2.0) / height_over_width
     return intrinsic
 
 def format_result(result):
     annotations = []
-    n = len(result.masks.data)
+    # FastSAM legitimately returns ``masks=None`` for frames in which it does
+    # not find a region.  Treat that as an empty observation instead of
+    # crashing the whole online episode.  The caller already supports empty
+    # per-view masks and can reuse the accumulated MTU3D memory.
+    masks = getattr(result, 'masks', None)
+    boxes = getattr(result, 'boxes', None)
+    if masks is None or getattr(masks, 'data', None) is None:
+        return annotations
+    if boxes is None or getattr(boxes, 'data', None) is None:
+        return annotations
+    n = min(len(masks.data), len(boxes.data))
     for i in range(n):
         annotation = {}
-        mask = result.masks.data[i] == 1.0
+        mask = masks.data[i] == 1.0
 
         annotation['id'] = i
         annotation['segmentation'] = mask.cpu().numpy()
-        annotation['bbox'] = result.boxes.data[i]
-        annotation['score'] = result.boxes.conf[i]
+        annotation['bbox'] = boxes.data[i]
+        annotation['score'] = boxes.conf[i]
         annotation['area'] = annotation['segmentation'].sum()
         annotations.append(annotation)
     return annotations
@@ -94,7 +137,6 @@ def average_pooling_by_group(img_feat, idxs, grid_idxs, valid_cnt):
     img_feat = img_feat.unsqueeze(0)
     feat = F.grid_sample(img_feat, grid[:valid_cnt].unsqueeze(1).unsqueeze(0), mode='bilinear', align_corners=True)
     feat = feat.squeeze(0).squeeze(-1).transpose(0, 1).contiguous()
-    feat = torch.cat([feat, torch.zeros(20000-valid_cnt, feat.size(1), device=feat.device, dtype=feat.dtype)], dim=0)
 
     # Create a tensor to accumulate the sum of values for each group
     pooled_matrix = torch.zeros(num_groups, feat.size(1), device=feat.device, dtype=feat.dtype)
@@ -151,8 +193,104 @@ def batch_to_cuda(batch):
             batch[key] = [tensor.cuda() for tensor in batch[key]]  # Handle list of tensors  with torch.no_grad():
     return batch
 
+def run_stage1_inference(model, samples):
+    """Run Query3D stage 1, or preserve memory when no RGB-D view is valid.
+
+    A Habitat observation window can legitimately contain no view with the
+    upstream minimum depth coverage.  MinkowskiEngine cannot collate an empty
+    sparse batch.  Returning no new predictions makes the subsequent merge a
+    no-op, while stage 2 can still reason over the accumulated object memory
+    and the current sensor-derived frontiers.
+    """
+    if not samples:
+        return []
+    batch = stage1_collote_fn(samples)
+    batch = batch_to_cuda(batch)
+    with torch.no_grad():
+        stage1_output_data_dict = model(batch)
+    pred_dict_list = []
+    pred_masks = stage1_output_data_dict['predictions_mask'][-1]
+    pred_logits = torch.functional.F.softmax(
+        stage1_output_data_dict['predictions_class'][-1], dim=-1
+    )
+    pred_boxes = stage1_output_data_dict['predictions_box'][-1]
+    pred_scores = torch.functional.F.softmax(
+        stage1_output_data_dict['predictions_score'][-1], dim=-1
+    )[:, :, 1]
+    pred_query = stage1_output_data_dict['query_feat']
+    pred_embeds = stage1_output_data_dict['openvocab_query_feat']
+    query_pad_masks = batch['query_pad_masks']
+    voxel2segment = batch['voxel2segment']
+    voxel_to_full_maps = batch['voxel_to_full_maps']
+    segment_to_full_maps = batch['segment_to_full_maps']
+    raw_coordinates = batch['raw_coordinates']
+    for bid in range(len(pred_masks)):
+        masks = pred_masks[bid].detach().cpu()[
+            voxel2segment[bid].cpu()
+        ][:, query_pad_masks[bid].cpu()]
+        logits = pred_logits[bid].detach().cpu()[
+            query_pad_masks[bid].cpu()
+        ]
+        boxes = pred_boxes[bid].detach().cpu()[
+            query_pad_masks[bid].cpu()
+        ]
+        scores = pred_scores[bid].detach().cpu()[
+            query_pad_masks[bid].cpu()
+        ]
+        query = pred_query[bid].detach().cpu()[
+            query_pad_masks[bid].cpu()
+        ]
+        embeds = pred_embeds[bid].detach().cpu()[
+            query_pad_masks[bid].cpu()
+        ]
+        valid_query_mask = ~torch.isin(
+            torch.argmax(logits, dim=-1), torch.tensor([0, 2, 35])
+        )
+        masks = masks[:, valid_query_mask]
+        logits = logits[valid_query_mask][..., :-1]
+        boxes = boxes[valid_query_mask]
+        scores = scores[valid_query_mask]
+        query = query[valid_query_mask]
+        embeds = embeds[valid_query_mask]
+        if masks.shape[1] == 0:
+            continue
+        heatmap = masks.float().sigmoid()
+        masks = (masks > 0).float()
+        mask_scores = (heatmap * masks).sum(0) / (
+            masks.sum(0) + 1e-6
+        )
+        classes = torch.argmax(logits, dim=1)
+        masks = masks.detach().cpu()[voxel_to_full_maps[bid].cpu()]
+        masks = scatter_mean(
+            masks, segment_to_full_maps[bid].cpu(), dim=0
+        )
+        masks = (masks > 0.5).float()
+        masks = masks.detach().cpu()[
+            segment_to_full_maps[bid].cpu()
+        ]
+        pred_dict_list.append(
+            {
+                'point_cloud': raw_coordinates[bid],
+                'pred_masks': masks.numpy(),
+                'pred_classes': classes.numpy(),
+                'pred_boxes': boxes.numpy(),
+                'pred_scores': scores.numpy(),
+                'pred_mask_scores': mask_scores.numpy(),
+                'pred_feats': query.numpy(),
+                'open_vocab_feats': embeds.numpy(),
+            }
+        )
+    return pred_dict_list
+
 class PQ3DModel:
-    def __init__(self, stage1_dir, stage2_dir, min_decision_num=None):
+    def __init__(
+        self,
+        stage1_dir,
+        stage2_dir,
+        min_decision_num=None,
+        fastsam_checkpoint=None,
+        stage2_runner=None,
+    ):
         # get four models, sam, dino, pq3d stage1, pq3d stage2
         # dino
         processor = AutoImageProcessor.from_pretrained('facebook/dinov2-large')
@@ -161,7 +299,12 @@ class PQ3DModel:
         img_backbone = [processor, model]
         self.image_backbone = img_backbone
         # sam
-        mask_generator = FastSAM('./hm3d-online/FastSAM/FastSAM-x.pt')
+        fastsam_checkpoint = (
+            fastsam_checkpoint
+            if fastsam_checkpoint is not None
+            else './hm3d-online/FastSAM/FastSAM-x.pt'
+        )
+        mask_generator = FastSAM(fastsam_checkpoint)
         self.mask_generator = mask_generator
         # pq3d stage1
         config_path = "../configs/embodied-pq3d-final"
@@ -189,11 +332,25 @@ class PQ3DModel:
         # decision params
         self.frontier_selection_mode = 'model'
         self.min_decision_num = min_decision_num if min_decision_num is not None else 3
+        # Optional Nav3R hook. With no hook this remains the frozen MTU3D
+        # baseline; with a hook the exact online stage-2 batch can be fused
+        # with the released zplusm/Sonata adapter.
+        self.stage2_runner = stage2_runner
     
     def reset(self):
         self.representation_manager.reset()
         
-    def decision(self, color_list, depth_list, agent_state_list, frontier_waypoints, sentence, decision_num, image_feat=None):
+    def decision(
+        self,
+        color_list,
+        depth_list,
+        agent_state_list,
+        frontier_waypoints,
+        sentence,
+        decision_num,
+        image_feat=None,
+        return_details=False,
+    ):
         torch.cuda.empty_cache()
         gc.collect()  
         torch.cuda.ipc_collect()
@@ -231,25 +388,46 @@ class PQ3DModel:
                 everything_result = self.mask_generator(color, device='cuda', retina_masks=True, imgsz=640, conf=0.1, iou=0.7,)
                 masks = format_result(everything_result[0])
             masks = sorted(masks, key=(lambda x: x['area']), reverse=True)
-            group_ids = np.full((color.shape[0], color.shape[1]), -1, dtype=int)
+            depth_height, depth_width = depth.shape[:2]
+            point_color = color
+            if color.shape[:2] != (depth_height, depth_width):
+                point_color = cv2.resize(
+                    color,
+                    (depth_width, depth_height),
+                    interpolation=cv2.INTER_LINEAR,
+                )
+            group_ids = np.full((depth_height, depth_width), -1, dtype=int)
             num_masks = len(masks)
             group_counter = 0
             for i in range(num_masks):
                 mask_now = masks[i]["segmentation"]
+                if mask_now.shape != group_ids.shape:
+                    mask_now = cv2.resize(
+                        mask_now.astype(np.uint8),
+                        (depth_width, depth_height),
+                        interpolation=cv2.INTER_NEAREST,
+                    ).astype(bool)
                 group_ids[mask_now] = group_counter
                 group_counter += 1
             # get pose and intrinsic
             sensor_state = agent_state.sensor_states['color_sensor']
-            sensor_rot = quaternion.as_rotation_matrix(sensor_state.rotation)
+            sensor_rot = rotation_matrix(sensor_state.rotation)
             sensor_pos = sensor_state.position
             pose_mat = np.eye(4)
             pose_mat[:3, :3] = sensor_rot
             pose_mat[:3, 3] = sensor_pos
-            intrinsic = make_intrinsic_hfov(42, 640 / 360)     
             # convert depth to point cloud
             depth = depth * 1000
             # get grid_idx, and ww_ind, hh_ind
-            height, width = depth.shape[:2]    
+            height, width = depth.shape[:2]
+            # The online bridge is shared by ObjectNav (42-degree HFOV) and
+            # VLN-CE (90-degree HFOV).  Keep ObjectNav as the backwards-
+            # compatible default while letting the worker declare the actual
+            # simulator sensor contract.  The aspect term is derived from the
+            # observation itself, so square and portrait cameras are both
+            # reconstructed without a hard-coded legacy ratio.
+            sensor_hfov = float(os.environ.get("MTU3D_SENSOR_HFOV_DEGREES", "42"))
+            intrinsic = make_intrinsic_hfov(sensor_hfov, height / width)
             grid_idx = np.stack(np.meshgrid(np.linspace(-1, 1, width), np.linspace(-1, 1, height)), axis=-1)
             w_ind = np.linspace(-1, 1, width)
             h_ind = np.linspace(1, -1, height)
@@ -259,7 +437,7 @@ class PQ3DModel:
             hh_ind = hh_ind.reshape(-1)
             depth = depth.reshape(-1)
             group_ids = group_ids.reshape(-1)
-            color = color.reshape(-1, 3)
+            color = point_color.reshape(-1, 3)
             grid_idx = grid_idx.reshape(-1, 2)
             # filter out invalid depth
             valid = np.where(depth > 0)[0]
@@ -289,7 +467,12 @@ class PQ3DModel:
                 if len(points_without_seg) < 20:
                     other_ins = np.zeros(len(points_without_seg), dtype=np.int64) + group_ids.max() + 1
                 else:
-                    other_ins = KMeans(n_clusters=20, n_init=10).fit(points_without_seg).labels_ + group_ids.max() + 1
+                    # Deterministic spatial grouping for pixels FastSAM leaves
+                    # unassigned.  This avoids a heavyweight sklearn runtime
+                    # dependency without changing any learned MTU3D weights.
+                    spatial_bins = np.floor(points_without_seg[:, :3] / 0.25).astype(np.int64)
+                    _, other_ins = np.unique(spatial_bins, axis=0, return_inverse=True)
+                    other_ins = (other_ins % 20) + int(group_ids.max()) + 1
                 group_ids[group_ids == -1] = other_ins
             # make group ids continuous
             unique_ids = np.unique(group_ids)
@@ -314,11 +497,15 @@ class PQ3DModel:
             coordinates[:, [1,2]] = coordinates[:, [2,1]] # swap y,z
             # process colors
             color = points[:, 3:]
-            color_mean = [0.47793125906962, 0.4303257521323044, 0.3749598901421883]
-            color_std = [0.2834475483823543, 0.27566157565723015, 0.27018971370874995]
-            normalize_color = A.Normalize(mean=color_mean, std=color_std)
-            pseudo_image = color.astype(np.uint8)[np.newaxis, :, :]
-            color = np.squeeze(normalize_color(image=pseudo_image)["image"])
+            color_mean = np.asarray(
+                [0.47793125906962, 0.4303257521323044, 0.3749598901421883],
+                dtype=np.float32,
+            )
+            color_std = np.asarray(
+                [0.2834475483823543, 0.27566157565723015, 0.27018971370874995],
+                dtype=np.float32,
+            )
+            color = (color.astype(np.float32) / 255.0 - color_mean) / color_std
             # put points and colors to features
             features = np.hstack((color, coordinates))
             features = torch.from_numpy(features).float()
@@ -360,60 +547,12 @@ class PQ3DModel:
                 'mv_seg_pad_masks': torch.ones(len(seg_center), dtype=torch.bool),  
             }
             batch.append(data_dict)
-        batch = stage1_collote_fn(batch)
-        batch = batch_to_cuda(batch)
-        with torch.no_grad():
-            stage1_output_data_dict = self.pq3d_stage1(batch) 
-        # get all predictions
-        pred_dict_list = []
-        pred_masks = stage1_output_data_dict['predictions_mask'][-1] # (B, S, N)
-        pred_logits = torch.functional.F.softmax(stage1_output_data_dict['predictions_class'][-1], dim=-1) # ignore last logit (201 for no class), (B, N, 201)
-        pred_boxes = stage1_output_data_dict['predictions_box'][-1] # (B, N, 6)
-        pred_scores = torch.functional.F.softmax(stage1_output_data_dict['predictions_score'][-1], dim=-1)[:, :, 1] # (B, N)
-        pred_query = stage1_output_data_dict['query_feat']
-        pred_embeds = stage1_output_data_dict['openvocab_query_feat']
-        query_pad_masks = batch['query_pad_masks']
-        voxel2segment = batch['voxel2segment']
-        voxel_to_full_maps = batch['voxel_to_full_maps']
-        segment_to_full_maps = batch['segment_to_full_maps']
-        raw_coordinates = batch['raw_coordinates']
-        for bid in range(len(pred_masks)):
-            masks = pred_masks[bid].detach().cpu()[voxel2segment[bid].cpu()][:, query_pad_masks[bid].cpu()]
-            logits = pred_logits[bid].detach().cpu()[query_pad_masks[bid].cpu()] # (q, 201)
-            boxes = pred_boxes[bid].detach().cpu()[query_pad_masks[bid].cpu()] # (q, 6)
-            scores = pred_scores[bid].detach().cpu()[query_pad_masks[bid].cpu()] # (q)
-            query = pred_query[bid].detach().cpu()[query_pad_masks[bid].cpu()] # (q, 768)
-            embeds = pred_embeds[bid].detach().cpu()[query_pad_masks[bid].cpu()] # (q, 768)
-            # filter out wall floor ceiling
-            valid_query_mask = ~torch.isin(torch.argmax(logits, dim=-1), torch.tensor([0, 2, 35]))
-            masks = masks[:, valid_query_mask]
-            logits = logits[valid_query_mask][..., :-1]
-            boxes = boxes[valid_query_mask]
-            scores = scores[valid_query_mask]
-            query = query[valid_query_mask]
-            embeds = embeds[valid_query_mask]
-            if masks.shape[1] == 0:
-                continue
-            # get masks and scores
-            heatmap = masks.float().sigmoid()
-            masks = (masks > 0).float()
-            mask_scores = (heatmap * masks).sum(0) / (masks.sum(0) + 1e-6)
-            classes = torch.argmax(logits, dim=1)
-            # polish mask
-            masks = masks.detach().cpu()[voxel_to_full_maps[bid].cpu()]  # full res
-            masks = scatter_mean(masks, segment_to_full_maps[bid].cpu(), dim=0)  # full res segments
-            masks = (masks > 0.5).float()
-            masks = masks.detach().cpu()[segment_to_full_maps[bid].cpu()]  # full res points
-            # add to dict
-            masks = masks.numpy()
-            classes = classes.numpy()
-            boxes = boxes.numpy()
-            mask_scores = mask_scores.numpy()
-            scores = scores.numpy()
-            query = query.numpy()
-            embeds = embeds.numpy()
-            pred_dict_list.append({'point_cloud': raw_coordinates[bid], 'pred_masks': masks, 'pred_classes': classes, 'pred_boxes': boxes, 'pred_scores': scores, 'pred_mask_scores': mask_scores, 'pred_feats': query, 'open_vocab_feats': embeds})
+        valid_stage1_view_count = len(batch)
+        pred_dict_list = run_stage1_inference(self.pq3d_stage1, batch)
         # start to merge
+        cumulative_object_count_before_merge = int(
+            len(self.representation_manager.object_box)
+        )
         self.representation_manager.merge(pred_dict_list)
         torch.cuda.empty_cache()
         # pq3d stage2
@@ -446,6 +585,11 @@ class PQ3DModel:
             obj_locs = torch.cat((obj_locs, frontier_boxes), dim=0)
             obj_pad_masks = torch.cat((obj_pad_masks, torch.ones(num_frontiers, dtype=torch.bool)), dim=0)
             real_obj_pad_masks = torch.cat((real_obj_pad_masks, torch.zeros(num_frontiers, dtype=torch.bool)), dim=0)
+        if len(obj_locs) == 0:
+            raise RuntimeError(
+                "MTU3D produced neither an accumulated object candidate nor "
+                "an unvisited sensor-derived frontier"
+            )
         # build query
         query_locs = obj_locs.clone()
         query_pad_masks = obj_pad_masks.clone()
@@ -493,7 +637,12 @@ class PQ3DModel:
         batch = batch_to_cuda(batch)
         # stage2 forward
         with torch.no_grad():
-            stage2_output_data_dict = self.pq3d_stage2(batch)
+            if self.stage2_runner is None:
+                stage2_output_data_dict = self.pq3d_stage2(batch)
+            else:
+                stage2_output_data_dict = self.stage2_runner(
+                    batch, agent_state_list[-1]
+                )
         # convert output to decision
         decision_logits = stage2_output_data_dict['og3d_logits'].detach().cpu()[0]
         real_obj_pad_masks = stage2_output_data_dict['real_obj_pad_masks'].bool().detach().cpu()[0]
@@ -503,7 +652,11 @@ class PQ3DModel:
         # get real and frontier
         real_object_decision_logits = decision_logits[real_obj_pad_masks]
         frontier_decision_logits = decision_logits[~real_obj_pad_masks]
-        real_object_decision_idx = torch.argmax(real_object_decision_logits).item()
+        real_object_decision_idx = (
+            torch.argmax(real_object_decision_logits).item()
+            if len(real_object_decision_logits) > 0
+            else 0
+        )
         if len(frontier_list) > 0:
             frontier_decision_idx = torch.argmax(frontier_decision_logits).item()
         else:
@@ -513,7 +666,14 @@ class PQ3DModel:
         real_object_locs = query_locs[real_obj_pad_masks]
         frontier_locs = query_locs[~real_obj_pad_masks]
         # get decision
-        if (goto_frontier_probability <= 0.5 and decision_num > self.min_decision_num) or len(frontier_list) == 0:
+        choose_object = (
+            len(real_object_locs) > 0
+            and (
+                (goto_frontier_probability <= 0.5 and decision_num > self.min_decision_num)
+                or len(frontier_list) == 0
+            )
+        )
+        if choose_object:
             is_object_decision = True
             target_position = real_object_locs[real_object_decision_idx].numpy()[:3]
         else:
@@ -531,11 +691,87 @@ class PQ3DModel:
             elif self.frontier_selection_mode == 'random':
                 random_frontier_idx = np.random.randint(len(frontier_locs))
                 target_position = frontier_locs[random_frontier_idx].numpy()[:3]
-        target_position[[1, 2]] = target_position[[2, 1]]
-        return target_position, is_object_decision
-
-            
-             
-            
-            
-            
+        output_agent_frame = bool(
+            stage2_output_data_dict.get('_nav3r_agent_frame_output', False)
+        )
+        if output_agent_frame:
+            # Candidate coordinates are model outputs, not official goal
+            # coordinates. Convert the selected current-agent waypoint to
+            # Habitat world XYZ for the sensor-only local controller.
+            state = agent_state_list[-1].sensor_states['color_sensor']
+            rotation = rotation_matrix(state.rotation)
+            camera_gl = np.asarray(
+                [target_position[0], target_position[2], -target_position[1]],
+                dtype=np.float32,
+            )
+            target_position = rotation @ camera_gl + np.asarray(state.position)
+        else:
+            target_position[[1, 2]] = target_position[[2, 1]]
+        if not return_details:
+            return target_position, is_object_decision
+        details = {
+            'is_object_decision': bool(is_object_decision),
+            'object_candidate_count': int(real_obj_pad_masks.sum().item()),
+            'frontier_candidate_count': int((~real_obj_pad_masks).sum().item()),
+            'selected_object_index': (
+                int(real_object_decision_idx) if is_object_decision else None
+            ),
+            'selected_frontier_index': (
+                int(frontier_decision_idx) if not is_object_decision else None
+            ),
+            'frontier_probability': float(goto_frontier_probability),
+            'ground_logits': decision_logits.tolist(),
+            'decision_logits': obj_frontier_decision_logits.detach().cpu().tolist(),
+            # Expose the exact stage-2 candidates for training-data auditing.
+            # The online evaluator still receives only the selected waypoint;
+            # these arrays contain model candidates, never ObjectNav goals.
+            'candidate_locs_mtu3d_xzy': query_locs.tolist(),
+            'candidate_locs_habitat_world_xyz': (
+                query_locs[:, [0, 2, 1]].tolist()
+                if not output_agent_frame
+                else None
+            ),
+            'candidate_real_object_mask': real_obj_pad_masks.tolist(),
+            'output_frame': (
+                'current_agent_x_right_y_forward_z_up'
+                if output_agent_frame
+                else 'habitat_world'
+            ),
+            'input_view_count': int(len(color_list)),
+            'valid_stage1_view_count': int(valid_stage1_view_count),
+            'empty_stage1_memory_reuse': bool(valid_stage1_view_count == 0),
+            'cumulative_object_count_before_merge': (
+                cumulative_object_count_before_merge
+            ),
+            'cumulative_object_count_after_merge': int(len(query_box)),
+        }
+        for key in (
+            'ptv3_fusion_scale',
+            'ptv3_semantic_fusion_scale',
+            'ptv3_spatial_fusion_scale',
+            'ptv3_point_memory_append_enabled',
+            'ptv3_independent_point_memory_enabled',
+            'ptv3_point_memory_lora_audit',
+            'ptv3_point_decision_residual_enabled',
+            'ptv3_global_semantic_decision_residual_enabled',
+            'ptv3_spatial_query_locs_source',
+            'ptv3_candidate_local_enabled',
+            'ptv3_candidate_coverage_rate',
+            'ptv3_candidate_memory_audit',
+            'ptv3_gate_mode',
+            'ptv3_global_pool_used_for_fusion',
+            'nav3r_adapter_kind',
+            'nav3r_spatial_query_locs_source',
+            'nav3r_ground_max_abs_delta',
+            'nav3r_ground_argmax_equal',
+            'nav3r_decision_max_abs_delta',
+            'nav3r_decision_argmax_equal',
+        ):
+            if key not in stage2_output_data_dict:
+                continue
+            value = stage2_output_data_dict[key]
+            if torch.is_tensor(value):
+                value = value.detach().cpu()
+                value = value.item() if value.numel() == 1 else value.tolist()
+            details[key] = value
+        return target_position, is_object_decision, details

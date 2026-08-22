@@ -77,6 +77,15 @@ def numpy_ptv3_to_torch(
         result["agent_coord"] = torch.as_tensor(
             point_dict["agent_coord"], dtype=torch.float32, device=device
         )
+    auxiliary_dtypes = {
+        "semantic_features": torch.float32,
+        "observation_count": torch.float32,
+        "age": torch.float32,
+        "source_indices": torch.long,
+    }
+    for key, dtype in auxiliary_dtypes.items():
+        if key in point_dict:
+            result[key] = torch.as_tensor(point_dict[key], dtype=dtype, device=device)
     return result
 
 
@@ -147,6 +156,7 @@ class PTV3TokenEncoder(nn.Module):
         hierarchy_merge_levels: int = 2,
         initial_fusion_scale: float = 0.01,
         deterministic_inference_seed: Optional[int] = None,
+        retain_high_resolution_cache: bool = False,
     ):
         super().__init__()
         self.backbone = backbone
@@ -170,6 +180,7 @@ class PTV3TokenEncoder(nn.Module):
             if deterministic_inference_seed is None
             else int(deterministic_inference_seed)
         )
+        self.retain_high_resolution_cache = bool(retain_high_resolution_cache)
         if self.hierarchy_merge_levels < 0:
             raise ValueError("hierarchy_merge_levels must be non-negative")
         if not 0.0 < initial_fusion_scale < 1.0:
@@ -212,6 +223,7 @@ class PTV3TokenEncoder(nn.Module):
         enable_flash: bool = False,
         patch_size: int = 128,
         initial_fusion_scale: float = 0.01,
+        retain_high_resolution_cache: bool = False,
     ) -> "PTV3TokenEncoder":
         model_class = load_official_ptv3_class(repository_root)
         backbone = model_class(
@@ -228,6 +240,7 @@ class PTV3TokenEncoder(nn.Module):
             spatial_residual_num_tokens=spatial_residual_num_tokens,
             freeze_backbone=freeze_backbone,
             initial_fusion_scale=initial_fusion_scale,
+            retain_high_resolution_cache=retain_high_resolution_cache,
         )
 
     @classmethod
@@ -246,6 +259,7 @@ class PTV3TokenEncoder(nn.Module):
         shuffle_orders: bool = False,
         deterministic_inference_seed: Optional[int] = 20260805,
         initial_fusion_scale: float = 0.01,
+        retain_high_resolution_cache: bool = False,
     ) -> "PTV3TokenEncoder":
         try:
             import sonata
@@ -284,6 +298,7 @@ class PTV3TokenEncoder(nn.Module):
             hierarchy_merge_levels=2,
             initial_fusion_scale=initial_fusion_scale,
             deterministic_inference_seed=deterministic_inference_seed,
+            retain_high_resolution_cache=retain_high_resolution_cache,
         )
 
     def load_backbone_checkpoint(self, checkpoint_path: str | Path) -> Dict[str, Any]:
@@ -443,6 +458,47 @@ class PTV3TokenEncoder(nn.Module):
             cache["spatial_pooled_confidence"] = spatial_pooled_confidence
         if spatial_pooled_agent_coord is not None:
             cache["spatial_pooled_agent_coord"] = spatial_pooled_agent_coord
+        if self.retain_high_resolution_cache:
+            if encoded_agent_coord is None:
+                raise ValueError(
+                    "High-resolution PTv3 cache requires agent_coord aligned "
+                    "with every restored backbone feature"
+                )
+            # Keep the official Sonata feature restored to the input voxel
+            # scale.  Float16 halves the persistent memory footprint while the
+            # trainable projector promotes values back to its parameter dtype.
+            # Candidate binding happens before MTU3D attention, so these flat
+            # tensors are never expanded to a global Q-by-N attention matrix.
+            cache.update(
+                {
+                    "highres_backbone_features": encoded_feat.to(torch.float16),
+                    "highres_point_batch": encoded_batch,
+                    "highres_point_locs": encoded_agent_coord,
+                    "highres_cache_dtype": "float16",
+                }
+            )
+            if encoded_confidence is not None:
+                cache["highres_confidence"] = encoded_confidence
+            auxiliary_fields = {
+                "semantic_features": "highres_semantic_features",
+                "observation_count": "highres_observation_count",
+                "age": "highres_age",
+            }
+            for source, destination in auxiliary_fields.items():
+                raw_value = point_dict.get(source)
+                if raw_value is None:
+                    continue
+                if restored_levels:
+                    encoded_value = raw_value
+                    if restored_order is not None:
+                        encoded_value = encoded_value[restored_order]
+                else:
+                    encoded_value = self._map_values_to_encoded(encoded, raw_value)
+                if encoded_value is None or len(encoded_value) != len(encoded_feat):
+                    raise ValueError(
+                        f"{source} is not aligned with restored PTv3 features"
+                    )
+                cache[destination] = encoded_value.to(torch.float16)
         return cache
 
     def project_backbone_cache(
