@@ -31,6 +31,8 @@ def verify_lightweight(root: Path, manifest: dict) -> None:
         root / "README.md",
         root / "REPRODUCIBILITY_AUDIT.md",
         root / "code_provenance.json",
+        root / "audit_hf_release.py",
+        root / "hf_online_audit_20260824.json",
         root / "paths.env.example",
         root / "code_snapshot/nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py",
         root / "code_snapshot/nav3r/integration/mtu3d_ptv3_active_class_safe_v183.py",
@@ -70,6 +72,10 @@ def verify_lightweight(root: Path, manifest: dict) -> None:
         actual = sha256(path)
         if actual != item["packaged_sha256"]:
             raise RuntimeError(f"packaged code SHA drifted for {relpath}: {actual}")
+
+    online_audit = json.loads((root / "hf_online_audit_20260824.json").read_text(encoding="utf-8"))
+    if not online_audit.get("passed") or online_audit.get("errors"):
+        raise RuntimeError("Hugging Face online audit did not pass")
 
 
 def verify_hf(root: Path, manifest: dict) -> None:

@@ -82,6 +82,8 @@ evidence/v191_full386/               320/386 条分析、审计和中文报告
 paths.env.example                    外部资源路径模板
 release_manifest.json                权重 SHA、条件规模和预期视频数
 verify_release.py                    本地代码/HF 下载包完整性检查
+audit_hf_release.py                  Hub 路径/大小/LFS SHA 在线审计
+hf_online_audit_20260824.json        revision aa02af1 的在线验收结果
 code_provenance.json                 正式 SHA、发布 SHA 与兼容超集边界
 REPRODUCIBILITY_AUDIT.md             面向论文复现的完整性审计
 ```

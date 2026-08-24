@@ -19,6 +19,12 @@
 - v187/v189/v191 的 provenance 均引用 v182 seed123 final adapter，SHA 为 `39650e...b437b`。
 - v189 当前分析器对原始输入回放，生成的 `analysis.json` 与正式归档结果 SHA256 完全相同：`eefa99...96a78`。
 
+## Hugging Face 在线验收
+
+2026-08-24 对 Hub revision `aa02af1094713830d9b47f70242fa4b1fdb89cae` 完成在线树审计：2,261 个文件、13,912,543,924 bytes；其中 1,620 个 MP4（v187 198、v189 462、v191 960）。1,716 个 LFS 文件按 SHA256 与远程发布源逐项一致，545 个普通 Git blob 按 Git SHA-1 逐项一致，错误数为 0。机器可读结果见 `hf_online_audit_20260824.json`。
+
+该 HF 仓库在审计时为 `private=true, gated=false`：获授权账户可以下载，匿名复现仍需仓库管理员将其公开。
+
 ## 历史源码边界
 
 正式预注册保留了运行当时的每个源码 SHA。除下面两项外，发布快照与预注册逐字节一致：
