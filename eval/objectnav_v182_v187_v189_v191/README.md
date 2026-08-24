@@ -83,7 +83,7 @@ paths.env.example                    外部资源路径模板
 release_manifest.json                权重 SHA、条件规模和预期视频数
 verify_release.py                    本地代码/HF 下载包完整性检查
 audit_hf_release.py                  Hub 路径/大小/LFS SHA 在线审计
-hf_online_audit_20260824.json        revision aa02af1 的在线验收结果
+hf_online_audit_20260824.json        revision ad2226d 的在线验收结果
 code_provenance.json                 正式 SHA、发布 SHA 与兼容超集边界
 REPRODUCIBILITY_AUDIT.md             面向论文复现的完整性审计
 ```
@@ -113,6 +113,12 @@ experiments/objectnav_v182_v187_v189_v191/
   v191_full386/
     fresh320_runtime/         # 320 baseline + correct + raw RGB-D
     reports/
+  shared_inputs/
+    wrong_scene_bank_safe_v49.jsonl
+    v182_heldout_active_class_risk_analysis.json
+    v187_identity_fresh66_selection.json
+    v191_fresh320_selection.json
+    formal_v30_heldout386_selection.json
 ```
 
 HF 包不包含 HM3D GLB/navmesh、ObjectNav-v2 官方 episode、MTU3D/Sonata/FastSAM/MVSplat 公共权重，也不包含 117 GB 的 v177 中间点记忆缓存。后者是可由公开 episode、已授权 HM3D 与本仓库采集代码重新生成的中间产物；为验证已经发布的 checkpoint 和论文指标并不需要下载它。
@@ -154,6 +160,8 @@ python launchers/v191_v187_full386_20260824/analyze_objectnav_v191_full386.py \
 ```
 
 启动完整闭环时，先把原始 launcher 中的 `root`/`code` 指向本地路径，保持 selection、模型 SHA、传感器、24 次无目标初始扫描、GGF 参数和 `defer_commit_until_translation` 不变。推荐先运行 launcher 的 preflight，再运行正式条件。
+
+原 launcher 中的 `wrong_bank`、`mechanism`、`selection` 和 `full_selection` 应分别映射到 HF 包的 `shared_inputs/`；这些是固定实验输入，不属于需另行下载的 HM3D 公共资产。
 
 ## 7. 验收
 

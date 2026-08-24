@@ -102,6 +102,13 @@ def verify_hf(root: Path, manifest: dict) -> None:
     if actual != expected:
         raise RuntimeError(f"v132 task adapter SHA mismatch: {actual} != {expected}")
 
+    for relpath, expected in manifest["hf_shared_inputs_sha256"].items():
+        path = root / relpath
+        require_file(path)
+        actual = sha256(path)
+        if actual != expected:
+            raise RuntimeError(f"shared input SHA mismatch for {relpath}: {actual} != {expected}")
+
     roots = {
         "v187_main": root / "v187_online66/main",
         "v187_coordinate": root / "v187_online66/coordinate",
