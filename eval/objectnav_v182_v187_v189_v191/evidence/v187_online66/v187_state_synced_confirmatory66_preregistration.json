@@ -1,0 +1,102 @@
+{
+  "schema": "nav3r-objectnav-v187-state-synced-confirmatory66-preregistration/v1",
+  "created_at": "2026-08-23T21:36:00+08:00",
+  "created_before_objectnav_outcomes": true,
+  "launch_condition": "v186 development mechanism gate passes without changing the frozen model, data, thresholds, or scheduler",
+  "role": "third episode-identity-fresh ObjectNav main-effect confirmation",
+  "dataset": "official HM3D ObjectNav-v2 val",
+  "split_is_unseen_from_hm3d_train": true,
+  "freshness_scope": "episode_identity_only_not_scene_pristine",
+  "all_validation_scenes_historically_touched": true,
+  "all_historical_v183_v184_episode_identities_excluded": true,
+  "navigation_metrics_used_for_selection": false,
+  "navigation_metric_fields_copied_to_selection": false,
+  "episode_count": 66,
+  "scene_count": 14,
+  "category_counts": {
+    "bed": 11,
+    "chair": 11,
+    "plant": 11,
+    "sofa": 11,
+    "toilet": 11,
+    "tv_monitor": 11
+  },
+  "conditions": [
+    "baseline",
+    "correct"
+  ],
+  "coordinate_control_policy": "defer until the frozen correct arm shows the preregistered positive main effect; then run the identical selected identities with pre-PTv3 axis scramble",
+  "same_state_null_controls": "zero-point and PTv3-zero are evaluated inside the correct process on every immutable Stage-2 candidate snapshot",
+  "initial_scan_steps": 12,
+  "maximum_episode_steps": 500,
+  "videos_required": true,
+  "video_count_expected": 132,
+  "gpu_schedule": "GPU4/5/6/7 only; two baseline and two correct shards per GPU; sixteen concurrent frozen processes",
+  "expected_runtime_hours": [
+    1.17,
+    1.83
+  ],
+  "selected_seed": 123,
+  "selected_checkpoint_rule": "predeclared v182 heldout-train aggregate selected seed123 before all v183-v187 ObjectNav outcomes",
+  "frozen_components": [
+    "ZPlusM",
+    "Sonata/PTv3",
+    "MTU3D Stage-1",
+    "MTU3D Stage-2 four-layer backbone and original heads",
+    "v132 shared ObjectNav task adapter",
+    "v182 early-fusion adapter"
+  ],
+  "fusion": {
+    "point_source": "real-time target-independent ZPlusM reconstruction",
+    "point_encoder": "frozen high-resolution Sonata/PTv3",
+    "memory": "candidate-local maximum 64 point tokens in three distance shells with relative geometry and same-source semantics",
+    "insertion": "once after MTU3D layer3 and before frozen layer4",
+    "global_point_average_used": false,
+    "decision_logits_modified": false,
+    "active_class_safety": "v183 frozen-baseline decision-class and margin guard"
+  },
+  "reconstruction_scheduler": {
+    "mode": "defer_commit_until_translation",
+    "stream_state_consumes_every_unique_target_free_rgbd_observation": true,
+    "cumulative_map_commit_requires_preceding_action": "MOVE_FORWARD",
+    "minimum_translation_m": 0.05,
+    "turn_observations_mutate_cumulative_map": false,
+    "uses_goal_category": false,
+    "uses_goal_coordinates": false,
+    "uses_teacher_label": false,
+    "uses_episode_outcome": false,
+    "acceptance_reporting": "report initial scan, navigation translation commits, and combined rates separately",
+    "hard_acceptance_gate_scope": "navigation translation commits only because v186 changes only the navigation commit scheduler; initial scan remains fully recorded and descriptive"
+  },
+  "positive_small_gain_definition": "positive SR@0.25 or SPL@0.25, or jointly positive SoftSPL and lower final DTG",
+  "preregistered_hard_gates": [
+    "66 paired identities complete in both conditions",
+    "selection excludes all 334 historical, v183, and v184 identities and remains 11 episodes per category",
+    "navigation-period translation-conditioned ZPlusM map commit acceptance is at least 90 percent; initial-scan and combined rates are reported without omission",
+    "state-advance and translation-commit paths are both exercised",
+    "scheduler request-response, translation, state-only map immutability, target independence, and view-retention contracts are exact",
+    "same-state zero-point and PTv3-zero task logits exactly equal baseline at every point decision",
+    "final decision logits exactly equal frozen baseline at every point-policy decision",
+    "v183 accepts the correct point branch at least once",
+    "correct exceeds baseline by the positive-small-gain definition",
+    "all 132 videos pass the existing v30 audit"
+  ],
+  "bootstrap": {
+    "scene_cluster_samples": 100000,
+    "seed": 2026082308,
+    "ci_reported_not_a_hard_gate": true
+  },
+  "selection_internal_sha256": "e05e36befc492b6cd872fc933b2ef2acdd448062aee9c3231038a7abc0ac5ccf",
+  "selection_file_sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+  "code_sha256": {
+    "nav3r/navigation/objectnav_online.py": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+    "scripts/run_mtu3d_objectnav_ab.py": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "scripts/mtu3d_objectnav_worker.py": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "scripts/run_objectnav_v26_eval_h100.sh": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+    "scripts/analyze_objectnav_v187_state_synced_confirmatory66.py": "cdfd5e6ef64d1945fc461e4c85badf47c65b6312deea286cfa74fe0864e0f9fb",
+    "scripts/run_objectnav_v187_state_synced_confirmatory66_h100.sh": "801c43cb9221119819cc4472326075e522c71d0f51d9e90b1005968878edbb78",
+    "scripts/audit_objectnav_v26_ggf_chain.py": "6254ac42afc23850daa88e41b2a0622bb7ed49fc9cada0336bb5103b82b26440",
+    "scripts/audit_navigation_videos_v30.py": "38d205a3a8d0d5a7a2e3c675792df41b64612d07a2033255d5a1de24f6a6960b",
+    "scripts/summarize_zplusm_runtime_v26.py": "3e576569909a8322516c5b13b97f7b264ae8ccd9858f7718579368def8400df8"
+  }
+}

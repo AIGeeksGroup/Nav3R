@@ -1,0 +1,1595 @@
+{
+  "schema": "nav3r-navigation-video-audit/v30",
+  "status": "passed",
+  "video_count": 66,
+  "encoded_resolution_exact": true,
+  "frame_count_equals_recorded_action_count": true,
+  "sampled_frames_nonblank": true,
+  "sampled_video_not_frozen": true,
+  "videos": [
+    {
+      "identity_sha256": "07bf910eb21f1a740ac3f05f125a56a0373ec554a281fcc5f4d24bae64539b6e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_07bf910eb2_607098.mp4",
+      "bytes": 7014344,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 232,
+      "action_count": 232,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        116,
+        231
+      ],
+      "sample_spatial_std": [
+        55.85580062866211,
+        74.36196899414062,
+        53.47647476196289
+      ],
+      "sample_temporal_mean_abs_delta": [
+        38.41852951049805,
+        39.89076232910156
+      ]
+    },
+    {
+      "identity_sha256": "f1cbf073bea88438376193a3ea11c99392dbc267de9d6d89b3fe05d719f89f58",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_2_f1cbf073be_607098.mp4",
+      "bytes": 10534702,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 356,
+      "action_count": 356,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        178,
+        355
+      ],
+      "sample_spatial_std": [
+        61.35678482055664,
+        67.96421813964844,
+        65.2412338256836
+      ],
+      "sample_temporal_mean_abs_delta": [
+        56.85428237915039,
+        44.82084274291992
+      ]
+    },
+    {
+      "identity_sha256": "024b80225b608377f2bf71234792e046e395909f488a463e590cdc96f4b37890",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_5_024b80225b_607098.mp4",
+      "bytes": 7286615,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 167,
+      "action_count": 167,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        83,
+        166
+      ],
+      "sample_spatial_std": [
+        49.164695739746094,
+        45.490936279296875,
+        41.90362548828125
+      ],
+      "sample_temporal_mean_abs_delta": [
+        42.09870910644531,
+        32.604732513427734
+      ]
+    },
+    {
+      "identity_sha256": "072c2ecf160bb68df16b607e9ded4a7c2cde28ab8297c230e4553fa8f63bd27f",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_0_072c2ecf16_607098.mp4",
+      "bytes": 11164505,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 344,
+      "action_count": 344,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        172,
+        343
+      ],
+      "sample_spatial_std": [
+        66.32025146484375,
+        66.7548599243164,
+        72.40618896484375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        42.7664794921875,
+        45.535133361816406
+      ]
+    },
+    {
+      "identity_sha256": "e4a82579b333506c9462e5943cfd45a44a76c80c1fd9eb6a6660e234423ff7eb",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_5_e4a82579b3_607098.mp4",
+      "bytes": 17082506,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        65.3834228515625,
+        68.79854583740234,
+        67.77521514892578
+      ],
+      "sample_temporal_mean_abs_delta": [
+        65.27305603027344,
+        38.14290237426758
+      ]
+    },
+    {
+      "identity_sha256": "26a18b5626b5b6d76858eef9edb6db5f5c6b54085d8d634f49be7f5ef54ba6ad",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_26a18b5626_607098.mp4",
+      "bytes": 2759962,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 107,
+      "action_count": 107,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        53,
+        106
+      ],
+      "sample_spatial_std": [
+        69.3741226196289,
+        71.4160385131836,
+        52.6238899230957
+      ],
+      "sample_temporal_mean_abs_delta": [
+        64.34980010986328,
+        45.76795196533203
+      ]
+    },
+    {
+      "identity_sha256": "0f1e8944d0e45e10acc18c1d4037cd43b2701c3d210b953cc2f4f7cdc67eff6a",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_0_0f1e8944d0_607098.mp4",
+      "bytes": 3779230,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 151,
+      "action_count": 151,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        75,
+        150
+      ],
+      "sample_spatial_std": [
+        69.89470672607422,
+        67.88751983642578,
+        43.95337677001953
+      ],
+      "sample_temporal_mean_abs_delta": [
+        62.4908447265625,
+        39.72531509399414
+      ]
+    },
+    {
+      "identity_sha256": "3bba9e0e67d4bd550e3664e35c1145b17abe6e5f0c7fce2ca7bd861bf7c94e10",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_3bba9e0e67_607098.mp4",
+      "bytes": 5705505,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 173,
+      "action_count": 173,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        86,
+        172
+      ],
+      "sample_spatial_std": [
+        65.59310913085938,
+        63.9581298828125,
+        78.75444030761719
+      ],
+      "sample_temporal_mean_abs_delta": [
+        56.15195083618164,
+        55.62985610961914
+      ]
+    },
+    {
+      "identity_sha256": "6464f30fcaf247ae69b3fc0737c83ca6afe72fcff38318895513d697da8460ea",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_3_6464f30fca_607098.mp4",
+      "bytes": 3607195,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 135,
+      "action_count": 135,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        67,
+        134
+      ],
+      "sample_spatial_std": [
+        60.42549133300781,
+        69.7030258178711,
+        73.4367904663086
+      ],
+      "sample_temporal_mean_abs_delta": [
+        43.8837890625,
+        46.98862075805664
+      ]
+    },
+    {
+      "identity_sha256": "c72307a640b24f655bf7d6b38268874bb1d4eb652ff8951ed7c2494b4e2962e3",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_2_c72307a640_607098.mp4",
+      "bytes": 19780857,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        71.383056640625,
+        64.18199920654297,
+        74.66905212402344
+      ],
+      "sample_temporal_mean_abs_delta": [
+        60.641483306884766,
+        54.29338073730469
+      ]
+    },
+    {
+      "identity_sha256": "aa61c09ddc17e74e7aedaca199c224228cae4c065c3c4f8c08b1277eed976bcb",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_aa61c09ddc_607098.mp4",
+      "bytes": 16765874,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 446,
+      "action_count": 446,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        223,
+        445
+      ],
+      "sample_spatial_std": [
+        68.45918273925781,
+        69.9453125,
+        60.25156784057617
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.90973663330078,
+        46.07215118408203
+      ]
+    },
+    {
+      "identity_sha256": "b8d8e37d04fe6ea27611c113975cc3056d9eb2795bd7650899fac861d8a26941",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_b8d8e37d04_607098.mp4",
+      "bytes": 14659488,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 385,
+      "action_count": 385,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        192,
+        384
+      ],
+      "sample_spatial_std": [
+        73.55162048339844,
+        65.63421630859375,
+        84.20159912109375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        57.73472213745117,
+        59.72347640991211
+      ]
+    },
+    {
+      "identity_sha256": "e7a3f6f086929bebf4d1c15955244bf8dee5c455244ddc73805e319382df449e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_0_e7a3f6f086_607098.mp4",
+      "bytes": 1285991,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        67.6036148071289,
+        50.46523666381836,
+        45.66720962524414
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.65908432006836,
+        10.668075561523438
+      ]
+    },
+    {
+      "identity_sha256": "b341701329cd179068f1db6fc3eea218c5f4ef7aea5e865eadda695dc78b7bd5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_b341701329_607098.mp4",
+      "bytes": 16466977,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 421,
+      "action_count": 421,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        210,
+        420
+      ],
+      "sample_spatial_std": [
+        64.15608978271484,
+        69.58599853515625,
+        81.41426849365234
+      ],
+      "sample_temporal_mean_abs_delta": [
+        41.876277923583984,
+        51.43630599975586
+      ]
+    },
+    {
+      "identity_sha256": "bbe513616b37669fa3e1337755f2b9ebf0d23be61e0b6f54f179947c5528704b",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_bbe513616b_607098.mp4",
+      "bytes": 5500510,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 171,
+      "action_count": 171,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        85,
+        170
+      ],
+      "sample_spatial_std": [
+        75.40351104736328,
+        62.41875076293945,
+        86.63656616210938
+      ],
+      "sample_temporal_mean_abs_delta": [
+        53.8564567565918,
+        117.67263793945312
+      ]
+    },
+    {
+      "identity_sha256": "512b73463cfe0f64cd68ef9ffb420e3ecfc86f51c078d9ea486859bf0587a103",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_512b73463c_607098.mp4",
+      "bytes": 5365758,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 186,
+      "action_count": 186,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        93,
+        185
+      ],
+      "sample_spatial_std": [
+        72.05998992919922,
+        65.8962631225586,
+        66.3328628540039
+      ],
+      "sample_temporal_mean_abs_delta": [
+        61.88330841064453,
+        38.49464797973633
+      ]
+    },
+    {
+      "identity_sha256": "bbc5d52754129ff6e7345bf7e98b2efb997a8f8e83ec264b2205c2e9687befba",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_3_bbc5d52754_607098.mp4",
+      "bytes": 2781865,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 98,
+      "action_count": 98,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        49,
+        97
+      ],
+      "sample_spatial_std": [
+        54.58601379394531,
+        60.84737014770508,
+        54.24537658691406
+      ],
+      "sample_temporal_mean_abs_delta": [
+        28.543773651123047,
+        61.31017303466797
+      ]
+    },
+    {
+      "identity_sha256": "8e3f0bb3539d5c48cf752a2e10236d2297ba9a065045233c05fef83fc31c123a",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_6_8e3f0bb353_607099.mp4",
+      "bytes": 8416611,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 191,
+      "action_count": 191,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        95,
+        190
+      ],
+      "sample_spatial_std": [
+        70.35161590576172,
+        66.53764343261719,
+        70.8509750366211
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.883731842041016,
+        55.573143005371094
+      ]
+    },
+    {
+      "identity_sha256": "6a2f459eee8379e246c1c747354652a12f0d677e5c73479e733212ffcce79b84",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_8_6a2f459eee_607099.mp4",
+      "bytes": 4823094,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 129,
+      "action_count": 129,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        64,
+        128
+      ],
+      "sample_spatial_std": [
+        52.06333541870117,
+        33.69413757324219,
+        50.21862030029297
+      ],
+      "sample_temporal_mean_abs_delta": [
+        43.30979919433594,
+        37.61869812011719
+      ]
+    },
+    {
+      "identity_sha256": "88a69723948c4af044652c279bd3cac491379ba045257230fc6ea147f3095ec8",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_5_88a6972394_607099.mp4",
+      "bytes": 3686912,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 106,
+      "action_count": 106,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        53,
+        105
+      ],
+      "sample_spatial_std": [
+        61.02311706542969,
+        72.74497985839844,
+        66.77440643310547
+      ],
+      "sample_temporal_mean_abs_delta": [
+        58.45143508911133,
+        60.36555099487305
+      ]
+    },
+    {
+      "identity_sha256": "b9d7fca6d95101f80274adb1efa0065c9d801efcf150cbeb04cf38d6f6f5014e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_3_b9d7fca6d9_607099.mp4",
+      "bytes": 5561261,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 194,
+      "action_count": 194,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        97,
+        193
+      ],
+      "sample_spatial_std": [
+        67.9090347290039,
+        58.22216796875,
+        65.58143615722656
+      ],
+      "sample_temporal_mean_abs_delta": [
+        57.20395278930664,
+        41.990238189697266
+      ]
+    },
+    {
+      "identity_sha256": "9289d8e0425e95f821daee2ad51a8672d5bf1a698d6545a2869a565dedc30916",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_9289d8e042_607099.mp4",
+      "bytes": 5932153,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 189,
+      "action_count": 189,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        94,
+        188
+      ],
+      "sample_spatial_std": [
+        61.22514343261719,
+        69.11824035644531,
+        38.62247085571289
+      ],
+      "sample_temporal_mean_abs_delta": [
+        37.027313232421875,
+        83.61863708496094
+      ]
+    },
+    {
+      "identity_sha256": "770d98f4b108ca774ac6a72000b89e4293c1b8ec9ba220d9dc03188ab07c502e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_770d98f4b1_607099.mp4",
+      "bytes": 3970697,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 147,
+      "action_count": 147,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        73,
+        146
+      ],
+      "sample_spatial_std": [
+        48.219905853271484,
+        70.65247344970703,
+        63.10440444946289
+      ],
+      "sample_temporal_mean_abs_delta": [
+        94.9202880859375,
+        26.569536209106445
+      ]
+    },
+    {
+      "identity_sha256": "f9943ad226eb9c9d48f60acc7add570815d13100d7379f97d7a66f6eedda70ee",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_3_f9943ad226_607099.mp4",
+      "bytes": 2958596,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 101,
+      "action_count": 101,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        50,
+        100
+      ],
+      "sample_spatial_std": [
+        57.253936767578125,
+        65.28584289550781,
+        57.471248626708984
+      ],
+      "sample_temporal_mean_abs_delta": [
+        50.44355392456055,
+        41.52915573120117
+      ]
+    },
+    {
+      "identity_sha256": "818bebb375e07585f9c91325087392df88c6e8a8fd76109371a75c3728a0444b",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_0_818bebb375_607099.mp4",
+      "bytes": 4152924,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 134,
+      "action_count": 134,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        67,
+        133
+      ],
+      "sample_spatial_std": [
+        78.83091735839844,
+        63.264671325683594,
+        66.44967651367188
+      ],
+      "sample_temporal_mean_abs_delta": [
+        63.971492767333984,
+        49.9900016784668
+      ]
+    },
+    {
+      "identity_sha256": "835f19e33de15e693fffa6df144e88e26a0c5b5029869639c4c7b8da99afef0f",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_0_835f19e33d_607099.mp4",
+      "bytes": 4283962,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 137,
+      "action_count": 137,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        68,
+        136
+      ],
+      "sample_spatial_std": [
+        63.43766403198242,
+        79.25196838378906,
+        78.51103973388672
+      ],
+      "sample_temporal_mean_abs_delta": [
+        43.930362701416016,
+        67.45191192626953
+      ]
+    },
+    {
+      "identity_sha256": "c83faf4c4c3a0ceeb5cd1e415ce4efc04ae702702255f3144a1ad8171de4dd61",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_c83faf4c4c_607099.mp4",
+      "bytes": 10964279,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 392,
+      "action_count": 392,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        196,
+        391
+      ],
+      "sample_spatial_std": [
+        67.86257934570312,
+        67.04497528076172,
+        71.60359954833984
+      ],
+      "sample_temporal_mean_abs_delta": [
+        50.39840316772461,
+        13.213648796081543
+      ]
+    },
+    {
+      "identity_sha256": "abec5096bd1f307a79e4bc84c0a9e948512894fab4b51d26b5e11151f92531a1",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_abec5096bd_607099.mp4",
+      "bytes": 2798625,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 108,
+      "action_count": 108,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        54,
+        107
+      ],
+      "sample_spatial_std": [
+        48.05412292480469,
+        54.92173385620117,
+        66.86371612548828
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.86322021484375,
+        41.64681625366211
+      ]
+    },
+    {
+      "identity_sha256": "3c7ab83161c9fa873d038e12a0696322d4fc6b0636e009e536a7bd1d50df417e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_0_3c7ab83161_607099.mp4",
+      "bytes": 2015198,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 64,
+      "action_count": 64,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        32,
+        63
+      ],
+      "sample_spatial_std": [
+        60.4676628112793,
+        65.73904418945312,
+        52.755821228027344
+      ],
+      "sample_temporal_mean_abs_delta": [
+        59.9894905090332,
+        42.635826110839844
+      ]
+    },
+    {
+      "identity_sha256": "883f950148302e5365bb361edcf5dd01e8dafd1ce6a45b9aec663fb08a6512a3",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_4_883f950148_607099.mp4",
+      "bytes": 2583438,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 86,
+      "action_count": 86,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        43,
+        85
+      ],
+      "sample_spatial_std": [
+        52.09151840209961,
+        78.05840301513672,
+        81.4296646118164
+      ],
+      "sample_temporal_mean_abs_delta": [
+        68.11042785644531,
+        75.81008911132812
+      ]
+    },
+    {
+      "identity_sha256": "3527af07de853577083a87cec91d58bb6c5cdeb219a86374bdf96de86206323f",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_1_3527af07de_607099.mp4",
+      "bytes": 3188459,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 96,
+      "action_count": 96,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        48,
+        95
+      ],
+      "sample_spatial_std": [
+        81.04471588134766,
+        63.235008239746094,
+        33.16459655761719
+      ],
+      "sample_temporal_mean_abs_delta": [
+        65.01013946533203,
+        65.17124938964844
+      ]
+    },
+    {
+      "identity_sha256": "4eccf465ddeb2d14c422d041c784e8392b93e56a9c55f5fcf24a6b5151489f4a",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_8_4eccf465dd_607099.mp4",
+      "bytes": 4388775,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 122,
+      "action_count": 122,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        61,
+        121
+      ],
+      "sample_spatial_std": [
+        67.2064208984375,
+        73.74581909179688,
+        71.3778305053711
+      ],
+      "sample_temporal_mean_abs_delta": [
+        61.84955978393555,
+        55.111873626708984
+      ]
+    },
+    {
+      "identity_sha256": "349118a0e5d0bfe2b86a49ead1ae91dde3733b369e65e2c58ad528e8031adce7",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_4_349118a0e5_607099.mp4",
+      "bytes": 14212017,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 491,
+      "action_count": 491,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        245,
+        490
+      ],
+      "sample_spatial_std": [
+        67.41529846191406,
+        76.0160903930664,
+        62.61336135864258
+      ],
+      "sample_temporal_mean_abs_delta": [
+        52.64635467529297,
+        44.32791519165039
+      ]
+    },
+    {
+      "identity_sha256": "4e83493762d7d0d60e3e64c3d39a30323942580235f2ee9d70dc4b04954a21cf",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu5_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_1_4e83493762_607099.mp4",
+      "bytes": 3499248,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 114,
+      "action_count": 114,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        57,
+        113
+      ],
+      "sample_spatial_std": [
+        77.6742935180664,
+        74.4112548828125,
+        81.59720611572266
+      ],
+      "sample_temporal_mean_abs_delta": [
+        65.83289337158203,
+        70.51292419433594
+      ]
+    },
+    {
+      "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_4_ef4699a6b3_607112.mp4",
+      "bytes": 7544793,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 230,
+      "action_count": 230,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        115,
+        229
+      ],
+      "sample_spatial_std": [
+        66.21820068359375,
+        71.3767318725586,
+        66.38522338867188
+      ],
+      "sample_temporal_mean_abs_delta": [
+        59.380035400390625,
+        36.266048431396484
+      ]
+    },
+    {
+      "identity_sha256": "51e9ee28187afad599ac40e63031b2d341d8a7c368240284544859b46d7d44a5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_51e9ee2818_607112.mp4",
+      "bytes": 7918368,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 220,
+      "action_count": 220,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        110,
+        219
+      ],
+      "sample_spatial_std": [
+        61.45182800292969,
+        70.36856079101562,
+        65.14181518554688
+      ],
+      "sample_temporal_mean_abs_delta": [
+        37.96784591674805,
+        32.912479400634766
+      ]
+    },
+    {
+      "identity_sha256": "c83566eccf61a5bbfa70b8392e7dfee714d61bbb8cf8e08bc3fe90416a2bade8",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_1_c83566eccf_607112.mp4",
+      "bytes": 7011125,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 190,
+      "action_count": 190,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        95,
+        189
+      ],
+      "sample_spatial_std": [
+        68.10819244384766,
+        80.70394134521484,
+        65.60055541992188
+      ],
+      "sample_temporal_mean_abs_delta": [
+        55.222084045410156,
+        53.61159896850586
+      ]
+    },
+    {
+      "identity_sha256": "6662b4fbb753c12c57754d7f535f4ada5cfe791719864cbfe7467b02a7035592",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_6662b4fbb7_607112.mp4",
+      "bytes": 16254974,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        61.99003219604492,
+        64.7859878540039,
+        66.50399780273438
+      ],
+      "sample_temporal_mean_abs_delta": [
+        41.920658111572266,
+        27.113828659057617
+      ]
+    },
+    {
+      "identity_sha256": "a923d701e40fcf4fd498ed8446cab5788874cdb65fc1ec3d539b1ecac37faf7c",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_5_a923d701e4_607112.mp4",
+      "bytes": 16412031,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        66.88158416748047,
+        65.00363159179688,
+        66.21184539794922
+      ],
+      "sample_temporal_mean_abs_delta": [
+        44.37421798706055,
+        38.45065689086914
+      ]
+    },
+    {
+      "identity_sha256": "4b3ebeaeb0499590cec158ab83a910c4e8043c8d749245b883a8854d392a76d8",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_4b3ebeaeb0_607112.mp4",
+      "bytes": 2708821,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 118,
+      "action_count": 118,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        59,
+        117
+      ],
+      "sample_spatial_std": [
+        65.31590270996094,
+        64.0511474609375,
+        54.33954620361328
+      ],
+      "sample_temporal_mean_abs_delta": [
+        54.5511360168457,
+        30.264507293701172
+      ]
+    },
+    {
+      "identity_sha256": "ca55fda62370207efafbca519416068caddad3fe497b3136dde7caad23bd4ba4",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_ca55fda623_607112.mp4",
+      "bytes": 11988932,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 312,
+      "action_count": 312,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        156,
+        311
+      ],
+      "sample_spatial_std": [
+        71.66201782226562,
+        68.29727935791016,
+        82.7884750366211
+      ],
+      "sample_temporal_mean_abs_delta": [
+        84.42073059082031,
+        65.33221435546875
+      ]
+    },
+    {
+      "identity_sha256": "9181e0c435d87309a6ca4db37d336648cf91c9ee8005d9a185a22a1320af3834",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_6_9181e0c435_607112.mp4",
+      "bytes": 8001919,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 215,
+      "action_count": 215,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        107,
+        214
+      ],
+      "sample_spatial_std": [
+        23.177202224731445,
+        49.821678161621094,
+        64.49156951904297
+      ],
+      "sample_temporal_mean_abs_delta": [
+        56.34773254394531,
+        58.94551086425781
+      ]
+    },
+    {
+      "identity_sha256": "0c1653daab30d6f30f0d996e1ae8a781d7cb3d9c98044835a40535531c12c56c",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_0c1653daab_607112.mp4",
+      "bytes": 7990825,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 297,
+      "action_count": 297,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        148,
+        296
+      ],
+      "sample_spatial_std": [
+        51.32966232299805,
+        53.782806396484375,
+        52.20969009399414
+      ],
+      "sample_temporal_mean_abs_delta": [
+        38.23652267456055,
+        80.82769775390625
+      ]
+    },
+    {
+      "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_4_02e111f1dc_607112.mp4",
+      "bytes": 10082751,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 244,
+      "action_count": 244,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        122,
+        243
+      ],
+      "sample_spatial_std": [
+        69.55352020263672,
+        73.23308563232422,
+        59.25648498535156
+      ],
+      "sample_temporal_mean_abs_delta": [
+        64.2850341796875,
+        84.37548828125
+      ]
+    },
+    {
+      "identity_sha256": "30c66a5100b040fddba341b639e9ee7675de04d25633d848e38558260506bd13",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_30c66a5100_607112.mp4",
+      "bytes": 15409571,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 403,
+      "action_count": 403,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        201,
+        402
+      ],
+      "sample_spatial_std": [
+        71.0467758178711,
+        66.78071594238281,
+        82.1178207397461
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.54154968261719,
+        54.782108306884766
+      ]
+    },
+    {
+      "identity_sha256": "ba359d943869a01a7ce4dc0b0008e82d85ae646d0854a8187b1a02458125fd6e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_ba359d9438_607112.mp4",
+      "bytes": 6657667,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 150,
+      "action_count": 150,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        75,
+        149
+      ],
+      "sample_spatial_std": [
+        47.25838088989258,
+        64.80874633789062,
+        78.05272674560547
+      ],
+      "sample_temporal_mean_abs_delta": [
+        49.182395935058594,
+        67.85758209228516
+      ]
+    },
+    {
+      "identity_sha256": "29d9f6b64d72723e2e6f3f5317c023d51dc77cf949421f169ea0f13e5d36d017",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_1_29d9f6b64d_607112.mp4",
+      "bytes": 5081192,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 165,
+      "action_count": 165,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        82,
+        164
+      ],
+      "sample_spatial_std": [
+        65.59323120117188,
+        62.0170783996582,
+        81.04454803466797
+      ],
+      "sample_temporal_mean_abs_delta": [
+        32.388492584228516,
+        60.85609436035156
+      ]
+    },
+    {
+      "identity_sha256": "65c7674a6e4600ac4c22dd18003ab7284487da89c6762712b5b4eff83b5ffbb6",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_1_65c7674a6e_607112.mp4",
+      "bytes": 4297197,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 157,
+      "action_count": 157,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        78,
+        156
+      ],
+      "sample_spatial_std": [
+        80.36204528808594,
+        70.1267318725586,
+        69.85408020019531
+      ],
+      "sample_temporal_mean_abs_delta": [
+        44.756038665771484,
+        32.19572830200195
+      ]
+    },
+    {
+      "identity_sha256": "a01317e812c33d6ee7367269a2fe2a46f6d9c1b3ae7afd7966d30b6dcf51e075",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_3_a01317e812_607112.mp4",
+      "bytes": 9031565,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 244,
+      "action_count": 244,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        122,
+        243
+      ],
+      "sample_spatial_std": [
+        69.79910278320312,
+        55.35536193847656,
+        73.52339935302734
+      ],
+      "sample_temporal_mean_abs_delta": [
+        38.745140075683594,
+        67.90921020507812
+      ]
+    },
+    {
+      "identity_sha256": "f22f5c92c2301c1b5241c2063fc3d01289c9316a3e6f0cabfd9c54dfaa57c73d",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu6_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_f22f5c92c2_607112.mp4",
+      "bytes": 5354849,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 135,
+      "action_count": 135,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        67,
+        134
+      ],
+      "sample_spatial_std": [
+        67.5608901977539,
+        61.91404342651367,
+        69.72896575927734
+      ],
+      "sample_temporal_mean_abs_delta": [
+        40.96846008300781,
+        47.79087448120117
+      ]
+    },
+    {
+      "identity_sha256": "1635e29702e0143d9c0b2bf62bd06a9615b3cabe44b54948363d90911375f3c0",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_1635e29702_607114.mp4",
+      "bytes": 2459891,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 88,
+      "action_count": 88,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        44,
+        87
+      ],
+      "sample_spatial_std": [
+        54.662017822265625,
+        53.81672286987305,
+        61.094627380371094
+      ],
+      "sample_temporal_mean_abs_delta": [
+        41.05283737182617,
+        63.91654968261719
+      ]
+    },
+    {
+      "identity_sha256": "d3d192206948316387cbc9645980a96817b304f46c5266199542b220dc986068",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_0_d3d1922069_607114.mp4",
+      "bytes": 4998984,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 137,
+      "action_count": 137,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        68,
+        136
+      ],
+      "sample_spatial_std": [
+        63.54999923706055,
+        69.45861053466797,
+        67.67376708984375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        67.92687225341797,
+        54.95086669921875
+      ]
+    },
+    {
+      "identity_sha256": "07f195afb70743278983ba57f35fe8f553cfff160eaf0f41b1d061f4d361fa54",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_07f195afb7_607114.mp4",
+      "bytes": 4388872,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 113,
+      "action_count": 113,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        56,
+        112
+      ],
+      "sample_spatial_std": [
+        61.5494270324707,
+        67.41494750976562,
+        62.76000213623047
+      ],
+      "sample_temporal_mean_abs_delta": [
+        48.43552780151367,
+        47.051902770996094
+      ]
+    },
+    {
+      "identity_sha256": "0c35c07fdece8d934c31734a1b41fbf9c6fb42015791aa63d32e848424547a02",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_6_0c35c07fde_607114.mp4",
+      "bytes": 6034530,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 177,
+      "action_count": 177,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        88,
+        176
+      ],
+      "sample_spatial_std": [
+        72.51667785644531,
+        89.73401641845703,
+        72.65829467773438
+      ],
+      "sample_temporal_mean_abs_delta": [
+        78.89981842041016,
+        80.6328125
+      ]
+    },
+    {
+      "identity_sha256": "46b634d5444aa9bbc8454fa52f5e1052e088c7f4b73ea993db088b7501c5d8a4",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_46b634d544_607114.mp4",
+      "bytes": 14868078,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 404,
+      "action_count": 404,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        202,
+        403
+      ],
+      "sample_spatial_std": [
+        75.91637420654297,
+        66.74392700195312,
+        76.80859375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        51.84675979614258,
+        48.8064079284668
+      ]
+    },
+    {
+      "identity_sha256": "d2910772d7474781ed336ea79fe30a4effb900b9096cf10d68a0add6218c9a6b",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_3_d2910772d7_607114.mp4",
+      "bytes": 7593117,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 214,
+      "action_count": 214,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        107,
+        213
+      ],
+      "sample_spatial_std": [
+        66.3124008178711,
+        57.18033981323242,
+        62.04804611206055
+      ],
+      "sample_temporal_mean_abs_delta": [
+        72.95953369140625,
+        47.52930450439453
+      ]
+    },
+    {
+      "identity_sha256": "a5d7f7f4e2f02fd8221153bb9345eabd64a162a446e5a6fc42ec884a2fada3f7",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_a5d7f7f4e2_607114.mp4",
+      "bytes": 8256563,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 222,
+      "action_count": 222,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        111,
+        221
+      ],
+      "sample_spatial_std": [
+        67.12632751464844,
+        65.19478607177734,
+        66.11063385009766
+      ],
+      "sample_temporal_mean_abs_delta": [
+        42.580936431884766,
+        45.036949157714844
+      ]
+    },
+    {
+      "identity_sha256": "32d4d19b9e15ddb6e3d0be857db81f93a94961672ffe7b8a33aa3c420e07dadd",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_4_32d4d19b9e_607114.mp4",
+      "bytes": 6230628,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 171,
+      "action_count": 171,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        85,
+        170
+      ],
+      "sample_spatial_std": [
+        79.9209213256836,
+        70.16984558105469,
+        68.58740997314453
+      ],
+      "sample_temporal_mean_abs_delta": [
+        60.400699615478516,
+        56.11298751831055
+      ]
+    },
+    {
+      "identity_sha256": "fa59eb59103514cac537607cdbe021797a071d64233799ec2eb6eb5c9d735355",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_6_fa59eb5910_607114.mp4",
+      "bytes": 4227583,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 136,
+      "action_count": 136,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        68,
+        135
+      ],
+      "sample_spatial_std": [
+        64.64522552490234,
+        66.38177490234375,
+        60.149818420410156
+      ],
+      "sample_temporal_mean_abs_delta": [
+        52.32933044433594,
+        55.53807830810547
+      ]
+    },
+    {
+      "identity_sha256": "904ae570a2acce88b6f0b56b1304630f51d911277322952bfa29924cd6b67270",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_4_904ae570a2_607114.mp4",
+      "bytes": 4412482,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 144,
+      "action_count": 144,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        72,
+        143
+      ],
+      "sample_spatial_std": [
+        68.33580017089844,
+        69.21305847167969,
+        53.18932342529297
+      ],
+      "sample_temporal_mean_abs_delta": [
+        40.111289978027344,
+        44.95039749145508
+      ]
+    },
+    {
+      "identity_sha256": "2727eeb334398faddc9f99fe28ce1691adc0228f7a13ca26950f3677212b95fd",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_2727eeb334_607114.mp4",
+      "bytes": 4173369,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 140,
+      "action_count": 140,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        70,
+        139
+      ],
+      "sample_spatial_std": [
+        59.951568603515625,
+        60.5809440612793,
+        70.85777282714844
+      ],
+      "sample_temporal_mean_abs_delta": [
+        47.55825424194336,
+        66.06094360351562
+      ]
+    },
+    {
+      "identity_sha256": "087b4b1d7839dba698344e90053a54e1b87f7dcd17b1a6c4d875086f48a19c09",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_0_087b4b1d78_607114.mp4",
+      "bytes": 16516921,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        70.09214782714844,
+        69.09041595458984,
+        77.82799530029297
+      ],
+      "sample_temporal_mean_abs_delta": [
+        19.99070167541504,
+        79.97288513183594
+      ]
+    },
+    {
+      "identity_sha256": "707c7d109a591369638261b0d5aef9b66134981daf25507ee068f9ba1c246344",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_5_707c7d109a_607114.mp4",
+      "bytes": 3408798,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 105,
+      "action_count": 105,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        52,
+        104
+      ],
+      "sample_spatial_std": [
+        65.82354736328125,
+        70.45885467529297,
+        67.69218444824219
+      ],
+      "sample_temporal_mean_abs_delta": [
+        58.00588607788086,
+        53.249080657958984
+      ]
+    },
+    {
+      "identity_sha256": "0d7620bcd34b280e4cbe7ebc018e04b082bfd1dc3a9668c0624bbacbe72ac7c5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_1_0d7620bcd3_607114.mp4",
+      "bytes": 4033719,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 113,
+      "action_count": 113,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        56,
+        112
+      ],
+      "sample_spatial_std": [
+        55.301307678222656,
+        84.3843765258789,
+        66.6564712524414
+      ],
+      "sample_temporal_mean_abs_delta": [
+        81.36266326904297,
+        62.93280792236328
+      ]
+    },
+    {
+      "identity_sha256": "12e423b5b6750487f42c0f78af546860da5c80a21ab62f05cd1d1a66460194f9",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_3_12e423b5b6_607114.mp4",
+      "bytes": 3724356,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 118,
+      "action_count": 118,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        59,
+        117
+      ],
+      "sample_spatial_std": [
+        68.42504119873047,
+        58.28410720825195,
+        53.54428482055664
+      ],
+      "sample_temporal_mean_abs_delta": [
+        77.09384155273438,
+        40.72971725463867
+      ]
+    },
+    {
+      "identity_sha256": "e5ade343a68d24ca56d4a2443a7ef95755a73844468336ae13674fabb61f33a4",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824/semantic_zero/gpu7_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_0_e5ade343a6_607114.mp4",
+      "bytes": 3726096,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 140,
+      "action_count": 140,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        70,
+        139
+      ],
+      "sample_spatial_std": [
+        56.27344512939453,
+        63.81501770019531,
+        64.87975311279297
+      ],
+      "sample_temporal_mean_abs_delta": [
+        34.21778106689453,
+        21.102415084838867
+      ]
+    }
+  ]
+}

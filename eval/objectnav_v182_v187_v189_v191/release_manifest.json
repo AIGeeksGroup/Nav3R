@@ -1,0 +1,34 @@
+{
+  "schema": "nav3r-objectnav-v182-v187-v189-v191-release/v1",
+  "hf_repo": "AIGeeksGroup/Nav3R",
+  "hf_prefix": "experiments/objectnav_v182_v187_v189_v191",
+  "v182_final_adapter_sha256": {
+    "42": "b5c52fb5ac74665821a9cd9579c5ed0aeb739e0fa061f35a9b5a5a7e9ac28ccc",
+    "123": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+    "777": "29e89bdd39c2b6f1bcccaf39c4cd0f14764d006e61fffe0a9aa88dd2be701474"
+  },
+  "v182_source_adapter_sha256": {
+    "42": "5660f14332e9cf566ab40c4301d30b0df4956b4f736fa752dc9140e91d98aa2b",
+    "123": "9a9dcf098d71701ba4baf543d29edd239ebe753f199735714906cded33f47baf",
+    "777": "da1504698cf91d0794925745db1cb904f74672f003f24adc321fe76ed600a353"
+  },
+  "objectnav_v132_task_adapter_sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+  "online_selected_seed": 123,
+  "online_selected_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "conditions": {
+    "v187_main": {"episodes_per_condition": 66, "conditions": 2, "videos": 132},
+    "v187_coordinate": {"episodes_per_condition": 66, "conditions": 1, "videos": 66},
+    "v189_new_controls": {"episodes_per_condition": 66, "conditions": 7, "videos": 462},
+    "v191_fresh320": {"episodes_per_condition": 320, "conditions": 3, "videos": 960}
+  },
+  "combined_v191_episode_count": 386,
+  "hf_payload_expected_video_count": 1620,
+  "external_assets_intentionally_omitted": [
+    "HM3D scene assets and navmeshes",
+    "HM3D ObjectNav-v2 official episodes",
+    "MTU3D upstream checkpoints",
+    "Sonata/PTv3 upstream checkpoint",
+    "FastSAM and MVSplat upstream checkpoints",
+    "v177 117GB regenerable intermediate point-memory cache"
+  ]
+}

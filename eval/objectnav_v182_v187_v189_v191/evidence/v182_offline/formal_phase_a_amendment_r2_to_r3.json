@@ -1,0 +1,39 @@
+{
+  "schema": "nav3r-v182-formal-phase-a-checkpoint-amendment/v1",
+  "created_before_r3_training_results": true,
+  "date": "2026-08-23",
+  "affected_seed": 42,
+  "r2_diagnosis": {
+    "status": "fail",
+    "best_step": 0,
+    "optimizer_steps": 3000,
+    "dynamic_chain_audit_passed": true,
+    "mtu3d_ptv3_v132_and_quality_gate_frozen": true,
+    "only_failed_integrity": "trainable_bridge_state_changed=false because the selected checkpoint was the untrained initialization"
+  },
+  "root_cause": "The generic selector allowed v182 Phase-A raw step 0 to compete as a checkpoint. Step 0 is a seeded random candidate-local projection, whereas the Phase-A contract and launcher require a learned source with best_step>0. Seed42 selected step 0, so the downstream integrity gate correctly rejected it.",
+  "implementation_change": {
+    "scope": "objectnav_v182_source only",
+    "change": "retain step 0 metrics for diagnostics but make step 0 ineligible for checkpoint selection; the first eligible checkpoint is after a real optimizer step",
+    "applies_symmetrically_to_all_seeds": true,
+    "trainer_sha256": "0735ca24334a08928e086216d8d0ffc180461ecc1c4901efe2bc5b71698bce8e"
+  },
+  "reuse_decision": {
+    "seed123_best_step": 2000,
+    "seed777_best_step": 1750,
+    "reason_reusable": "Both already selected eligible trained checkpoints, so excluding step 0 leaves their selected states and metrics unchanged.",
+    "seed42": "rerun required because its r2 packaged state was step 0"
+  },
+  "unchanged": [
+    "official HM3D train data and 116/29 scene split",
+    "rollout cache and labels",
+    "model architecture and parameter initialization",
+    "losses and weights",
+    "learning rates, 3000 steps, and selection interval",
+    "random seed 42",
+    "checkpoint ranking key among trained checkpoints",
+    "causal controls and final thresholds"
+  ],
+  "result_dependent_threshold_change": false,
+  "r3_output": "objectnav_v182_layer34_source_formal_r3_seed42_20260823"
+}

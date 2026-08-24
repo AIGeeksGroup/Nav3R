@@ -1,0 +1,37 @@
+{
+  "schema": "nav3r-objectnav-v182-two-scene-preregistration/v1",
+  "created_before_objectnav_outcomes": true,
+  "split": "official HM3D ObjectNav-v2 val",
+  "indices": [
+    200,
+    203
+  ],
+  "scene_ids": [
+    "yr17PDCnDDW",
+    "ziup5kvtCCR"
+  ],
+  "selected_seed": 123,
+  "seed_selection_rule": "largest heldout-train online-action gain, then lower harm, then larger Ground gain",
+  "conditions": [
+    "baseline",
+    "correct"
+  ],
+  "initial_scan_steps": 12,
+  "maximum_episode_steps": 500,
+  "videos_required": true,
+  "required_insertion": "once after MTU3D layer3 before layer4",
+  "controls_deferred_until_positive_correct_cloud_result": true,
+  "expand_gate": "positive SR@0.25 or SPL@0.25, or jointly positive SoftSPL and lower final DTG",
+  "selection_sha256": "fa896cfd5df88c32dacc3ccffb1414f087f1622b74867c51e68780a266692005",
+  "training_aggregate_sha256": "1228abe3ad57f7c2b3572aab3224bf0235d763c0aefeb8e67f0e360c85df3620",
+  "selected_training_report_sha256": "000addc6e4f801cab463c88f2fcfb0b8a4775cffa5856db656a0332a06b5b9fb",
+  "code_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "7cb5a479400ebc493116993651ac9862628ffb4855bdeb719f1f5b5f208d2588",
+    "scripts/run_mtu3d_objectnav_ab.py": "40e222f98415897edfa723d8b36b063994afa59e0b0f1d40540c90c23e481272",
+    "scripts/run_objectnav_v26_eval_h100.sh": "3500bf57477dd690f77ee8374cad4fe00e97cf5afa61a62ce54968c164c1f569",
+    "scripts/analyze_objectnav_v182_two_scene.py": "ec4ce982c5874259afa543e89d73806adc2db95c8bcea3027bc1b04077529f0c",
+    "scripts/run_objectnav_v182_two_scene_h100.sh": "ae82e3ae9e62b91d92a51c4f3b5baff2cf2e0f035536d1c01ae3036eb9cdf50b",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "a8675d03c188057100aadcf19179c8641486c7d1c78ed87ee96d1a78b95a0a99",
+    "third_party/MTU3D/modules/grounding/query_encoder.py": "eee39d891df5827cee4dec8628087e13c1fd7633e079536b4c52f2398d7cb1ca"
+  }
+}
