@@ -1,0 +1,42 @@
+{
+  "schema": "nav3r-objectnav-v182-layer34-gate-smoke-preregistration/v1",
+  "created_before_training_results": true,
+  "role": "phase_b_architecture_gradient_freeze_and_zero_exact_smoke_only",
+  "not_efficacy_evidence": true,
+  "data": {
+    "split": "official_hm3d_train_only",
+    "formal_validation_touched": false,
+    "label_sha256": "e3b342d2ac8f91a94f35384758b9f85781f00e6c48987fcf64f11bf401cc31b6"
+  },
+  "frozen_source": {
+    "adapter_sha256": "da1504698cf91d0794925745db1cb904f74672f003f24adc321fe76ed600a353",
+    "report_sha256": "0cde3979064686c5d9166b50c2d5cbeafbaa037d742f1b507984ba11a1ba9a2d"
+  },
+  "architecture": {
+    "source": "frozen_phase_a_candidate_local_layer3_to_layer4_source",
+    "trainable": "candidate_query_source_delta_and_reconstruction_quality_gate_only",
+    "formula": "tanh(candidate_score)*Q_recon*has_local_ptv3",
+    "zero_initialized": true,
+    "post_logit_residual": false
+  },
+  "loss": {
+    "ground": 1.0,
+    "decision": 1.0,
+    "baseline_preservation": 1.0,
+    "source_rescue": 1.0,
+    "gate_sparsity": 0.01,
+    "controls_used": false
+  },
+  "smoke": {
+    "steps": 2,
+    "seed": 777,
+    "final_optimizer_state_for_audit": true
+  },
+  "future_formal_training_not_authorized_by_this_smoke": true,
+  "code_sha256": {
+    "scripts/train_mtu3d_ptv3_pretrained_ranker_fusion_v44.py": "0735ca24334a08928e086216d8d0ffc180461ecc1c4901efe2bc5b71698bce8e",
+    "scripts/train_online_candidate_local_ptv3_mtu3d_v26.py": "cedfb8032dfe57cf65ffae27c44784d9789e470692a66b30e44d835db22f2c41",
+    "scripts/launch_objectnav_v182_layer34_gate_smoke_h100.sh": "4d9bde3cc649129695735831c3b1273d27d0cd83aaab8c9f7c5f13a1e6b2366b",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af"
+  }
+}

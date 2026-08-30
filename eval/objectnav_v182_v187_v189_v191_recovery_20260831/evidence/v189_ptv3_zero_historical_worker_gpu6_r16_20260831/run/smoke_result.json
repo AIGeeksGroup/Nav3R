@@ -1,0 +1,63 @@
+{
+  "schema": "nav3r-v182-v191-small-real-reproduction-summary/v1",
+  "version": "v189",
+  "purpose": "real_habitat_execution_and_provenance_smoke_not_efficacy_evidence",
+  "expected_episodes_per_condition": 1,
+  "expected_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "conditions": {
+    "ptv3_zero": {
+      "record_files": [
+        "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v189_ptv3_zero_historical_worker_gpu6_r16_20260831/run/ptv3_zero/gpu6_34/rollout/records_nav3r_zplusm_mtu3d_2117785.jsonl"
+      ],
+      "episode_count": 1,
+      "unique_identity_count": 1,
+      "identity_sha256": [
+        "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944"
+      ],
+      "policies": [
+        "nav3r_zplusm_mtu3d"
+      ],
+      "point_control_modes": [
+        "None"
+      ],
+      "point_adapter_checkpoint_sha256": [
+        "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b"
+      ],
+      "video_count": 1,
+      "video_files": [
+        "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v189_ptv3_zero_historical_worker_gpu6_r16_20260831/run/ptv3_zero/gpu6_34/rollout/videos/nav3r_zplusm_mtu3d_4_ef4699a6b3_2117785.mp4"
+      ],
+      "chain_audit_status": "passed",
+      "video_audit_status": "passed",
+      "metrics": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.23791310883459799,
+        "final_dtg_m": 0.5399316549301147,
+        "path_length_m": 16.250004068017006,
+        "steps": 121.0
+      },
+      "episodes": [
+        {
+          "scene_id": "GLAQ4DNUx5U",
+          "episode_id": "4",
+          "episode_index": 25,
+          "object_category": "toilet",
+          "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+          "success_010m": 0.0,
+          "spl_010m": 0.0,
+          "success_025m": 0.0,
+          "spl_025m": 0.0,
+          "soft_spl": 0.23791310883459799,
+          "final_dtg_m": 0.5399316549301147,
+          "path_length_m": 16.250004068017006,
+          "steps": 121
+        }
+      ]
+    }
+  },
+  "passed": true,
+  "failures": []
+}

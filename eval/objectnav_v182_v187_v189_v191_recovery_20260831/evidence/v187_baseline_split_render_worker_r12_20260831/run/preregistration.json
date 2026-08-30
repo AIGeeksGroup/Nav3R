@@ -1,0 +1,36 @@
+{
+  "schema": "nav3r-v182-v191-small-real-reproduction-preregistration/v1",
+  "created_before_new_navigation_outcomes": true,
+  "version": "v187",
+  "purpose": "actual_habitat_execution_and_provenance_smoke_not_efficacy_evidence",
+  "selection_sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+  "indices": [
+    0
+  ],
+  "conditions": [
+    "baseline"
+  ],
+  "point_control_modes": [
+    "none"
+  ],
+  "gpu_mapping": [
+    4
+  ],
+  "maximum_parallel_jobs": 1,
+  "gpu_mapping_matches_original_formal_shard_for_selected_indices": false,
+  "adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "task_adapter_sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+  "runtime_source_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "nav3r/navigation/zplusm_geometry.py": "c843bf3a9f9ed4272dc03effecf9c5aebc180187820cec121a1f0f96d6840378",
+    "external_stream3r/models/stream3r.py": "3a3debe011d7239d8f35a5aded7a3fecbacd327e9f30addb585ceded2d0fe75b",
+    "external_stream3r/stream3r/stream_session.py": "6f9b5f7c965f34e94d9dec32e16dcfa101c4259014b9804ae8fb211b3aeea5a0"
+  },
+  "navigation_metrics_are_not_pass_fail_thresholds": true,
+  "required": [
+    "complete_records",
+    "paired_identities",
+    "chain_audit_passed",
+    "video_audit_passed"
+  ]
+}
