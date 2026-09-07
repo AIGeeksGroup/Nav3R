@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation.">
+  <title>Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation</title>
+  <style>
+    :root {
+      --ink: #e9eef0;
+      --muted: #9aa9ad;
+      --page: #081013;
+      --panel: #0d191d;
+      --line: rgba(255, 201, 143, 0.22);
+      --accent: #ffb45f;
+      --accent-soft: rgba(255, 180, 95, 0.14);
+      --max-width: 1480px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--page);
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(var(--max-width), 90vw);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 16, 19, 0.92);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .topbar-link {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 180ms ease;
+    }
+
+    .topbar-link:hover { color: var(--accent); }
+
+    .hero {
+      padding: clamp(76px, 11vw, 164px) 0 clamp(62px, 8vw, 112px);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 34px;
+      height: 3px;
+      content: "";
+      background: var(--accent);
+    }
+
+    h1 {
+      max-width: 1260px;
+      margin: 0;
+      font-size: clamp(2.35rem, 5.5vw, 7.2rem);
+      font-weight: 840;
+      letter-spacing: -0.065em;
+      line-height: 0.94;
+    }
+
+    .teaser-wrap {
+      margin-top: clamp(42px, 7vw, 92px);
+      border: 1px solid var(--line);
+      background: #000;
+    }
+
+    .teaser-wrap video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 76vh;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .teaser-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    main { border-top: 1px solid var(--line); }
+
+    .simulation-section {
+      padding: clamp(62px, 8vw, 116px) 0 126px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.2vw, 5rem);
+      font-weight: 820;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .scene-list {
+      display: grid;
+      gap: 42px;
+    }
+
+    .scene {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .scene-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 17px;
+    }
+
+    .scene-number {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: clamp(1.12rem, 1.7vw, 1.55rem);
+      font-weight: 780;
+      letter-spacing: -0.025em;
+    }
+
+    .video-row {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-color: var(--accent) var(--panel);
+      scrollbar-width: thin;
+    }
+
+    .video-card {
+      flex: 0 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .video-card video {
+      display: block;
+      width: auto;
+      height: clamp(170px, 19vw, 290px);
+      max-width: none;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .video-label {
+      display: block;
+      padding: 10px 12px;
+      color: var(--muted);
+      background: var(--panel);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 760px) {
+      .page-shell { width: 88vw; }
+      .topbar-inner,
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .topbar-inner { justify-content: center; padding: 17px 0; }
+      .section-note { white-space: normal; }
+      .teaser-caption { align-items: flex-start; flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner page-shell">
+      <span class="wordmark">Nav3R</span>
+      <a class="topbar-link" href="#navigation-simulation">Navigation Simulation</a>
+    </div>
+  </header>
+
+  <section class="hero page-shell" aria-labelledby="page-title">
+    <p class="eyebrow">Streaming scene reconstruction</p>
+    <h1 id="page-title">Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation</h1>
+    <figure class="teaser-wrap">
+      <video controls autoplay muted loop playsinline preload="metadata" aria-label="Nav3R living room motion teaser">
+        <source src="video/nav3r_livingroom_motion_v12.mp4" type="video/mp4">
+      </video>
+      <figcaption class="teaser-caption">
+        <span>Living room motion sequence</span>
+        <span>Streaming reconstruction teaser</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <main>
+    <section class="simulation-section page-shell" id="navigation-simulation" aria-labelledby="simulation-title">
+      <div class="section-heading">
+        <h2 id="simulation-title">Navigation Simulation</h2>
+        <span class="section-note">Reconstruction · Ego · Depth · BEV</span>
+      </div>
+
+      <div class="scene-list">
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">01 /</span><h3>Plant</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Plant reconstruction view"><source src="video/simulation/case_01_plant_Dd4bFSTQ8gi/reconstruction.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Plant ego view"><source src="video/simulation/case_01_plant_Dd4bFSTQ8gi/ego.mp4" type="video/mp4"></video><span class="video-label">Ego</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Plant depth view"><source src="video/simulation/case_01_plant_Dd4bFSTQ8gi/depth.mp4" type="video/mp4"></video><span class="video-label">Depth</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Plant bird's-eye view"><source src="video/simulation/case_01_plant_Dd4bFSTQ8gi/bev.mp4" type="video/mp4"></video><span class="video-label">BEV</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">02 /</span><h3>Bed</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Bed reconstruction view"><source src="video/simulation/case_02_bed_ziup5kvtCCR/reconstruction.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Bed ego view"><source src="video/simulation/case_02_bed_ziup5kvtCCR/ego.mp4" type="video/mp4"></video><span class="video-label">Ego</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Bed depth view"><source src="video/simulation/case_02_bed_ziup5kvtCCR/depth.mp4" type="video/mp4"></video><span class="video-label">Depth</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Bed bird's-eye view"><source src="video/simulation/case_02_bed_ziup5kvtCCR/bev.mp4" type="video/mp4"></video><span class="video-label">BEV</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">03 /</span><h3>TV Monitor</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="TV monitor reconstruction view"><source src="video/simulation/case_03_tv_monitor_yr17PDCnDDW/reconstruction.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="TV monitor ego view"><source src="video/simulation/case_03_tv_monitor_yr17PDCnDDW/ego.mp4" type="video/mp4"></video><span class="video-label">Ego</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="TV monitor depth view"><source src="video/simulation/case_03_tv_monitor_yr17PDCnDDW/depth.mp4" type="video/mp4"></video><span class="video-label">Depth</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="TV monitor bird's-eye view"><source src="video/simulation/case_03_tv_monitor_yr17PDCnDDW/bev.mp4" type="video/mp4"></video><span class="video-label">BEV</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">04 /</span><h3>Chair A</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair A reconstruction view"><source src="video/simulation/case_04_chair_mL8ThkuaVTM/reconstruction.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair A ego view"><source src="video/simulation/case_04_chair_mL8ThkuaVTM/ego.mp4" type="video/mp4"></video><span class="video-label">Ego</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair A depth view"><source src="video/simulation/case_04_chair_mL8ThkuaVTM/depth.mp4" type="video/mp4"></video><span class="video-label">Depth</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair A bird's-eye view"><source src="video/simulation/case_04_chair_mL8ThkuaVTM/bev.mp4" type="video/mp4"></video><span class="video-label">BEV</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">05 /</span><h3>Chair B</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair B reconstruction view"><source src="video/simulation/case_05_chair_7MXmsvcQjpJ/reconstruction.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair B ego view"><source src="video/simulation/case_05_chair_7MXmsvcQjpJ/ego.mp4" type="video/mp4"></video><span class="video-label">Ego</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair B depth view"><source src="video/simulation/case_05_chair_7MXmsvcQjpJ/depth.mp4" type="video/mp4"></video><span class="video-label">Depth</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Chair B bird's-eye view"><source src="video/simulation/case_05_chair_7MXmsvcQjpJ/bev.mp4" type="video/mp4"></video><span class="video-label">BEV</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-shell">Nav3R · Streaming Scene Reconstruction</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".video-row").forEach((row) => {
+      const videos = [...row.querySelectorAll("video")];
+      if (videos.length < 2) return;
+
+      let isSyncing = false;
+      let metadataReady = false;
+
+      // Use the first view as the row clock and correct small drift in the others.
+      const syncTime = (time) => {
+        isSyncing = true;
+        videos.forEach((video) => {
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            video.currentTime = Math.min(Math.max(0, time), Math.max(0, video.duration - 0.02));
+          }
+        });
+        isSyncing = false;
+      };
+
+      const playAll = () => {
+        isSyncing = true;
+        videos.forEach((video) => {
+          video.play().catch(() => {});
+        });
+        isSyncing = false;
+      };
+
+      const pauseAll = () => {
+        isSyncing = true;
+        videos.forEach((video) => video.pause());
+        isSyncing = false;
+      };
+
+      const startRow = () => {
+        if (metadataReady) return;
+        if (!videos.every((video) => Number.isFinite(video.duration) && video.duration > 0)) return;
+        metadataReady = true;
+        videos.forEach((video) => {
+          video.loop = false;
+        });
+        syncTime(0);
+        playAll();
+      };
+
+      videos.forEach((video) => {
+        video.addEventListener("loadedmetadata", startRow);
+        video.addEventListener("play", () => {
+          if (isSyncing) return;
+          syncTime(video.currentTime);
+          playAll();
+        });
+        video.addEventListener("pause", () => {
+          if (isSyncing || video.ended) return;
+          pauseAll();
+        });
+        video.addEventListener("seeking", () => {
+          if (!isSyncing) syncTime(video.currentTime);
+        });
+        video.addEventListener("ended", () => {
+          if (isSyncing) return;
+          syncTime(0);
+          playAll();
+        });
+      });
+
+      startRow();
+
+      window.setInterval(() => {
+        if (!metadataReady || videos[0].paused) return;
+        const referenceTime = videos[0].currentTime;
+        videos.slice(1).forEach((video) => {
+          if (Math.abs(video.currentTime - referenceTime) > 0.08) {
+            syncTime(referenceTime);
+          }
+        });
+      }, 250);
+    });
+  </script>
+</body>
+</html>
