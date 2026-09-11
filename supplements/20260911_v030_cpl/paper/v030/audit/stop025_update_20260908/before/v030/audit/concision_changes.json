@@ -1,0 +1,92 @@
+[
+  {
+    "language": "v030",
+    "before": "The distinction is not RGB--D versus 3D: known intrinsics and pose allow direct depth accumulation in world coordinates, as in our Raw RGB--D control. Reconstruction adds no measurement; causal learned inference organizes the same stream~\\cite{liu2024slam3r,wang2025cut3r,lan2025stream3r}, but may amplify error: misregistered updates persist, geometry near one route may be irrelevant to another, and unreliable reads can degrade a competent policy. We test reconstruction against direct accumulation while controlling what persists, where it is read, and whether it influences decisions.",
+    "after": "Known intrinsics and pose already permit direct depth accumulation, as in our Raw RGB--D control. Causal learned reconstruction organizes the same measurements~\\cite{liu2024slam3r,wang2025cut3r,lan2025stream3r}, but may amplify error: misregistered updates persist, geometry may be irrelevant to a candidate, and unreliable reads may harm a competent policy. We compare reconstruction with direct accumulation while controlling what persists, where it is read, and whether it influences decisions."
+  },
+  {
+    "language": "v030",
+    "before": "The final reconstruction module injects the geometric hint into STream3R. Unlike the binary-hint precursor, \\ccstream{} encodes $X_t=[D_t^h,M_t,C_t]$ with a separate hint tokenizer while preserving the pretrained RGB PatchEmbed. The two paths keep appearance processing unchanged while allowing available geometry to modulate the causal stream.",
+    "after": "\\ccstream{} uses a separate tokenizer for $X_t=[D_t^h,M_t,C_t]$, preserving STream3R\\textquotesingle s pretrained RGB PatchEmbed while injecting geometric hints."
+  },
+  {
+    "language": "v030",
+    "before": "The navigation stage tests whether reconstructed point clouds improve a frozen policy. Admission, candidate-local readout, and arbitration respectively control persistent errors, irrelevant geometry, and harmful residuals (Fig.~\\ref{fig:method_overview}). At decision $t$, the frozen policy produces candidate states $h_{t,i}$ and point-free Ground logits $\\ell^0_{t,i}$; Decision selects the object or frontier class, and Ground ranks its candidates. From observation $(I_t,D_t)$, intrinsics $K_t$, and sensor pose $T_t$, \\method{} builds a separate persistent cloud $\\mathcal M_t$ and reads candidate neighborhoods before arbitration.",
+    "after": "Admission, candidate-local readout, and arbitration control persistent errors, irrelevant geometry, and harmful residuals (Fig.~\\ref{fig:method_overview}). The frozen policy produces candidate states $h_{t,i}$ and point-free Ground logits $\\ell^0_{t,i}$: Decision selects object or frontier, and Ground ranks candidates within that class. From $(I_t,D_t)$, intrinsics $K_t$, and sensor pose $T_t$, \\method{} builds auxiliary cloud $\\mathcal M_t$ for local readout."
+  },
+  {
+    "language": "v030",
+    "before": "Candidate generation remains sensor-based in every arm: RGB--D updates MTU3D's object memory, while sensor depth and collision feedback update occupancy and frontier candidates. Reconstructed points enter neither path directly. Baseline omits the auxiliary cloud; Raw RGB--D accumulates sensor-depth points; correct reconstruction and PTv3-zero retain \\ccstream{} memory, with zero disabling only its local PTv3 content. Admission protects this auxiliary map and cache, not sensor-derived occupancy or object memory. Arbitration selects logits after candidates exist; it does not undo accepted map updates or observation history. Thus shared candidate generation means shared code and sensor inputs at a matched state, not identical candidates across independent rollouts.",
+    "after": "All arms retain sensor-based candidate generation: RGB--D updates MTU3D object memory; depth and collisions update occupancy and frontiers. Reconstructed points enter only the auxiliary cloud. Baseline omits it, Raw RGB--D directly accumulates depth, and PTv3-zero preserves reconstructed memory while clearing local PTv3 content. Admission protects this cloud/cache, not occupancy or object memory. Arbitration selects logits without undoing map or observation history. Candidate generation is therefore shared at a matched state; independent rollouts can produce different candidates."
+  },
+  {
+    "language": "v030",
+    "before": "We encode accepted geometry once and read a bounded neighborhood around each candidate. Map points use the agent frame at cache encoding, with a 12m range, pruning below the update's 25th confidence percentile, and 2cm highest-confidence voxelization. Inputs with fewer than 128 retained voxels are rejected. Frozen Sonata/PTv3~\\cite{wu2025sonata,wu2024ptv3} returns 1,088-D point features. Current candidates and segment centers are transformed into this stored frame before reading a reused cache.",
+    "after": "Accepted geometry is encoded in the agent frame at cache creation, within 12m, after pruning below the update\\textquotesingle s 25th confidence percentile and 2cm highest-confidence voxelization. Inputs need at least 128 voxels. Frozen Sonata/PTv3~\\cite{wu2025sonata,wu2024ptv3} produces 1,088-D features. Before cache reuse, current candidates and segment centers are transformed into its stored frame."
+  },
+  {
+    "language": "v030",
+    "before": "The other interventions follow candidate-local extraction. PTv3-zero clears only backbone features; semantic-zero clears only semantic features, retaining validity masks. Semantic-shuffle cyclically exchanges valid semantic rows between candidates, repeating donor rows to fill recipient slots; with fewer than two eligible candidates, it clears those values. Wrong-scene replicas transplant PTv3 content, relative geometry, local quality fields, and semantics from three distinct same-category training scenes. Donors are ranked by proximity in decision index, candidate count, covered-candidate count, and token count, with fixed tie-breaking and no outcomes or goal coordinates. Donor offsets are recentered on recipient candidates and rows repeated as needed, preserving recipient point and semantic-valid counts. These substitutions leave admission, occupancy, and candidate generation untouched at that state, but may change attention and arbitration; they do not replace the navigation map.",
+    "after": "After local extraction, PTv3-zero clears backbone features and semantic-zero clears semantic features, retaining validity masks. Semantic-shuffle cyclically exchanges valid semantic rows between candidates, repeating donor rows to fill recipient slots; fewer than two eligible candidates causes zeroing. Wrong-scene replicas transplant PTv3 content, relative geometry, local quality, and semantics from three same-category training scenes. Donors are matched by decision index, candidate count, covered-candidate count, and token count, with fixed ties and no outcomes or goal coordinates. Recentered offsets and repeated rows preserve recipient point and semantic-valid counts. These substitutions leave admission, occupancy, and candidate generation unchanged at that state but can alter attention and arbitration; they do not replace the map."
+  },
+  {
+    "language": "v030",
+    "before": "Coordinate corruption independently deranges each coordinate axis after admission and voxel preprocessing, before frozen PTv3 encoding. Metric, grid, and agent-frame coordinates use the same axis permutations; input point count, axis marginals, and non-coordinate features remain unchanged. The deterministic episode/decision-based permutation adds no noise but destroys surfaces and feature--location associations. PTv3 is re-encoded, so neighborhood support and subsequent gates may change; this tests geometric structure, not rigid alignment alone.",
+    "after": "Coordinate corruption independently deranges each coordinate axis after admission and voxel preprocessing, before PTv3 encoding. Metric, grid, and agent-frame coordinates share axis permutations, preserving point count, axis marginals, and non-coordinate features. The deterministic episode/decision-based permutation destroys surfaces and feature--location associations without noise. Re-encoding can alter neighborhood support and gates; this tests geometric structure, not rigid alignment alone."
+  },
+  {
+    "language": "v030",
+    "before": "Across 320 \\method{} runs, 35,603 of 39,107 reconstruction proposals are admitted. Accepted updates have a 1.51cm median-of-median and 4.42cm median P90 depth error, versus 14.48cm and 1.047m for rejected proposals. On a separate 66-identity, 14-scene arbiter panel, 696 of 1,082 decisions are accepted; without arbitration, point-informed and frozen active-class argmax differ on 309 of 714 eligible decisions. Removing arbitration reduces episode-weighted StopSR@0.25m from 60.61\\% to 42.42\\% and worsens final DTG by 1.293m. The scene-weighted StopSR interval, $[-30.00,+0.71]$ points, narrowly crosses zero; the DTG degradation interval excludes zero.",
+    "after": "Of 39,107 reconstruction proposals across 320 \\method{} runs, 35,603 are admitted. Accepted updates have 1.51cm median-of-median and 4.42cm median P90 depth error, versus 14.48cm and 1.047m for rejected updates. On a separate 66-identity, 14-scene panel, arbitration accepts 696/1,082 decisions; without it, point-informed and frozen active-class argmax differ on 309/714 eligible decisions. Removing arbitration reduces episode-weighted StopSR@0.25m from 60.61\\% to 42.42\\% and worsens DTG by 1.293m. The scene-weighted SR interval is $[-30.00,+0.71]$ points; the DTG-degradation interval excludes zero."
+  },
+  {
+    "language": "v030",
+    "before": "On a second, separate 66-identity interface panel, committing every observation instead of requiring translation leaves all four binary SR/SPL metrics unchanged, but increases writes from 6,796 to 12,578 ($+85.08\\%$), including 5,786 rotation-only commits. Primitive actions are identical in 65 of 66 episodes, and the remaining divergence does not change the binary outcome. Translation gating therefore removes redundant map updates in this panel.",
+    "after": "On another 66-identity panel, committing every observation leaves all four binary SR/SPL metrics unchanged but increases writes from 6,796 to 12,578 ($+85.08\\%$), including 5,786 rotation-only commits. Actions match in 65/66 episodes; the remaining divergence does not change success. Translation gating thus avoids redundant writes in this panel."
+  },
+  {
+    "language": "v030",
+    "before": "Navigation uses one seed, simulator pose, and a navmesh follower, testing waypoint selection rather than sensor-only deployment. A second navigation benchmark, peak memory, and energy remain unmeasured. Historical baseline/\\method{} episode times are 41.97/141.56s and 241.63/715.54s at P50/P95; decision latencies are 2.251/7.898s and 2.917/7.805s over 3,244/3,382 decisions. Missing hardware metadata and mixed model, state, I/O, and trajectory effects prevent attributing geometry cost or claiming real-time operation.",
+    "after": "Navigation tests waypoint selection with one seed, simulator pose, and a navmesh follower. A second benchmark, peak memory, and energy are unmeasured. Historical baseline/\\method{} times are 41.97/141.56s (episode P50), 241.63/715.54s (P95), 2.251/7.898s (decision P50), and 2.917/7.805s (P95), over 3,244/3,382 decisions. Missing hardware metadata and mixed model, state, I/O, and trajectory costs preclude attributing geometry overhead or claiming real-time operation."
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "这里的区别并不是 RGB--D 与三维之间的区别：已知内参与位姿可将深度直接累积到世界坐标系中，我们的 Raw RGB-D 控制条件所做的正是这件事。重建没有增加测量；因果学习式推理组织同一观测流~\\cite{liu2024slam3r,wang2025cut3r,lan2025stream3r}，但可能放大错误：配准错误的更新会持续存在，一条路径附近的几何可能与另一条路径无关，不可靠的读取可能损害原本已有能力的策略。我们将重建与直接累积进行比较，同时控制哪些内容持久化、从何处读取，以及它是否影响决策。",
+    "after": "已知内参与位姿已足以直接累积深度，我们的 Raw RGB-D 控制条件即采用此方法。因果学习式重建组织相同测量~\\cite{liu2024slam3r,wang2025cut3r,lan2025stream3r}，但可能放大错误：配准错误的更新持续存在，几何可能与候选项无关，不可靠读取可能损害已有能力的策略。我们比较重建与直接累积，同时控制持久化内容、读取位置及其决策影响。"
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "导航阶段检验重建点云是否改善冻结策略。准入、候选项局部读取与仲裁分别控制持续误差、无关几何与有害残差（图~\\ref{fig:method_overview}）。在决策 $t$，冻结策略产生候选状态 $h_{t,i}$ 和无点云 Ground logits $\\ell^0_{t,i}$；Decision 选择对象或前沿类别，Ground 对该类别的候选项排序。根据观测 $(I_t,D_t)$、内参 $K_t$ 和传感器位姿 $T_t$，\\method{} 构建独立的持久点云 $\\mathcal M_t$，并在仲裁前读取候选项邻域。",
+    "after": "准入、候选项局部读取与仲裁分别控制持久错误、无关几何和有害残差（图~\\ref{fig:method_overview}）。冻结策略产生候选状态 $h_{t,i}$ 和无点云 Ground logits $\\ell^0_{t,i}$：Decision 选择对象或前沿类别，Ground 在该类别内排序。\\method{} 由 $(I_t,D_t)$、内参 $K_t$ 与传感器位姿 $T_t$ 构建辅助点云 $\\mathcal M_t$，供局部读取。"
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "我们只编码一次已接受几何，并在每个候选项周围读取有界邻域。地图点使用缓存编码时的智能体坐标系，范围限制为 12m，剔除低于本次更新置信度第 25 百分位的点，并以 2cm 体素保留最高置信度点。保留体素少于 128 个的输入被拒绝。冻结的 Sonata/PTv3~\\cite{wu2025sonata,wu2024ptv3} 返回 1,088 维点特征。读取复用缓存之前，当前候选项与分割段中心被转换到这一存储的坐标系中。",
+    "after": "已接纳几何在缓存创建时的智能体坐标系中编码，范围为 12m；剔除低于本次更新置信度第 25 百分位的点，并以 2cm 体素保留最高置信度点。输入须至少含 128 个体素。冻结 Sonata/PTv3~\\cite{wu2025sonata,wu2024ptv3} 产生 1,088 维特征。复用缓存前，当前候选项与分割段中心均变换到其存储坐标系。"
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "其他干预发生在候选项局部提取之后。PTv3-zero 只清零骨干特征；semantic-zero 只清零语义特征，保留有效性掩码。Semantic-shuffle 在候选项之间循环交换有效语义行，重复供体行以填满接收方槽位；符合条件的候选项不足两个时，则清零这些值。错误场景复本从三个不同的同类别训练场景移植 PTv3 内容、相对几何、局部质量字段与语义。供体按决策索引、候选项数量、有覆盖的候选项数量和词元数量的接近程度排序，使用固定的平局处理规则，不使用结果或目标坐标。供体偏移以接收方候选项为中心重新定位，并按需重复行，保持接收方的点数和语义有效计数。这些替换不改变该状态下的准入、占据图与候选项生成，但可能改变注意力和仲裁；它们不替换导航地图。",
+    "after": "局部提取后，PTv3-zero 清零主干特征，semantic-zero 清零语义特征，均保留有效性掩码。Semantic-shuffle 在候选项间循环交换有效语义行，以重复供体行填满接收方槽位；合格候选项不足两个时清零。错误场景复本从三个同类别训练场景移植 PTv3 内容、相对几何、局部质量与语义。供体依据决策索引、候选项数、有覆盖候选项数和词元数匹配，使用固定平局规则，不使用结果或目标坐标。偏移重新中心化并重复行，以保留接收方的点数与语义有效计数。这些替换不改变该状态下的准入、占据图与候选项生成，但可能影响注意力和仲裁；它们不替换地图。"
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "坐标破坏在准入和体素预处理之后、冻结 PTv3 编码之前，对每个坐标轴独立进行无固定点置换。度量坐标、网格坐标和智能体坐标系坐标使用相同的逐轴置换；输入点数、各轴边缘分布和非坐标特征保持不变。这一基于回合/决策的确定性置换不添加噪声，但破坏表面以及特征与位置的关联。PTv3 会重新编码，因此邻域支持和后续门控可能改变；这检验的是几何结构，而非仅检验刚性对齐。",
+    "after": "坐标破坏在准入与体素预处理之后、PTv3 编码之前，独立置换每个坐标轴且无固定点。度量、网格与智能体坐标共用逐轴置换，保持点数、各轴边缘分布与非坐标特征。基于回合/决策的确定性置换不加噪声，但破坏表面及特征与位置的关联。重新编码可能改变邻域支持与门控；它检验几何结构，而非仅检验刚性对齐。"
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "在 320 条 \\method{} 运行中，39,107 个重建提议有 35,603 个被接纳。已接纳更新的逐更新深度误差中位数，其跨更新中位数为 1.51cm；逐更新 P90 深度误差的跨更新中位数为 4.42cm。被拒绝提议的对应数值为 14.48cm 和 1.047m。在另一个包含 66 个回合标识、14 个场景的独立仲裁面板上，1,082 次决策有 696 次被接受；移除仲裁后，在 714 次符合条件的决策中，点云信息分支与冻结分支的活跃类别 argmax 有 309 次不同。移除仲裁会使按回合加权的 StopSR@0.25m 从 60.61\\% 降到 42.42\\%，并使最终 DTG 恶化 1.293m。场景加权的 StopSR 区间 $[-30.00,+0.71]$ 个百分点略微跨越零；DTG 恶化区间不包含零。",
+    "after": "320 条 \\method{} 运行的 39,107 个重建提议中，35,603 个被接纳。已接纳更新的深度误差中位数与 P90 的跨更新中位数分别为 1.51cm 和 4.42cm，被拒绝更新对应为 14.48cm 和 1.047m。在独立的 66 回合、14 场景面板上，仲裁接受 696/1,082 次决策；移除仲裁后，714 次合格决策中有 309 次的点云与冻结活跃类别 argmax 不同。移除仲裁使按回合加权 StopSR@0.25m 从 60.61\\% 降至 42.42\\%，DTG 恶化 1.293m。场景加权 SR 区间为 $[-30.00,+0.71]$ 个百分点；DTG 恶化区间不含零。"
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "在第二个独立的 66 回合标识接口面板上，不要求平移、而是提交每次观测，使全部四个二值 SR/SPL 指标保持不变，但写入次数从 6,796 增加到 12,578（$+85.08\\%$），其中包括 5,786 次仅旋转提交。66 个回合中有 65 个的基元动作完全相同；剩余一个回合的分歧不改变二值结果。因此，在该面板上，平移门控移除了冗余地图更新。",
+    "after": "在另一独立 66 回合面板上，提交每次观测使全部四项二值 SR/SPL 指标保持不变，但写入由 6,796 增至 12,578（$+85.08\\%$），其中 5,786 次仅旋转提交。65/66 回合的动作相同，另一回合的分歧未改变成功结果。因此，平移门控在该面板中避免了冗余写入。"
+  },
+  {
+    "language": "v030_zh_literal_review",
+    "before": "导航使用一个随机种子、模拟器位姿与导航网格跟随器，检验的是航点选择，而非仅依赖传感器的部署。第二个导航基准、峰值内存和能耗仍未测量。基线/\\method{} 的历史回合时间按 P50/P95 分别为 41.97/141.56s 和 241.63/715.54s；在 3,244/3,382 个决策上，决策延迟分别为 2.251/7.898s 和 2.917/7.805s。缺失的硬件元数据以及混合的模型、状态、I/O 和轨迹效应，使我们无法归因几何开销或声称实时运行。",
+    "after": "导航检验单种子、模拟器位姿与导航网格跟随器下的航点选择。第二个基准、峰值内存与能耗尚未测量。历史基线/\\method{} 时间为 41.97/141.56s（回合 P50）、241.63/715.54s（P95）、2.251/7.898s（决策 P50）与 2.917/7.805s（P95），决策数为 3,244/3,382。硬件元数据缺失，且模型、状态、I/O 与轨迹成本混合，无法归因几何开销或声称实时运行。"
+  }
+]

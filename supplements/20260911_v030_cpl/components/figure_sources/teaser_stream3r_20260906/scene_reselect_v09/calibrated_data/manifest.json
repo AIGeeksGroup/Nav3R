@@ -1,0 +1,1028 @@
+{
+  "model": "ZPlusM / CC-STream3R",
+  "scene": "WhNyDTnd9g5",
+  "observations": 45,
+  "accepted_updates": 44,
+  "source_point_observations": 8656043,
+  "export_variant": "known_sensor_intrinsics_reprojection_of_unchanged_model_predicted_depth",
+  "not_original_uncorrected_export": true,
+  "not_a_new_navigation_experiment": true,
+  "original_source_manifest": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\manifest.json",
+  "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+  "source_files_modified": false,
+  "point_positions_corrected": true,
+  "predicted_depth_preserved": true,
+  "colors_preserved": true,
+  "confidence_preserved": true,
+  "no_point_removal_or_compression": true,
+  "no_sensor_depth_substitution": true,
+  "no_icp_or_nonrigid_warp": true,
+  "known_intrinsics": {
+    "fx": 674.7180677556946,
+    "fy": 907.7288118755291,
+    "cx": 258.5,
+    "cy": 195.5,
+    "original_hfov_deg": 42
+  },
+  "original_image_size": [
+    640,
+    360
+  ],
+  "resized_image_size": [
+    518,
+    392
+  ],
+  "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+  "diagnostic_only_source_sensor_3d_error_m": {
+    "original": {
+      "mean": 0.11780973285338411,
+      "median": 0.10302630881140676,
+      "p90": 0.2026189748756102
+    },
+    "corrected": {
+      "mean": 0.05141394679180639,
+      "median": 0.03088675782658557,
+      "p90": 0.11740296104342943
+    }
+  },
+  "rows": [
+    {
+      "index": 0,
+      "accepted": true,
+      "file": "dense/view_000.npz",
+      "sha256": "acc302730b716c3f8392bf843200b7d3abd4408fac03961d9eff999fd3f3a772",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_000.npz",
+      "source_sha256": "101c12738f39c20c3a00b12446731a767358f8c277b10033ced24c73539e7dc2",
+      "dense_new_points": 202708,
+      "dense_cumulative_points": 202708,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.1424872661767565,
+        "median": 0.1313642839630993,
+        "p90": 0.22733797468567693
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04754052573337098,
+        "median": 0.015050274355467977,
+        "p90": 0.17138076739090655
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 1,
+      "accepted": true,
+      "file": "dense/view_001.npz",
+      "sha256": "3b5da33d9feee2c5f54a9ac795e98f6fc5c2eb4e17e0a01212f714dcebe4192a",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_001.npz",
+      "source_sha256": "35362a9d14d9d795fd735aa236b0d366165b8bd68767545eafc49ac1511ae9e3",
+      "dense_new_points": 150449,
+      "dense_cumulative_points": 353157,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.15435952570934203,
+        "median": 0.14458895445163694,
+        "p90": 0.2573558556994002
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04946924629391966,
+        "median": 0.036493038617070137,
+        "p90": 0.0863858612266505
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 2,
+      "accepted": true,
+      "file": "dense/view_002.npz",
+      "sha256": "585758e83b7f5db143e71ff9b86501e5033ee294777324e0f845d523894ca2d4",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_002.npz",
+      "source_sha256": "b6f3d94e8c15ef7b150356e106a81c3ad00b875901bf4c3934e3bafcb88e2901",
+      "dense_new_points": 194331,
+      "dense_cumulative_points": 547488,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.1257263903854888,
+        "median": 0.11361529624175225,
+        "p90": 0.19703011634313147
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.054956456633916316,
+        "median": 0.04613498472713695,
+        "p90": 0.09410289948492842
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 3,
+      "accepted": true,
+      "file": "dense/view_003.npz",
+      "sha256": "886f237708bf3a8e9ef5758620922f61d4dfc34651fd1ed49f7f67339af8e979",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_003.npz",
+      "source_sha256": "f4c541cbc557d8879c175c2d15b4e7506be987be6b5e61d28637e5aafc6d293b",
+      "dense_new_points": 162635,
+      "dense_cumulative_points": 710123,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.16190173213355888,
+        "median": 0.13745738187108528,
+        "p90": 0.25531631701442753
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.0744977300794773,
+        "median": 0.040415305163750546,
+        "p90": 0.12383979052735322
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 4,
+      "accepted": false,
+      "file": "dense/view_004.npz",
+      "sha256": "3a13f9ef61377616c0746cf47f162734a6d426a523dd1e841853ae032af40dde",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_004.npz",
+      "source_sha256": "62802fb131423aef42f246728c4b6ccbad746b7de34d6c1a23ea57308c27b009",
+      "dense_new_points": 0,
+      "dense_cumulative_points": 710123
+    },
+    {
+      "index": 5,
+      "accepted": true,
+      "file": "dense/view_005.npz",
+      "sha256": "ca24dfdf1ccfab9a65552bc67c5e20e12e256f9bfa22b27f7307bfa0dfea6b45",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_005.npz",
+      "source_sha256": "bf893e43f5cc59e44d439c613d997a9bfb805ff6fae612ca0822b150437f0539",
+      "dense_new_points": 202758,
+      "dense_cumulative_points": 912881,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.1133880960632102,
+        "median": 0.0966428101897906,
+        "p90": 0.19780420126108367
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.0733599197280228,
+        "median": 0.03230269452041978,
+        "p90": 0.174985867271567
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 6,
+      "accepted": true,
+      "file": "dense/view_006.npz",
+      "sha256": "a3bfbb2d41982126d81fba1fb10d18756a43db8dde2345c6c096991e5079754f",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_006.npz",
+      "source_sha256": "d02b9a2e82643731fe6ce80bf833b1e5e37602a786e81ee2277e2f641343de45",
+      "dense_new_points": 202809,
+      "dense_cumulative_points": 1115690,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10651935200656532,
+        "median": 0.09954693000332904,
+        "p90": 0.16341647860942488
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.06390899451278205,
+        "median": 0.04613014475009107,
+        "p90": 0.12370573430024165
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 7,
+      "accepted": true,
+      "file": "dense/view_007.npz",
+      "sha256": "591584ae9720ddb5b8a96e7547663f91905ead7574608fd0481a2f03ca7fd37b",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_007.npz",
+      "source_sha256": "6e49cc0d51baea492ea63296d00aabeb5bab7cba182d74f5ca2d3131e46532b8",
+      "dense_new_points": 201253,
+      "dense_cumulative_points": 1316943,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10274005028879465,
+        "median": 0.09034675073221156,
+        "p90": 0.1772505919177095
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04878399486520276,
+        "median": 0.036810850353531974,
+        "p90": 0.10154099164275822
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 8,
+      "accepted": true,
+      "file": "dense/view_008.npz",
+      "sha256": "f1105f92a2b3acc0f53d867801226bcede928955ea4be74b5afab780cf7d8465",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_008.npz",
+      "source_sha256": "7dc82090f8e850895db0b70e8070e527916782ee52be66477aa7f63efc5cfeb9",
+      "dense_new_points": 192513,
+      "dense_cumulative_points": 1509456,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.09462045491992996,
+        "median": 0.07690016278978232,
+        "p90": 0.18418563583806297
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.03781228984840698,
+        "median": 0.013344204784427828,
+        "p90": 0.1176843631573147
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 9,
+      "accepted": true,
+      "file": "dense/view_009.npz",
+      "sha256": "e83d83d2c3644654069c627fd2eaeaf37126a265afa89597a7c478c45e2e9bbc",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_009.npz",
+      "source_sha256": "f5066dc13b6a8ba1309a8b31dc0b5c9f45835722714cf395ecd01c0978e3a8cd",
+      "dense_new_points": 201229,
+      "dense_cumulative_points": 1710685,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.09546046354520307,
+        "median": 0.08029203020006848,
+        "p90": 0.17873027160600471
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04154786735845567,
+        "median": 0.014140149245157845,
+        "p90": 0.12396392680880992
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 10,
+      "accepted": true,
+      "file": "dense/view_010.npz",
+      "sha256": "5edf542886a40331938a63b9f2d949652457f26ef0e0ec276f13d51f79dacfd9",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_010.npz",
+      "source_sha256": "34e727d2417a0b5fb995ebf847ee400ce513b3b3da0e1b42935711949e4834c9",
+      "dense_new_points": 197717,
+      "dense_cumulative_points": 1908402,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.12291897838832849,
+        "median": 0.10717543098796224,
+        "p90": 0.1908907590554913
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.06236178480714513,
+        "median": 0.0396863342152376,
+        "p90": 0.1276870824073045
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 11,
+      "accepted": true,
+      "file": "dense/view_011.npz",
+      "sha256": "f48756250f70b00cfd95ff7ae0c1d8dc1eab98cc122eb79f6014a78e7f77817a",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_011.npz",
+      "source_sha256": "fbfce48cc60434d76e287c70f8b2558a77d794f29e4fb20136745bc5b6e1fb71",
+      "dense_new_points": 180167,
+      "dense_cumulative_points": 2088569,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.11298453677810082,
+        "median": 0.10797946976992517,
+        "p90": 0.1664370712227429
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.047636108201064134,
+        "median": 0.03803551297831295,
+        "p90": 0.09427341633647023
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 12,
+      "accepted": true,
+      "file": "dense/view_012.npz",
+      "sha256": "b9691aad017b8298b01c5652a3bd96d85669bfa3f688f5dc1242ccda96b367c5",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_012.npz",
+      "source_sha256": "edc7cba375b16ac084fde0c0780de46bb6ddc0121a9dd83c84a85095883b8305",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 2291625,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.12224588222058107,
+        "median": 0.11918200720643447,
+        "p90": 0.1769436810305956
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.06205815599200237,
+        "median": 0.05033021836467537,
+        "p90": 0.12590887615197782
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 13,
+      "accepted": true,
+      "file": "dense/view_013.npz",
+      "sha256": "b8f170684931913a0b472e680ee8de6aaf241cb8b20eae58185f49543a7f9f1e",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_013.npz",
+      "source_sha256": "9e170c5109c5f939db797530337401a816be5e06e3884a4814b01fdf86c9620b",
+      "dense_new_points": 174219,
+      "dense_cumulative_points": 2465844,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10526852878280757,
+        "median": 0.0998550680624764,
+        "p90": 0.1575183884577031
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.03925701479323665,
+        "median": 0.0262091240354816,
+        "p90": 0.09082948754933615
+      },
+      "maximum_predicted_depth_change_m": 7.152557373046875e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 14,
+      "accepted": true,
+      "file": "dense/view_014.npz",
+      "sha256": "0dcfd2dacf63ddaf50b37aa85bc8779c2e5a04f5f6f8ad3ae0c6d6d1382c42a2",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_014.npz",
+      "source_sha256": "35565e81211475025997a214e09c33f5809f363965c8d3b3c35ff9ab3be26f00",
+      "dense_new_points": 167105,
+      "dense_cumulative_points": 2632949,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.11680344469597495,
+        "median": 0.10897160507555856,
+        "p90": 0.19334127363634157
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04575296595531033,
+        "median": 0.0320596647822329,
+        "p90": 0.10168567141933568
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 15,
+      "accepted": true,
+      "file": "dense/view_015.npz",
+      "sha256": "f92fce9ab75f38a1e1129af6f1fa28b7cd47e9d4735949dd922692a8e4279655",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_015.npz",
+      "source_sha256": "b521d7babd840c1def4a95201699d128d24cdfc3ef6f94f9cf5f928a6947736a",
+      "dense_new_points": 202946,
+      "dense_cumulative_points": 2835895,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.09882076201062165,
+        "median": 0.0981038308772699,
+        "p90": 0.14460161932217286
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.02328875728339727,
+        "median": 0.01564314485947247,
+        "p90": 0.05029527033162903
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 16,
+      "accepted": true,
+      "file": "dense/view_016.npz",
+      "sha256": "38b1b924183b43b856fc2a6f8ed375890d6e57e1ffb1b66ad59876826b2f5333",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_016.npz",
+      "source_sha256": "7db3c43a837a1be36da55673e29428dd6d9ff16c3b2b5ca07c90f3115f91938a",
+      "dense_new_points": 193534,
+      "dense_cumulative_points": 3029429,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.11979216381923728,
+        "median": 0.11358437612929626,
+        "p90": 0.19748437007265524
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.03249089083892071,
+        "median": 0.021387710160159244,
+        "p90": 0.0633502870104912
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 17,
+      "accepted": true,
+      "file": "dense/view_017.npz",
+      "sha256": "044680aed11ff9c9ff0b8bd245bf9ab5477342fc2d3ff48de543968d86161493",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_017.npz",
+      "source_sha256": "06decc0a99f87080a4b14bdaa748036e3f095d5d85c6028281d02f6e70a197d1",
+      "dense_new_points": 192846,
+      "dense_cumulative_points": 3222275,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.12559407623131466,
+        "median": 0.12952118788524764,
+        "p90": 0.16332265178909836
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.06923744730842996,
+        "median": 0.05530452106473738,
+        "p90": 0.12411661801689236
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 18,
+      "accepted": true,
+      "file": "dense/view_018.npz",
+      "sha256": "ccbc48188e2b6eb6e39195fc54468b26e1d0a492ae272d6e2d48238a02e048b4",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_018.npz",
+      "source_sha256": "d623b7cb532013256322cc15ccdcafada43e9fe858ee1eb2706a867110255df9",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 3425331,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.14561182087862518,
+        "median": 0.13092375189498545,
+        "p90": 0.24762635267640956
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.03935392582244332,
+        "median": 0.011423165985362709,
+        "p90": 0.06708440229294652
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 19,
+      "accepted": true,
+      "file": "dense/view_019.npz",
+      "sha256": "6830949f8edaa6eade145e0897d136893725cb6e10cf581247dfbfd6710a56b9",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_019.npz",
+      "source_sha256": "727b328ac3e23a261a4c555389615674077c918a8209b8ed490649f69b43ce74",
+      "dense_new_points": 195996,
+      "dense_cumulative_points": 3621327,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.14749543759758763,
+        "median": 0.13351386391729425,
+        "p90": 0.2273563701031332
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.07921045060407181,
+        "median": 0.04182899254949311,
+        "p90": 0.16088834615281727
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 20,
+      "accepted": true,
+      "file": "dense/view_020.npz",
+      "sha256": "573d77e7e6d54d519db4ee0137724d37c54950bcc86ae3e200b59fed34679ed2",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_020.npz",
+      "source_sha256": "35f020835da6a3f677b9214c2712b594b49c062816983df30eabc48f0c459653",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 3824383,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.09409455258644442,
+        "median": 0.06950166802891486,
+        "p90": 0.1536006634383918
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.0570934035104653,
+        "median": 0.03887035712512009,
+        "p90": 0.0882240101430139
+      },
+      "maximum_predicted_depth_change_m": 7.152557373046875e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 21,
+      "accepted": true,
+      "file": "dense/view_021.npz",
+      "sha256": "7e24b1e40dc7fcb6851b4dd75ecf6926d3109408c9d5e8cb7dc8b669f6806531",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_021.npz",
+      "source_sha256": "5f4e61635586442638103faaa7212b6c5268b3bdcc5e3a140a1ac8895c876cc6",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 4027439,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10900692679637206,
+        "median": 0.09394878110945074,
+        "p90": 0.20933991379013114
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.03993776874006403,
+        "median": 0.03014959420139227,
+        "p90": 0.07315220237810546
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 22,
+      "accepted": true,
+      "file": "dense/view_022.npz",
+      "sha256": "96ede8ea6706cf03963aea7be330f043ec733cd5255e9be81b9d5b4b43c301c5",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_022.npz",
+      "source_sha256": "31878aa58dcf867f9abaada6544165bf2c72572df6cf2d9bbb20ddd06349947a",
+      "dense_new_points": 201855,
+      "dense_cumulative_points": 4229294,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10405181532298012,
+        "median": 0.0945357703151705,
+        "p90": 0.17286163701110646
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04847868482910808,
+        "median": 0.04478480608586332,
+        "p90": 0.08580296786580217
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 23,
+      "accepted": true,
+      "file": "dense/view_023.npz",
+      "sha256": "63024397bc36e95ef25b505cf61d4429a9d4671012419797a7817bba04583648",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_023.npz",
+      "source_sha256": "218f93d361f50ed2aaa974efdff5f819f6dc227acfc52f15e8c14839e423ac85",
+      "dense_new_points": 200075,
+      "dense_cumulative_points": 4429369,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10397519060832876,
+        "median": 0.0838986553057176,
+        "p90": 0.19477351118677258
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.048684226502757603,
+        "median": 0.03072906972461749,
+        "p90": 0.10538915750280795
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 24,
+      "accepted": true,
+      "file": "dense/view_024.npz",
+      "sha256": "c59989b221a9e8052ce105b8232f5c984f21b0cb45fa0c83910e06f7a34b72dc",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_024.npz",
+      "source_sha256": "b6ccf9a3d22f9e8e5a163a2ff1d6ae384dc7c6b023e5bea5f1f6efbf9e2586e3",
+      "dense_new_points": 200814,
+      "dense_cumulative_points": 4630183,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.09560265527954638,
+        "median": 0.08074365549221088,
+        "p90": 0.17499065058554475
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.044426582092931106,
+        "median": 0.01913301273193339,
+        "p90": 0.115453780457132
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 25,
+      "accepted": true,
+      "file": "dense/view_025.npz",
+      "sha256": "059771925078dcc5fd727cad501482f239da2d8469ff2b44e615b97ed44bfcee",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_025.npz",
+      "source_sha256": "bda99f0d9e2dfbb9c59ac22a2313882dff853d53e88d538d313928d258bea685",
+      "dense_new_points": 198925,
+      "dense_cumulative_points": 4829108,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.11227465190864948,
+        "median": 0.10576697065054236,
+        "p90": 0.18756013463914542
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.05278456759637526,
+        "median": 0.03155341341388668,
+        "p90": 0.14235335058526893
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 26,
+      "accepted": true,
+      "file": "dense/view_026.npz",
+      "sha256": "f6fc7b5ac9e5c1b03066b4f2c333c5342d2e40db8b24549a65f830abbff5e933",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_026.npz",
+      "source_sha256": "b8aff3336e949ab136d7136abf109086dd43adee24e3c268685bf62673ff84df",
+      "dense_new_points": 199444,
+      "dense_cumulative_points": 5028552,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.11142837777604646,
+        "median": 0.10600847029312682,
+        "p90": 0.1660829754925116
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04714220803534432,
+        "median": 0.03639359660160178,
+        "p90": 0.10309476509240537
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 27,
+      "accepted": true,
+      "file": "dense/view_027.npz",
+      "sha256": "8351ab4bdcc90e99696695d4ee58d991ef642d7c6ae67009f4102ac463759bd0",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_027.npz",
+      "source_sha256": "15be8bf385c8dd48411987f4778b6092b21f735919e5e5e8057cb9d216150441",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 5231608,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.12046968120979362,
+        "median": 0.12202856051593905,
+        "p90": 0.18302479065156446
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.048762046406170004,
+        "median": 0.02698784105409685,
+        "p90": 0.1272722312028597
+      },
+      "maximum_predicted_depth_change_m": 7.152557373046875e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 28,
+      "accepted": true,
+      "file": "dense/view_028.npz",
+      "sha256": "ba9054fb659bfc0a00254377f09e2adb15b76ecf2731711d88f8d099279ddf38",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_028.npz",
+      "source_sha256": "1db1d8dc901e767c580325185756072eb5d6ba161eeea65740102b4d2ff27b5b",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 5434664,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.1601381844507937,
+        "median": 0.15313648197419377,
+        "p90": 0.25716474453901317
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.12433968107106366,
+        "median": 0.1189401702660321,
+        "p90": 0.2197564982790947
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 29,
+      "accepted": true,
+      "file": "dense/view_029.npz",
+      "sha256": "6fa6fe290d940dcfff11515aba3a22c29de3e18e4510c8add0eb5a9b84f6e0e6",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_029.npz",
+      "source_sha256": "37806d0965436d7f43d3640bb0e87eb3fce0710ed81e793f994536cfb5cf792d",
+      "dense_new_points": 196231,
+      "dense_cumulative_points": 5630895,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.1169444826912574,
+        "median": 0.11322252911210967,
+        "p90": 0.19796034949855967
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.05771957406017877,
+        "median": 0.04410120058127858,
+        "p90": 0.13113010164615566
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 30,
+      "accepted": true,
+      "file": "dense/view_030.npz",
+      "sha256": "78944996cab0ed75a612f209e7e5efa302120924d354f013dfd39be3c0a15fd5",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_030.npz",
+      "source_sha256": "2b0d9929cd7354c0f162065df1831812f09ab27b47422afd42fd9aa189427b8a",
+      "dense_new_points": 203049,
+      "dense_cumulative_points": 5833944,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.14803317800236124,
+        "median": 0.14228843122095033,
+        "p90": 0.2448834851312297
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.024210809950221783,
+        "median": 0.01655889436146983,
+        "p90": 0.058650648114566654
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 31,
+      "accepted": true,
+      "file": "dense/view_031.npz",
+      "sha256": "3089171c286e0ef94956ae9996bcc82ad173005ba381e4826b69b9e94251ff36",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_031.npz",
+      "source_sha256": "1144ad928cac0d1cd5035d5bbab6341ce9ed6f10009a827efe5293275951fea0",
+      "dense_new_points": 202947,
+      "dense_cumulative_points": 6036891,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.12846552664455566,
+        "median": 0.12112729881793634,
+        "p90": 0.22349215436252434
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.020335909614478533,
+        "median": 0.014753056692653404,
+        "p90": 0.04308421050573609
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 32,
+      "accepted": true,
+      "file": "dense/view_032.npz",
+      "sha256": "3f3126a371430e74e4db436f2dc298b3209550168e76c291cefe28a5cbf59b43",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_032.npz",
+      "source_sha256": "84439965e0c74c20902052b8ffe06cd4f080823ffecb85d0a1777d92623f07ff",
+      "dense_new_points": 192541,
+      "dense_cumulative_points": 6229432,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.12699920336583617,
+        "median": 0.12152108774718584,
+        "p90": 0.20315322568474858
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.05388764786635488,
+        "median": 0.03524041583495081,
+        "p90": 0.1272575044108534
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 33,
+      "accepted": true,
+      "file": "dense/view_033.npz",
+      "sha256": "1ec6c5d59491ccade95a9e293d8c7ee8e5f030143031bb005b2d9e34b8cf1fbd",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_033.npz",
+      "source_sha256": "c8fb8b9c3c241d9f58eaf4a188ab701e6b989f9a181879f47e85283bab83d296",
+      "dense_new_points": 203054,
+      "dense_cumulative_points": 6432486,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.16778597715547525,
+        "median": 0.14985057773089205,
+        "p90": 0.3148009863641992
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.05396833153566634,
+        "median": 0.023635550052479623,
+        "p90": 0.09260049962642693
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 34,
+      "accepted": true,
+      "file": "dense/view_034.npz",
+      "sha256": "790c0dc7bb395895d509b67105da8ce8c7261be0736ed127f8c1fad2ab697fd5",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_034.npz",
+      "source_sha256": "63ae896033cff09ca323bf9732cc62a5470ac30a789b541dcde6c4c039d886be",
+      "dense_new_points": 203055,
+      "dense_cumulative_points": 6635541,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.14712070575525427,
+        "median": 0.12826159601041542,
+        "p90": 0.23841788192571148
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.08856560203889745,
+        "median": 0.05242792402932039,
+        "p90": 0.172674738476268
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 35,
+      "accepted": true,
+      "file": "dense/view_035.npz",
+      "sha256": "19379a047268fde9bac447ace1ed4c8dd82fbabf55b43b724ec2b7c0cef7475b",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_035.npz",
+      "source_sha256": "e13653b32c5128aecb5262fb085511fabbbd6cf8112bc5690c0dfdfaf8b5a882",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 6838597,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.0847062645124653,
+        "median": 0.05409539784452499,
+        "p90": 0.156598281989473
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.06231450263658286,
+        "median": 0.02631948874199631,
+        "p90": 0.1258043177744164
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 36,
+      "accepted": true,
+      "file": "dense/view_036.npz",
+      "sha256": "b3c5a4dbb5d695c195abbd7c44d1c9d42ec3b575b7fe76c308cd634b709a0c9a",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_036.npz",
+      "source_sha256": "b16df32021d16abb9b36d616307cd5694501ef60e75879c9124257f457b64c86",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 7041653,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.07249493933113557,
+        "median": 0.05698106851399054,
+        "p90": 0.12135890096175342
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04183562503125126,
+        "median": 0.030673135695608596,
+        "p90": 0.07622166807417449
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 37,
+      "accepted": true,
+      "file": "dense/view_037.npz",
+      "sha256": "e54c90f566cbc43742fb70b86b266f3996e27964052262a74cd455abb449c896",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_037.npz",
+      "source_sha256": "cccb5fdefb803cd5577be83d421e9bdc81dc23c496948c7d5b67689537338818",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 7244709,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.07908841039945133,
+        "median": 0.07225878234295699,
+        "p90": 0.13906780075492017
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.028233502599570703,
+        "median": 0.022577159648072814,
+        "p90": 0.05791110165709121
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 38,
+      "accepted": true,
+      "file": "dense/view_038.npz",
+      "sha256": "4c81b40d2dfde453213c3813b81a4a4ee8ba3291779f13108f6959357233b6bb",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_038.npz",
+      "source_sha256": "6a1f5e84b7762c879c3fc92777768fa7e9aacd323eb98c7e0e9b775b055fcdbc",
+      "dense_new_points": 201754,
+      "dense_cumulative_points": 7446463,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.08280136590348428,
+        "median": 0.07844451068381988,
+        "p90": 0.14188174852379512
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.025412177487819636,
+        "median": 0.019460618043841568,
+        "p90": 0.053615943551417536
+      },
+      "maximum_predicted_depth_change_m": 7.152557373046875e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 39,
+      "accepted": true,
+      "file": "dense/view_039.npz",
+      "sha256": "aae4fc064810a5a6217cec035d979b2d61897ca80a720d3e2aaa44e1335e1296",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_039.npz",
+      "source_sha256": "6892ade347ced08cd9dbd67676d631cc0444e05c365b7a3135b79568d6a25a9d",
+      "dense_new_points": 199397,
+      "dense_cumulative_points": 7645860,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.09011191281311866,
+        "median": 0.07888614304943427,
+        "p90": 0.15680231094322553
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.03614275362730778,
+        "median": 0.023608705744067343,
+        "p90": 0.0734804628063226
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 40,
+      "accepted": true,
+      "file": "dense/view_040.npz",
+      "sha256": "7ce6c084a04d7f46924e5537576da40e343e8497e3d68b632326725cd6226352",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_040.npz",
+      "source_sha256": "ed793d456354c61045ce68d9b204fbca527f7b5f55fe856ad8b653cea832c7ba",
+      "dense_new_points": 198689,
+      "dense_cumulative_points": 7844549,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.15556763229047885,
+        "median": 0.15152867226010472,
+        "p90": 0.22906906061050686
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.10438591842540207,
+        "median": 0.09005308519081269,
+        "p90": 0.2160235754585267
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 41,
+      "accepted": true,
+      "file": "dense/view_041.npz",
+      "sha256": "58b4bd88adb9995731487bbfc1b2ab8f9179b105ee2938d111c29c3b394f1492",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_041.npz",
+      "source_sha256": "59addb0094fe513cc50831944b72fe5bc01f410d2a6540f14e0381f87cbb39b8",
+      "dense_new_points": 202361,
+      "dense_cumulative_points": 8046910,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10981036449744447,
+        "median": 0.10602272157821035,
+        "p90": 0.17072240069469316
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.03622154916886814,
+        "median": 0.028387802247118708,
+        "p90": 0.07071571145283831
+      },
+      "maximum_predicted_depth_change_m": 7.152557373046875e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 42,
+      "accepted": true,
+      "file": "dense/view_042.npz",
+      "sha256": "7fdaff3896796b57d9b3d42f09615609f2ecc1f0a16d95927a158e5c4cc45bd0",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_042.npz",
+      "source_sha256": "23d7bea735747d2baa25e7aee31d7f55be6f5c26c640119bb89a66996ebc4d8f",
+      "dense_new_points": 203056,
+      "dense_cumulative_points": 8249966,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.1592345854263056,
+        "median": 0.15741883969857934,
+        "p90": 0.2787459557771217
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.02956306076739045,
+        "median": 0.02261652849328774,
+        "p90": 0.06341380615347947
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 43,
+      "accepted": true,
+      "file": "dense/view_043.npz",
+      "sha256": "8f2e8fe9fce2dc5320abc24d352e35863a21c7aef698663e7fff90105a245b10",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_043.npz",
+      "source_sha256": "460b670276e4fc2eb62e9276b47fff3c9da382bc68b328c22803a16905c11630",
+      "dense_new_points": 203055,
+      "dense_cumulative_points": 8453021,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10314279693746692,
+        "median": 0.09640978001411589,
+        "p90": 0.16720339672798415
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.049213736859175815,
+        "median": 0.039557117212821895,
+        "p90": 0.10239431363016714
+      },
+      "maximum_predicted_depth_change_m": 4.76837158203125e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    },
+    {
+      "index": 44,
+      "accepted": true,
+      "file": "dense/view_044.npz",
+      "sha256": "f8f1ed7c683c561d2c48d5d236511c95689c07b2c2228df9add8d57afaf61355",
+      "source_file": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\dense\\view_044.npz",
+      "source_sha256": "8887e71355d3f58ad1a7510749fc92fc6ae1c77bc3b42ed3e5bb815fc2495f2c",
+      "dense_new_points": 203022,
+      "dense_cumulative_points": 8656043,
+      "original_3d_error_to_source_sensor_m": {
+        "mean": 0.10150361716245618,
+        "median": 0.08811395759866536,
+        "p90": 0.18863304972521797
+      },
+      "corrected_3d_error_to_source_sensor_m": {
+        "mean": 0.04837326786441211,
+        "median": 0.02553390819145134,
+        "p90": 0.14474369940050538
+      },
+      "maximum_predicted_depth_change_m": 9.5367431640625e-07,
+      "pixel_correspondence_verified_by_exact_colors": true
+    }
+  ]
+}

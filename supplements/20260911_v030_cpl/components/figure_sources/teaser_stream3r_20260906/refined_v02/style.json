@@ -1,0 +1,22 @@
+{
+  "reference": "https://nirvanalan.github.io/projects/stream3r/",
+  "reference_paper": "https://arxiv.org/pdf/2508.10893",
+  "design_language": "Unframed, scene-led progressive reconstruction with a compact chronological input strip. No dashboard of explanatory fields.",
+  "background": "#FFFFFF",
+  "ink": "#253744",
+  "muted": "#667883",
+  "stage_accents": ["#B77843", "#368F85", "#286A97"],
+  "accent_meaning": "Three chronological reconstruction stages; orange first cache slot denotes the retained anchor.",
+  "paper_canvas": [1520, 710],
+  "paper_width_pt": 504,
+  "paper_text_family": "Times New Roman",
+  "paper_minimum_font_px": 22,
+  "movie_canvas": [1920, 1080],
+  "movie_fps": 30,
+  "movie_type_family": "Arial",
+  "point_primitives": "Opaque circular point splats, original RGB, physically consistent orthographic projection and nearest-depth visibility. No normals, mesh, denoising, point deletion or color correction.",
+  "paper_point_radius_m": 0.014,
+  "movie_point_radius_m": 0.013,
+  "geometry_unchanged": true,
+  "hybrid_real_image_exception": "Author-approved real RGB and point-render insets in native vector typography and geometry. Not a pure-vector image."
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "nav3r-hm3d-objectnav-selection/v187-cpl-smoke2-new-scenes",
+  "dataset": "official HM3D ObjectNav-v2",
+  "split": "val",
+  "episode_count": 2,
+  "unique_scene_count": 2,
+  "selection_mode": "first_two_distinct_new_scenes_from_frozen_v187_cpl_panel",
+  "navigation_metrics_read_or_used": false,
+  "source_prior_selection_sha256": "7d0c5eae3ada3fd5a983a6cc202fedc66ec851e1e2e52b6cd1a810e4c5f11c44",
+  "episodes": [
+    {
+      "identity_sha256": "9aee07f721b9394ebd00efb4d6f9372c4d46044dc5d8b95d3bdd66fc75712043",
+      "scene_id": "q5QZSEeHe5g",
+      "episode_index": 17,
+      "episode_id": "2",
+      "object_category": "tv_monitor",
+      "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q5QZSEeHe5g.json.gz",
+      "source_selection_index": 11
+    },
+    {
+      "identity_sha256": "d442a2ca27d96c799955b6b29a6558824a94789075cb41da2ffe7fbc4e54ee2a",
+      "scene_id": "DYehNKdT76V",
+      "episode_index": 0,
+      "episode_id": "4",
+      "object_category": "plant",
+      "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/DYehNKdT76V.json.gz",
+      "source_selection_index": 38
+    }
+  ],
+  "selection_sha256": "de15afeccdcd0ac61fc43b94b31c52cd11693cf6efc758d9046c41253745b7d5"
+}

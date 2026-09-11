@@ -1,0 +1,46 @@
+{
+  "schema": "nav3r-objectnav-v187-v189-v191-cpl-preregistration-amendment/v2",
+  "created_at": "2026-09-01T17:31:00+08:00",
+  "created_before_formal_outcomes": true,
+  "scope": "val36 runtime completeness only",
+  "trigger": {
+    "smoke_root": "runtime/objectnav_hm3d_v2/v187_v189_v191_cpl_smoke2_r2_20260901",
+    "observation": "the q5QZSEeHe5g smoke episode had no accepted reconstruction on several physical worker GPUs, so the historical fail-closed guard terminated point arms before a navigation record existed",
+    "formal_metrics_observed": false,
+    "selection_changed": false
+  },
+  "mechanism": {
+    "enabled_only_for_new_cpl_point_arms": true,
+    "when_no_quality_gated_point_cache": "run the exact frozen MTU3D plus shared point-free task-adapter baseline code path for that decision",
+    "when_point_cache_exists": "run the unmodified frozen v182 early layer3-to-layer4 point-token fusion plus v183 active-class safety arbitration",
+    "later_recovery_allowed": true,
+    "goal_coordinates_used": false,
+    "teacher_labels_used": false,
+    "navigation_outcomes_used": false,
+    "historical_default_remains_fail_closed": true
+  },
+  "scientific_rationale": "A missing quality-gated modality must be an audited abstention, not a selectively dropped episode. Baseline abstention can only create a paired tie on that decision; it cannot fabricate a point-cloud gain. All 983 preselected reachable episodes remain in the evaluation.",
+  "unchanged": [
+    "all model weights",
+    "all dataset selections and identity hashes",
+    "ZPlusM quality thresholds",
+    "PTv3 preprocessing and encoding",
+    "v182 and v183 fusion logic when point evidence exists",
+    "MTU3D task adapter",
+    "actions, sensors, step budget, metrics, and statistical analysis"
+  ],
+  "required_audits": [
+    "every inactive point decision declares a nonempty rejection reason",
+    "every inactive point decision declares exact frozen-baseline code path",
+    "no-point decisions are target/teacher/outcome independent",
+    "PTv3-zero remains action- and metric-exact to baseline on paired episodes",
+    "point-active and no-point-abstention decision counts are reported separately",
+    "correct/coordinate paired smoke uses the same physical worker GPU"
+  ],
+  "code_sha256": {
+    "amended_worker": "37f3f5e34e78120fe7dbe6067f48cb74dc07b6d761e78220afdbcda01860815c",
+    "historical_worker": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "cpl_chain_audit": "8857e588c09e30ff5e02abdc6daf572b6b433a6991a79349b48411a1d59fe11b",
+    "cpl_condition_wrapper": "b0e5b67e35eeddcad47ff2ed02c866dd96ad20453cbd16d8bcb0e81c308240db"
+  }
+}

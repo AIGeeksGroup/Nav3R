@@ -1,0 +1,105 @@
+{
+  "schema": "nav3r-objectnav-v187-v189-v191-cpl-preregistration/v1",
+  "created_at": "2026-09-01T16:59:04+08:00",
+  "created_before_smoke_and_formal_outcomes": true,
+  "user_authorized_scope": "rerun v187, v189, and v191 with the identical frozen v182 configuration while expanding scene coverage from the historical 14-scene panel to all 36 official HM3D ObjectNav-v2 validation scenes",
+  "dataset": {
+    "name": "official HM3D ObjectNav-v2 val",
+    "raw_episode_count": 1000,
+    "raw_scene_count": 36,
+    "reachable_episode_count": 983,
+    "reachable_scene_count": 36,
+    "reachable_selection_file_sha256": "50e503e6a8bc74d2d9d784a60bc2c6c05ece24fbcb7c881eaf277f1cba2b05ee",
+    "reachable_selection_internal_sha256": "652f62710a3230e49b802b05e013552d89d854f28f06b57236df79d70a32cf58",
+    "validity_filter": "byte-pinned v187 runner: official start navigable, finite geodesic distance to at least one official goal viewpoint, horizontal navmesh snap <= 0.0001 m; no rollout outcome used"
+  },
+  "frozen_model": {
+    "v182_selected_seed": 123,
+    "v182_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+    "v132_task_adapter_sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+    "v182_training_report_sha256": "000addc6e4f801cab463c88f2fcfb0b8a4775cffa5856db656a0332a06b5b9fb",
+    "v182_three_seed_aggregate_sha256": "1228abe3ad57f7c2b3572aab3224bf0235d763c0aefeb8e67f0e360c85df3620",
+    "v183_mechanism_report_sha256": "a7810f1ba2467c7d7d3eef16e056b45eb88fe780204385061aab5476cb7aa813",
+    "mtu3d_stage1_sha256": "8d064237059b673eb0d93594fcc9d1f927afa4e8bd4fbb9ec0199c87bef42de0",
+    "mtu3d_stage2_ovon_sha256": "cf3dd7762e3078407eea4a544cbac9d3df09b2bc60c8770b0eee320df2a03254",
+    "sonata_ptv3_sha256": "c5ced5acdae30d1c469713398073a866e25e6e414e23feed5dc025373657ac50",
+    "zplusm_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+    "mvsplat_sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a",
+    "all_weights_frozen": true
+  },
+  "code": {
+    "objectnav_online_sha256": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+    "runner_sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "worker_sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "historical_low_level_launcher_sha256": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+    "current_host_split_device_launcher_sha256": "4b64c090d47c6e8db6c208a8629adbab2061b9c84ecf0272c12827c61a460b48",
+    "split_device_patch_sha256": "998835ef675ace63faaf0cdc259c30eac536fd2ed84efef07b17527fb50b1d0d",
+    "split_device_amendment": "expose worker_gpu,render_gpu and place Habitat on logical device 1; model, data, policy, action, threshold, and checkpoint selection are unchanged"
+  },
+  "common_protocol": {
+    "initial_target_free_scan_turns": 12,
+    "initial_scan_turn_degrees": 30,
+    "maximum_episode_steps": 500,
+    "sensor_resolution": [360, 640],
+    "sensor_hfov_degrees": 42,
+    "move_forward_step_m": 0.25,
+    "success_thresholds_m": [0.1, 0.25],
+    "low_level_controller": "Habitat GreedyGeodesicFollower applied only to model-selected waypoint",
+    "zplusm_scheduler": "defer_commit_until_translation",
+    "minimum_translation_for_map_commit_m": 0.05,
+    "goal_coordinates_passed_to_policy": false,
+    "goal_coordinates_passed_to_low_level_controller": false,
+    "teacher_labels_used_online": false,
+    "videos_required_for_every_trajectory": true
+  },
+  "v187_cpl": {
+    "role": "balanced val36 main-effect and coordinate-causality panel",
+    "selection_file_sha256": "7d0c5eae3ada3fd5a983a6cc202fedc66ec851e1e2e52b6cd1a810e4c5f11c44",
+    "selection_internal_sha256": "73cdf5b8038c0f5697d8f31d3a4cfe590abac1969e57c43a991630e2441f3362",
+    "episodes": 66,
+    "scenes": 36,
+    "category_count_each": 11,
+    "episodes_per_scene": [1, 2],
+    "conditions": ["baseline", "correct", "coordinate"],
+    "primary_comparisons": ["correct-baseline", "correct-coordinate"]
+  },
+  "v189_cpl": {
+    "role": "complete causal attribution on the identical v187_cpl identities",
+    "reuses_v187_cpl_conditions": ["baseline", "correct", "coordinate"],
+    "new_conditions": ["raw_rgbd", "ptv3_zero", "semantic_zero", "semantic_shuffle", "wrong_scene_1", "wrong_scene_2", "wrong_scene_3"],
+    "wrong_scene_bank_sha256": "a19f9b51b3222684a25643fa612a8bf7936fb8956f6154777ff3ed5e7acba238",
+    "wrong_scene_bank_rows": 6640,
+    "primary_comparisons": ["correct-raw_rgbd", "correct-ptv3_zero", "correct-semantic_shuffle", "correct-mean(wrong_scene_1,wrong_scene_2,wrong_scene_3)"]
+  },
+  "v191_cpl": {
+    "role": "benchmark-wide large-sample confirmation",
+    "fresh_selection_file_sha256": "662ca6cdc938c7edaafb109153993bd02e55c0d236328640e8b4a1e1ba1b8eaf",
+    "fresh_selection_internal_sha256": "d396930c3c111b9e7ef11bdc9958cffb5fe62218fb13d9a1dbb80632734cc5ba",
+    "fresh_episodes": 917,
+    "reused_prior_episodes": 66,
+    "combined_episodes": 983,
+    "scenes": 36,
+    "conditions": ["baseline", "correct", "raw_rgbd"],
+    "primary_scope": "fresh917",
+    "secondary_scope": "combined983",
+    "primary_comparisons": ["correct-baseline", "correct-raw_rgbd"]
+  },
+  "statistics": {
+    "paired_by_exact_episode_identity": true,
+    "metrics": ["SR@0.10", "SPL@0.10", "SR@0.25", "SPL@0.25", "SoftSPL", "final_DTG", "collision_rate", "path_length", "steps"],
+    "scene_cluster_bootstrap_samples": 100000,
+    "scene_cluster_bootstrap_seed": 2026090103,
+    "confidence_level": 0.95,
+    "efficacy_thresholds_are_report_only": true,
+    "formal_execution_continues_regardless_of_intermediate_effect_direction": true,
+    "hard_gates": ["exact identity pairing", "all requested conditions complete", "all videos decodable", "frozen checkpoint and code hashes", "PTv3-zero exact baseline", "control provenance and target-independence", "no duplicate trajectory counted twice"]
+  },
+  "execution": {
+    "preferred_physical_gpus": [4, 5, 6, 7],
+    "device_contract": "cyclic split-device worker/render pairs over GPUs 4-7",
+    "concurrency_selected_only_after_smoke_memory_and_throughput_measurement": true,
+    "do_not_change_model_or_experiment_batch_for_utilization": true,
+    "old_directories_are_immutable": true,
+    "new_remote_root": "runtime/objectnav_hm3d_v2/objectnav_v187_v189_v191_cpl_20260901"
+  }
+}

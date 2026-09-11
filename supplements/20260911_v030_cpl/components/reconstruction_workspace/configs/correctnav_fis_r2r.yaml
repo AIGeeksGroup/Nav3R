@@ -1,0 +1,72 @@
+schema: nav3r-correctnav-fis-config/v1
+backbone:
+  type: CorrectNav-LlavaQwenForCausalLM
+  checkpoint: runtime/correctnav/checkpoints/correctnav-ckpt
+  vision_tower: runtime/correctnav/checkpoints/siglip-so400m-patch14-384
+  hidden_size_from_config: true
+  expected_hidden_size: 3584
+  freeze_siglip: true
+  lora:
+    enabled: true
+    rank: 6
+    alpha: 8
+    dropout: 0.05
+    transformer_blocks: [20, 21, 22, 23, 24, 25, 26, 27]
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+depth:
+  encoder: VLN-CE-DD-PPO-ResNet50
+  checkpoint: runtime/correctnav/checkpoints/ddppo/gibson-4plus-resnet50.pth
+  frozen: true
+  projector_bottleneck: 256
+point:
+  reconstruction: zplusm-canonical-reference
+  encoder: frozen-Sonata-PTv3
+  frozen: true
+  token_count: 64
+  projector_bottleneck: 256
+fast_in_slow:
+  slow_interval: 4
+  confidence_threshold: 0.45
+  max_point_age: 8
+  memory_tokens: 16
+  prediction_horizon: 4
+  event_triggers: [collision, low_confidence, instruction_event, stale_point_memory]
+data:
+  habitat_root: runtime/correctnav/data/habitat-data-0.2.5
+  mp3d_scene_root: runtime/correctnav/data/habitat-data-0.2.5/scenes/mp3d
+  r2r_root: runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r
+  train_split: train
+  checkpoint_selection_split: val_seen
+  formal_split: val_unseen
+  cache_index: runtime/correctnav/fis_cache/index/manifest.json
+  split_overlap_allowed: false
+runtime:
+  python: /home/ubuntu/miniconda3/envs/nav3r-habitat/bin/python
+  habitat_lab: runtime/correctnav/dependencies/habitat-lab
+  gpu_allowlist: [0, 1, 2, 3, 4, 5, 6, 7]
+  shared_gpu_idle_samples: 2
+  shared_gpu_idle_interval_seconds: 31
+  shared_gpu_max_memory_mib: 4096
+training:
+  stage_1: projector_warmup
+  stage_2: lora_sft
+  stage_3: train_only_correctnav_flywheel
+  seeds: [42, 123, 777]
+evaluation:
+  metrics: [NE, OS, SR, SPL, nDTW, SDTW]
+  paired_episodes: true
+  save_video: true
+  selection_split: val_seen
+  formal_split: val_unseen
+  geometry_safety_ablation:
+    required: true
+    cells:
+      G0: rgb_only_no_gate
+      G1: rgb_only_with_gate
+      G2: full_fis_no_gate
+      G3: full_fis_with_gate
+    attribution:
+      multimodal_fis_gain: G2-G0
+      safety_gate_gain_rgb: G1-G0
+      safety_gate_gain_fis: G3-G2
+      interaction: (G3-G2)-(G1-G0)

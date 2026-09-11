@@ -1,0 +1,48 @@
+{
+  "schema": "nav3r-icra2027-v011-e3-resource-scheduling-amendment/v2",
+  "created_before_e3_smoke_outcomes": true,
+  "reason": "The E1 four-way cross-GPU concurrency smoke completed only 2/4 trajectories; the other two terminated with native SIGABRT/core dump despite no Python traceback, CUDA OOM, host-memory pressure, or /dev/shm pressure. A subsequent two-job smoke using two physically disjoint worker/render GPU pairs completed 2/2 with full chain and video audits. E3 had not started when this amendment was written.",
+  "scope": "resource scheduling only",
+  "supersedes": {
+    "file": "preregistration_e3_unique_render_scheduling_amendment_20260831.json",
+    "sha256": "0527f95fd0e0d33a62ace2f5bad5047fb07d940ea637a1a3127db1b650791427",
+    "why": "Unique render GPUs alone were insufficient because four simultaneous jobs still cross-used every physical GPU as another job's worker or renderer."
+  },
+  "evidence": {
+    "report": "E1_FOUR_WAY_CROSS_GPU_NATIVE_ABORT_DIAGNOSIS_20260831.md",
+    "report_sha256": "d84c3068ea5509c2e4329e0da1bdee4eff340ad0533312b58975c83760894c6c",
+    "safe_topology_smoke": "E1 baseline/correct two-job smoke on worker5/render4 and worker7/render6; 2/2 trajectories and all audits passed"
+  },
+  "unchanged": [
+    "original E3 preregistration (sha256 80f3e59c23ee564aa722fa7e0e27b38c7d8fa4c014a17a25359daa9cc10cfa4d)",
+    "selection and all twelve episode identities",
+    "baseline and correct treatments",
+    "model and adapter weights",
+    "navigation protocol and thresholds",
+    "memory instrumentation and analysis",
+    "statistical reporting"
+  ],
+  "smoke_schedule": [
+    {"arm": "baseline", "index": 0, "worker_gpu": 5, "render_gpu": 4},
+    {"arm": "correct", "index": 0, "worker_gpu": 7, "render_gpu": 6}
+  ],
+  "formal_schedule": {
+    "indices_per_wave": 1,
+    "jobs_per_wave": 2,
+    "even_index": [
+      {"arm": "baseline", "worker_gpu": 5, "render_gpu": 4},
+      {"arm": "correct", "worker_gpu": 7, "render_gpu": 6}
+    ],
+    "odd_index": [
+      {"arm": "baseline", "worker_gpu": 7, "render_gpu": 6},
+      {"arm": "correct", "worker_gpu": 5, "render_gpu": 4}
+    ],
+    "constraints": [
+      "the two concurrent jobs have disjoint physical GPU sets",
+      "worker_gpu differs from render_gpu within every job",
+      "arm-to-pair assignment alternates by index to balance hardware",
+      "only physical GPUs 4, 5, 6, and 7 are used"
+    ]
+  },
+  "failure_policy": "Retain any resource failure. A retry may change scheduling only and may not alter experimental parameters."
+}

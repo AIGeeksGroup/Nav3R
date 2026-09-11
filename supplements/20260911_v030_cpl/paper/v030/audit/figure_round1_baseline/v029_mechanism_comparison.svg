@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="506" viewBox="0 0 1400 506">
+<title>Complete mechanism comparison: 66 identities, 36 scenes</title>
+<desc>Native vector artwork. Editable text and named primitive shapes. All scene sketches are schematic.</desc>
+<style>text{font-family:Times New Roman, Times, serif}</style>
+<defs><marker id="arrow" markerWidth="6.4" markerHeight="4.8" refX="6.1" refY="2.4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6.4 2.4 L0 4.8 Z" fill="#66727D"/></marker></defs>
+<rect id="rect-1" x="4" y="97" width="1390" height="40" rx="0" fill="#EDF4F8" stroke="none" stroke-width="1.5"/>
+<text id="text-2" x="461.0" y="33" font-size="24" font-weight="bold" fill="#243342" text-anchor="middle">StopSR@0.25m (%)</text>
+<text id="text-3" x="461.0" y="61" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">higher is better</text>
+<polyline id="line-4" points="375.0,71 375.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-5" x="375.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">30</text>
+<polyline id="line-6" points="461.0,71 461.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-7" x="461.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">40</text>
+<polyline id="line-8" points="547.0,71 547.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-9" x="547.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">50</text>
+<text id="text-10" x="718.0" y="33" font-size="24" font-weight="bold" fill="#243342" text-anchor="middle">StopSPL@0.25m (%)</text>
+<text id="text-11" x="718.0" y="61" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">higher is better</text>
+<polyline id="line-12" points="632.0,71 632.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-13" x="632.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">8</text>
+<polyline id="line-14" points="700.8,71 700.8,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-15" x="700.8" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">10</text>
+<polyline id="line-16" points="769.6,71 769.6,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-17" x="769.6" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">12</text>
+<text id="text-18" x="975.0" y="33" font-size="24" font-weight="bold" fill="#243342" text-anchor="middle">SoftSPL (%)</text>
+<text id="text-19" x="975.0" y="61" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">higher is better</text>
+<polyline id="line-20" points="889.0,71 889.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-21" x="889.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">12</text>
+<polyline id="line-22" points="957.8,71 957.8,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-23" x="957.8" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">14</text>
+<polyline id="line-24" points="1026.6,71 1026.6,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-25" x="1026.6" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">16</text>
+<text id="text-26" x="1232.0" y="33" font-size="24" font-weight="bold" fill="#243342" text-anchor="middle">DTG (m)</text>
+<text id="text-27" x="1232.0" y="61" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">lower is better</text>
+<polyline id="line-28" points="1146.0,71 1146.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-29" x="1146.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">3</text>
+<polyline id="line-30" points="1232.0,71 1232.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-31" x="1232.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">3.5</text>
+<polyline id="line-32" points="1318.0,71 1318.0,436" fill="none" stroke="#D7DEE4" stroke-width="1"/>
+<text id="text-33" x="1318.0" y="463" font-size="22" font-weight="normal" fill="#66727D" text-anchor="middle">4</text>
+<text id="condition-baseline-0" x="15" y="89" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Frozen MTU3D baseline</text>
+<circle id="point-baseline-sr_025" cx="455.754" cy="81" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-baseline-sr_025-0" x="563" y="89" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">39.39</text>
+<circle id="point-baseline-spl_025" cx="718.0" cy="81" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-baseline-spl_025-0" x="820" y="89" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">10.50</text>
+<circle id="point-baseline-softspl" cx="956.768" cy="81" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-baseline-softspl-0" x="1077" y="89" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">13.97</text>
+<circle id="point-baseline-final_dtg_m" cx="1200.3519999999999" cy="81" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-baseline-final_dtg_m-0" x="1334" y="89" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.316</text>
+<text id="condition-correct-0" x="15" y="123" font-size="24" font-weight="bold" fill="#246994" text-anchor="start">Correct reconstruction</text>
+<circle id="point-correct-sr_025" cx="520.942" cy="115" r="6" fill="#246994" stroke="#246994" stroke-width="2"/>
+<text id="value-correct-sr_025-0" x="563" y="123" font-size="23" font-weight="bold" fill="#246994" text-anchor="start">46.97</text>
+<circle id="point-correct-spl_025" cx="773.384" cy="115" r="6" fill="#246994" stroke="#246994" stroke-width="2"/>
+<text id="value-correct-spl_025-0" x="820" y="123" font-size="23" font-weight="bold" fill="#246994" text-anchor="start">12.11</text>
+<circle id="point-correct-softspl" cx="1030.384" cy="115" r="6" fill="#246994" stroke="#246994" stroke-width="2"/>
+<text id="value-correct-softspl-0" x="1077" y="123" font-size="23" font-weight="bold" fill="#246994" text-anchor="start">16.11</text>
+<circle id="point-correct-final_dtg_m" cx="1175.24" cy="115" r="6" fill="#246994" stroke="#246994" stroke-width="2"/>
+<text id="value-correct-final_dtg_m-0" x="1334" y="123" font-size="23" font-weight="bold" fill="#246994" text-anchor="start">3.170</text>
+<text id="condition-coordinate-0" x="15" y="157" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Coordinate corruption</text>
+<circle id="point-coordinate-sr_025" cx="416.71000000000004" cy="149" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-coordinate-sr_025-0" x="563" y="157" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">34.85</text>
+<circle id="point-coordinate-spl_025" cx="670.184" cy="149" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-coordinate-spl_025-0" x="820" y="157" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">9.11</text>
+<circle id="point-coordinate-softspl" cx="993.576" cy="149" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-coordinate-softspl-0" x="1077" y="157" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">15.04</text>
+<circle id="point-coordinate-final_dtg_m" cx="1192.44" cy="149" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-coordinate-final_dtg_m-0" x="1334" y="157" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.270</text>
+<text id="condition-raw_rgbd-0" x="15" y="191" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Raw RGB-D accumulation</text>
+<circle id="point-raw_rgbd-sr_025" cx="455.754" cy="183" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-raw_rgbd-sr_025-0" x="563" y="191" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">39.39</text>
+<circle id="point-raw_rgbd-spl_025" cx="708.712" cy="183" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-raw_rgbd-spl_025-0" x="820" y="191" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">10.23</text>
+<circle id="point-raw_rgbd-softspl" cx="987.04" cy="183" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-raw_rgbd-softspl-0" x="1077" y="191" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">14.85</text>
+<circle id="point-raw_rgbd-final_dtg_m" cx="1238.708" cy="183" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-raw_rgbd-final_dtg_m-0" x="1334" y="191" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.539</text>
+<text id="condition-ptv3_zero-0" x="15" y="225" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">PTv3-zero</text>
+<circle id="point-ptv3_zero-sr_025" cx="442.76800000000003" cy="217" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-ptv3_zero-sr_025-0" x="563" y="225" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">37.88</text>
+<circle id="point-ptv3_zero-spl_025" cx="662.96" cy="217" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-ptv3_zero-spl_025-0" x="820" y="225" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">8.90</text>
+<circle id="point-ptv3_zero-softspl" cx="936.1279999999999" cy="217" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-ptv3_zero-softspl-0" x="1077" y="225" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">13.37</text>
+<circle id="point-ptv3_zero-final_dtg_m" cx="1261.756" cy="217" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-ptv3_zero-final_dtg_m-0" x="1334" y="225" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.673</text>
+<text id="condition-semantic_zero-0" x="15" y="259" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Semantic zero</text>
+<circle id="point-semantic_zero-sr_025" cx="442.76800000000003" cy="251" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_zero-sr_025-0" x="563" y="259" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">37.88</text>
+<circle id="point-semantic_zero-spl_025" cx="683.6" cy="251" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_zero-spl_025-0" x="820" y="259" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">9.50</text>
+<circle id="point-semantic_zero-softspl" cx="981.536" cy="251" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_zero-softspl-0" x="1077" y="259" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">14.69</text>
+<circle id="point-semantic_zero-final_dtg_m" cx="1203.104" cy="251" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_zero-final_dtg_m-0" x="1334" y="259" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.332</text>
+<text id="condition-semantic_shuffle-0" x="15" y="293" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Semantic shuffle</text>
+<circle id="point-semantic_shuffle-sr_025" cx="442.76800000000003" cy="285" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_shuffle-sr_025-0" x="563" y="293" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">37.88</text>
+<circle id="point-semantic_shuffle-spl_025" cx="699.0799999999999" cy="285" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_shuffle-spl_025-0" x="820" y="293" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">9.95</text>
+<circle id="point-semantic_shuffle-softspl" cx="954.0160000000001" cy="285" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_shuffle-softspl-0" x="1077" y="293" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">13.89</text>
+<circle id="point-semantic_shuffle-final_dtg_m" cx="1275.516" cy="285" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-semantic_shuffle-final_dtg_m-0" x="1334" y="293" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.753</text>
+<text id="condition-wrong_scene_1-0" x="15" y="327" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Wrong scene 1</text>
+<circle id="point-wrong_scene_1-sr_025" cx="429.69599999999997" cy="319" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_1-sr_025-0" x="563" y="327" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">36.36</text>
+<circle id="point-wrong_scene_1-spl_025" cx="675.688" cy="319" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_1-spl_025-0" x="820" y="327" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">9.27</text>
+<circle id="point-wrong_scene_1-softspl" cx="980.16" cy="319" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_1-softspl-0" x="1077" y="327" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">14.65</text>
+<circle id="point-wrong_scene_1-final_dtg_m" cx="1297.532" cy="319" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_1-final_dtg_m-0" x="1334" y="327" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.881</text>
+<text id="condition-wrong_scene_2-0" x="15" y="361" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Wrong scene 2</text>
+<circle id="point-wrong_scene_2-sr_025" cx="481.812" cy="353" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_2-sr_025-0" x="563" y="361" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">42.42</text>
+<circle id="point-wrong_scene_2-spl_025" cx="705.96" cy="353" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_2-spl_025-0" x="820" y="361" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">10.15</text>
+<circle id="point-wrong_scene_2-softspl" cx="986.008" cy="353" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_2-softspl-0" x="1077" y="361" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">14.82</text>
+<circle id="point-wrong_scene_2-final_dtg_m" cx="1198.804" cy="353" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_2-final_dtg_m-0" x="1334" y="361" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.307</text>
+<text id="condition-wrong_scene_3-0" x="15" y="395" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Wrong scene 3</text>
+<circle id="point-wrong_scene_3-sr_025" cx="442.76800000000003" cy="387" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_3-sr_025-0" x="563" y="395" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">37.88</text>
+<circle id="point-wrong_scene_3-spl_025" cx="692.544" cy="387" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_3-spl_025-0" x="820" y="395" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">9.76</text>
+<circle id="point-wrong_scene_3-softspl" cx="975.344" cy="387" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_3-softspl-0" x="1077" y="395" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">14.51</text>
+<circle id="point-wrong_scene_3-final_dtg_m" cx="1272.42" cy="387" r="4.5" fill="#66727D" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_3-final_dtg_m-0" x="1334" y="395" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.735</text>
+<polyline id="line-124" points="8,398 1390,398" fill="none" stroke="#D7DEE4" stroke-width="1.6"/>
+<text id="condition-wrong_scene_mean-0" x="15" y="429" font-size="24" font-weight="normal" fill="#66727D" text-anchor="start">Wrong-scene mean</text>
+<circle id="point-wrong_scene_mean-sr_025" cx="451.454" cy="421" r="4.5" fill="#FFFFFF" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_mean-sr_025-0" x="563" y="429" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">38.89</text>
+<circle id="point-wrong_scene_mean-spl_025" cx="691.5120000000001" cy="421" r="4.5" fill="#FFFFFF" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_mean-spl_025-0" x="820" y="429" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">9.73</text>
+<circle id="point-wrong_scene_mean-softspl" cx="980.504" cy="421" r="4.5" fill="#FFFFFF" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_mean-softspl-0" x="1077" y="429" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">14.66</text>
+<circle id="point-wrong_scene_mean-final_dtg_m" cx="1256.252" cy="421" r="4.5" fill="#FFFFFF" stroke="#66727D" stroke-width="2"/>
+<text id="value-wrong_scene_mean-final_dtg_m-0" x="1334" y="429" font-size="23" font-weight="normal" fill="#66727D" text-anchor="start">3.641</text>
+<text id="text-134" x="12" y="494" font-size="22" font-weight="normal" fill="#66727D" text-anchor="start">Open dots: three-replica mean, not an additional condition. Axis ranges differ by metric.</text>
+</svg>

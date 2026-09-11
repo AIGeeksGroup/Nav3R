@@ -1,0 +1,46 @@
+{
+  "schema": "nav3r-original-analysis-replay/v1",
+  "comparisons": {
+    "v187_main": {
+      "archived_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v187_main66/analysis.json",
+      "replayed_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/audits/replays/v187_main_analysis.json",
+      "archived_sha256": "af8829cf9cc4cba92a832b93e279c24c3bb856757f81d80f4debdcd55074d5e7",
+      "replayed_sha256": "af8829cf9cc4cba92a832b93e279c24c3bb856757f81d80f4debdcd55074d5e7",
+      "byte_exact": true,
+      "json_exact": true,
+      "archived_status": "passed",
+      "replayed_status": "passed"
+    },
+    "v187_coordinate": {
+      "archived_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v187_coordinate66/analysis.json",
+      "replayed_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/audits/replays/v187_coordinate_analysis.json",
+      "archived_sha256": "b5d365a1002e397c9a6dc4f61bcc7ae1aab80aa7a98f39a31beaadd0eadbf0d0",
+      "replayed_sha256": "b5d365a1002e397c9a6dc4f61bcc7ae1aab80aa7a98f39a31beaadd0eadbf0d0",
+      "byte_exact": true,
+      "json_exact": true,
+      "archived_status": "passed",
+      "replayed_status": "passed"
+    },
+    "v189": {
+      "archived_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v189_ablation66/analysis.json",
+      "replayed_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/audits/replays/v189_analysis.json",
+      "archived_sha256": "eefa9903414242c577ad35081ccc89a7600dd79682f2b82b693a735eef896a78",
+      "replayed_sha256": "eefa9903414242c577ad35081ccc89a7600dd79682f2b82b693a735eef896a78",
+      "byte_exact": true,
+      "json_exact": true,
+      "archived_status": "passed",
+      "replayed_status": "passed"
+    },
+    "v191": {
+      "archived_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v191_fresh320_full386/analysis.json",
+      "replayed_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/audits/replays/v191_analysis.json",
+      "archived_sha256": "1fec1fad9c1569b454b3a8eec26fcf96462ff0b2313b583f07a6cf2dd28e8d4a",
+      "replayed_sha256": "1fec1fad9c1569b454b3a8eec26fcf96462ff0b2313b583f07a6cf2dd28e8d4a",
+      "byte_exact": true,
+      "json_exact": true,
+      "archived_status": "passed",
+      "replayed_status": "passed"
+    }
+  },
+  "passed": true
+}

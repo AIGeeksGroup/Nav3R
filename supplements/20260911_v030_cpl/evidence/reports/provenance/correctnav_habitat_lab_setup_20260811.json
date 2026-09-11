@@ -1,0 +1,14 @@
+{
+  "schema": "nav3r-correctnav-habitat-lab-setup/v1",
+  "status": "complete",
+  "stage": "verified",
+  "message": "Habitat-Lab/Baselines R2R environment is ready",
+  "source_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab",
+  "commit": "094d6be2f9d057e4781a68ae792132895fd4d3d0",
+  "habitat_module": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-lab/habitat/__init__.py",
+  "habitat_sim_version": "0.3.3",
+  "r2r_config": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-lab/habitat/config/benchmark/nav/vln_r2r.yaml",
+  "shortest_path_follower": "habitat.tasks.nav.shortest_path_follower",
+  "ddppo_resnet_policy": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-baselines/habitat_baselines/rl/ddppo/policy/resnet_policy.py",
+  "updated_at": "2026-08-10T18:40:27.325766+00:00"
+}

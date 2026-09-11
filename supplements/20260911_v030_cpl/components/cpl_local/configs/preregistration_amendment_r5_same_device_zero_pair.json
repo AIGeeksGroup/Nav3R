@@ -1,0 +1,26 @@
+{
+  "schema": "nav3r-objectnav-v187-v189-v191-cpl-preregistration-amendment/v5",
+  "created_at": "2026-09-01T20:52:00+08:00",
+  "created_before_formal_outcomes": true,
+  "scope": "PTv3-zero smoke pairing only",
+  "trigger": {
+    "audit": "runtime/objectnav_hm3d_v2/v187_v189_v191_cpl_smoke2_r4_20260901/smoke_audit.json",
+    "observation": "all ten condition chain/video audits passed and PTv3-zero produced exact zero ground/decision residuals at 13/13 decisions, but independently replayed baseline and zero trajectories on different physical GPU pairs were not action/metric exact",
+    "failed_items": ["primitive_action_exact_count", "metric_vector_exact_count"],
+    "scientific_effect_result_used": false
+  },
+  "change": "run a new baseline reference on the exact same worker GPU5 and renderer GPU6 used by the completed PTv3-zero condition, then repeat the unchanged action/metric exactness gate against this reference",
+  "preserved_evidence": [
+    "the original cross-device failed smoke_audit.json is retained",
+    "all original and recovery attempts remain immutable",
+    "the new baseline reference has an independent chain and video audit"
+  ],
+  "formal_requirement": "every baseline/correct/control shard is pinned to the same physical worker/render GPU pair across paired conditions",
+  "unchanged": [
+    "all model weights and frozen state",
+    "episode identities",
+    "baseline and PTv3-zero implementations",
+    "navigation protocol and metrics",
+    "strict exact comparison with no numerical tolerance"
+  ]
+}

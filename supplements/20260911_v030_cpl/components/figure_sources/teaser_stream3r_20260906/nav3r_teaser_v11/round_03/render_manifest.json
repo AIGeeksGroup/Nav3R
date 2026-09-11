@@ -1,0 +1,105 @@
+[
+  {
+    "kind": "whole_cloud",
+    "index": 0,
+    "yaw": 18,
+    "elev": 16,
+    "mid": [
+      1.894977939117916,
+      -2.833427528434516,
+      5.4979414962992355
+    ],
+    "scale": 177.564367613451,
+    "size": [
+      1380,
+      792
+    ],
+    "input_points": 202708,
+    "projected_in_view": 202708,
+    "supersampling": 2,
+    "point_radius_m": 0.004,
+    "geometry_decimation": false,
+    "navigation_compression": false
+  },
+  {
+    "kind": "cache_schematic",
+    "after_input": 1,
+    "retained_input_ids": [
+      1
+    ],
+    "slots": 6,
+    "meaning": "one block denotes one view feature group, not a tensor or point count"
+  },
+  {
+    "kind": "whole_cloud",
+    "index": 6,
+    "yaw": 18,
+    "elev": 16,
+    "mid": [
+      0.6171200189793269,
+      -2.5761895636841023,
+      4.567379017846654
+    ],
+    "scale": 177.564367613451,
+    "size": [
+      1380,
+      792
+    ],
+    "input_points": 1115690,
+    "projected_in_view": 1115690,
+    "supersampling": 2,
+    "point_radius_m": 0.004,
+    "geometry_decimation": false,
+    "navigation_compression": false
+  },
+  {
+    "kind": "cache_schematic",
+    "after_input": 7,
+    "retained_input_ids": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "slots": 6,
+    "meaning": "one block denotes one view feature group, not a tensor or point count"
+  },
+  {
+    "kind": "whole_cloud",
+    "index": 44,
+    "yaw": 18,
+    "elev": 16,
+    "mid": [
+      0.5531977703440434,
+      -2.6906002934277957,
+      4.518922190252685
+    ],
+    "scale": 177.564367613451,
+    "size": [
+      1440,
+      792
+    ],
+    "input_points": 8656043,
+    "projected_in_view": 8656043,
+    "supersampling": 2,
+    "point_radius_m": 0.004,
+    "geometry_decimation": false,
+    "navigation_compression": false
+  },
+  {
+    "kind": "cache_schematic",
+    "after_input": 45,
+    "retained_input_ids": [
+      1,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "slots": 6,
+    "meaning": "one block denotes one view feature group, not a tensor or point count"
+  }
+]

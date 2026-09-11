@@ -1,0 +1,33 @@
+{
+  "schema": "nav3r-objectnav-cpl-scheduling-amendment/r19",
+  "prepared_at": "2026-09-08T01:20:00+08:00",
+  "authorization": "User asked to use GPU4/5 if available.",
+  "reason": "GPU4 has approximately 79,304 MiB allocated, while GPU5 is free. GPU7 has enough headroom for two independent Habitat renderers.",
+  "scope": "Scheduling only, after prior outcomes but before any shard7 execution; no outcome-based reassignment.",
+  "original_queue_parent_pid": 2530294,
+  "preserved_inflight_correct_shard5_resume_pid": 1684660,
+  "execution": {
+    "shard5": {"indices": "439-526", "worker_gpu": 6, "renderer_gpu": 7, "order": ["existing correct process finishes", "baseline"]},
+    "shard7": {"indices": "614-700", "episodes_per_condition": 87, "worker_gpu": 5, "renderer_gpu": 7, "order": ["correct", "baseline"]}
+  },
+  "preserved": [
+    "fixed episode identities and membership",
+    "correct-before-baseline order within each odd shard",
+    "in-flight correct shard5 process and its current episode",
+    "all model, reconstruction, navigation, metric and video-generation code",
+    "weights, seeds, batching, thresholds and 20-attempt limit",
+    "identity_sha256 and status=complete resume rules",
+    "all completed records and original logs"
+  ],
+  "guards": [
+    "verify exact parent command, child command and PPID before terminating only old queue parent",
+    "verify both shard7 arms wholly unstarted",
+    "require GPU5 >= 24000 MiB free and GPU7 >= 4000 MiB free before launch",
+    "exclusive transition journal and per-queue flock prevent duplicate launch",
+    "replacement shard5 queue waits for original child and checks completion marker and all identities",
+    "new output tags and separate r19 status files; never overwrite old queue script/status",
+    "if shared rendering causes instability, preserve logs and diagnose scheduling; do not modify science parameters or discard bad outcomes"
+  ],
+  "eta_before_launch": "Shard7 correct87 + baseline87 approximately 7-10 hours, hardware/contention dependent.",
+  "completion_rule": "All 701 identities per arm must complete, then audit and merge prior282 to983; old r18 queue completion marker is no longer authoritative after parent replacement."
+}

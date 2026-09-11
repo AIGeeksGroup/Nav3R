@@ -1,0 +1,18 @@
+{
+  "schema": "nav3r-objectnav-v189-v187-full-ablation66-preregistration-amendment/v1",
+  "created_after_all_462_rollouts_completed": true,
+  "change_class": "postprocessing_schema_compatibility_only",
+  "observed_failure": "The preregistered analyzer assumed action_trace[].action_id, while the frozen v187/v189 rollout schema stores canonical action names in action_trace[].action.",
+  "change": "primitive_actions now reads canonical action when present and retains backward compatibility with legacy action_id; malformed entries still fail closed.",
+  "unchanged": [
+    "all 462 trajectories and videos",
+    "models and checkpoints",
+    "episode identities and conditions",
+    "navigation protocol",
+    "metrics and bootstrap",
+    "primary causal gates",
+    "thresholds and control definitions"
+  ],
+  "adaptive_outcome_change": false,
+  "requires_regression_tests": true
+}

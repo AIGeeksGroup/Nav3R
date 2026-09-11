@@ -1,0 +1,111 @@
+[
+  {
+    "kind": "full_geometry",
+    "index": 0,
+    "yaw": 18,
+    "elev": 16,
+    "mid": [
+      1.894977939117916,
+      -2.833427528434516,
+      5.4979414962992355
+    ],
+    "scale": 145.55104453427364,
+    "size": [
+      630,
+      528
+    ],
+    "input_points": 202708,
+    "projected_in_view": 202708,
+    "supersampling": 2,
+    "point_radius_m": 0.004,
+    "geometry_decimation": false,
+    "navigation_compression": false
+  },
+  {
+    "kind": "full_geometry",
+    "index": 6,
+    "yaw": 18,
+    "elev": 16,
+    "mid": [
+      0.6171200189793269,
+      -2.5761895636841023,
+      4.567379017846654
+    ],
+    "scale": 145.55104453427364,
+    "size": [
+      1095,
+      564
+    ],
+    "input_points": 1115690,
+    "projected_in_view": 1115690,
+    "supersampling": 2,
+    "point_radius_m": 0.004,
+    "geometry_decimation": false,
+    "navigation_compression": false
+  },
+  {
+    "kind": "full_geometry",
+    "index": 44,
+    "yaw": 18,
+    "elev": 16,
+    "mid": [
+      0.5531977703440434,
+      -2.6906002934277957,
+      4.518922190252685
+    ],
+    "scale": 145.55104453427364,
+    "size": [
+      1620,
+      645
+    ],
+    "input_points": 8656043,
+    "projected_in_view": 8656043,
+    "supersampling": 2,
+    "point_radius_m": 0.004,
+    "geometry_decimation": false,
+    "navigation_compression": false
+  },
+  {
+    "kind": "interior_perspective",
+    "index": 44,
+    "input_points": 8656043,
+    "points_inside_display_frustum": 4121256,
+    "display_eye": [
+      -0.7109761763760492,
+      1.114419747475589,
+      -2.5364915569879254
+    ],
+    "display_R": [
+      [
+        0.9993551794744872,
+        -0.00431930113701859,
+        0.03564504026092904
+      ],
+      [
+        2.1696086786236103e-18,
+        0.9927381390439701,
+        0.12029541673528128
+      ],
+      [
+        -0.03590578306506491,
+        -0.12021784778144526,
+        0.9920980011154552
+      ]
+    ],
+    "hfov": 64,
+    "size": [
+      1728,
+      972
+    ],
+    "point_radius_m": 0.004,
+    "pixel_radius_floor": 0.7,
+    "pixel_radius_cap": 4,
+    "source_geometry_modified": true,
+    "known_sensor_intrinsics_corrected": true,
+    "predicted_depth_preserved": true,
+    "source_decimated": false,
+    "source_colors_modified": false,
+    "section_y_m": null,
+    "projected_surface_coverage": 0.9971922153635117
+  }
+]

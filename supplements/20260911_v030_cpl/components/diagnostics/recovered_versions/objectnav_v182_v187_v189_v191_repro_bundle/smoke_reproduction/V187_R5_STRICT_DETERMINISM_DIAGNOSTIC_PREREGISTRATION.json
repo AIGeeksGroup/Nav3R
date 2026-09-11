@@ -1,0 +1,32 @@
+{
+  "schema": "nav3r-v187-strict-determinism-diagnostic-preregistration/v1",
+  "created_before_diagnostic_outcome": true,
+  "date": "2026-08-31",
+  "purpose": "test whether process-restart and cross-device reconstruction drift is caused by unconstrained CUDA evaluation kernels",
+  "version": "v187",
+  "selection": "v187_identity_fresh66_selection.json",
+  "indices": [0],
+  "condition": "correct",
+  "gpu": 4,
+  "base_worker_sha256": "154db06f18fccb861bdece3652c2bf8eed4e2217a22785babda19a754ddb5cfb",
+  "patches": [
+    "patches/0002-optional-strict-cuda-eval-determinism.patch",
+    "patches/0003-log-quality-gate-failure-context.patch"
+  ],
+  "environment": {
+    "NAV3R_STRICT_ONLINE_DETERMINISM": "1",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "PYTHONFAULTHANDLER": "1",
+    "TORCH_SHOW_CPP_STACKTRACES": "1"
+  },
+  "unchanged": [
+    "episode identity",
+    "sensor configuration",
+    "model and adapter weights",
+    "quality thresholds",
+    "navigation policy",
+    "maximum steps",
+    "success metrics"
+  ],
+  "use": "diagnostic only; no efficacy claim and no post-outcome threshold change"
+}

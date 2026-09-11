@@ -1,0 +1,54 @@
+{
+  "status": "pixel_identical",
+  "source_decimation": false,
+  "tests": [
+    {
+      "source_view": 1,
+      "motion_t": null,
+      "size": [
+        640,
+        360
+      ],
+      "numpy_seconds": 0.24660879996372387,
+      "compiled_seconds": 2.741683100000955,
+      "maximum_rgb_difference": 0,
+      "all_render_metadata_equal": true
+    },
+    {
+      "source_view": 12,
+      "motion_t": null,
+      "size": [
+        640,
+        360
+      ],
+      "numpy_seconds": 1.0788160000229254,
+      "compiled_seconds": 0.2842317000031471,
+      "maximum_rgb_difference": 0,
+      "all_render_metadata_equal": true
+    },
+    {
+      "source_view": 46,
+      "motion_t": 0.31,
+      "size": [
+        640,
+        360
+      ],
+      "numpy_seconds": 1.4078974000294693,
+      "compiled_seconds": 0.6530954000190832,
+      "maximum_rgb_difference": 0,
+      "all_render_metadata_equal": true
+    },
+    {
+      "source_view": 46,
+      "motion_t": null,
+      "size": [
+        1276,
+        718
+      ],
+      "numpy_seconds": 8.388793399964925,
+      "compiled_seconds": 1.2167107000132091,
+      "maximum_rgb_difference": 0,
+      "all_render_metadata_equal": true
+    }
+  ]
+}

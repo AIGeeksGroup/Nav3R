@@ -1,0 +1,19 @@
+{
+  "reference": "STream3R Figure 1, arXiv:2508.10893, and official project animated teaser",
+  "reference_visual_review": "Official PDF and project viewed in the in-app browser before drawing",
+  "generation_stage": "skipped with explicit user approval; no external generation backend",
+  "background": "#FFFFFF",
+  "text": "#263744",
+  "secondary_text": "#657783",
+  "temporal_accents": ["#D88A43", "#369786", "#3D77B1"],
+  "static_canvas": [1520, 700],
+  "static_pdf_width_pt": 504,
+  "minimum_static_font_px": 22,
+  "font": "Times New Roman",
+  "layout": "Filmstrip above three time-indexed reconstructions; bounded context cache below",
+  "borrowed": "Visual sequence, dominant real scene outputs, temporal accent colors and compact cache cue",
+  "not_borrowed": "Example scenes, exact geometry, arrows implying unrestricted all-history memory, source model claims",
+  "image_insets": "Real simulated RGB and z-buffer point splats; no AI-generated or repaired scene content",
+  "arrow": {"markerUnits": "userSpaceOnUse", "size": [6.4, 4.8]},
+  "movie": {"size": [1440, 810], "fps": 20, "timing": "edited playback, not measured runtime"}
+}

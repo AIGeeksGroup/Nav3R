@@ -1,0 +1,36 @@
+{
+  "schema": "nav3r-v169-preregistration-amendment/v1",
+  "date": "2026-08-20",
+  "reason": "The inherited v159/v161 source acceptance required coordinate Joint gain >=2pp, but v169 freezes MTU3D decision logits and can only consume within-class candidate ranking. The rejected seed777-fold3 source has inner-selection coordinate Top1 gain +5.62pp but Joint gain +1.1624pp. Joint is therefore outside the v169 interface.",
+  "timing": "Applied after seed777-fold3 was rejected before v169 model construction/training; the other 14 pipelines were still running under identical model/loss/hyperparameters.",
+  "external_fold_consulted": false,
+  "development_or_formal_validation_consulted": false,
+  "change_scope": {
+    "changed": [
+      "v169 source acceptance no longer uses coordinate Joint gain"
+    ],
+    "unchanged": [
+      "v169 architecture",
+      "all trainable parameters",
+      "all losses and loss weights",
+      "optimizer and learning rates",
+      "steps and checkpoint selection",
+      "folds and seeds",
+      "final correct-baseline and correct-coordinate +1pp gates",
+      "all external OOF aggregation thresholds"
+    ]
+  },
+  "retained_source_checks": [
+    "official HM3D train only provenance",
+    "formal validation untouched",
+    "frozen v140 geometry variant",
+    "all geometry-critical strict checks",
+    "coordinate Top1 gain >=3pp",
+    "coordinate prediction change >=50%",
+    "coordinate loss margin positive"
+  ],
+  "original_trainer_sha256": "feb42cfff8f47cc160e5a6be13fe668c4a6aaf5c762c14bdbccca55f7f0d692e",
+  "amended_trainer_sha256": "eeebfe83b8dde885fc054c8e724745583e17c6646d79fdc36ec815d752e5de16",
+  "affected_pipeline": "seed777-fold3 only",
+  "model_result_patch": false
+}

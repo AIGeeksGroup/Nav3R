@@ -1,0 +1,43 @@
+{
+  "status": "predeclared_inactive",
+  "activation_condition": "Phase3aj seed42 completes all four fixed checkpoint evaluations with zero eligible candidates",
+  "purpose": "Validate the accepted Phase3ah global reconstruction candidate under paired empirical pose-residual trajectories without inventing an incomparable reliability delta against Phase1.",
+  "comparison": {
+    "parent": "same-policy Phase1 evaluated with input_both",
+    "candidate": "Phase3ah seed42 step400 evaluated with input_both",
+    "same_rgb_and_pose_residual_trajectory_per_pair": true
+  },
+  "evaluation_grid": {
+    "pose_residual_sampling": "trajectory",
+    "acceptance_scale": 0.1,
+    "stress_scales": [0.25, 1.0],
+    "noise_seeds": [20260721, 20260722, 20260723]
+  },
+  "pair_guardrails": {
+    "raw_and_metric_distance_max_regression_fraction": 0.005,
+    "raw_and_metric_normal_min_retention_fraction": 0.99,
+    "depth_metric_max_regression_fraction": 0.05,
+    "actual_geometry_trajectory_must_match": true,
+    "reason": "Under input_both, parent and candidate consume the same sampled external-pose trajectory, so its measured trajectory errors must be numerically identical."
+  },
+  "acceptance_gate": {
+    "all_acceptance_scale_pairs_must_pass": true,
+    "minimum_aggregate_raw_accuracy_or_completeness_improvement_fraction": 0.005,
+    "raw_accuracy_and_completeness_are_primary": true
+  },
+  "candidate_absolute_reliability_gate": {
+    "reason": "The same-policy Phase1 weights do not expose local-gate metrics, so an incremental reliability comparison would be invalid.",
+    "all_clean_and_acceptance_scale_candidate_runs_must_pass": true,
+    "local_gate_confidence_error_correlation_must_be_negative": true,
+    "local_gate_high_minus_low_error_must_be_negative": true,
+    "local_gate_high_confidence_error_must_be_below_low_confidence_error": true,
+    "local_gate_count_must_match_clean_validation": true
+  },
+  "selection_policy": {
+    "no_checkpoint_search": true,
+    "no_hyperparameter_sweep": true,
+    "fixed_candidate": "Phase3ah seed42 step400"
+  },
+  "official_test_set_used": false,
+  "navigation_allowed": false
+}

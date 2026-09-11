@@ -1,0 +1,45 @@
+{
+  "protocol": {
+    "dataset": "HM3D scans_test",
+    "scene_count": 6,
+    "kf_every": 1,
+    "max_views_per_scene": 8,
+    "paired_configuration": true,
+    "configuration_frozen_before_test": true,
+    "test_used_for_tuning": false
+  },
+  "baseline": {
+    "name": "phase1_fixed_binary",
+    "model_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed",
+    "mean": {
+      "raw_acc": 1.557645401326,
+      "raw_comp": 1.828884212689,
+      "raw_nc": 0.571100839802,
+      "acc": 1.542878756775,
+      "comp": 1.785290767067,
+      "nc": 0.577708748840
+    }
+  },
+  "candidate": {
+    "name": "phase2_maskconf_guarded",
+    "model_sha256": "c4b9dbedd85e568539a48f765be4de781cedaa8ae525f670527e045938040916",
+    "mean": {
+      "raw_acc": 1.574646277983,
+      "raw_comp": 1.848191092823,
+      "raw_nc": 0.569402396259,
+      "acc": 1.548646034695,
+      "comp": 1.772109791872,
+      "nc": 0.575736313011
+    }
+  },
+  "candidate_relative_change_percent": {
+    "raw_acc": 1.091447,
+    "raw_comp": 1.055664,
+    "raw_nc": -0.297398,
+    "acc": 0.373800,
+    "comp": -0.738310,
+    "nc": -0.341424
+  },
+  "promotion_decision": "keep_as_research_candidate",
+  "reason": "Validation gains did not generalize to raw test metrics; only ICP-aligned completeness improved."
+}

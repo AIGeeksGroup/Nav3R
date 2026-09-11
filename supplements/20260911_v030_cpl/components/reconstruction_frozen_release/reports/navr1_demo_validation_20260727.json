@@ -1,0 +1,91 @@
+{
+  "viewer_ready": true,
+  "glb": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260727_235155_394845/nav3r_reconstruction.glb",
+  "ply": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260727_235155_394845/nav3r_reconstruction.ply",
+  "stage1": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260727_235155_394845/stage1_sparse.ply",
+  "bundle_files": [
+    "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260727_235155_394845/navr1_navigation_plan.json",
+    "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260727_235155_394845/navr1_scene_input.npz",
+    "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260727_235155_394845/navr1_scene_manifest.json"
+  ],
+  "npz_shapes": {
+    "images_uint8": [
+      8,
+      224,
+      224,
+      3
+    ],
+    "image_mask": [
+      8
+    ],
+    "point_cloud_world": [
+      8192,
+      3
+    ],
+    "point_cloud_normalized": [
+      8192,
+      3
+    ],
+    "point_colors_uint8": [
+      8192,
+      3
+    ],
+    "point_confidence": [
+      8192
+    ],
+    "point_center": [
+      3
+    ],
+    "point_scale": [
+      1
+    ],
+    "poses_c2w": [
+      8,
+      4,
+      4
+    ],
+    "intrinsics": [
+      8,
+      3,
+      3
+    ],
+    "source_view_indices": [
+      8
+    ]
+  },
+  "instruction": "从当前观察位置前往最后一帧相机所在位置",
+  "action_count": 28,
+  "actions": [
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "MOVE_FORWARD",
+    "MOVE_FORWARD",
+    "TURN_LEFT",
+    "MOVE_FORWARD",
+    "MOVE_FORWARD",
+    "TURN_RIGHT",
+    "TURN_RIGHT",
+    "MOVE_FORWARD",
+    "MOVE_FORWARD",
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "TURN_LEFT",
+    "MOVE_FORWARD",
+    "TURN_RIGHT",
+    "TURN_RIGHT",
+    "TURN_RIGHT",
+    "TURN_RIGHT",
+    "TURN_RIGHT",
+    "TURN_RIGHT",
+    "MOVE_FORWARD",
+    "STOP"
+  ],
+  "is_navr1_policy_output": false,
+  "plan_preview": "指令：从当前观察位置前往最后一帧相机所在位置\n观察帧路径：[0, 1, 2, 3, 4, 5, 6, 7]\n离线动作预览：TURN_LEFT → TURN_LEFT → TURN_LEFT → TURN_LEFT → MOVE_FORWARD → MOVE_FORWARD → TURN_LEFT → MOVE_FORWARD → MOVE_FORWARD → TURN_RIGHT → TURN_RIGHT → MOVE_FORWARD → MOVE_FORWARD → TURN_LEFT → TURN_LEFT → TURN_LEFT → TURN_LEFT → TURN_LEFT → TURN_LEFT → MOVE_FORWARD → TURN_RIGHT → TURN_RIGHT → TURN_RIGHT → TURN_RIGHT → …（共 28 步）\n\n注意：这是沿 zplusm 已观测相机轨迹生成的几何动作契约，不是尚未核验的 Nav-R1 权重输出。",
+  "status": "Nav3R done. frames=8/8 selected (images=8, video_frames=0), mode=causal, prior=mvsplat, stage1_pairs=7, hint_coverage=0.1437, export_points=200000. weights=zplusm, hint_channels=depth+mask+confidence. navr1_bridge=ready. Saved to: /root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260727_235155_394845."
+}

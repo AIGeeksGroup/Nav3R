@@ -1,0 +1,18 @@
+{
+  "schema": "nav3r-correctnav-fis-python-setup/v1",
+  "status": "complete",
+  "message": "CorrectNav FIS training and Habitat evaluation imports passed",
+  "versions": {
+    "torch": "2.1.2+cu121",
+    "transformers": "4.40.0",
+    "peft": "0.10.0",
+    "accelerate": "0.29.3",
+    "av": "12.0.0",
+    "habitat_sim": "0.3.3",
+    "imageio": "2.37.0"
+  },
+  "correctnav_class": "CorrectNav.model.language_model.llava_qwen",
+  "fis_adapter_class": "nav3r_fis.model.correctnav_fis",
+  "fis_training_wrapper_class": "nav3r_fis.model.training_wrapper",
+  "updated_at": "2026-08-10T19:12:10.570679+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "nav3r-v182-runtime-acceptance-recovery/v1",
+  "created_after_outcomes": true,
+  "reason": "The worker ready payload contained v182_runtime_acceptance, but the ObjectNav driver omitted the v178/v182 fields while serializing the episode record.",
+  "metric_or_trajectory_fields_modified": false,
+  "raw_episode_records_modified": false,
+  "selected_seed": 123,
+  "adapter_checkpoint_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "source_adapter_sha256": "9a9dcf098d71701ba4baf543d29edd239ebe753f199735714906cded33f47baf",
+  "training_report_sha256": "000addc6e4f801cab463c88f2fcfb0b8a4775cffa5856db656a0332a06b5b9fb",
+  "training_aggregate_sha256": "1228abe3ad57f7c2b3572aab3224bf0235d763c0aefeb8e67f0e360c85df3620",
+  "runtime_acceptance": {
+    "schema": "nav3r-v182-layer34-quality-runtime-acceptance/v1",
+    "adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+    "source_adapter_sha256": "9a9dcf098d71701ba4baf543d29edd239ebe753f199735714906cded33f47baf",
+    "seed": 123,
+    "bounded_onpolicy_train_only": true,
+    "single_insertion_after_layer3_before_layer4": true,
+    "candidate_local_ptv3_source": true,
+    "candidate_reconstruction_quality_gate": true,
+    "post_logit_residual_absent": true,
+    "ptv3_zero_exact_frozen_baseline": true,
+    "paired_objectnav_baseline_correct_eligible": true,
+    "deferred_controls": ["coordinate", "semantic", "wrong_scene"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-09-07T17:59:21.817198+00:00",
+  "reason": "Single-Habitat rollback after repeated exit134 in r19; all results/logs retained",
+  "preserved_child": {
+    "pid": 1684660,
+    "state": "S",
+    "ppid": 1,
+    "start_ticks": "776969954",
+    "cmd": "bash /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/scripts/run_cpl_condition_resume.sh /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/selections/v191_cpl_remainder701.json /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_remainder701_val36_r1_20260905 correct 6 7 439-526 remainder701_pair45_shard5_r18fallback67 20 "
+  },
+  "stopped_waiter": {
+    "pid": 3029464,
+    "state": "S",
+    "ppid": 1,
+    "start_ticks": "779651658",
+    "cmd": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-habitat39/bin/python /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/scripts/run_cpl_remainder701_parallel_r19.py remaining5 "
+  },
+  "r19_shard7_all_processes_gone_verified": true,
+  "correct_shard7_consumed_attempts": 4,
+  "correct_shard7_remaining_attempts": 16,
+  "controller_pid": 2175307,
+  "state": "launched"
+}

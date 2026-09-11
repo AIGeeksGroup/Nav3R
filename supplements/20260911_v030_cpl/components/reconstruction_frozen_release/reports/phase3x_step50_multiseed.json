@@ -1,0 +1,252 @@
+{
+  "seed_count": 3,
+  "eligible_seed_count": 1,
+  "all_seeds_eligible": false,
+  "seeds": [
+    {
+      "name": "123",
+      "metrics": {
+        "raw_acc": 1.4941649536687898,
+        "trajectory_ate_sim3": 2.071287983028644,
+        "depth_scale_consistency": 0.0687729436904192,
+        "trajectory_global_log_scale_error": 0.5351577708497643,
+        "raw_comp": 1.2741466198745555,
+        "metric_nc": 0.5785601990811903,
+        "raw_nc": 0.5500299290901909,
+        "depth_global_log_scale_error": 0.7952854434649149,
+        "trajectory_log_scale_drift": 2.820020099480947,
+        "metric_comp": 2.3751601188546796,
+        "trajectory_rpe_translation": 2.1489537060260773,
+        "metric_acc": 0.5338979214287856,
+        "trajectory_rpe_rotation_deg": 73.67099189758301
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9920750504362083,
+        "raw_comp": 1.0026294255730592,
+        "trajectory_ate_sim3": 1.0183925420597304,
+        "trajectory_rpe_translation": 1.0013197868525787,
+        "trajectory_rpe_rotation_deg": 0.9928062652194066,
+        "trajectory_log_scale_drift": 1.017968353718399,
+        "trajectory_global_log_scale_error": 0.9751222053324357,
+        "depth_scale_consistency": 1.0322329708729656,
+        "depth_global_log_scale_error": 0.9814419861226138
+      },
+      "consistency_ratio": 1.00275487288259,
+      "raw_nc_ratio": 0.9854399522570598,
+      "best_raw_improvement": 0.00792494956379175,
+      "consistency_metric_gate": true,
+      "metric_anchored_ratios": {
+        "metric_acc": 0.990904601650399,
+        "metric_comp": 0.999862760729929,
+        "metric_nc": 0.9896367180670921
+      },
+      "metric_anchored_gate": false,
+      "score": 1.001874164775024,
+      "eligible": false
+    },
+    {
+      "name": "42",
+      "metrics": {
+        "raw_acc": 1.4720929317502758,
+        "trajectory_ate_sim3": 2.06953564196045,
+        "depth_scale_consistency": 0.06455609078208606,
+        "trajectory_global_log_scale_error": 0.536305989138782,
+        "raw_comp": 1.2746730361656011,
+        "metric_nc": 0.5795119180723445,
+        "raw_nc": 0.5583685174131036,
+        "depth_global_log_scale_error": 0.8231904705365499,
+        "trajectory_log_scale_drift": 2.8205662767092385,
+        "metric_comp": 2.3848985931590247,
+        "trajectory_rpe_translation": 2.1496093471844993,
+        "metric_acc": 0.5286115594317087,
+        "trajectory_rpe_rotation_deg": 73.75389035542806
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9774199735624853,
+        "raw_comp": 1.0030436639780205,
+        "trajectory_ate_sim3": 1.0175309665136854,
+        "trajectory_rpe_translation": 1.0016252873680909,
+        "trajectory_rpe_rotation_deg": 0.9939234228170674,
+        "trajectory_log_scale_drift": 1.0181655122897242,
+        "trajectory_global_log_scale_error": 0.9772143979738918,
+        "depth_scale_consistency": 0.9689410079042581,
+        "depth_global_log_scale_error": 1.0158788860018193
+      },
+      "consistency_ratio": 0.9990399258383624,
+      "raw_nc_ratio": 1.0003794630804335,
+      "best_raw_improvement": 0.022580026437514666,
+      "consistency_metric_gate": true,
+      "metric_anchored_ratios": {
+        "metric_acc": 0.9810932122093708,
+        "metric_comp": 1.003962331839238,
+        "metric_nc": 0.9912646490247068
+      },
+      "metric_anchored_gate": true,
+      "score": 0.9962906233401367,
+      "eligible": true
+    },
+    {
+      "name": "777",
+      "metrics": {
+        "raw_acc": 1.496012329194184,
+        "trajectory_ate_sim3": 2.070415555427292,
+        "depth_scale_consistency": 0.06860521311561267,
+        "trajectory_global_log_scale_error": 0.5360005100568136,
+        "raw_comp": 1.271920375686516,
+        "metric_nc": 0.5810047949365172,
+        "raw_nc": 0.5549351747216257,
+        "depth_global_log_scale_error": 0.7956257065137228,
+        "trajectory_log_scale_drift": 2.8179140289624534,
+        "metric_comp": 2.3747114527126443,
+        "trajectory_rpe_translation": 2.1498068273067474,
+        "metric_acc": 0.5323522718254726,
+        "trajectory_rpe_rotation_deg": 73.70361963907878
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9933016453734205,
+        "raw_comp": 1.0008775879928136,
+        "trajectory_ate_sim3": 1.0179635945787504,
+        "trajectory_rpe_translation": 1.0017173045918042,
+        "trajectory_rpe_rotation_deg": 0.9932459637403929,
+        "trajectory_log_scale_drift": 1.017208106251042,
+        "trajectory_global_log_scale_error": 0.9766577781277126,
+        "depth_scale_consistency": 1.0297154542414522,
+        "depth_global_log_scale_error": 0.9818618962884168
+      },
+      "consistency_ratio": 1.0026242996885102,
+      "raw_nc_ratio": 0.9942282467937696,
+      "best_raw_improvement": 0.006698354626579528,
+      "consistency_metric_gate": true,
+      "metric_anchored_ratios": {
+        "metric_acc": 0.9880359047647412,
+        "metric_comp": 0.9996738873298325,
+        "metric_nc": 0.9938182394076687
+      },
+      "metric_anchored_gate": true,
+      "score": 1.001640118350229,
+      "eligible": false
+    }
+  ],
+  "aggregate": {
+    "raw_acc": {
+      "mean": 1.4874234048710833,
+      "population_std": 0.010866485284697022,
+      "min": 1.4720929317502758,
+      "max": 1.496012329194184
+    },
+    "raw_comp": {
+      "mean": 1.2735800105755575,
+      "population_std": 0.0011930547630801612,
+      "min": 1.271920375686516,
+      "max": 1.2746730361656011
+    },
+    "trajectory_ate_sim3": {
+      "mean": 2.070413060138795,
+      "population_std": 0.0007153924212945983,
+      "min": 2.06953564196045,
+      "max": 2.071287983028644
+    },
+    "trajectory_rpe_translation": {
+      "mean": 2.149456626839108,
+      "population_std": 0.0003646428460886047,
+      "min": 2.1489537060260773,
+      "max": 2.1498068273067474
+    },
+    "trajectory_rpe_rotation_deg": {
+      "mean": 73.70950063069661,
+      "population_std": 0.034097684428501855,
+      "min": 73.67099189758301,
+      "max": 73.75389035542806
+    },
+    "trajectory_log_scale_drift": {
+      "mean": 2.81950013505088,
+      "population_std": 0.0011434966211823685,
+      "min": 2.8179140289624534,
+      "max": 2.8205662767092385
+    },
+    "trajectory_global_log_scale_error": {
+      "mean": 0.5358214233484534,
+      "population_std": 0.00048556176856788514,
+      "min": 0.5351577708497643,
+      "max": 0.536305989138782
+    },
+    "depth_scale_consistency": {
+      "mean": 0.06731141586270598,
+      "population_std": 0.0019495120092561785,
+      "min": 0.06455609078208606,
+      "max": 0.0687729436904192
+    },
+    "depth_global_log_scale_error": {
+      "mean": 0.8047005401717292,
+      "population_std": 0.01307509307570531,
+      "min": 0.7952854434649149,
+      "max": 0.8231904705365499
+    },
+    "raw_nc": {
+      "mean": 0.5544445404083067,
+      "population_std": 0.003421846998996146,
+      "min": 0.5500299290901909,
+      "max": 0.5583685174131036
+    },
+    "metric_acc": {
+      "mean": 0.5316205842286555,
+      "population_std": 0.002219298815021921,
+      "min": 0.5286115594317087,
+      "max": 0.5338979214287856
+    },
+    "metric_comp": {
+      "mean": 2.3782567215754495,
+      "population_std": 0.0047000829018419175,
+      "min": 2.3747114527126443,
+      "max": 2.3848985931590247
+    },
+    "metric_nc": {
+      "mean": 0.5796923040300174,
+      "population_std": 0.001006120120152862,
+      "min": 0.5785601990811903,
+      "max": 0.5810047949365172
+    }
+  },
+  "selection_split": "HM3D scans_train held-out validation scenes",
+  "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+  "baseline_metrics": "experiments/recon_phase3_20260721/val_phase1_fixed_binary_scale_metrics/HM3D/metrics.json",
+  "seed_metric_paths": {
+    "42": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed42_n500_step50/HM3D/metrics.json",
+    "123": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed123_n500_step50/HM3D/metrics.json",
+    "777": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed777_n500_step50/HM3D/metrics.json"
+  },
+  "required_seeds": [
+    "123",
+    "42",
+    "777"
+  ],
+  "seed_artifact_provenance": {
+    "42": {
+      "metrics_path": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed42_n500_step50/HM3D/metrics.json",
+      "metrics_sha256": "6c6d31bf60c118140fac2b5bcf9e2234bfc16dc3171b2db083e3fdd73bfe51a7",
+      "run_config_path": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed42_n500_step50/HM3D/run_config.json",
+      "run_config_sha256": "07600c57507d3db181b24efb4a550e87f0739a8a756299a39086cf3bc57f63ca",
+      "weights_path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step50/model.safetensors",
+      "weights_sha256": "5b4edfa6e74b80a0f8ae7ac44b7fedfd4a597657a7078e3edafbe8c87a7d5d68"
+    },
+    "123": {
+      "metrics_path": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed123_n500_step50/HM3D/metrics.json",
+      "metrics_sha256": "f514ea596747eb4d198318182dd5bd2d8caee876de458be71a371fb5ad83dc9f",
+      "run_config_path": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed123_n500_step50/HM3D/run_config.json",
+      "run_config_sha256": "61a252f278c233e2c8b3ea8096c03c2bf1ecf962680b71afdb353ef08db698ba",
+      "weights_path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed123_n500_step50/model.safetensors",
+      "weights_sha256": "9151dec9e6ad52c04b6312826bd2c6ff2b5b76f485c3b29fbbb1195f4d4f2e1f"
+    },
+    "777": {
+      "metrics_path": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed777_n500_step50/HM3D/metrics.json",
+      "metrics_sha256": "0d71d2e488f1ea312b21526f890e016c1653b3d7da92c1d71434c6b8680e2cda",
+      "run_config_path": "experiments/recon_phase3_20260721/val_phase3_phase3x_ratio_preserved_global_seed777_n500_step50/HM3D/run_config.json",
+      "run_config_sha256": "17edafdb7d45f88d0f489fe18936daf3b5cb16b3acfa9778e738244f8f7c9647",
+      "weights_path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed777_n500_step50/model.safetensors",
+      "weights_sha256": "fb611dab6ff9bec60ce94b65ea81772454dc77c9105f99e7c50e978aa75f4476"
+    }
+  },
+  "unique_weight_artifact_count": 3,
+  "test_set_used_for_selection": false,
+  "require_metric_anchored": true
+}

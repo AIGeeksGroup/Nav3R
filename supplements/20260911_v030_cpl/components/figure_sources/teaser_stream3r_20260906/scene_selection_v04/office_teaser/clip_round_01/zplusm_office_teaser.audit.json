@@ -1,0 +1,212 @@
+{
+  "errors": [],
+  "minimum_font_pt": 7.626315789473684,
+  "text_count": 14,
+  "raster_regions": [
+    {
+      "id": "observation-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\data\\candidates\\cvZr5TUy5C5_clip12\\observations\\rgb_000.png",
+      "bbox": [
+        24.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-2",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\data\\candidates\\cvZr5TUy5C5_clip12\\observations\\rgb_001.png",
+      "bbox": [
+        272.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-4",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\data\\candidates\\cvZr5TUy5C5_clip12\\observations\\rgb_003.png",
+      "bbox": [
+        520.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-7",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\data\\candidates\\cvZr5TUy5C5_clip12\\observations\\rgb_006.png",
+      "bbox": [
+        768.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-10",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\data\\candidates\\cvZr5TUy5C5_clip12\\observations\\rgb_009.png",
+      "bbox": [
+        1016.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-12",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\data\\candidates\\cvZr5TUy5C5_clip12\\observations\\rgb_011.png",
+      "bbox": [
+        1264.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "cloud-stage-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\office_teaser\\clip_round_01\\assets\\cloud_1.png",
+      "bbox": [
+        10.0,
+        224.0,
+        302.0,
+        380.0
+      ]
+    },
+    {
+      "id": "cloud-stage-4",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\office_teaser\\clip_round_01\\assets\\cloud_4.png",
+      "bbox": [
+        320.0,
+        224.0,
+        448.0,
+        380.0
+      ]
+    },
+    {
+      "id": "cloud-stage-12",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\office_teaser\\clip_round_01\\assets\\cloud_12.png",
+      "bbox": [
+        776.0,
+        224.0,
+        734.0,
+        380.0
+      ]
+    }
+  ],
+  "native_structure_count": 155,
+  "labels": [
+    {
+      "text": "RGB-D observations",
+      "x0": 20,
+      "y0": 6.0,
+      "x1": 241.533203125,
+      "y1": 31.5,
+      "size": 25
+    },
+    {
+      "text": "ZPlusM dense reconstruction  |  HM3D office corner",
+      "x0": 971.52099609375,
+      "y0": 6.0,
+      "x1": 1500.0,
+      "y1": 31.5,
+      "size": 25
+    },
+    {
+      "text": "View 1",
+      "x0": 106.4658203125,
+      "y0": 201.6,
+      "x1": 173.5341796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 2",
+      "x0": 354.4658203125,
+      "y0": 201.6,
+      "x1": 421.5341796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 4",
+      "x0": 602.4658203125,
+      "y0": 201.6,
+      "x1": 669.5341796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 7",
+      "x0": 850.4658203125,
+      "y0": 201.6,
+      "x1": 917.5341796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 10",
+      "x0": 1092.7158203125,
+      "y0": 201.6,
+      "x1": 1171.2841796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 12",
+      "x0": 1340.7158203125,
+      "y0": 201.6,
+      "x1": 1419.2841796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "After view 1",
+      "x0": 93.1435546875,
+      "y0": 610.2,
+      "x1": 228.8564453125,
+      "y1": 636.72,
+      "size": 26
+    },
+    {
+      "text": "After view 4",
+      "x0": 476.1435546875,
+      "y0": 610.2,
+      "x1": 611.8564453125,
+      "y1": 636.72,
+      "size": 26
+    },
+    {
+      "text": "After view 12",
+      "x0": 1068.6435546875,
+      "y0": 610.2,
+      "x1": 1217.3564453125,
+      "y1": 636.72,
+      "size": 26
+    },
+    {
+      "text": "Bounded feature cache: anchor + recent views",
+      "x0": 20,
+      "y0": 679.8,
+      "x1": 463.98828125,
+      "y1": 704.28,
+      "size": 24
+    },
+    {
+      "text": "Dense outputs, before navigation compression",
+      "x0": 1055.4375,
+      "y0": 679.8,
+      "x1": 1500.0,
+      "y1": 704.28,
+      "size": 24
+    },
+    {
+      "text": "RGB-D calibration; simulator camera sweep",
+      "x0": 546.068359375,
+      "y0": 706.8,
+      "x1": 973.931640625,
+      "y1": 731.28,
+      "size": 24
+    }
+  ]
+}

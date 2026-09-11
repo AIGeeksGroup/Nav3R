@@ -1,0 +1,20 @@
+{
+  "reference": "https://nirvanalan.github.io/projects/stream3r/",
+  "composition": "Real RGB filmstrip, three chronological cumulative reconstructions, shared world scale, native camera glyphs, separate bounded feature cache.",
+  "canvas": [1520, 746],
+  "paper_width_pt": 504,
+  "minimum_text_px": 24,
+  "paper_font": "Times New Roman",
+  "animation_font": "Arial",
+  "colors": ["#253744", "#667883", "#B77843", "#368F85", "#286A97"],
+  "static_camera_degrees": [30, 10],
+  "movie_camera_base_degrees": [30, 10],
+  "point_radius_m": 0.004,
+  "point_rasterization_floor_px": 0.75,
+  "supersampling": 2,
+  "point_data_decimation": false,
+  "confidence_filter_added": false,
+  "surface_completion": false,
+  "source": "Uncompressed accepted ZPlusM predictions; original RGB-D calibration and simulator poses",
+  "exception": "User-approved real RGB and point-render raster insets within a native vector layout. No AI image generation. Not a pure-vector point cloud."
+}

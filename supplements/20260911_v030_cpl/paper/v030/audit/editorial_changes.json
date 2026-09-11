@@ -1,0 +1,100 @@
+[
+  {
+    "language": "EN",
+    "reason": "Close gate architecture and parameter accounting",
+    "original_line": 208,
+    "before": "Here the candidate score $s_i$ is produced by an $82\\!\\rightarrow\\!32\\!\\rightarrow\\!1$ GELU MLP conditioned on candidate statistics, reconstruction quality, the normalized query, and $\\Delta h_i$. Define $\\ell(n;c)=\\operatorname{clip}[\\log(1+n)/\\log(1+c),0,1]$. The fixed physical multiplier is",
+    "after": "Here $s_i$ is the output of an $82\\!\\rightarrow\\!32\\!\\rightarrow\\!1$ GELU MLP. Its input concatenates normalized query and residual projections ($768\\!\\rightarrow\\!16$ each), a normalized quality projection ($32\\!\\rightarrow\\!32$), their 16-D query--residual product, and two log-norm scalars. The quality vector contains candidate and relative statistics, reconstruction quality, and availability. These projections and the MLP together have 28,321 trainable parameters. Define $\\ell(n;c)=\\operatorname{clip}[\\log(1+n)/\\log(1+c),0,1]$. The fixed physical multiplier is"
+  },
+  {
+    "language": "EN",
+    "reason": "Derive exact same-state recovery from the defined operators",
+    "original_line": 233,
+    "before": "A missing trusted local token gives zero bias-free residual; rejection sets $A_t=0$. Either recovers frozen logits exactly for the current observation and policy state, controlling only the present candidate ranking.",
+    "after": "The value, shell-fusion, and residual projections are bias-free, so absent local PTv3 content yields $\\Delta h_i=0$. Equation~\\eqref{eq:write} then leaves the layer-3 state unchanged, and the frozen downstream layers recover the same logits. Alternatively, $A_t=0$ selects frozen logits directly in Eq.~\\eqref{eq:arbiter}. Both statements hold at the current observation and policy state."
+  },
+  {
+    "language": "EN",
+    "reason": "Specify supervision and repair the actual two-stage training objective",
+    "original_line": 237,
+    "before": "The candidate-local readout/adapter comprises attention projections, shell fusion, and the rank-8 residual in Eq.~\\eqref{eq:localread}; its 2.93M parameters train for 3,000 AdamW steps on 4,075 HM3D training decisions at $10^{-4}$. The objective combines unit-weight listwise multi-positive Ground loss, Decision cross-entropy, and a 0.5-weight hinge separating the weakest positive from the strongest global negative by margin 0.2. The readout then freezes while the 28,321-parameter candidate-score gate $s_i$ in Eq.~\\eqref{eq:write} trains for 1,500 steps at $5\\!\\times\\!10^{-4}$ to preserve baseline-correct decisions and rescue errors, with a 0.01 mean absolute logit-deviation penalty encouraging abstention. The physical multiplier $Q_t$ and hard arbiter $A_t$ are deterministic and parameter-free. A rescue-minus-harm criterion on 1,758 decisions from 29 scene-disjoint held-out training scenes selects seed 123 at step 500. The \\ccstream{} reconstruction front end, PTv3, the MTU3D memory, layer 4, and both policy heads remain frozen throughout navigation training.",
+    "after": "Training decisions come from a frozen earlier point-informed policy on official HM3D training episodes, with at most 96 decisions per scene, approximately equal episode quotas, and temporally spaced samples. An offline teacher labels all eligible object candidates within 1m geodesic distance of goal viewpoints as positive; otherwise the closest reachable frontier is the sole positive. Object eligibility requires a 1m Euclidean prefilter and at most 1m navmesh snap. States without a valid teacher are excluded. Labels are computed after action selection; teacher coordinates never enter policy inputs. Decision predicts the positive class; Ground minimizes the negative log probability mass of positives within that class.\n\nThe 2.93M-parameter readout trains for 3,000 AdamW steps on 4,075 decisions at $10^{-4}$, using unit-weight Ground and Decision losses and a 0.5-weight ranking hinge (margin 0.2) between the weakest positive and strongest global negative. Both stages also penalize decreases in Ground and Decision margins on baseline-correct online actions, with unit weight. The readout then freezes while the 28,321-parameter gate trains for 1,500 steps at $5\\!\\times\\!10^{-4}$. Gate training repeats the Ground and Decision losses when the baseline action is wrong but the frozen ungated source action is correct, and adds $0.01\\,\\operatorname{mean}_i|\\gamma_i|$, where $\\gamma_i=\\tanh(s_i)Q_t\\mathbf1[\\mathrm{local\\ PTv3}]$. This penalizes gate coefficients. A rescue-minus-harm criterion on 1,758 decisions from 29 scene-disjoint held-out training scenes selects seed 123 at step 500. Reconstruction, PTv3, MTU3D memory, layer 4, and both heads remain frozen; $Q_t$ and $A_t$ are deterministic."
+  },
+  {
+    "language": "EN",
+    "reason": "Define the measured raw reconstruction evaluator",
+    "original_line": 292,
+    "before": "Accuracy is the mean predicted-to-reference nearest-neighbor distance; completeness reverses the direction. The ``raw'' evaluator is scale-shift invariant; metric evaluation unprojects axial depth with supplied cameras and removes only the first-camera gauge, without ICP or Sim(3). The six-channel \\ccstream{} adds continuous confidence, Eq.~\\eqref{eq:confidence_fusion}, and Phase3X fine-tuning to its five-channel Phase1 parent. The checkpoint was selected on the six-scene validation split before held-out, external, or navigation evaluation. Table~\\ref{tab:reconstruction} reports equal-weight means; without per-sequence uncertainty, we make no universality claim.",
+    "after": "Accuracy is the mean predicted-to-reference nearest-neighbor distance; completeness reverses the direction. Raw evaluation jointly uses valid points across each sequence: subtract each cloud\\textquotesingle s median $z$, estimate its median radial spread about its coordinatewise median center, and rescale predictions by the reference-to-predicted spread ratio. After restoring the reference depth shift, distances use GT-valid points in central $224\\!\\times\\!224$ crops, before ICP. Metric evaluation unprojects axial depth with supplied cameras and removes only the first-camera gauge, without ICP or Sim(3). The six-channel model adds continuous confidence and Phase3X fine-tuning to its five-channel Phase1 parent. Selection uses the six-scene validation split before held-out, external, or navigation evaluation. Table~\\ref{tab:reconstruction} reports equal-weight means, without per-sequence uncertainty."
+  },
+  {
+    "language": "EN",
+    "reason": "Remove execution-history detail while retaining evaluation exposure and frozen protocol",
+    "original_line": 300,
+    "before": "The primary panel has three matched arms (960 trajectories): 192 of its 320 identities had appeared under obsolete systems and 128 were unrun. Earlier rollouts could inform design, but validation episodes update no parameters, thresholds, or persistent state; the checkpoint, rules, manifest, and analysis were frozen before these outcomes. All ten mechanism conditions completed on the same 66 identities across 36 scenes (660 trajectories; Fig.~\\ref{fig:mechanism66}); 462 newly executed control trajectories have video and chain audits. The full-split comparison evaluates the frozen baseline and \\method{} on all 983 episodes across the 36 HM3D validation scenes, using the same seed-123 checkpoint throughout. These validation scenes were also used during earlier development.",
+    "after": "The 320-episode primary panel compares three arms (960 trajectories). Some identities had appeared during earlier development; all checkpoints, rules, and analyses were frozen before the present outcomes. Validation episodes update no learned parameters or thresholds. Ten mechanism conditions share 66 identities across 36 scenes (Fig.~\\ref{fig:mechanism66}). The full-split comparison evaluates baseline and \\method{} on all 983 episodes across these 36 validation scenes, using the same seed-123 checkpoint. These scenes were also used during earlier development."
+  },
+  {
+    "language": "EN",
+    "reason": "Define navigation distances, path length, SoftSPL and bootstrap estimands",
+    "original_line": 306,
+    "before": "StopSR@0.10m equals $\\mathbf1[\\textsc{Stop}\\wedge d_T<0.10]$, with the analogous definition at 0.25m. Prox@0.25m removes the \\textsc{Stop} requirement to distinguish proximity from stopping behavior. For the full split, StopSR/SPL@0.25m are post-hoc secondary metrics using $d_T\\leq0.25$; there are no boundary cases. SPL multiplies the corresponding success indicator by $d_0/\\max(d_0,L)$, and SoftSPL uses $\\max(0,1-d_T/d_0)$. Values and deltas are episode-weighted. We use 100,000 fixed-seed scene bootstrap draws. The full panel resamples 36 scenes with all paired episodes, retaining episode weighting; other panels bootstrap the 14 or 36 scene means. The policy selects high-level waypoints; GreedyGeodesicFollower supplies primitive actions without access to the target coordinate.",
+    "after": "Let $d_0,d_T$ be initial and terminal navmesh geodesic distances to the nearest official target viewpoint, and $L$ the sum of 3D agent displacements over primitive actions, including the initial scan. StopSR@0.10m equals $\\mathbf1[\\textsc{Stop}\\wedge d_T<0.10]$, analogously at 0.25m. Prox@0.25m removes the \\textsc{Stop} requirement. For the full split, StopSR/SPL@0.25m are post-hoc secondary metrics using $d_T\\leq0.25$; there are no boundary cases. With $\\eta=d_0/\\max(d_0,L)$, SPL is success times $\\eta$, and SoftSPL is $\\max(0,1-d_T/d_0)\\eta$. Values and deltas are episode-weighted. We use 100,000 fixed-seed scene bootstrap draws: the full panel resamples 36 scenes with all paired episodes, retaining episode weighting; other panels resample scene-mean differences with equal scene weights. The policy selects waypoints; GreedyGeodesicFollower supplies primitive actions without the target coordinate."
+  },
+  {
+    "language": "EN",
+    "reason": "Separate episode point estimates from intervals for equal scene weighting",
+    "original_line": 376,
+    "before": "Coordinate corruption produces the largest StopSR@0.25m contrast: 12.12 points, with a 36-scene 95\\% interval of $[+1.39,+20.83]$. Correct reconstruction exceeds the wrong-scene mean by 8.08 SR and 2.38 SPL points. Removing or shuffling semantics lowers both 0.25m point estimates. PTv3-zero yields a 3.21-point StopSPL gap, interval $[+0.80,+5.87]$, and a 2.75-point SoftSPL gap, interval $[+0.14,+5.19]$.",
+    "after": "Coordinate corruption produces the largest episode-weighted StopSR@0.25m contrast, 12.12 points; the 95\\% interval for the equally weighted 36-scene contrast is $[+1.39,+20.83]$. Correct reconstruction exceeds the wrong-scene mean by 8.08 SR and 2.38 SPL points. Removing or shuffling semantics lowers both 0.25m point estimates. PTv3-zero yields episode-weighted gaps of 3.21 StopSPL and 2.75 SoftSPL points; their equally weighted scene-mean intervals are $[+0.80,+5.87]$ and $[+0.14,+5.19]$."
+  },
+  {
+    "language": "ZH",
+    "reason": "Close gate architecture and parameter accounting",
+    "original_line": 239,
+    "before": "其中，候选项分数 $s_i$ 由一个 $82\\!\\rightarrow\\!32\\!\\rightarrow\\!1$ 的 GELU MLP 产生，其条件包括候选项统计、重建质量、归一化查询和 $\\Delta h_i$。定义 $\\ell(n;c)=\\operatorname{clip}[\\log(1+n)/\\log(1+c),0,1]$。固定物理乘子为",
+    "after": "分数 $s_i$ 由 $82\\!\\rightarrow\\!32\\!\\rightarrow\\!1$ 的 GELU MLP 输出。其输入拼接归一化查询与残差的投影（各为 $768\\!\\rightarrow\\!16$）、归一化质量投影（$32\\!\\rightarrow\\!32$）、查询与残差投影的 16 维逐元素乘积，以及两个对数范数标量。质量向量包括候选项及其相对统计、重建质量与可用性。这些投影与末端 MLP 合计含 28,321 个可训练参数。定义 $\\ell(n;c)=\\operatorname{clip}[\\log(1+n)/\\log(1+c),0,1]$。固定物理乘子为"
+  },
+  {
+    "language": "ZH",
+    "reason": "Derive exact same-state recovery from the defined operators",
+    "original_line": 264,
+    "before": "缺少可信局部词元时，无偏置残差为零；拒绝时令 $A_t=0$。任一情形都为当前观测与策略状态精确恢复冻结 logits，只控制当前候选项排序。",
+    "after": "值投影、壳层融合与残差投影均无偏置，因此缺少局部 PTv3 内容时有 $\\Delta h_i=0$。式~\\eqref{eq:write} 随即保持第 3 层状态不变，冻结的下游层恢复相同 logits。另一种情况是 $A_t=0$，此时式~\\eqref{eq:arbiter} 直接选择冻结 logits。两项结论均限定在当前观测与策略状态。"
+  },
+  {
+    "language": "ZH",
+    "reason": "Specify supervision and repair the actual two-stage training objective",
+    "original_line": 268,
+    "before": "候选项局部读取模块/适配器由式~\\eqref{eq:localread} 中的注意力投影、壳层融合和秩 8 残差组成；其 2.93M 参数在 4,075 个 HM3D 训练决策上以 AdamW 训练 3,000 步，学习率为 $10^{-4}$。目标函数结合单位权重的 listwise 多正样本 Ground 损失、Decision 交叉熵，以及权重为 0.5、以 0.2 间隔分离最弱正样本与最强全局负样本的 hinge 损失。随后冻结读取模块，式~\\eqref{eq:write} 中 28,321 参数的候选项分数门控器 $s_i$ 以 $5\\!\\times\\!10^{-4}$ 训练 1,500 步，以保持基线正确决策并挽救错误，同时通过 0.01 的平均绝对 logit 偏差惩罚鼓励弃权。物理乘子 $Q_t$ 与硬仲裁器 $A_t$ 均为确定性、无参数规则。一个基于“挽救数减受损数”的准则在来自 29 个场景互斥留出训练场景的 1,758 个决策上选择随机种子 123、步骤 500。导航训练期间，\\ccstream{} 的重建前端、PTv3、MTU3D 记忆、第 4 层和两个策略头始终冻结。",
+    "after": "训练决策由较早版本的冻结点云信息策略在官方 HM3D 训练回合上采集，每场景至多 96 个决策，近似均分回合配额，并沿时间间隔采样。离线教师将距目标视点测地距离不超过 1m 的全部合格对象候选项标为正例；否则，选择最近的可达前沿作为唯一正例。对象资格检查包括 1m 欧氏距离预筛和至多 1m 导航网格吸附。无有效教师标签的状态被排除。标签在动作选择后计算，教师目标坐标不进入策略输入。Decision 预测正例类别；Ground 最小化该类别内正例概率总和的负对数。\n\n含 2.93M 参数的读取模块在 4,075 个决策上以 AdamW 训练 3,000 步，学习率为 $10^{-4}$；使用单位权重的 Ground 与 Decision 损失，以及权重为 0.5、间隔为 0.2 的排序 hinge，分离最弱正例与最强全局负例。两个阶段还以单位权重惩罚基线在线动作正确时 Ground 与 Decision 裕量的下降。随后冻结读取模块，28,321 参数的门控器以 $5\\!\\times\\!10^{-4}$ 训练 1,500 步。基线动作错误但冻结的未门控源策略动作正确时，门控训练额外重复 Ground 与 Decision 损失，并加入 $0.01\\,\\operatorname{mean}_i|\\gamma_i|$，其中 $\\gamma_i=\\tanh(s_i)Q_t\\mathbf1[\\mathrm{local\\ PTv3}]$。该项惩罚门控系数。基于“挽救数减受损数”的准则在来自 29 个场景互斥留出训练场景的 1,758 个决策上选择 seed 123、步骤 500。重建、PTv3、MTU3D 记忆、第 4 层与两个预测头始终冻结；$Q_t$ 和 $A_t$ 为确定性规则。"
+  },
+  {
+    "language": "ZH",
+    "reason": "Define the measured raw reconstruction evaluator",
+    "original_line": 341,
+    "before": "准确度是从预测点到参考点的平均最近邻距离；完整度反转该方向。“raw”评估器具有尺度-偏移不变性；metric 评估使用给定相机反投影轴向深度，仅移除第一相机规范自由度，不使用 ICP 或 Sim(3)。六通道 \\ccstream{} 在其五通道 Phase1 前身模型上加入连续置信度、式~\\eqref{eq:confidence_fusion} 和 Phase3X 微调。该检查点在六场景验证集上选出，早于留出、外部或导航评估。表~\\ref{tab:reconstruction} 报告等权均值；没有逐序列不确定性，我们不作普适性主张。",
+    "after": "准确度是从预测点到参考点的平均最近邻距离；完整度反转该方向。Raw 评估联合使用整个序列的有效点：各点云减去自身的 $z$ 中位数，计算相对于逐坐标中位中心的径向距离中位数，再以参考与预测径向尺度之比缩放预测点云。恢复参考深度偏移后，在中央 $224\\!\\times\\!224$ 裁剪区的 GT 有效点上、ICP 之前计算距离。Metric 评估使用给定相机反投影轴向深度，仅移除第一相机规范自由度，不使用 ICP 或 Sim(3)。六通道模型在五通道 Phase1 前身模型上加入连续置信度与 Phase3X 微调。检查点在六场景验证集上选出，早于留出、外部或导航评估。表~\\ref{tab:reconstruction} 报告等权均值，未提供逐序列不确定性。"
+  },
+  {
+    "language": "ZH",
+    "reason": "Remove execution-history detail while retaining evaluation exposure and frozen protocol",
+    "original_line": 349,
+    "before": "主要面板有三个匹配实验臂（960 条轨迹）：其 320 个回合标识中，192 个曾在已废弃系统下出现，128 个此前未运行。早期 rollout 可能影响设计，但验证回合不更新参数、阈值或持久状态；检查点、规则、清单和分析均在这些结果产生前冻结。全部十个机制条件在覆盖 36 个场景的相同 66 个回合标识上完成（660 条轨迹；图~\\ref{fig:mechanism66}）；新增执行的 462 条控制轨迹均具有视频和链路审计。全量验证集比较在 HM3D 的 36 个验证场景、全部 983 个回合上评估冻结基线与 \\method{}，始终使用同一 seed-123 检查点。这些验证场景也曾用于早期开发。",
+    "after": "320 回合主要面板比较三个实验臂（960 条轨迹）。部分回合曾用于早期开发；检查点、规则与分析均在本次结果产生前冻结。验证回合不更新学习参数或阈值。十个机制条件共用覆盖 36 个场景的 66 个回合标识（图~\\ref{fig:mechanism66}）。全量验证集比较在这 36 个验证场景的全部 983 个回合上评估基线与 \\method{}，使用同一 seed-123 检查点。这些场景也曾用于早期开发。"
+  },
+  {
+    "language": "ZH",
+    "reason": "Define navigation distances, path length, SoftSPL and bootstrap estimands",
+    "original_line": 355,
+    "before": "StopSR@0.10m 定义为 $\\mathbf1[\\textsc{Stop}\\wedge d_T<0.10]$，0.25m 使用类似定义。Prox@0.25m 移除 \\textsc{Stop} 要求，以区分接近目标与停止行为。全量验证集的 StopSR/SPL@0.25m 为事后补充指标，采用 $d_T\\leq0.25$；没有边界回合。SPL 将相应成功指示函数乘以 $d_0/\\max(d_0,L)$，SoftSPL 使用 $\\max(0,1-d_T/d_0)$。数值与差值按回合加权。以固定种子做 100,000 次场景 bootstrap：全量面板重采样 36 个场景，保留场景内全部配对回合并按回合加权；其他面板重采样 14 或 36 个场景均值。策略选择高层航点；GreedyGeodesicFollower 在无法访问目标坐标的情况下提供基元动作。",
+    "after": "令 $d_0,d_T$ 分别为初始与终止位置到最近官方目标视点的导航网格测地距离，$L$ 为基元动作产生的三维位移之和，包括初始扫描。StopSR@0.10m 为 $\\mathbf1[\\textsc{Stop}\\wedge d_T<0.10]$，0.25m 使用类似定义。Prox@0.25m 移除 \\textsc{Stop} 要求。全量验证集的 StopSR/SPL@0.25m 为事后补充指标，采用 $d_T\\leq0.25$，无边界回合。记 $\\eta=d_0/\\max(d_0,L)$，则 SPL 为成功指示量乘以 $\\eta$，SoftSPL 为 $\\max(0,1-d_T/d_0)\\eta$。数值与差值按回合加权。以固定种子做 100,000 次场景 bootstrap：全量面板重采样 36 个场景，保留场景内全部配对回合并按回合加权；其他面板对场景均值差等权重采样。策略选择航点；GreedyGeodesicFollower 在无法访问目标坐标的情况下提供基元动作。"
+  },
+  {
+    "language": "ZH",
+    "reason": "Separate episode point estimates from intervals for equal scene weighting",
+    "original_line": 407,
+    "before": "坐标破坏产生最大的 StopSR@0.25m 对照差距：12.12 个百分点，36 场景 95\\% 区间为 $[+1.39,+20.83]$。正确重建超过错误场景均值 8.08 个 SR 百分点和 2.38 个 SPL 百分点。移除或打乱语义降低两项 0.25m 点估计。PTv3-zero 产生 3.21 个百分点的 StopSPL 差距，区间为 $[+0.80,+5.87]$，以及 2.75 个百分点的 SoftSPL 差距，区间为 $[+0.14,+5.19]$。",
+    "after": "坐标破坏产生最大的按回合加权 StopSR@0.25m 差距，为 12.12 个百分点；等权 36 场景差值的 95\\% 区间为 $[+1.39,+20.83]$。正确重建超过错误场景均值 8.08 个 SR 百分点和 2.38 个 SPL 百分点。移除或打乱语义降低两项 0.25m 点估计。PTv3-zero 的按回合加权 StopSPL 与 SoftSPL 差距分别为 3.21 和 2.75 个百分点；对应等权场景均值差的区间为 $[+0.80,+5.87]$ 与 $[+0.14,+5.19]$。"
+  }
+]

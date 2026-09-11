@@ -1,0 +1,35 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/r15-single-context-infra-isolation",
+  "created_at": "2026-09-03T03:40:00+08:00",
+  "parent": "preregistration_amendment_r14_coordinate_slot1_infra_recovery.json",
+  "observation": {
+    "r9_fixed_identity": 18,
+    "r9_role_pair": {"worker_gpu": 5, "render_gpu": 6},
+    "r9_attempts": 4,
+    "r9_exit_code": 134,
+    "concurrent_original_pair_role": {"worker_gpu": 7, "render_gpu": 6},
+    "shared_render_gpu": 6,
+    "concurrent_original_pair_also_exited_134": true,
+    "interpretation": "The concurrent smoke was confounded by two Habitat render contexts on GPU6 and cannot diagnose the episode or coordinate intervention."
+  },
+  "action": {
+    "terminated_unfinalizable_r7_process_group": 521280,
+    "completed_identities_preserved": true,
+    "single_context_fixed_identity_retest": 18,
+    "single_context_role_pair": {"worker_gpu": 5, "render_gpu": 6},
+    "maximum_concurrent_habitat_contexts": 1,
+    "resume_key": ["identity_sha256", "status=complete"],
+    "navigation_metrics_read_or_used": false
+  },
+  "unchanged": [
+    "selection",
+    "condition",
+    "model",
+    "checkpoint",
+    "policy",
+    "metric definitions",
+    "thresholds",
+    "episode order"
+  ],
+  "outcome_based_retry_or_selection": false
+}

@@ -1,0 +1,295 @@
+{
+  "ok": true,
+  "svg": "D:\\Desktop\\Nav3R\\paper\\icra2027\\versions\\v030\\figures\\mechanism_comparison.svg",
+  "stats": {
+    "texts": 86,
+    "shapes": 74,
+    "canvas": [
+      0.0,
+      0.0,
+      1500.0,
+      588.0
+    ],
+    "min_text_px": 24.0,
+    "cleanliness": 1.0,
+    "bytes": 21187
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "floating_text",
+      "detail": "'Controlled comparison' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-1"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'66 episodes / 36 scenes' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-2"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'30' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-7"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'40' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-9"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'50' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-11"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'8' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-17"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'10' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-19"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'12' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-21"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'12' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-27"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'14' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-29"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'16' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-31"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-37"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.5' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-39"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'4' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-41"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'39.39' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-baseline-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'10.50' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-baseline-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'13.97' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-baseline-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.316' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-baseline-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'39.39' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-raw_rgbd-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'10.23' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-raw_rgbd-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'14.85' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-raw_rgbd-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.539' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-raw_rgbd-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'34.85' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-coordinate-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'9.11' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-coordinate-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'15.04' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-coordinate-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.270' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-coordinate-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'37.88' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-ptv3_zero-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'8.90' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-ptv3_zero-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'13.37' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-ptv3_zero-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.673' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-ptv3_zero-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'37.88' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_zero-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'9.50' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_zero-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'14.69' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_zero-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.332' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_zero-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'37.88' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_shuffle-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'9.95' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_shuffle-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'13.89' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_shuffle-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.753' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-semantic_shuffle-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'36.36' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_1-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'9.27' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_1-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'14.65' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_1-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.881' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_1-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'42.42' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_2-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'10.15' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_2-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'14.82' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_2-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.307' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_2-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'37.88' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_3-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'9.76' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_3-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'14.51' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_3-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.735' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_3-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'38.89' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_mean-sr_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'9.73' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_mean-spl_025-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'14.66' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_mean-softspl-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.641' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "value-wrong_scene_mean-final_dtg_m-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Dashed: frozen baseline. Open: replica mean, not an extra co' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-160"
+    }
+  ]
+}

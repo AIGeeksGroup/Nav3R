@@ -1,0 +1,2108 @@
+{
+  "schema": "nav3r-objectnav-cpl-ptv3-zero-trajectory-diagnostic/v1",
+  "episode_count": 66,
+  "action_trajectory_exact_count": 18,
+  "action_trajectory_mismatch_count": 48,
+  "initial_scan_action_prefix_exact_count": 66,
+  "first_action_difference": {
+    "minimum": 12,
+    "median": 47.0,
+    "maximum": 496,
+    "mean": 84.60416666666667
+  },
+  "first_policy_decision_external_equivalence": {
+    "target_world_exact_count": 52,
+    "candidate_locs_exact_count": 0,
+    "ground_logits_exact_count": 0,
+    "decision_logits_exact_count": 0
+  },
+  "first_decision_difference_index": {
+    "minimum": 0,
+    "median": 0.0,
+    "maximum": 0
+  },
+  "first_decision_difference_reason_counts": {
+    "target_world": 14,
+    "object_candidate_count": 16,
+    "selected_frontier_index": 17,
+    "candidate_locs": 66,
+    "ground_logits_external": 66,
+    "decision_logits_external": 66,
+    "frontier_candidate_count": 8
+  },
+  "point_and_map_side_effects": {
+    "baseline_navigation_point_update_actions": 0,
+    "ptv3_zero_navigation_point_update_actions": 12508,
+    "ptv3_zero_point_branch_enabled_actions": 12574,
+    "mismatches_with_ptv3_zero_point_update_before_action_divergence": 42,
+    "mismatches_with_occupancy_difference_before_action_divergence": 42
+  },
+  "in_process_zero_residual": {
+    "decision_count": 661,
+    "ground_and_decision_delta_exact_zero_count": 661
+  },
+  "diagnosis": {
+    "verified": "PTv3-zero removes the learned point residual inside each current-state forward, but does not disable ZPlusM reconstruction, point-map scheduling, occupancy updates, or candidate/frontier generation. Therefore it is not an end-to-end no-point baseline.",
+    "simulator_replay_nondeterminism_is_primary_explanation": false,
+    "reason": "All initial scan action prefixes match, while candidate/target/map state differs before the first primitive-action divergence in the mismatched episodes."
+  },
+  "mismatches": [
+    {
+      "identity_sha256": "05f2b6594e6efa43d34f0a44dcd8d7d4250b47bdaa9ae2736f9354cd8c58109a",
+      "scene_id": "MHPLjHsuG27",
+      "episode_id": "2",
+      "first_action_difference": 24,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 12,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 345,
+        "occupied_cells": 232
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 382,
+        "occupied_cells": 260
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "0e3672b858634722245e392852202b9253b3e00da3e1efacdbfca7035227eba9",
+      "scene_id": "Nfvxx8J5NCo",
+      "episode_id": "4",
+      "first_action_difference": 41,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 29,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": -2,
+        "new_occupied_cells": 2,
+        "free_cells": 581,
+        "occupied_cells": 614
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": -1,
+        "new_occupied_cells": 1,
+        "free_cells": 578,
+        "occupied_cells": 589
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "object_candidate_count",
+          "frontier_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": false,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "138ec122af41b9de63f6337c44f341b1743cec03652292a9134dba2d16c31501",
+      "scene_id": "h1zeeAwLh9Z",
+      "episode_id": "0",
+      "first_action_difference": 61,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 49,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 26,
+        "new_occupied_cells": 10,
+        "free_cells": 646,
+        "occupied_cells": 612
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 25,
+        "new_occupied_cells": 8,
+        "free_cells": 764,
+        "occupied_cells": 540
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "15d2075cf2e57fd3009bac9f1039ce5b5db5c8bf551e42a645d53d7fef485624",
+      "scene_id": "4ok3usBNeis",
+      "episode_id": "1",
+      "first_action_difference": 16,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 4,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 7,
+        "new_occupied_cells": 4,
+        "free_cells": 300,
+        "occupied_cells": 179
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 7,
+        "new_occupied_cells": 4,
+        "free_cells": 306,
+        "occupied_cells": 183
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "frontier_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": false,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "1c2ceef8f7824b8e93ba0b1fcfb161f073155a8b2e7f6dd32ee6eec75e97eae6",
+      "scene_id": "svBbv1Pavdk",
+      "episode_id": "2",
+      "first_action_difference": 110,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 98,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 11,
+        "new_occupied_cells": 7,
+        "free_cells": 1319,
+        "occupied_cells": 750
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 12,
+        "new_occupied_cells": 7,
+        "free_cells": 1328,
+        "occupied_cells": 694
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "1cdfaa6ac2cbd1eae7386e1ffa77e573212d09345cadfe6aa928d410203134ef",
+      "scene_id": "Dd4bFSTQ8gi",
+      "episode_id": "2",
+      "first_action_difference": 20,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 8,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 10,
+        "new_occupied_cells": 5,
+        "free_cells": 377,
+        "occupied_cells": 228
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 10,
+        "new_occupied_cells": 5,
+        "free_cells": 376,
+        "occupied_cells": 225
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "24254901ba44e73cf624a8b5dc8d4ca291bff66b7fcc4ab98bbd4cc170ef6f54",
+      "scene_id": "bxsVRursffK",
+      "episode_id": "5",
+      "first_action_difference": 77,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 65,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 303,
+        "occupied_cells": 474
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 375,
+        "occupied_cells": 382
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "2b7e9052526984d87bdff03179b53be9ee474e45f956a66825501420cf227c87",
+      "scene_id": "7MXmsvcQjpJ",
+      "episode_id": "0",
+      "first_action_difference": 80,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 68,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 636,
+        "occupied_cells": 727
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 635,
+        "occupied_cells": 700
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "3c2ce9979e4d5bda060cf65fafb54c2bd21d4a4166e85d3c42eac39c0fbeea32",
+      "scene_id": "mv2HUxq3B53",
+      "episode_id": "2",
+      "first_action_difference": 28,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 16,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 824,
+        "occupied_cells": 274
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 824,
+        "occupied_cells": 273
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "object_candidate_count",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "4311d22b8657d91950b8739db5063c72a555cc5f429a854c39cb7d01c8c817c4",
+      "scene_id": "ziup5kvtCCR",
+      "episode_id": "3",
+      "first_action_difference": 22,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 10,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 506,
+        "occupied_cells": 217
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 508,
+        "occupied_cells": 221
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "4694afd18a40cff82865154ab3b7fc0e4d387d1a15470f3cfe0d1b5d10e6195d",
+      "scene_id": "mv2HUxq3B53",
+      "episode_id": "4",
+      "first_action_difference": 93,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 81,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 52,
+        "new_occupied_cells": 16,
+        "free_cells": 650,
+        "occupied_cells": 378
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 52,
+        "new_occupied_cells": 16,
+        "free_cells": 665,
+        "occupied_cells": 371
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "4804fa4ef88bb235deb1f3d3ce8aad6224599f40a6e2a56a463d8ab07071340f",
+      "scene_id": "6s7QHgap2fW",
+      "episode_id": "2",
+      "first_action_difference": 30,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 18,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 17,
+        "new_occupied_cells": 13,
+        "free_cells": 587,
+        "occupied_cells": 344
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": -2,
+        "new_occupied_cells": 9,
+        "free_cells": 620,
+        "occupied_cells": 490
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "50eea6ae662b828d1a1118ab159509926271920d554e30d1976297fe90e7a93a",
+      "scene_id": "Dd4bFSTQ8gi",
+      "episode_id": "5",
+      "first_action_difference": 214,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 202,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 904,
+        "occupied_cells": 822
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 869,
+        "occupied_cells": 930
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "52ecfa4a61962495e36e86e80bbd476fe2b485b6df65e25b20c8eba9dd3247b5",
+      "scene_id": "bCPU9suPUw9",
+      "episode_id": "4",
+      "first_action_difference": 77,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 65,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 862,
+        "occupied_cells": 492
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 872,
+        "occupied_cells": 547
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "59a3d71e5bb1fba9898a12a7a8e91d0e30057417b5ba7dea23edf4aa62c1d127",
+      "scene_id": "VBzV5z6i1WS",
+      "episode_id": "4",
+      "first_action_difference": 12,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 0,
+      "occupancy_diff_before_action_difference": false,
+      "baseline_map_before_difference": {},
+      "ptv3_zero_map_before_difference": {},
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "5b74716ecfc23a004da4d0fd80d3bd16e0495a20ceb3c37e57fe80e97b1e80d4",
+      "scene_id": "a8BtkwhxdRV",
+      "episode_id": "4",
+      "first_action_difference": 69,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 57,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": -1,
+        "new_occupied_cells": 1,
+        "free_cells": 642,
+        "occupied_cells": 813
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": -1,
+        "new_occupied_cells": 2,
+        "free_cells": 722,
+        "occupied_cells": 664
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "5ddaf6f4531e615264fb239dc81e001642db2f654baf288118362f7e1ecc37a4",
+      "scene_id": "bCPU9suPUw9",
+      "episode_id": "5",
+      "first_action_difference": 12,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 0,
+      "occupancy_diff_before_action_difference": false,
+      "baseline_map_before_difference": {},
+      "ptv3_zero_map_before_difference": {},
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "66173ba503ce5d052c76d4e88828e3f165bbb9e5617779bf7615cf1d89c6b21e",
+      "scene_id": "6s7QHgap2fW",
+      "episode_id": "2",
+      "first_action_difference": 16,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 4,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 4,
+        "new_occupied_cells": 5,
+        "free_cells": 407,
+        "occupied_cells": 208
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 433,
+        "occupied_cells": 219
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "frontier_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": false,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "67ab74a73cb682e0feed24171ace8a80784c5e2bb1c3d66052fbe7667adf0537",
+      "scene_id": "5cdEh9F2hJL",
+      "episode_id": "2",
+      "first_action_difference": 68,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 56,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 53,
+        "new_occupied_cells": 9,
+        "free_cells": 853,
+        "occupied_cells": 741
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 52,
+        "new_occupied_cells": 8,
+        "free_cells": 909,
+        "occupied_cells": 501
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "70897e7b7d54b6ea310ae43e6e23c5ad1a09986e8f88ea5f85526b038547762c",
+      "scene_id": "cvZr5TUy5C5",
+      "episode_id": "0",
+      "first_action_difference": 136,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "STOP",
+      "zero_point_updates_through_difference": 124,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 1325,
+        "occupied_cells": 652
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 5,
+        "free_cells": 1324,
+        "occupied_cells": 665
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "7b6657db199943bd79e99e97dbf77966ead96c65874ce584b6ecb746435ac3d6",
+      "scene_id": "TEEsavR23oF",
+      "episode_id": "0",
+      "first_action_difference": 211,
+      "baseline_action": "STOP",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 199,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 1189,
+        "occupied_cells": 880
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 1169,
+        "occupied_cells": 995
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a",
+      "scene_id": "mL8ThkuaVTM",
+      "episode_id": "0",
+      "first_action_difference": 106,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 94,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 1,
+        "new_occupied_cells": 0,
+        "free_cells": 419,
+        "occupied_cells": 601
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 1,
+        "new_occupied_cells": 0,
+        "free_cells": 427,
+        "occupied_cells": 558
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "822470decde7090cb89c9e8bfe44ef33c3403fb7f53518e3148efd9a1f4888c9",
+      "scene_id": "Nfvxx8J5NCo",
+      "episode_id": "2",
+      "first_action_difference": 12,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 0,
+      "occupancy_diff_before_action_difference": false,
+      "baseline_map_before_difference": {},
+      "ptv3_zero_map_before_difference": {},
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "frontier_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": false,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "8392949e2eec3cf597507cfb0648865a9d8ba476b29b3d4a0e3aabe195f78e94",
+      "scene_id": "yr17PDCnDDW",
+      "episode_id": "0",
+      "first_action_difference": 496,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 484,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 19,
+        "new_occupied_cells": 25,
+        "free_cells": 2186,
+        "occupied_cells": 2000
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 18,
+        "new_occupied_cells": 24,
+        "free_cells": 2610,
+        "occupied_cells": 1556
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "851bc2833df63451d4a42dbbe5ea5bc44e6bd7fb9fd405e55d769cafed14ff1d",
+      "scene_id": "k1cupFYWXJ6",
+      "episode_id": "4",
+      "first_action_difference": 179,
+      "baseline_action": "STOP",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 167,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 4,
+        "new_occupied_cells": 8,
+        "free_cells": 1136,
+        "occupied_cells": 577
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 1,
+        "new_occupied_cells": 0,
+        "free_cells": 1179,
+        "occupied_cells": 406
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "8e2ca47babe3aa37ec0f4b34a80a26d8bc136d428b7d8bf2ab073ffb12423e6d",
+      "scene_id": "QaLdnwvtxbs",
+      "episode_id": "4",
+      "first_action_difference": 138,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 126,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 1,
+        "new_occupied_cells": 0,
+        "free_cells": 1069,
+        "occupied_cells": 750
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 1,
+        "new_occupied_cells": 0,
+        "free_cells": 1067,
+        "occupied_cells": 752
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "99365204704b4a2c0216307b6f558801982c82cf8a02336659deaa1c9a6f05ca",
+      "scene_id": "y9hTuugGdiq",
+      "episode_id": "0",
+      "first_action_difference": 12,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 0,
+      "occupancy_diff_before_action_difference": false,
+      "baseline_map_before_difference": {},
+      "ptv3_zero_map_before_difference": {},
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "9aee07f721b9394ebd00efb4d6f9372c4d46044dc5d8b95d3bdd66fc75712043",
+      "scene_id": "q5QZSEeHe5g",
+      "episode_id": "2",
+      "first_action_difference": 47,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 35,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 982,
+        "occupied_cells": 645
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 1036,
+        "occupied_cells": 590
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "9bb40c4a5dd0cb506d781306f929d4bbf7d38a36636e9b3cb1a9158740261ae4",
+      "scene_id": "BAbdmeyTvMZ",
+      "episode_id": "4",
+      "first_action_difference": 66,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 54,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 9,
+        "new_occupied_cells": 1,
+        "free_cells": 918,
+        "occupied_cells": 561
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 9,
+        "new_occupied_cells": 1,
+        "free_cells": 953,
+        "occupied_cells": 716
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "9cd9d28377342ebe6249b7e335f79505b8d6a849d559640f8ef22be8c285e647",
+      "scene_id": "LT9Jq6dN3Ea",
+      "episode_id": "2",
+      "first_action_difference": 35,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 23,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 6,
+        "new_occupied_cells": 12,
+        "free_cells": 958,
+        "occupied_cells": 383
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 6,
+        "new_occupied_cells": 12,
+        "free_cells": 965,
+        "occupied_cells": 377
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "9dec520725de1885bcde22a5d9acb2b956acae0ee84e0f3d9db852cd2250e5e1",
+      "scene_id": "yr17PDCnDDW",
+      "episode_id": "5",
+      "first_action_difference": 175,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 163,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": -1,
+        "new_occupied_cells": 8,
+        "free_cells": 2136,
+        "occupied_cells": 748
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 2162,
+        "occupied_cells": 704
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "a679fd3c81069cdd035f66c96191bfc914b4dd5f13c095eef3cdfe789a258581",
+      "scene_id": "4ok3usBNeis",
+      "episode_id": "3",
+      "first_action_difference": 21,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 9,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 60,
+        "new_occupied_cells": 25,
+        "free_cells": 452,
+        "occupied_cells": 167
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 60,
+        "new_occupied_cells": 25,
+        "free_cells": 444,
+        "occupied_cells": 166
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "a8d3041fe690722426fc8f3c50fb48c844ed68c1493be55a328099786a8be911",
+      "scene_id": "bxsVRursffK",
+      "episode_id": "4",
+      "first_action_difference": 46,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 34,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 466,
+        "occupied_cells": 462
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 498,
+        "occupied_cells": 378
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "aaed53812c33a013c844620c92ede482069da19ea43de562f2136d4c62efa245",
+      "scene_id": "HY1NcmCgn3n",
+      "episode_id": "7",
+      "first_action_difference": 182,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 170,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 1513,
+        "occupied_cells": 609
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 1484,
+        "occupied_cells": 668
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "b6ce313f6d7332302c11f4cb763f23e6e2886c22727e5dd0f99f5b35121a0175",
+      "scene_id": "eF36g7L6Z9M",
+      "episode_id": "3",
+      "first_action_difference": 32,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 20,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 3,
+        "new_occupied_cells": 4,
+        "free_cells": 264,
+        "occupied_cells": 153
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 2,
+        "new_occupied_cells": 4,
+        "free_cells": 219,
+        "occupied_cells": 205
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "b820399feacbd0a19dbf9b8cee94baba82256185fbde27ae600fdaf21d3a82f7",
+      "scene_id": "q3zU7Yy5E5s",
+      "episode_id": "1",
+      "first_action_difference": 98,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 86,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 5,
+        "new_occupied_cells": 11,
+        "free_cells": 761,
+        "occupied_cells": 769
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 2,
+        "new_occupied_cells": 10,
+        "free_cells": 805,
+        "occupied_cells": 779
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "c83566eccf61a5bbfa70b8392e7dfee714d61bbb8cf8e08bc3fe90416a2bade8",
+      "scene_id": "GLAQ4DNUx5U",
+      "episode_id": "1",
+      "first_action_difference": 39,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 27,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 22,
+        "new_occupied_cells": 9,
+        "free_cells": 797,
+        "occupied_cells": 350
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 22,
+        "new_occupied_cells": 9,
+        "free_cells": 791,
+        "occupied_cells": 368
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "frontier_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": false,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "cc8d9d9b17f9163a4f6fdba52b3101f17765b6b8fd1c33e15211669ca50fe34e",
+      "scene_id": "p53SfW6mjZe",
+      "episode_id": "0",
+      "first_action_difference": 35,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 23,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 11,
+        "new_occupied_cells": 6,
+        "free_cells": 568,
+        "occupied_cells": 539
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 29,
+        "new_occupied_cells": 9,
+        "free_cells": 567,
+        "occupied_cells": 429
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "d442a2ca27d96c799955b6b29a6558824a94789075cb41da2ffe7fbc4e54ee2a",
+      "scene_id": "DYehNKdT76V",
+      "episode_id": "4",
+      "first_action_difference": 22,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 10,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 6,
+        "new_occupied_cells": 0,
+        "free_cells": 694,
+        "occupied_cells": 208
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 6,
+        "new_occupied_cells": 0,
+        "free_cells": 677,
+        "occupied_cells": 202
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "object_candidate_count",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "d66c298277f5d7c90edb4d662ec42f3885b0a15d74c69bdb3dc75d66c5d23250",
+      "scene_id": "CrMo8WxCyVb",
+      "episode_id": "1",
+      "first_action_difference": 47,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 35,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 50,
+        "new_occupied_cells": 19,
+        "free_cells": 903,
+        "occupied_cells": 571
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": -1,
+        "new_occupied_cells": 4,
+        "free_cells": 677,
+        "occupied_cells": 399
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "object_candidate_count",
+          "frontier_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": false,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "db68206d94d7bfdb0fc9df23307d2a992478d48bb5fb4744b4f9eba75cfe6bbd",
+      "scene_id": "GLAQ4DNUx5U",
+      "episode_id": "1",
+      "first_action_difference": 13,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 1,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 603,
+        "occupied_cells": 374
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 625,
+        "occupied_cells": 353
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "frontier_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": false,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "e1c157481106d91364c25f1e0f19df6b7c49d21af793ec13d86b19945df476da",
+      "scene_id": "XB4GS9ShBRE",
+      "episode_id": "2",
+      "first_action_difference": 140,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 128,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 460,
+        "occupied_cells": 616
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 464,
+        "occupied_cells": 615
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "e98ab4ef0f4c6c4ba2a11e543e67529d769df7c87e14a88d2536c1fd3811459e",
+      "scene_id": "VBzV5z6i1WS",
+      "episode_id": "1",
+      "first_action_difference": 297,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 285,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 6,
+        "new_occupied_cells": 0,
+        "free_cells": 1000,
+        "occupied_cells": 943
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 5,
+        "new_occupied_cells": 0,
+        "free_cells": 944,
+        "occupied_cells": 1025
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "f12953982e2ffa5c3c4c9186bb6476110e361e57a20f69040d0e4108b2af820c",
+      "scene_id": "qyAac8rV8Zk",
+      "episode_id": "5",
+      "first_action_difference": 12,
+      "baseline_action": "TURN_RIGHT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 0,
+      "occupancy_diff_before_action_difference": false,
+      "baseline_map_before_difference": {},
+      "ptv3_zero_map_before_difference": {},
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "f254a0bb6dee7e018e02f4e232bdd082967530bcbc1599f9932549d3827164f6",
+      "scene_id": "BAbdmeyTvMZ",
+      "episode_id": "1",
+      "first_action_difference": 12,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "TURN_RIGHT",
+      "zero_point_updates_through_difference": 0,
+      "occupancy_diff_before_action_difference": false,
+      "baseline_map_before_difference": {},
+      "ptv3_zero_map_before_difference": {},
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "target_world",
+          "object_candidate_count",
+          "selected_frontier_index",
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": false,
+          "is_object_target": true,
+          "object_candidate_count": false,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": false,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "f5aa0adf1adb6c93be9894b51105c514c6e37706ec202fe0bf424567037ecbb9",
+      "scene_id": "a8BtkwhxdRV",
+      "episode_id": "1",
+      "first_action_difference": 86,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 74,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": -11,
+        "new_occupied_cells": 11,
+        "free_cells": 577,
+        "occupied_cells": 607
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": -2,
+        "new_occupied_cells": 3,
+        "free_cells": 547,
+        "occupied_cells": 510
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "f6e1987df65f32a04bea2277e7cbe5c76b86ce8597e081bae602e9b35e7c50b1",
+      "scene_id": "HY1NcmCgn3n",
+      "episode_id": "0",
+      "first_action_difference": 266,
+      "baseline_action": "MOVE_FORWARD",
+      "ptv3_zero_action": "TURN_LEFT",
+      "zero_point_updates_through_difference": 254,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 1,
+        "new_occupied_cells": 2,
+        "free_cells": 2760,
+        "occupied_cells": 837
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": 1,
+        "new_occupied_cells": 2,
+        "free_cells": 2791,
+        "occupied_cells": 754
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    },
+    {
+      "identity_sha256": "f863db282d837b4d54f88b1ef7d6dc1348a0a556af46880568851e867b80fb8a",
+      "scene_id": "LT9Jq6dN3Ea",
+      "episode_id": "3",
+      "first_action_difference": 30,
+      "baseline_action": "TURN_LEFT",
+      "ptv3_zero_action": "MOVE_FORWARD",
+      "zero_point_updates_through_difference": 18,
+      "occupancy_diff_before_action_difference": true,
+      "baseline_map_before_difference": {
+        "new_free_cells": 0,
+        "new_occupied_cells": 0,
+        "free_cells": 556,
+        "occupied_cells": 374
+      },
+      "ptv3_zero_map_before_difference": {
+        "new_free_cells": -2,
+        "new_occupied_cells": 2,
+        "free_cells": 509,
+        "occupied_cells": 421
+      },
+      "first_decision_difference": {
+        "index": 0,
+        "reason": [
+          "candidate_locs",
+          "ground_logits_external",
+          "decision_logits_external"
+        ],
+        "step": 12,
+        "checks": {
+          "step": true,
+          "target_world": true,
+          "is_object_target": true,
+          "object_candidate_count": true,
+          "frontier_candidate_count": true,
+          "selected_object_index": true,
+          "selected_frontier_index": true,
+          "candidate_locs": false,
+          "ground_logits_external": false,
+          "decision_logits_external": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2584 @@
+{
+  "schema": "nav3r-icra2027-v011-completed-phase-delivery/v1",
+  "delivery_scope": {
+    "as_of": "2026-09-01",
+    "included": [
+      "recovered v182 offline three-seed evidence",
+      "recovered v187/v189/v191 closed-loop ObjectNav evidence",
+      "E0 STOP-aware 0.25 m and latency recomputation",
+      "E1 no-v183 single-variable ablation",
+      "E2 complete 66-episode every-observation rerun plus retained r1 failure audit",
+      "E5 immutable-runner seed feasibility audit"
+    ],
+    "not_claimed_as_completed": [
+      "E3 memory profile",
+      "E4 confidence intervention"
+    ],
+    "large_assets_policy": "raw trajectories, videos, checkpoints, and public datasets remain remote; local manifests record paths, sizes, and SHA256"
+  },
+  "source_experiment_plan": {
+    "relative_path": "../NEW_EXPERIMENTS_PLAN_20260831_ZH.md",
+    "sha256": "eab89b7df0e64126c5d1520b6eb16dc63a77239ab4dd97536ed4a398ca12b729"
+  },
+  "plan_execution": {
+    "E0": {
+      "planned": "recompute STOP-aware 0.25 m metrics from frozen raw trajectories",
+      "priority": "P0",
+      "status": "completed",
+      "new_navigation_trajectories": 0,
+      "result_source": {
+        "relative_path": "results/e0_stop_latency/e0_stop_latency_analysis.json",
+        "sha256": "49ccb264890979898873911ebfb2bd018f61b4bbd04ec77b6be07e65529c30c0",
+        "bytes": 43920
+      }
+    },
+    "E1": {
+      "planned": "remove v183 active-class arbiter on the frozen 66-episode panel",
+      "priority": "P1",
+      "status": "completed",
+      "new_navigation_trajectories": 66,
+      "comparator": "immutable v187 correct",
+      "result_source": {
+        "relative_path": "results/e1_no_v183_formal_disjoint_pairs_r1/analysis.json",
+        "sha256": "ffe1640402614d9c82331f3d50be9eb3dc558e7c99cf3f6cf66324bc10d5dc59",
+        "bytes": 15640
+      }
+    },
+    "E2": {
+      "planned": "replace defer_commit_until_translation with every_observation on the same 66 episodes",
+      "priority": "P1",
+      "status": "completed_full_r2; prior_r1_failed_incomplete_retained",
+      "complete_formal_trajectories": 66,
+      "planned_formal_trajectories": 66,
+      "performance_interpretation_allowed": true,
+      "result_source": {
+        "relative_path": "results/e2_every_observation_formal_disjoint_pairs_r2/analysis.json",
+        "sha256": "9d1b135d6fae5022caf1ee21c2676277c3bb589c329f21d91a4aca3ff7d17c78",
+        "bytes": 15142
+      },
+      "paired_action_audit": {
+        "relative_path": "results/e2_every_observation_formal_disjoint_pairs_r2/action_divergence_audit.json",
+        "sha256": "426fd6722024d66ce6b24f55b157fb03dfb0f0b7ebb422fb7bc0726b7d3f0e96",
+        "bytes": 7147
+      },
+      "remote_inventory": {
+        "relative_path": "remote_assets/e2_every_observation_formal_disjoint_pairs_r2_inventory.json",
+        "sha256": "ef9628cd1ef18e72e8ab7f62f5003f49a25659d8fbc3d3fbf648d0a4ba36d53e",
+        "bytes": 25750
+      },
+      "prior_failure_source": {
+        "relative_path": "results/e2_runtime_failure_audit_20260831.json",
+        "sha256": "55eaa19bf988cd752030720cf1f7c4c4a1f17c6ec4c7dc984320406174a06678",
+        "bytes": 6804
+      }
+    },
+    "E3": {
+      "planned": "reuse logs for latency and run a short paired peak-memory profile",
+      "priority": "P1/P2",
+      "status": "latency_completed; peak_memory_not_run",
+      "latency_source": {
+        "relative_path": "results/e0_stop_latency/e0_stop_latency_analysis.json",
+        "sha256": "49ccb264890979898873911ebfb2bd018f61b4bbd04ec77b6be07e65529c30c0",
+        "bytes": 43920
+      },
+      "memory_profile_preregistration": {
+        "relative_path": "configs/preregistration_e3_memory_profile_20260831.json",
+        "sha256": "80f3e59c23ee564aa722fa7e0e27b38c7d8fa4c014a17a25359daa9cc10cfa4d",
+        "bytes": 3918
+      },
+      "memory_profile_episode_count": 12,
+      "memory_performance_claim_allowed": false
+    },
+    "E4": {
+      "planned": "frozen six-channel continuous-confidence intervention on 33 reconstruction sequences",
+      "priority": "P2",
+      "status": "data_code_environment_and_preregistration_prepared; smoke_and_formal_not_run",
+      "training_allowed": false,
+      "formal_sequence_count_per_arm": 33,
+      "formal_arm_sequence_evaluations": 132,
+      "preregistration": {
+        "relative_path": "configs/preregistration_e4_confidence_sensitivity_20260831.json",
+        "sha256": "2d99d0d5321b55f010142cf5b07b960aefa2c3b3d480dbca28fab0f40f98e3c4",
+        "bytes": 6787
+      },
+      "performance_claim_allowed": false
+    },
+    "E5": {
+      "planned": "run seed42/777 online only if the immutable runner can directly admit them",
+      "priority": "P3",
+      "status": "not_eligible_under_immutable_runner",
+      "gpu_run_performed": false,
+      "result_source": {
+        "relative_path": "results/e5_seed_feasibility/e5_current_runner_feasibility_audit_20260831.json",
+        "sha256": "821495b3f5061ea77c1fcbe5b53a14e6eedc737ff7851c4152ca311d3029b39e",
+        "bytes": 2197
+      }
+    }
+  },
+  "status_taxonomy": {
+    "completed_performance_evidence": [
+      "v182",
+      "v187",
+      "v189",
+      "v191",
+      "E0",
+      "E1",
+      "E2 r2"
+    ],
+    "completed_efficiency_evidence": [
+      "E3 archived-log latency reanalysis"
+    ],
+    "completed_diagnostic_only": [
+      "E2 r1 isolated reproduction",
+      "E5 feasibility audit"
+    ],
+    "failed_incomplete_not_performance_evidence": [
+      "E2 formal every_observation r1"
+    ],
+    "not_run_not_claimed": [
+      "E3 peak-memory profile",
+      "E4 smoke/formal"
+    ]
+  },
+  "architecture": {
+    "reconstruction": "online RGB-D observations are accumulated by ZPlusM/Stream3R into a state-synchronized point memory",
+    "point_encoder": "frozen Sonata/PTv3",
+    "candidate_memory": "up to 64 local point tokens per MTU3D candidate, arranged in 0-0.5 m, 0.5-1.5 m, and 1.5-3.0 m shells",
+    "fusion": "a candidate-conditioned residual is injected once after frozen MTU3D layer3 and before layer4; it is not reduced to one global vector",
+    "frozen_modules": [
+      "ZPlusM",
+      "Sonata/PTv3",
+      "MTU3D backbone",
+      "original task head"
+    ],
+    "online_safety_and_sync": [
+      "v183 active-class-safe arbiter",
+      "v186 defer_commit_until_translation"
+    ],
+    "weight_relationship": "v187, v189, and v191 all freeze the same v182 seed123 adapter",
+    "online_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+    "shared_task_adapter_sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45"
+  },
+  "results": {
+    "v182_offline": {
+      "status": "completed",
+      "scope": "checkpoint-selected official-HM3D-train scene-disjoint direction gate; independent closed-loop ObjectNav evidence pending",
+      "passed": true,
+      "decision_count": 1758,
+      "scene_count": 29,
+      "seeds": {
+        "42": {
+          "adapter_sha256": "b5c52fb5ac74665821a9cd9579c5ed0aeb739e0fa061f35a9b5a5a7e9ac28ccc",
+          "best_step": 250,
+          "baseline_ground_accuracy": 0.3782707622298066,
+          "correct_ground_accuracy": 0.38282138794084186,
+          "ground_gain": 0.004550625711035261,
+          "baseline_joint_accuracy": 0.31513083048919227,
+          "correct_joint_accuracy": 0.31968145620022753,
+          "joint_gain": 0.004550625711035261,
+          "baseline_online_action_accuracy": 0.27474402730375425,
+          "correct_online_action_accuracy": 0.27986348122866894,
+          "online_action_gain": 0.005119453924914696,
+          "online_action_rescue_count": 14,
+          "online_action_harm_count": 5,
+          "ptv3_zero_exact_baseline": true,
+          "frozen_integrity": true,
+          "dynamic_layer34_audit": true,
+          "formal_hm3d_validation_touched": false
+        },
+        "123": {
+          "adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+          "best_step": 500,
+          "baseline_ground_accuracy": 0.3782707622298066,
+          "correct_ground_accuracy": 0.3850967007963595,
+          "ground_gain": 0.0068259385665528916,
+          "baseline_joint_accuracy": 0.31513083048919227,
+          "correct_joint_accuracy": 0.3213879408418658,
+          "joint_gain": 0.006257110352673512,
+          "baseline_online_action_accuracy": 0.27474402730375425,
+          "correct_online_action_accuracy": 0.2815699658703072,
+          "online_action_gain": 0.006825938566552947,
+          "online_action_rescue_count": 16,
+          "online_action_harm_count": 4,
+          "ptv3_zero_exact_baseline": true,
+          "frozen_integrity": true,
+          "dynamic_layer34_audit": true,
+          "formal_hm3d_validation_touched": false
+        },
+        "777": {
+          "adapter_sha256": "29e89bdd39c2b6f1bcccaf39c4cd0f14764d006e61fffe0a9aa88dd2be701474",
+          "best_step": 750,
+          "baseline_ground_accuracy": 0.3782707622298066,
+          "correct_ground_accuracy": 0.3862343572241183,
+          "ground_gain": 0.007963594994311707,
+          "baseline_joint_accuracy": 0.31513083048919227,
+          "correct_joint_accuracy": 0.3213879408418658,
+          "joint_gain": 0.006257110352673512,
+          "baseline_online_action_accuracy": 0.27474402730375425,
+          "correct_online_action_accuracy": 0.2815699658703072,
+          "online_action_gain": 0.006825938566552947,
+          "online_action_rescue_count": 25,
+          "online_action_harm_count": 13,
+          "ptv3_zero_exact_baseline": true,
+          "frozen_integrity": true,
+          "dynamic_layer34_audit": true,
+          "formal_hm3d_validation_touched": false
+        }
+      },
+      "mean": {
+        "baseline_ground_accuracy": 0.3782707622298066,
+        "correct_ground_accuracy": 0.38471748198710654,
+        "ground_gain": 0.006446719757299953,
+        "baseline_joint_accuracy": 0.31513083048919227,
+        "correct_joint_accuracy": 0.32081911262798635,
+        "joint_gain": 0.0056882821387940945,
+        "baseline_online_action_accuracy": 0.27474402730375425,
+        "correct_online_action_accuracy": 0.28100113765642776,
+        "online_action_gain": 0.00625711035267353,
+        "positive_online_action_seed_count": 3
+      }
+    },
+    "v187_archived_online66": {
+      "status": "passed",
+      "episode_count_per_condition": 66,
+      "scene_count": 14,
+      "freshness_scope": "episode_identity_only_not_scene_pristine",
+      "metric_warning": "success_025m is the archived proximity-only metric; use E0 for the primary STOP-aware 0.25 m definition on v191 fresh320",
+      "summaries": {
+        "baseline": {
+          "success_010m": 0.13636363636363635,
+          "success_025m": 0.3939393939393939,
+          "spl_010m": 0.027957206679292253,
+          "spl_025m": 0.09281868773087684,
+          "soft_spl": 0.15885543316671816,
+          "final_dtg_m": 2.767545533084282,
+          "collision_per_action_rate": 0.004247905751068383
+        },
+        "correct": {
+          "success_010m": 0.19696969696969696,
+          "success_025m": 0.6060606060606061,
+          "spl_010m": 0.03992710914541543,
+          "spl_025m": 0.15780339425816317,
+          "soft_spl": 0.18098941111613878,
+          "final_dtg_m": 2.379371412239517,
+          "collision_per_action_rate": 0.004663182568133171
+        }
+      },
+      "correct_minus_baseline": {
+        "success_010m": 0.06060606060606061,
+        "success_025m": 0.21212121212121215,
+        "spl_010m": 0.01196990246612318,
+        "spl_025m": 0.06498470652728633,
+        "soft_spl": 0.022133977949420625,
+        "final_dtg_m": -0.3881741208447651,
+        "collision_per_action_rate": 0.00041527681706478824
+      },
+      "scene_cluster_bootstrap_ci95_benefit": {
+        "success_010m": [
+          -0.010714285714285716,
+          0.1785714285714286
+        ],
+        "success_025m": [
+          0.08928571428571429,
+          0.31428571428571433
+        ],
+        "spl_010m": [
+          -0.004541136828503746,
+          0.03306436966513576
+        ],
+        "spl_025m": [
+          0.03161335999363934,
+          0.09537984468198306
+        ],
+        "soft_spl": [
+          -0.01862063514338351,
+          0.05933523098233246
+        ],
+        "final_dtg_m": [
+          -0.4972287000166917,
+          1.2218646267076418
+        ],
+        "collision_per_action_rate": [
+          -0.001490546298447626,
+          0.0007921607432105587
+        ]
+      }
+    },
+    "v189_causal_panel66": {
+      "status": "passed",
+      "episode_count_per_condition": 66,
+      "scene_count": 14,
+      "summaries": {
+        "baseline": {
+          "success_010m": 0.13636363636363635,
+          "success_025m": 0.3939393939393939,
+          "spl_010m": 0.027957206679292253,
+          "spl_025m": 0.09281868773087684,
+          "soft_spl": 0.15885543316671816,
+          "final_dtg_m": 2.767545533084282,
+          "collision_per_action_rate": 0.004247905751068383
+        },
+        "correct": {
+          "success_010m": 0.19696969696969696,
+          "success_025m": 0.6060606060606061,
+          "spl_010m": 0.03992710914541543,
+          "spl_025m": 0.15780339425816317,
+          "soft_spl": 0.18098941111613878,
+          "final_dtg_m": 2.379371412239517,
+          "collision_per_action_rate": 0.004663182568133171
+        },
+        "coordinate": {
+          "success_010m": 0.15151515151515152,
+          "success_025m": 0.3787878787878788,
+          "spl_010m": 0.028704526042547918,
+          "spl_025m": 0.0908460598728822,
+          "soft_spl": 0.15813615368239084,
+          "final_dtg_m": 2.7986628493068344,
+          "collision_per_action_rate": 0.004390752678204656
+        },
+        "raw_rgbd": {
+          "success_010m": 0.18181818181818182,
+          "success_025m": 0.42424242424242425,
+          "spl_010m": 0.03466228059372223,
+          "spl_025m": 0.09857558640528229,
+          "soft_spl": 0.15967155826460785,
+          "final_dtg_m": 2.7479551285223076,
+          "collision_per_action_rate": 0.004189240939266959
+        },
+        "ptv3_zero": {
+          "success_010m": 0.13636363636363635,
+          "success_025m": 0.3939393939393939,
+          "spl_010m": 0.027957206679292253,
+          "spl_025m": 0.09281868773087684,
+          "soft_spl": 0.15885543316671816,
+          "final_dtg_m": 2.767545533084282,
+          "collision_per_action_rate": 0.004247905751068383
+        },
+        "semantic_zero": {
+          "success_010m": 0.18181818181818182,
+          "success_025m": 0.4393939393939394,
+          "spl_010m": 0.03441605593581969,
+          "spl_025m": 0.09927753698740427,
+          "soft_spl": 0.16155532218601543,
+          "final_dtg_m": 2.698739939990143,
+          "collision_per_action_rate": 0.0041875341517939105
+        },
+        "semantic_shuffle": {
+          "success_010m": 0.18181818181818182,
+          "success_025m": 0.4393939393939394,
+          "spl_010m": 0.03441605593581969,
+          "spl_025m": 0.09927753698740427,
+          "soft_spl": 0.16155532218601543,
+          "final_dtg_m": 2.698739939990143,
+          "collision_per_action_rate": 0.0041875341517939105
+        },
+        "wrong_scene_1": {
+          "success_010m": 0.15151515151515152,
+          "success_025m": 0.4090909090909091,
+          "spl_010m": 0.02978000267828315,
+          "spl_025m": 0.10044477374609871,
+          "soft_spl": 0.16646263358167593,
+          "final_dtg_m": 2.5845592038028617,
+          "collision_per_action_rate": 0.004821311658471001
+        },
+        "wrong_scene_2": {
+          "success_010m": 0.16666666666666666,
+          "success_025m": 0.45454545454545453,
+          "spl_010m": 0.031715562064884614,
+          "spl_025m": 0.10118709606742991,
+          "soft_spl": 0.15654955910657545,
+          "final_dtg_m": 2.985419024092456,
+          "collision_per_action_rate": 0.004510520451525107
+        },
+        "wrong_scene_3": {
+          "success_010m": 0.12121212121212122,
+          "success_025m": 0.4090909090909091,
+          "spl_010m": 0.025388030212398428,
+          "spl_025m": 0.09581177853217425,
+          "soft_spl": 0.16115226810781857,
+          "final_dtg_m": 2.798196977145518,
+          "collision_per_action_rate": 0.00469104690919931
+        }
+      },
+      "key_comparisons": {
+        "correct_vs_baseline": {
+          "benefit_point_estimate": {
+            "success_010m": 0.06060606060606061,
+            "success_025m": 0.21212121212121215,
+            "spl_010m": 0.01196990246612318,
+            "spl_025m": 0.06498470652728633,
+            "soft_spl": 0.022133977949420625,
+            "final_dtg_m": 0.3881741208447651,
+            "collision_per_action_rate": -0.00041527681706478824
+          },
+          "scene_cluster_bootstrap_ci95": {
+            "success_010m": [
+              -0.010714285714285716,
+              0.1785714285714286
+            ],
+            "success_025m": [
+              0.08928571428571429,
+              0.3142857142857144
+            ],
+            "spl_010m": [
+              -0.004508020167744858,
+              0.03302479447567361
+            ],
+            "spl_025m": [
+              0.03159408670619214,
+              0.0952871606359037
+            ],
+            "soft_spl": [
+              -0.018887734789066933,
+              0.059479017146944535
+            ],
+            "final_dtg_m": [
+              -0.4939676429896748,
+              1.2207882191619968
+            ],
+            "collision_per_action_rate": [
+              -0.0014966632475859841,
+              0.0007887914528575824
+            ]
+          },
+          "episode_direction": {
+            "success_010m": {
+              "positive": 9,
+              "ties": 52,
+              "negative": 5
+            },
+            "success_025m": {
+              "positive": 17,
+              "ties": 46,
+              "negative": 3
+            },
+            "spl_010m": {
+              "positive": 9,
+              "ties": 49,
+              "negative": 8
+            },
+            "spl_025m": {
+              "positive": 26,
+              "ties": 30,
+              "negative": 10
+            },
+            "soft_spl": {
+              "positive": 26,
+              "ties": 18,
+              "negative": 22
+            },
+            "final_dtg_m": {
+              "positive": 26,
+              "ties": 15,
+              "negative": 25
+            },
+            "collision_per_action_rate": {
+              "positive": 14,
+              "ties": 31,
+              "negative": 21
+            }
+          }
+        },
+        "correct_vs_coordinate": {
+          "benefit_point_estimate": {
+            "success_010m": 0.04545454545454544,
+            "success_025m": 0.2272727272727273,
+            "spl_010m": 0.011222583102867514,
+            "spl_025m": 0.06695733438528097,
+            "soft_spl": 0.022853257433747942,
+            "final_dtg_m": 0.4192914370673173,
+            "collision_per_action_rate": -0.0002724298899285148
+          },
+          "scene_cluster_bootstrap_ci95": {
+            "success_010m": [
+              -0.025,
+              0.1642857142857143
+            ],
+            "success_025m": [
+              0.10357142857142858,
+              0.3321428571428572
+            ],
+            "spl_010m": [
+              -0.00502219670690097,
+              0.032371472448204174
+            ],
+            "spl_025m": [
+              0.03216229289565765,
+              0.09804813918585825
+            ],
+            "soft_spl": [
+              -0.01809349134179805,
+              0.05981341488646841
+            ],
+            "final_dtg_m": [
+              -0.4938521793135442,
+              1.2607397840950367
+            ],
+            "collision_per_action_rate": [
+              -0.0016378916853293218,
+              0.0011034680217140863
+            ]
+          },
+          "episode_direction": {
+            "success_010m": {
+              "positive": 8,
+              "ties": 53,
+              "negative": 5
+            },
+            "success_025m": {
+              "positive": 17,
+              "ties": 47,
+              "negative": 2
+            },
+            "spl_010m": {
+              "positive": 9,
+              "ties": 49,
+              "negative": 8
+            },
+            "spl_025m": {
+              "positive": 26,
+              "ties": 31,
+              "negative": 9
+            },
+            "soft_spl": {
+              "positive": 26,
+              "ties": 18,
+              "negative": 22
+            },
+            "final_dtg_m": {
+              "positive": 27,
+              "ties": 15,
+              "negative": 24
+            },
+            "collision_per_action_rate": {
+              "positive": 15,
+              "ties": 30,
+              "negative": 21
+            }
+          }
+        },
+        "correct_vs_raw_rgbd": {
+          "benefit_point_estimate": {
+            "success_010m": 0.015151515151515138,
+            "success_025m": 0.18181818181818182,
+            "spl_010m": 0.005264828551693204,
+            "spl_025m": 0.059227807852880884,
+            "soft_spl": 0.021317852851530927,
+            "final_dtg_m": 0.3685837162827905,
+            "collision_per_action_rate": -0.000473941628866212
+          },
+          "scene_cluster_bootstrap_ci95": {
+            "success_010m": [
+              -0.05714285714285715,
+              0.1357142857142857
+            ],
+            "success_025m": [
+              0.07142857142857142,
+              0.2857142857142857
+            ],
+            "spl_010m": [
+              -0.011229868029275253,
+              0.02674402245711514
+            ],
+            "spl_025m": [
+              0.026320235046672087,
+              0.08777230588369446
+            ],
+            "soft_spl": [
+              -0.01827149889407577,
+              0.055891595616757994
+            ],
+            "final_dtg_m": [
+              -0.5382924053508654,
+              1.1836979004667536
+            ],
+            "collision_per_action_rate": [
+              -0.0016719296930478146,
+              0.0008556265521211287
+            ]
+          },
+          "episode_direction": {
+            "success_010m": {
+              "positive": 8,
+              "ties": 51,
+              "negative": 7
+            },
+            "success_025m": {
+              "positive": 15,
+              "ties": 48,
+              "negative": 3
+            },
+            "spl_010m": {
+              "positive": 9,
+              "ties": 47,
+              "negative": 10
+            },
+            "spl_025m": {
+              "positive": 25,
+              "ties": 30,
+              "negative": 11
+            },
+            "soft_spl": {
+              "positive": 26,
+              "ties": 17,
+              "negative": 23
+            },
+            "final_dtg_m": {
+              "positive": 27,
+              "ties": 14,
+              "negative": 25
+            },
+            "collision_per_action_rate": {
+              "positive": 15,
+              "ties": 30,
+              "negative": 21
+            }
+          }
+        },
+        "correct_vs_wrong_scene_three_replica_mean": {
+          "benefit_point_estimate": {
+            "success_010m": 0.0505050505050505,
+            "success_025m": 0.18181818181818182,
+            "spl_010m": 0.010965910826893369,
+            "spl_025m": 0.05865551147626222,
+            "soft_spl": 0.01960125751744879,
+            "final_dtg_m": 0.41002032277409484,
+            "collision_per_action_rate": 1.1110438265301593e-05
+          }
+        }
+      },
+      "ptv3_zero_exact_baseline_in_reported_metrics": true
+    },
+    "v191_archived_online": {
+      "status": "passed",
+      "scope": {
+        "primary_identity_fresh_episode_count": 320,
+        "reused_frozen_episode_count": 66,
+        "combined_full_episode_count": 386,
+        "scene_count": 14,
+        "same_scenes_as_v187": true
+      },
+      "metric_warning": "the archived success_025m does not require STOP; the E0 block below is the authoritative strict STOP-aware recomputation",
+      "fresh320": {
+        "summaries": {
+          "baseline": {
+            "success_010m": 0.2,
+            "spl_010m": 0.04474566571700687,
+            "success_025m": 0.41875,
+            "spl_025m": 0.09035621751225567,
+            "soft_spl": 0.1455170135568258,
+            "final_dtg_m": 3.1136442008486482,
+            "collision_per_action_rate": 0.00457284910871358
+          },
+          "correct": {
+            "success_010m": 0.225,
+            "spl_010m": 0.05222596961562661,
+            "success_025m": 0.525,
+            "spl_025m": 0.12380402558904187,
+            "soft_spl": 0.1643595567450502,
+            "final_dtg_m": 2.7692399268620647,
+            "collision_per_action_rate": 0.005239647067093683
+          },
+          "raw_rgbd": {
+            "success_010m": 0.19375,
+            "spl_010m": 0.045736762101134344,
+            "success_025m": 0.4125,
+            "spl_025m": 0.08950314005700126,
+            "soft_spl": 0.14679033849377843,
+            "final_dtg_m": 3.128371033386793,
+            "collision_per_action_rate": 0.004631595695092644
+          }
+        },
+        "comparisons": {
+          "correct_vs_baseline": {
+            "benefit_point_estimate": {
+              "success_010m": 0.024999999999999994,
+              "spl_010m": 0.007480303898619742,
+              "success_025m": 0.10625000000000001,
+              "spl_025m": 0.0334478080767862,
+              "soft_spl": 0.018842543188224398,
+              "final_dtg_m": 0.3444042739865836,
+              "collision_per_action_rate": -0.0006667979583801029
+            },
+            "scene_cluster_bootstrap_ci95": {
+              "success_010m": [
+                -0.04189857761286332,
+                0.08578378143595534
+              ],
+              "spl_010m": [
+                -0.005821444598936938,
+                0.02026130174192441
+              ],
+              "success_025m": [
+                0.05100334448160534,
+                0.16515368689281734
+              ],
+              "spl_025m": [
+                0.01774658042683356,
+                0.053213923496433516
+              ],
+              "soft_spl": [
+                0.007283729084340319,
+                0.0324843651290625
+              ],
+              "final_dtg_m": [
+                0.07534398647206157,
+                0.6084719513911162
+              ],
+              "collision_per_action_rate": [
+                -0.0012095358393106612,
+                -0.0001605545931931921
+              ]
+            },
+            "episode_direction": {
+              "success_010m": {
+                "positive": 36,
+                "negative": 28,
+                "ties": 256
+              },
+              "spl_010m": {
+                "positive": 49,
+                "negative": 35,
+                "ties": 236
+              },
+              "success_025m": {
+                "positive": 54,
+                "negative": 20,
+                "ties": 246
+              },
+              "spl_025m": {
+                "positive": 98,
+                "negative": 46,
+                "ties": 176
+              },
+              "soft_spl": {
+                "positive": 122,
+                "negative": 80,
+                "ties": 118
+              },
+              "final_dtg_m": {
+                "positive": 130,
+                "negative": 94,
+                "ties": 96
+              },
+              "collision_per_action_rate": {
+                "positive": 63,
+                "negative": 91,
+                "ties": 166
+              }
+            }
+          },
+          "correct_vs_raw_rgbd": {
+            "benefit_point_estimate": {
+              "success_010m": 0.03125,
+              "spl_010m": 0.006489207514492265,
+              "success_025m": 0.11250000000000004,
+              "spl_025m": 0.03430088553204061,
+              "soft_spl": 0.01756921825127178,
+              "final_dtg_m": 0.35913110652472824,
+              "collision_per_action_rate": -0.0006080513720010394
+            },
+            "scene_cluster_bootstrap_ci95": {
+              "success_010m": [
+                -0.03741651723018182,
+                0.09272249489640794
+              ],
+              "spl_010m": [
+                -0.006486556367263971,
+                0.017756726337968754
+              ],
+              "success_025m": [
+                0.056733483907397,
+                0.172262520088607
+              ],
+              "spl_025m": [
+                0.019044949948458442,
+                0.05229647109567912
+              ],
+              "soft_spl": [
+                0.006513023889855699,
+                0.029924802604205165
+              ],
+              "final_dtg_m": [
+                0.07694250563547009,
+                0.6323464605806979
+              ],
+              "collision_per_action_rate": [
+                -0.0011561581515952192,
+                -9.27161518354274e-05
+              ]
+            },
+            "episode_direction": {
+              "success_010m": {
+                "positive": 37,
+                "negative": 27,
+                "ties": 256
+              },
+              "spl_010m": {
+                "positive": 49,
+                "negative": 35,
+                "ties": 236
+              },
+              "success_025m": {
+                "positive": 56,
+                "negative": 20,
+                "ties": 244
+              },
+              "spl_025m": {
+                "positive": 99,
+                "negative": 47,
+                "ties": 174
+              },
+              "soft_spl": {
+                "positive": 123,
+                "negative": 81,
+                "ties": 116
+              },
+              "final_dtg_m": {
+                "positive": 137,
+                "negative": 91,
+                "ties": 92
+              },
+              "collision_per_action_rate": {
+                "positive": 69,
+                "negative": 89,
+                "ties": 162
+              }
+            }
+          }
+        }
+      },
+      "descriptive_full386": {
+        "summaries": {
+          "baseline": {
+            "success_010m": 0.18911917098445596,
+            "spl_010m": 0.041875100182060844,
+            "success_025m": 0.41450777202072536,
+            "spl_025m": 0.09077726164290074,
+            "soft_spl": 0.14779767597717008,
+            "final_dtg_m": 3.0544667084329795,
+            "collision_per_action_rate": 0.004517288845489272
+          },
+          "correct": {
+            "success_010m": 0.22020725388601037,
+            "spl_010m": 0.05012305564921744,
+            "success_025m": 0.538860103626943,
+            "spl_025m": 0.12961738914386572,
+            "soft_spl": 0.1672030033473607,
+            "final_dtg_m": 2.7025784709939606,
+            "collision_per_action_rate": 0.005141080598359503
+          },
+          "raw_rgbd": {
+            "success_010m": 0.19170984455958548,
+            "spl_010m": 0.04384319790556647,
+            "success_025m": 0.41450777202072536,
+            "spl_025m": 0.09105438736007522,
+            "soft_spl": 0.1489928268483762,
+            "final_dtg_m": 3.06332582685556,
+            "collision_per_action_rate": 0.004555959907827112
+          }
+        },
+        "comparisons": {
+          "correct_vs_baseline": {
+            "benefit_point_estimate": {
+              "success_010m": 0.031088082901554404,
+              "spl_010m": 0.0082479554671566,
+              "success_025m": 0.12435233160621767,
+              "spl_025m": 0.03884012750096498,
+              "soft_spl": 0.019405327370190628,
+              "final_dtg_m": 0.35188823743901887,
+              "collision_per_action_rate": -0.0006237917528702308
+            },
+            "scene_cluster_bootstrap_ci95": {
+              "success_010m": [
+                -0.02730536659108088,
+                0.08901680330251759
+              ],
+              "spl_010m": [
+                -0.00334828592549283,
+                0.019468925763255155
+              ],
+              "success_025m": [
+                0.07025117739403453,
+                0.1765000872143729
+              ],
+              "spl_025m": [
+                0.02362973037845331,
+                0.0552936611006344
+              ],
+              "soft_spl": [
+                0.010202686295597585,
+                0.028635822047262588
+              ],
+              "final_dtg_m": [
+                0.0730303231726632,
+                0.6378352964915117
+              ],
+              "collision_per_action_rate": [
+                -0.0010038346840486937,
+                -0.0002256693636363807
+              ]
+            },
+            "episode_direction": {
+              "success_010m": {
+                "positive": 45,
+                "negative": 33,
+                "ties": 308
+              },
+              "spl_010m": {
+                "positive": 58,
+                "negative": 43,
+                "ties": 285
+              },
+              "success_025m": {
+                "positive": 71,
+                "negative": 23,
+                "ties": 292
+              },
+              "spl_025m": {
+                "positive": 124,
+                "negative": 56,
+                "ties": 206
+              },
+              "soft_spl": {
+                "positive": 148,
+                "negative": 102,
+                "ties": 136
+              },
+              "final_dtg_m": {
+                "positive": 156,
+                "negative": 119,
+                "ties": 111
+              },
+              "collision_per_action_rate": {
+                "positive": 77,
+                "negative": 112,
+                "ties": 197
+              }
+            }
+          },
+          "correct_vs_raw_rgbd": {
+            "benefit_point_estimate": {
+              "success_010m": 0.02849740932642489,
+              "spl_010m": 0.006279857743650974,
+              "success_025m": 0.12435233160621767,
+              "spl_025m": 0.038563001783790504,
+              "soft_spl": 0.018210176498984515,
+              "final_dtg_m": 0.36074735586159923,
+              "collision_per_action_rate": -0.0005851206905323906
+            },
+            "scene_cluster_bootstrap_ci95": {
+              "success_010m": [
+                -0.027494331065759634,
+                0.08239577882435024
+              ],
+              "spl_010m": [
+                -0.0046489478013863935,
+                0.016042725035218527
+              ],
+              "success_025m": [
+                0.07218442932728648,
+                0.17620937263794403
+              ],
+              "spl_025m": [
+                0.023818509058461317,
+                0.05417916914689301
+              ],
+              "soft_spl": [
+                0.00960670228059059,
+                0.02718788924519948
+              ],
+              "final_dtg_m": [
+                0.09556225202969802,
+                0.6219014368571716
+              ],
+              "collision_per_action_rate": [
+                -0.0009413355944044355,
+                -0.00020092701249020697
+              ]
+            },
+            "episode_direction": {
+              "success_010m": {
+                "positive": 45,
+                "negative": 34,
+                "ties": 307
+              },
+              "spl_010m": {
+                "positive": 58,
+                "negative": 45,
+                "ties": 283
+              },
+              "success_025m": {
+                "positive": 71,
+                "negative": 23,
+                "ties": 292
+              },
+              "spl_025m": {
+                "positive": 124,
+                "negative": 58,
+                "ties": 204
+              },
+              "soft_spl": {
+                "positive": 149,
+                "negative": 104,
+                "ties": 133
+              },
+              "final_dtg_m": {
+                "positive": 164,
+                "negative": 116,
+                "ties": 106
+              },
+              "collision_per_action_rate": {
+                "positive": 84,
+                "negative": 110,
+                "ties": 192
+              }
+            }
+          }
+        },
+        "interpretation": "descriptive union of immutable prior66 and identity-fresh320"
+      }
+    },
+    "E0_stop_aware_v191_fresh320": {
+      "status": "passed",
+      "gates": {
+        "all_three_arms_have_exact_320_identities": true,
+        "identity_sets_exactly_match_selection": true,
+        "archived_metric_formulas_recompute_exactly": true,
+        "scene_count_is_14": true
+      },
+      "summaries": {
+        "baseline": {
+          "sr_010_stop_strict": 0.2,
+          "spl_010_stop_strict": 0.04474566571700687,
+          "prox_025_leq": 0.41875,
+          "prox_spl_025_leq": 0.09035621751225567,
+          "stop_sr_025_strict": 0.415625,
+          "stop_spl_025_strict": 0.09025830518622856,
+          "soft_spl": 0.1455170135568258,
+          "final_dtg_m": 3.1136442008486482,
+          "stop_call_rate": 0.9,
+          "episode_count": 320,
+          "scene_count": 14
+        },
+        "correct": {
+          "sr_010_stop_strict": 0.225,
+          "spl_010_stop_strict": 0.05222596961562661,
+          "prox_025_leq": 0.525,
+          "prox_spl_025_leq": 0.12380402558904187,
+          "stop_sr_025_strict": 0.51875,
+          "stop_spl_025_strict": 0.12331921727466776,
+          "soft_spl": 0.1643595567450502,
+          "final_dtg_m": 2.7692399268620647,
+          "stop_call_rate": 0.9,
+          "episode_count": 320,
+          "scene_count": 14
+        },
+        "raw_rgbd": {
+          "sr_010_stop_strict": 0.19375,
+          "spl_010_stop_strict": 0.045736762101134344,
+          "prox_025_leq": 0.4125,
+          "prox_spl_025_leq": 0.08950314005700126,
+          "stop_sr_025_strict": 0.40625,
+          "stop_spl_025_strict": 0.08935068654955232,
+          "soft_spl": 0.14679033849377843,
+          "final_dtg_m": 3.128371033386793,
+          "stop_call_rate": 0.896875,
+          "episode_count": 320,
+          "scene_count": 14
+        }
+      },
+      "correct_vs_baseline": {
+        "episode_weighted_benefit": {
+          "sr_010_stop_strict": 0.024999999999999994,
+          "spl_010_stop_strict": 0.007480303898619742,
+          "prox_025_leq": 0.10625000000000001,
+          "prox_spl_025_leq": 0.0334478080767862,
+          "stop_sr_025_strict": 0.10312500000000002,
+          "stop_spl_025_strict": 0.0330609120884392,
+          "stop_sr_025_mtu3d_leq": 0.10312500000000002,
+          "stop_spl_025_mtu3d_leq": 0.0330609120884392,
+          "soft_spl": 0.018842543188224398,
+          "final_dtg_m": 0.3444042739865836,
+          "stop_call_rate": 0.0
+        },
+        "scene_equal_weight": {
+          "sr_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.024991054494160087,
+            "ci95": [
+              -0.04229517894114167,
+              0.08578378143595534
+            ],
+            "bootstrap_samples": 100000
+          },
+          "spl_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.007723776735192525,
+            "ci95": [
+              -0.00587162829941371,
+              0.02026823388076059
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.10586876891224718,
+            "ci95": [
+              0.049689440993788817,
+              0.16515368689281734
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_spl_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0338975085630129,
+            "ci95": [
+              0.017669322808876647,
+              0.053169409041090444
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.10276317885013539,
+            "ci95": [
+              0.049689440993788817,
+              0.15969899665551837
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.03352296933514525,
+            "ci95": [
+              0.017393385816095862,
+              0.0528547841905289
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.10276317885013539,
+            "ci95": [
+              0.04921165790731009,
+              0.16025641025641021
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.03352296933514525,
+            "ci95": [
+              0.017389954069672524,
+              0.05287031329206716
+            ],
+            "bootstrap_samples": 100000
+          },
+          "soft_spl": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.019375701258080035,
+            "ci95": [
+              0.007213401894806022,
+              0.032573900648148336
+            ],
+            "bootstrap_samples": 100000
+          },
+          "final_dtg_m": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.3427859034612694,
+            "ci95": [
+              0.07704225850997828,
+              0.6085049151770715
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_call_rate": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -7.601094557616237e-05,
+            "ci95": [
+              -0.02859097424314816,
+              0.030903878729965688
+            ],
+            "bootstrap_samples": 100000
+          }
+        },
+        "episode_direction": {
+          "sr_010_stop_strict": {
+            "rescue_or_better": 36,
+            "harm_or_worse": 28,
+            "ties": 256
+          },
+          "spl_010_stop_strict": {
+            "rescue_or_better": 49,
+            "harm_or_worse": 35,
+            "ties": 236
+          },
+          "prox_025_leq": {
+            "rescue_or_better": 54,
+            "harm_or_worse": 20,
+            "ties": 246
+          },
+          "prox_spl_025_leq": {
+            "rescue_or_better": 98,
+            "harm_or_worse": 46,
+            "ties": 176
+          },
+          "stop_sr_025_strict": {
+            "rescue_or_better": 54,
+            "harm_or_worse": 21,
+            "ties": 245
+          },
+          "stop_spl_025_strict": {
+            "rescue_or_better": 97,
+            "harm_or_worse": 46,
+            "ties": 177
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "rescue_or_better": 54,
+            "harm_or_worse": 21,
+            "ties": 245
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "rescue_or_better": 97,
+            "harm_or_worse": 46,
+            "ties": 177
+          },
+          "soft_spl": {
+            "rescue_or_better": 122,
+            "harm_or_worse": 80,
+            "ties": 118
+          },
+          "final_dtg_m": {
+            "rescue_or_better": 130,
+            "harm_or_worse": 94,
+            "ties": 96
+          },
+          "stop_call_rate": {
+            "rescue_or_better": 16,
+            "harm_or_worse": 16,
+            "ties": 288
+          }
+        }
+      },
+      "correct_vs_raw_rgbd": {
+        "episode_weighted_benefit": {
+          "sr_010_stop_strict": 0.03125,
+          "spl_010_stop_strict": 0.006489207514492265,
+          "prox_025_leq": 0.11250000000000004,
+          "prox_spl_025_leq": 0.03430088553204061,
+          "stop_sr_025_strict": 0.11250000000000004,
+          "stop_spl_025_strict": 0.03396853072511544,
+          "stop_sr_025_mtu3d_leq": 0.11250000000000004,
+          "stop_spl_025_mtu3d_leq": 0.03396853072511544,
+          "soft_spl": 0.01756921825127178,
+          "final_dtg_m": 0.35913110652472824,
+          "stop_call_rate": 0.0031250000000000444
+        },
+        "scene_equal_weight": {
+          "sr_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0309064641362778,
+            "ci95": [
+              -0.03684359119141727,
+              0.09284194066802762
+            ],
+            "bootstrap_samples": 100000
+          },
+          "spl_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.006509119853265239,
+            "ci95": [
+              -0.00661378005761137,
+              0.017648336578846582
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.11222111222111222,
+            "ci95": [
+              0.05632411067193675,
+              0.17184265010351968
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_spl_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.034725830626675516,
+            "ci95": [
+              0.01901139960025776,
+              0.0523527090622157
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.11222111222111221,
+            "ci95": [
+              0.05914737436476566,
+              0.1684004401395706
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.03440549381512772,
+            "ci95": [
+              0.018867729240007503,
+              0.05185379699159457
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.11222111222111221,
+            "ci95": [
+              0.05928491798057016,
+              0.16867914694001654
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.03440549381512772,
+            "ci95": [
+              0.018916946318567024,
+              0.051904275750314026
+            ],
+            "bootstrap_samples": 100000
+          },
+          "soft_spl": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.017994459343951698,
+            "ci95": [
+              0.00649962202094494,
+              0.029912978834038075
+            ],
+            "bootstrap_samples": 100000
+          },
+          "final_dtg_m": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.3565114617836422,
+            "ci95": [
+              0.07590761067615778,
+              0.6326591241017971
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_call_rate": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.003029579116535639,
+            "ci95": [
+              -0.025203057811753464,
+              0.03229460756634651
+            ],
+            "bootstrap_samples": 100000
+          }
+        },
+        "episode_direction": {
+          "sr_010_stop_strict": {
+            "rescue_or_better": 37,
+            "harm_or_worse": 27,
+            "ties": 256
+          },
+          "spl_010_stop_strict": {
+            "rescue_or_better": 49,
+            "harm_or_worse": 35,
+            "ties": 236
+          },
+          "prox_025_leq": {
+            "rescue_or_better": 56,
+            "harm_or_worse": 20,
+            "ties": 244
+          },
+          "prox_spl_025_leq": {
+            "rescue_or_better": 99,
+            "harm_or_worse": 47,
+            "ties": 174
+          },
+          "stop_sr_025_strict": {
+            "rescue_or_better": 57,
+            "harm_or_worse": 21,
+            "ties": 242
+          },
+          "stop_spl_025_strict": {
+            "rescue_or_better": 98,
+            "harm_or_worse": 47,
+            "ties": 175
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "rescue_or_better": 57,
+            "harm_or_worse": 21,
+            "ties": 242
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "rescue_or_better": 98,
+            "harm_or_worse": 47,
+            "ties": 175
+          },
+          "soft_spl": {
+            "rescue_or_better": 123,
+            "harm_or_worse": 81,
+            "ties": 116
+          },
+          "final_dtg_m": {
+            "rescue_or_better": 137,
+            "harm_or_worse": 91,
+            "ties": 92
+          },
+          "stop_call_rate": {
+            "rescue_or_better": 17,
+            "harm_or_worse": 16,
+            "ties": 287
+          }
+        }
+      },
+      "latency": {
+        "baseline": {
+          "episode_runtime": {
+            "count": 320,
+            "p50_seconds": 41.97257783031091,
+            "p95_seconds": 141.5557853725273,
+            "mean_seconds": 61.90965474991244
+          },
+          "decision_latency": {
+            "all_decisions": {
+              "worker_seconds": {
+                "count": 3244,
+                "p50_seconds": 1.8587304595857859,
+                "p95_seconds": 7.31051431451924,
+                "mean_seconds": 2.9324456958772567
+              },
+              "roundtrip_seconds": {
+                "count": 3244,
+                "p50_seconds": 2.2510389909148216,
+                "p95_seconds": 7.8982940225861915,
+                "mean_seconds": 3.3054859754661012
+              }
+            },
+            "initial_post_scan_decision": {
+              "worker_seconds": {
+                "count": 320,
+                "p50_seconds": 1.83546979771927,
+                "p95_seconds": 4.0484856935217985,
+                "mean_seconds": 2.0765101727854924
+              },
+              "roundtrip_seconds": {
+                "count": 320,
+                "p50_seconds": 2.4090738254599273,
+                "p95_seconds": 4.574970162753017,
+                "mean_seconds": 2.635618934931699
+              }
+            },
+            "ordinary_decision": {
+              "worker_seconds": {
+                "count": 2924,
+                "p50_seconds": 1.8621356380172074,
+                "p95_seconds": 8.114373024646184,
+                "mean_seconds": 3.026118530141745
+              },
+              "roundtrip_seconds": {
+                "count": 2924,
+                "p50_seconds": 2.222483671735972,
+                "p95_seconds": 8.410606244765221,
+                "mean_seconds": 3.378795637904887
+              }
+            }
+          },
+          "classification_rule": {
+            "initial_post_scan_decision": "first decision_trace row per episode",
+            "reconstruction_or_commit_decision": "non-first decision with a true ZPlusM update/state/commit field",
+            "ordinary_decision": "remaining non-first decisions"
+          }
+        },
+        "correct": {
+          "episode_runtime": {
+            "count": 320,
+            "p50_seconds": 241.62854145281017,
+            "p95_seconds": 715.5417544018943,
+            "mean_seconds": 323.3918736587395
+          },
+          "decision_latency": {
+            "all_decisions": {
+              "worker_seconds": {
+                "count": 3382,
+                "p50_seconds": 2.5366984619759023,
+                "p95_seconds": 7.360121251130473,
+                "mean_seconds": 3.807166891073393
+              },
+              "roundtrip_seconds": {
+                "count": 3382,
+                "p50_seconds": 2.917375400196761,
+                "p95_seconds": 7.805107418773668,
+                "mean_seconds": 4.177069410375782
+              }
+            },
+            "initial_post_scan_decision": {
+              "worker_seconds": {
+                "count": 320,
+                "p50_seconds": 2.3747213878668845,
+                "p95_seconds": 3.3664971018675716,
+                "mean_seconds": 2.4510001168149755
+              },
+              "roundtrip_seconds": {
+                "count": 320,
+                "p50_seconds": 2.91712001664564,
+                "p95_seconds": 3.906436248309911,
+                "mean_seconds": 2.9896584214729955
+              }
+            },
+            "reconstruction_or_commit_decision": {
+              "worker_seconds": {
+                "count": 3062,
+                "p50_seconds": 2.5579656953923404,
+                "p95_seconds": 9.523094525886641,
+                "mean_seconds": 3.948895619931229
+              },
+              "roundtrip_seconds": {
+                "count": 3062,
+                "p50_seconds": 2.917375400196761,
+                "p95_seconds": 9.893309209030061,
+                "mean_seconds": 4.301162002292467
+              }
+            }
+          },
+          "classification_rule": {
+            "initial_post_scan_decision": "first decision_trace row per episode",
+            "reconstruction_or_commit_decision": "non-first decision with a true ZPlusM update/state/commit field",
+            "ordinary_decision": "remaining non-first decisions"
+          }
+        },
+        "raw_rgbd": {
+          "episode_runtime": {
+            "count": 320,
+            "p50_seconds": 217.07281079981476,
+            "p95_seconds": 626.1071331012529,
+            "mean_seconds": 284.1227827012102
+          },
+          "decision_latency": {
+            "all_decisions": {
+              "worker_seconds": {
+                "count": 3255,
+                "p50_seconds": 2.61453640460968,
+                "p95_seconds": 9.29962774477897,
+                "mean_seconds": 3.9184008559177754
+              },
+              "roundtrip_seconds": {
+                "count": 3255,
+                "p50_seconds": 2.996934976428747,
+                "p95_seconds": 9.67805304760111,
+                "mean_seconds": 4.286412772482773
+              }
+            },
+            "initial_post_scan_decision": {
+              "worker_seconds": {
+                "count": 320,
+                "p50_seconds": 2.329353409819305,
+                "p95_seconds": 4.433925607893616,
+                "mean_seconds": 2.5468305030924965
+              },
+              "roundtrip_seconds": {
+                "count": 320,
+                "p50_seconds": 2.8635473661124706,
+                "p95_seconds": 4.984411226306111,
+                "mean_seconds": 3.0847426352644107
+              }
+            },
+            "reconstruction_or_commit_decision": {
+              "worker_seconds": {
+                "count": 2935,
+                "p50_seconds": 2.650528410449624,
+                "p95_seconds": 10.396243469696447,
+                "mean_seconds": 4.067941746174705
+              },
+              "roundtrip_seconds": {
+                "count": 2935,
+                "p50_seconds": 3.013772578909993,
+                "p95_seconds": 10.744581542909089,
+                "mean_seconds": 4.417429618789375
+              }
+            }
+          },
+          "classification_rule": {
+            "initial_post_scan_decision": "first decision_trace row per episode",
+            "reconstruction_or_commit_decision": "non-first decision with a true ZPlusM update/state/commit field",
+            "ordinary_decision": "remaining non-first decisions"
+          }
+        }
+      },
+      "primary_claim": {
+        "baseline_stop_sr_025_strict": 0.415625,
+        "correct_stop_sr_025_strict": 0.51875,
+        "gain": 0.10312500000000002,
+        "scene_equal_gain": 0.10276317885013539,
+        "scene_cluster_bootstrap_ci95": [
+          0.049689440993788817,
+          0.15969899665551837
+        ]
+      }
+    },
+    "E1_remove_v183_ablation66": {
+      "status": "passed",
+      "result_acceptance": "all directions reported; passed means integrity, not performance superiority",
+      "gates": {
+        "identity_exactness": true,
+        "single_variable_contract": true,
+        "archived_metric_formulas_recompute": true,
+        "adapter_sha_is_v182_seed123": true,
+        "task_adapter_sha_is_frozen": true
+      },
+      "summaries": {
+        "immutable_v187_correct": {
+          "sr_010_stop_strict": 0.19696969696969696,
+          "spl_010_stop_strict": 0.03992710914541543,
+          "prox_025_leq": 0.6060606060606061,
+          "prox_spl_025_leq": 0.15780339425816317,
+          "stop_sr_025_strict": 0.6060606060606061,
+          "stop_spl_025_strict": 0.15780339425816317,
+          "stop_sr_025_mtu3d_leq": 0.6060606060606061,
+          "stop_spl_025_mtu3d_leq": 0.15780339425816317,
+          "soft_spl": 0.18098941111613878,
+          "final_dtg_m": 2.379371412239517,
+          "stop_call_rate": 0.9393939393939394,
+          "episode_count": 66,
+          "scene_count": 14,
+          "stop_called_count": 62,
+          "ever_entered_025_without_stop_count": 1,
+          "final_prox_025_without_stop_count": 0
+        },
+        "treatment": {
+          "sr_010_stop_strict": 0.13636363636363635,
+          "spl_010_stop_strict": 0.02711053589560999,
+          "prox_025_leq": 0.42424242424242425,
+          "prox_spl_025_leq": 0.114536761415819,
+          "stop_sr_025_strict": 0.42424242424242425,
+          "stop_spl_025_strict": 0.114536761415819,
+          "stop_sr_025_mtu3d_leq": 0.42424242424242425,
+          "stop_spl_025_mtu3d_leq": 0.114536761415819,
+          "soft_spl": 0.14105285195815437,
+          "final_dtg_m": 3.672867297251342,
+          "stop_call_rate": 0.8333333333333334,
+          "episode_count": 66,
+          "scene_count": 14,
+          "stop_called_count": 55,
+          "ever_entered_025_without_stop_count": 4,
+          "final_prox_025_without_stop_count": 0
+        }
+      },
+      "treatment_minus_immutable_v187_correct": {
+        "episode_weighted_benefit": {
+          "sr_010_stop_strict": -0.06060606060606061,
+          "spl_010_stop_strict": -0.012816573249805441,
+          "prox_025_leq": -0.18181818181818182,
+          "prox_spl_025_leq": -0.043266632842344166,
+          "stop_sr_025_strict": -0.18181818181818182,
+          "stop_spl_025_strict": -0.043266632842344166,
+          "stop_sr_025_mtu3d_leq": -0.18181818181818182,
+          "stop_spl_025_mtu3d_leq": -0.043266632842344166,
+          "soft_spl": -0.039936559157984414,
+          "final_dtg_m": -1.2934958850118248,
+          "stop_call_rate": -0.10606060606060608
+        },
+        "scene_equal_weight": {
+          "sr_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.039285714285714306,
+            "ci95": [
+              -0.14285714285714285,
+              0.075
+            ],
+            "bootstrap_samples": 100000
+          },
+          "spl_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.01158995321401074,
+            "ci95": [
+              -0.03300981454987363,
+              0.008782994203366255
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.15357142857142855,
+            "ci95": [
+              -0.3,
+              0.0035714285714285704
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_spl_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.04030000940126154,
+            "ci95": [
+              -0.09640529867358939,
+              0.006227713420923259
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.15357142857142855,
+            "ci95": [
+              -0.3,
+              0.00714285714285713
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.04030000940126154,
+            "ci95": [
+              -0.09647735693491448,
+              0.006268178006954196
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.15357142857142855,
+            "ci95": [
+              -0.3,
+              0.003571428571428575
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.04030000940126154,
+            "ci95": [
+              -0.09646249985436892,
+              0.006075546546374208
+            ],
+            "bootstrap_samples": 100000
+          },
+          "soft_spl": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.03639708820545411,
+            "ci95": [
+              -0.08686740400629973,
+              0.0025780971336960595
+            ],
+            "bootstrap_samples": 100000
+          },
+          "final_dtg_m": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -1.1007796446526688,
+            "ci95": [
+              -1.902875986531976,
+              -0.25278761600310584
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_call_rate": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.09642857142857143,
+            "ci95": [
+              -0.17142857142857146,
+              -0.017857142857142856
+            ],
+            "bootstrap_samples": 100000
+          }
+        },
+        "episode_direction": {
+          "sr_010_stop_strict": {
+            "rescue_or_better": 5,
+            "harm_or_worse": 9,
+            "ties": 52
+          },
+          "spl_010_stop_strict": {
+            "rescue_or_better": 8,
+            "harm_or_worse": 9,
+            "ties": 49
+          },
+          "prox_025_leq": {
+            "rescue_or_better": 5,
+            "harm_or_worse": 17,
+            "ties": 44
+          },
+          "prox_spl_025_leq": {
+            "rescue_or_better": 17,
+            "harm_or_worse": 27,
+            "ties": 22
+          },
+          "stop_sr_025_strict": {
+            "rescue_or_better": 5,
+            "harm_or_worse": 17,
+            "ties": 44
+          },
+          "stop_spl_025_strict": {
+            "rescue_or_better": 17,
+            "harm_or_worse": 27,
+            "ties": 22
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "rescue_or_better": 5,
+            "harm_or_worse": 17,
+            "ties": 44
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "rescue_or_better": 17,
+            "harm_or_worse": 27,
+            "ties": 22
+          },
+          "soft_spl": {
+            "rescue_or_better": 24,
+            "harm_or_worse": 35,
+            "ties": 7
+          },
+          "final_dtg_m": {
+            "rescue_or_better": 33,
+            "harm_or_worse": 31,
+            "ties": 2
+          },
+          "stop_call_rate": {
+            "rescue_or_better": 3,
+            "harm_or_worse": 10,
+            "ties": 53
+          }
+        }
+      },
+      "mechanism": {
+        "episode_count": 66,
+        "decision_count": 714,
+        "point_branch_active_decisions": 714,
+        "point_changed_decision_argmax": 309,
+        "v183_audit_present_decisions": 0,
+        "v183_accept_point_branch_decisions": 0,
+        "v183_reject_point_branch_decisions": 0,
+        "v183_point_class_change_decisions": 0,
+        "navigation_action_count": 14232,
+        "update_request_count": 14166,
+        "state_advance_request_count": 0,
+        "map_commit_count": 7766,
+        "rotation_only_commit_count": 0,
+        "point_branch_acceptance_rate_when_v183_present": null
+      },
+      "interpretation": "Removing the v183 active-class arbiter materially degrades the frozen online result; this is negative ablation evidence, not a new best model."
+    },
+    "E2_every_observation": {
+      "status": "passed",
+      "result_acceptance": "all directions reported; passed means integrity, not performance superiority",
+      "gates": {
+        "identity_exactness": true,
+        "single_variable_contract": true,
+        "archived_metric_formulas_recompute": true,
+        "adapter_sha_is_v182_seed123": true,
+        "task_adapter_sha_is_frozen": true
+      },
+      "summaries": {
+        "immutable_v187_correct": {
+          "sr_010_stop_strict": 0.19696969696969696,
+          "spl_010_stop_strict": 0.03992710914541543,
+          "prox_025_leq": 0.6060606060606061,
+          "prox_spl_025_leq": 0.15780339425816317,
+          "stop_sr_025_strict": 0.6060606060606061,
+          "stop_spl_025_strict": 0.15780339425816317,
+          "stop_sr_025_mtu3d_leq": 0.6060606060606061,
+          "stop_spl_025_mtu3d_leq": 0.15780339425816317,
+          "soft_spl": 0.18098941111613878,
+          "final_dtg_m": 2.379371412239517,
+          "stop_call_rate": 0.9393939393939394,
+          "episode_count": 66,
+          "scene_count": 14,
+          "stop_called_count": 62,
+          "ever_entered_025_without_stop_count": 1,
+          "final_prox_025_without_stop_count": 0
+        },
+        "treatment": {
+          "sr_010_stop_strict": 0.19696969696969696,
+          "spl_010_stop_strict": 0.03992710914541543,
+          "prox_025_leq": 0.6060606060606061,
+          "prox_spl_025_leq": 0.15780339425816317,
+          "stop_sr_025_strict": 0.6060606060606061,
+          "stop_spl_025_strict": 0.15780339425816317,
+          "stop_sr_025_mtu3d_leq": 0.6060606060606061,
+          "stop_spl_025_mtu3d_leq": 0.15780339425816317,
+          "soft_spl": 0.18066604451242776,
+          "final_dtg_m": 2.404475335285745,
+          "stop_call_rate": 0.9393939393939394,
+          "episode_count": 66,
+          "scene_count": 14,
+          "stop_called_count": 62,
+          "ever_entered_025_without_stop_count": 1,
+          "final_prox_025_without_stop_count": 0
+        }
+      },
+      "treatment_minus_immutable_v187_correct": {
+        "episode_weighted_benefit": {
+          "sr_010_stop_strict": 0.0,
+          "spl_010_stop_strict": 0.0,
+          "prox_025_leq": 0.0,
+          "prox_spl_025_leq": 0.0,
+          "stop_sr_025_strict": 0.0,
+          "stop_spl_025_strict": 0.0,
+          "stop_sr_025_mtu3d_leq": 0.0,
+          "stop_spl_025_mtu3d_leq": 0.0,
+          "soft_spl": -0.0003233666037110172,
+          "final_dtg_m": -0.025103923046227994,
+          "stop_call_rate": 0.0
+        },
+        "scene_equal_weight": {
+          "sr_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "spl_010_stop_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "prox_spl_025_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_strict": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "soft_spl": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.00030488851207038665,
+            "ci95": [
+              -0.0009146655362111599,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "final_dtg_m": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": -0.023669413157871792,
+            "ci95": [
+              -0.07100823947361537,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          },
+          "stop_call_rate": {
+            "scene_count": 14,
+            "equal_scene_weight_point_estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_samples": 100000
+          }
+        },
+        "episode_direction": {
+          "sr_010_stop_strict": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "spl_010_stop_strict": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "prox_025_leq": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "prox_spl_025_leq": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "stop_sr_025_strict": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "stop_spl_025_strict": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "stop_sr_025_mtu3d_leq": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "stop_spl_025_mtu3d_leq": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          },
+          "soft_spl": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 1,
+            "ties": 65
+          },
+          "final_dtg_m": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 1,
+            "ties": 65
+          },
+          "stop_call_rate": {
+            "rescue_or_better": 0,
+            "harm_or_worse": 0,
+            "ties": 66
+          }
+        }
+      },
+      "mechanism": {
+        "episode_count": 66,
+        "decision_count": 1085,
+        "point_branch_active_decisions": 1085,
+        "point_changed_decision_argmax": 0,
+        "v183_audit_present_decisions": 1085,
+        "v183_accept_point_branch_decisions": 704,
+        "v183_reject_point_branch_decisions": 381,
+        "v183_point_class_change_decisions": 200,
+        "navigation_action_count": 12644,
+        "update_request_count": 12578,
+        "state_advance_request_count": 0,
+        "map_commit_count": 12578,
+        "rotation_only_commit_count": 5786,
+        "point_branch_acceptance_rate_when_v183_present": 0.6488479262672812
+      },
+      "control_mechanism": {
+        "episode_count": 66,
+        "decision_count": 1082,
+        "point_branch_active_decisions": 1082,
+        "point_changed_decision_argmax": 0,
+        "v183_audit_present_decisions": 1082,
+        "v183_accept_point_branch_decisions": 696,
+        "v183_reject_point_branch_decisions": 386,
+        "v183_point_class_change_decisions": 205,
+        "navigation_action_count": 12644,
+        "update_request_count": 12578,
+        "state_advance_request_count": 0,
+        "map_commit_count": 6796,
+        "rotation_only_commit_count": 0,
+        "point_branch_acceptance_rate_when_v183_present": 0.6432532347504621
+      },
+      "paired_behavior": {
+        "schema": "nav3r-icra2027-v011-e2-action-divergence-audit/v1",
+        "status": "passed",
+        "source_analysis": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r2/analysis.json",
+          "sha256": "9d1b135d6fae5022caf1ee21c2676277c3bb589c329f21d91a4aca3ff7d17c78"
+        },
+        "episode_count": 66,
+        "identity_set_exact": true,
+        "primitive_action_trace_exact": {
+          "count": 65,
+          "rate": 0.9848484848484849
+        },
+        "high_level_decision_signature_exact": {
+          "count": 59,
+          "rate": 0.8939393939393939,
+          "target_coordinates_rounded_to": "1e-5 m"
+        },
+        "all_reported_scalar_metrics_exact": {
+          "count": 65,
+          "rate": 0.9848484848484849
+        },
+        "different_episode_count": 7,
+        "differences": [
+          {
+            "identity_sha256": "024b80225b608377f2bf71234792e046e395909f488a463e590cdc96f4b37890",
+            "scene_id": "k1cupFYWXJ6",
+            "episode_id": "5",
+            "object_category": "chair",
+            "first_action_difference_index": null,
+            "treatment_action_count": 273,
+            "control_action_count": 273,
+            "first_decision_difference_index": 4,
+            "treatment_decision_count": 11,
+            "control_decision_count": 11,
+            "scalar_deltas_treatment_minus_control": {
+              "success_010m": 0.0,
+              "spl_010m": 0.0,
+              "success_025m": 0.0,
+              "spl_025m": 0.0,
+              "soft_spl": 0.0,
+              "final_dtg_m": 0.0,
+              "stop_called": 0.0
+            },
+            "treatment_schedule": "every_observation",
+            "control_schedule": "defer_commit_until_translation",
+            "treatment_map_commits": 260,
+            "control_map_commits": 159
+          },
+          {
+            "identity_sha256": "26a18b5626b5b6d76858eef9edb6db5f5c6b54085d8d634f49be7f5ef54ba6ad",
+            "scene_id": "6s7QHgap2fW",
+            "episode_id": "4",
+            "object_category": "toilet",
+            "first_action_difference_index": null,
+            "treatment_action_count": 107,
+            "control_action_count": 107,
+            "first_decision_difference_index": 6,
+            "treatment_decision_count": 8,
+            "control_decision_count": 8,
+            "scalar_deltas_treatment_minus_control": {
+              "success_010m": 0.0,
+              "spl_010m": 0.0,
+              "success_025m": 0.0,
+              "spl_025m": 0.0,
+              "soft_spl": 0.0,
+              "final_dtg_m": 0.0,
+              "stop_called": 0.0
+            },
+            "treatment_schedule": "every_observation",
+            "control_schedule": "defer_commit_until_translation",
+            "treatment_map_commits": 94,
+            "control_map_commits": 48
+          },
+          {
+            "identity_sha256": "707c7d109a591369638261b0d5aef9b66134981daf25507ee068f9ba1c246344",
+            "scene_id": "p53SfW6mjZe",
+            "episode_id": "5",
+            "object_category": "chair",
+            "first_action_difference_index": null,
+            "treatment_action_count": 105,
+            "control_action_count": 105,
+            "first_decision_difference_index": 4,
+            "treatment_decision_count": 6,
+            "control_decision_count": 6,
+            "scalar_deltas_treatment_minus_control": {
+              "success_010m": 0.0,
+              "spl_010m": 0.0,
+              "success_025m": 0.0,
+              "spl_025m": 0.0,
+              "soft_spl": 0.0,
+              "final_dtg_m": 0.0,
+              "stop_called": 0.0
+            },
+            "treatment_schedule": "every_observation",
+            "control_schedule": "defer_commit_until_translation",
+            "treatment_map_commits": 92,
+            "control_map_commits": 56
+          },
+          {
+            "identity_sha256": "9181e0c435d87309a6ca4db37d336648cf91c9ee8005d9a185a22a1320af3834",
+            "scene_id": "k1cupFYWXJ6",
+            "episode_id": "6",
+            "object_category": "plant",
+            "first_action_difference_index": null,
+            "treatment_action_count": 131,
+            "control_action_count": 131,
+            "first_decision_difference_index": 5,
+            "treatment_decision_count": 6,
+            "control_decision_count": 6,
+            "scalar_deltas_treatment_minus_control": {
+              "success_010m": 0.0,
+              "spl_010m": 0.0,
+              "success_025m": 0.0,
+              "spl_025m": 0.0,
+              "soft_spl": 0.0,
+              "final_dtg_m": 0.0,
+              "stop_called": 0.0
+            },
+            "treatment_schedule": "every_observation",
+            "control_schedule": "defer_commit_until_translation",
+            "treatment_map_commits": 118,
+            "control_map_commits": 65
+          },
+          {
+            "identity_sha256": "9289d8e0425e95f821daee2ad51a8672d5bf1a698d6545a2869a565dedc30916",
+            "scene_id": "qyAac8rV8Zk",
+            "episode_id": "2",
+            "object_category": "bed",
+            "first_action_difference_index": null,
+            "treatment_action_count": 151,
+            "control_action_count": 151,
+            "first_decision_difference_index": 4,
+            "treatment_decision_count": 8,
+            "control_decision_count": 8,
+            "scalar_deltas_treatment_minus_control": {
+              "success_010m": 0.0,
+              "spl_010m": 0.0,
+              "success_025m": 0.0,
+              "spl_025m": 0.0,
+              "soft_spl": 0.0,
+              "final_dtg_m": 0.0,
+              "stop_called": 0.0
+            },
+            "treatment_schedule": "every_observation",
+            "control_schedule": "defer_commit_until_translation",
+            "treatment_map_commits": 138,
+            "control_map_commits": 69
+          },
+          {
+            "identity_sha256": "b8d8e37d04fe6ea27611c113975cc3056d9eb2795bd7650899fac861d8a26941",
+            "scene_id": "5cdEh9F2hJL",
+            "episode_id": "1",
+            "object_category": "tv_monitor",
+            "first_action_difference_index": null,
+            "treatment_action_count": 500,
+            "control_action_count": 500,
+            "first_decision_difference_index": 4,
+            "treatment_decision_count": 15,
+            "control_decision_count": 15,
+            "scalar_deltas_treatment_minus_control": {
+              "success_010m": 0.0,
+              "spl_010m": 0.0,
+              "success_025m": 0.0,
+              "spl_025m": 0.0,
+              "soft_spl": 0.0,
+              "final_dtg_m": 0.0,
+              "stop_called": 0.0
+            },
+            "treatment_schedule": "every_observation",
+            "control_schedule": "defer_commit_until_translation",
+            "treatment_map_commits": 487,
+            "control_map_commits": 290
+          },
+          {
+            "identity_sha256": "c72307a640b24f655bf7d6b38268874bb1d4eb652ff8951ed7c2494b4e2962e3",
+            "scene_id": "p53SfW6mjZe",
+            "episode_id": "2",
+            "object_category": "tv_monitor",
+            "first_action_difference_index": 107,
+            "treatment_action_count": 500,
+            "control_action_count": 500,
+            "first_decision_difference_index": 4,
+            "treatment_decision_count": 22,
+            "control_decision_count": 19,
+            "scalar_deltas_treatment_minus_control": {
+              "success_010m": 0.0,
+              "spl_010m": 0.0,
+              "success_025m": 0.0,
+              "spl_025m": 0.0,
+              "soft_spl": -0.021342195844927067,
+              "final_dtg_m": 1.6568589210510254,
+              "stop_called": 0.0
+            },
+            "treatment_schedule": "every_observation",
+            "control_schedule": "defer_commit_until_translation",
+            "treatment_map_commits": 487,
+            "control_map_commits": 293
+          }
+        ],
+        "interpretation_boundary": "This audit measures paired behavioral divergence only. Exact or near-exact behavior does not prove the internal maps are identical; schedule counters and the primary E2 mechanism audit must be reported alongside it."
+      },
+      "remote_inventory_summary": {
+        "file_count": 100,
+        "total_bytes": 524344498,
+        "record_jsonl_rows": 66,
+        "video_count": 66,
+        "extension_counts": {
+          ".csv": 1,
+          ".json": 18,
+          ".jsonl": 4,
+          ".log": 8,
+          ".mp4": 66,
+          ".txt": 3
+        },
+        "symlink_count": 0
+      },
+      "interpretation": "Every-observation increased map commits and added rotation-only commits without improving any binary navigation metric; one paired episode diverged in primitive actions and worsened continuous progress.",
+      "prior_failed_r1": {
+        "formal": {
+          "status": "failed_incomplete",
+          "root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r1",
+          "selection_sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+          "selection_episode_count": 66,
+          "complete_record_count": 48,
+          "record_file_count": 4,
+          "video_count": 50,
+          "videos_without_complete_record": [
+            "treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_4_02e111f1dc_673382.mp4",
+            "treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_3_d2910772d7_673380.mp4"
+          ],
+          "missing_selection_indices": [
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "first_missing_selection_index": 43,
+          "first_missing_episode": {
+            "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+            "scene_id": "5cdEh9F2hJL",
+            "episode_index": 4,
+            "episode_id": "4",
+            "object_category": "tv_monitor",
+            "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/5cdEh9F2hJL.json.gz",
+            "source_selection_index": 301
+          },
+          "duplicate_complete_identities": [],
+          "unexpected_complete_identities": [],
+          "gates": {
+            "selection_is_66_unique": true,
+            "records_are_unique_and_expected": true,
+            "all_66_records_complete": false,
+            "completed_marker_present": false,
+            "quality_gate_failure_observed": true
+          },
+          "observed_worker_error": "RuntimeError: worker error: {'type': 'error', 'error_type': 'RuntimeError', 'error': 'ZPlusM/PTv3 has no quality-gated point cache before a navigation decision: no accepted reconstruction', 'goal_coordinates_used': False}",
+          "performance_interpretation_allowed": false,
+          "reason_performance_interpretation_forbidden": "The preregistered 66-episode panel is incomplete; missing rows are not missing at random and cannot be replaced or ignored."
+        },
+        "isolated_runtime_diagnostic": {
+          "status": "passed",
+          "root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_failure_identity_isolated_reproduction_r2",
+          "scope": "runtime_diagnostic_only_not_navigation_performance",
+          "arms": {
+            "every_observation": {
+              "status": "complete",
+              "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+              "identity_matches": true,
+              "scene_id": "5cdEh9F2hJL",
+              "episode_id": "4",
+              "object_category": "tv_monitor",
+              "schedule": "every_observation",
+              "steps": 13,
+              "decision_count": 1,
+              "initial_scan_geometry_update_requests": 11,
+              "initial_scan_successful_point_updates": 11,
+              "initial_scan_successful_generic_point_updates": 11,
+              "initial_scan_rejected_point_updates": 0,
+              "initial_scan_skipped_point_updates": 0,
+              "first_navigation_action": "TURN_LEFT",
+              "reached_first_navigation_action": true,
+              "trusted_voxel_sequence": [
+                11586,
+                20280,
+                28252,
+                38488,
+                48439,
+                51767,
+                56229,
+                64157,
+                70882,
+                81901,
+                82221
+              ],
+              "runtime_seconds": 34.09156372770667,
+              "goal_coordinates_used": false,
+              "record_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_failure_identity_isolated_reproduction_r2/every_observation/run/records_nav3r_zplusm_mtu3d_743085.jsonl",
+              "record_file_sha256": "0cf1b41449afe300efa9ef2be1a116cd19c30daac238701f61fe8df1b779fa2a"
+            },
+            "defer_commit_until_translation": {
+              "status": "complete",
+              "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+              "identity_matches": true,
+              "scene_id": "5cdEh9F2hJL",
+              "episode_id": "4",
+              "object_category": "tv_monitor",
+              "schedule": "defer_commit_until_translation",
+              "steps": 13,
+              "decision_count": 1,
+              "initial_scan_geometry_update_requests": 11,
+              "initial_scan_successful_point_updates": 11,
+              "initial_scan_successful_generic_point_updates": 11,
+              "initial_scan_rejected_point_updates": 0,
+              "initial_scan_skipped_point_updates": 0,
+              "first_navigation_action": "TURN_RIGHT",
+              "reached_first_navigation_action": true,
+              "trusted_voxel_sequence": [
+                10906,
+                19287,
+                27186,
+                37513,
+                47635,
+                51078,
+                55313,
+                63549,
+                70358,
+                82209,
+                82687
+              ],
+              "runtime_seconds": 23.306347960606217,
+              "goal_coordinates_used": false,
+              "record_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_failure_identity_isolated_reproduction_r2/defer_commit_until_translation/run/records_nav3r_zplusm_mtu3d_768310.jsonl",
+              "record_file_sha256": "ab742f234eb99206084e34e6546fc445bc3c0d7d86ef530e90b21d24ff279e2e"
+            }
+          },
+          "gates": {
+            "both_arms_complete": true,
+            "both_arms_exact_identity": true,
+            "both_arms_reach_first_navigation_action": true,
+            "both_arms_11_of_11_initial_updates": true,
+            "goal_coordinates_never_used": true,
+            "diagnostic_completed_marker_present": true
+          }
+        },
+        "causal_interpretation": {
+          "excluded": [
+            "deterministic invalidity of the frozen HM3D episode identity",
+            "deterministic inability of every_observation to produce an accepted initial cache on this identity",
+            "a persistent broken ZPlusM/PTv3 signal path in the isolated diagnostic"
+          ],
+          "not_yet_distinguished": [
+            "long-lived process or CUDA/provider-state accumulation",
+            "transient resource pressure or allocation fragmentation during the formal run",
+            "a nondeterministic reconstruction-quality outlier"
+          ],
+          "required_next_step": "Repeat the unchanged 66-episode E2 protocol in a clean GPU window; do not reuse the 48 partial records as efficacy evidence."
+        }
+      }
+    },
+    "E5_seed_feasibility": {
+      "status": "not_eligible_under_immutable_runner",
+      "gpu_run_performed": false,
+      "training_performed": false,
+      "aggregate": {
+        "sha256": "1228abe3ad57f7c2b3572aab3224bf0235d763c0aefeb8e67f0e360c85df3620",
+        "passed": true,
+        "selected_seed": 123,
+        "selected_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b"
+      },
+      "candidate_seeds": {
+        "42": {
+          "path": "runtime/ptv3/objectnav_v182_layer34_gate_formal_r3_seed42_20260823",
+          "adapter_sha256": "b5c52fb5ac74665821a9cd9579c5ed0aeb739e0fa061f35a9b5a5a7e9ac28ccc",
+          "training_report_sha256": "ed66dce65bc97939c1be0c3b58b0229bf6c9e0064d827971df5f86afee02e4ce",
+          "training_report_status": "phase1_ready",
+          "directly_loadable_by_immutable_runner": false
+        },
+        "777": {
+          "path": "runtime/ptv3/objectnav_v182_layer34_gate_formal_r2_seed777_20260823",
+          "adapter_sha256": "29e89bdd39c2b6f1bcccaf39c4cd0f14764d006e61fffe0a9aa88dd2be701474",
+          "training_report_sha256": "2038b0b94745b48baedcdf212ea18ee6873d04c6959603f0fafb298f0af1b857",
+          "training_report_status": "phase1_ready",
+          "directly_loadable_by_immutable_runner": false
+        }
+      },
+      "decision": "Do not run E5 with an edited admission rule under the current paper supplement. Such a run would no longer satisfy the plan's condition that the current runner directly load the checkpoints and would require a separate preregistered protocol amendment.",
+      "claim_boundary": "This audit does not evaluate seed42 or seed777 online performance."
+    }
+  },
+  "evidence_provenance": {
+    "v182": {
+      "relative_path": "recovered_versions/objectnav_v182_v187_v189_v191_repro_bundle/evidence/v182_offline/v182_three_seed_aggregate.json",
+      "sha256": "1228abe3ad57f7c2b3572aab3224bf0235d763c0aefeb8e67f0e360c85df3620",
+      "bytes": 6408
+    },
+    "v187": {
+      "relative_path": "recovered_versions/objectnav_v182_v187_v189_v191_repro_bundle/evidence/v187_online66/dev66_r1/analysis.json",
+      "sha256": "af8829cf9cc4cba92a832b93e279c24c3bb856757f81d80f4debdcd55074d5e7",
+      "bytes": 51429
+    },
+    "v189": {
+      "relative_path": "recovered_versions/objectnav_v182_v187_v189_v191_repro_bundle/evidence/v189_ablation66/analysis.json",
+      "sha256": "eefa9903414242c577ad35081ccc89a7600dd79682f2b82b693a735eef896a78",
+      "bytes": 25489
+    },
+    "v191": {
+      "relative_path": "recovered_versions/objectnav_v182_v187_v189_v191_repro_bundle/evidence/v191_full386/analysis.json",
+      "sha256": "1fec1fad9c1569b454b3a8eec26fcf96462ff0b2313b583f07a6cf2dd28e8d4a",
+      "bytes": 14015
+    },
+    "e0": {
+      "relative_path": "results/e0_stop_latency/e0_stop_latency_analysis.json",
+      "sha256": "49ccb264890979898873911ebfb2bd018f61b4bbd04ec77b6be07e65529c30c0",
+      "bytes": 43920
+    },
+    "e1": {
+      "relative_path": "results/e1_no_v183_formal_disjoint_pairs_r1/analysis.json",
+      "sha256": "ffe1640402614d9c82331f3d50be9eb3dc558e7c99cf3f6cf66324bc10d5dc59",
+      "bytes": 15640
+    },
+    "e2": {
+      "relative_path": "results/e2_runtime_failure_audit_20260831.json",
+      "sha256": "55eaa19bf988cd752030720cf1f7c4c4a1f17c6ec4c7dc984320406174a06678",
+      "bytes": 6804
+    },
+    "e2_r2": {
+      "relative_path": "results/e2_every_observation_formal_disjoint_pairs_r2/analysis.json",
+      "sha256": "9d1b135d6fae5022caf1ee21c2676277c3bb589c329f21d91a4aca3ff7d17c78",
+      "bytes": 15142
+    },
+    "e2_r2_action": {
+      "relative_path": "results/e2_every_observation_formal_disjoint_pairs_r2/action_divergence_audit.json",
+      "sha256": "426fd6722024d66ce6b24f55b157fb03dfb0f0b7ebb422fb7bc0726b7d3f0e96",
+      "bytes": 7147
+    },
+    "e2_r2_inventory": {
+      "relative_path": "remote_assets/e2_every_observation_formal_disjoint_pairs_r2_inventory.json",
+      "sha256": "ef9628cd1ef18e72e8ab7f62f5003f49a25659d8fbc3d3fbf648d0a4ba36d53e",
+      "bytes": 25750
+    },
+    "e5": {
+      "relative_path": "results/e5_seed_feasibility/e5_current_runner_feasibility_audit_20260831.json",
+      "sha256": "821495b3f5061ea77c1fcbe5b53a14e6eedc737ff7851c4152ca311d3029b39e",
+      "bytes": 2197
+    },
+    "e3_preregistration": {
+      "relative_path": "configs/preregistration_e3_memory_profile_20260831.json",
+      "sha256": "80f3e59c23ee564aa722fa7e0e27b38c7d8fa4c014a17a25359daa9cc10cfa4d",
+      "bytes": 3918
+    },
+    "e4_preregistration": {
+      "relative_path": "configs/preregistration_e4_confidence_sensitivity_20260831.json",
+      "sha256": "2d99d0d5321b55f010142cf5b07b960aefa2c3b3d480dbca28fab0f40f98e3c4",
+      "bytes": 6787
+    }
+  }
+}

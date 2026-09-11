@@ -1,0 +1,32 @@
+{
+  "schema": "nav3r-icra2027-v011-e3-smoke-analysis-scope-amendment/v1",
+  "created_before_e3_profile_outcomes": true,
+  "reason": "pre-run static review found that the smoke launcher evaluates only frozen selection index 0 while the original analyzer unconditionally required all twelve identities, which would reject a valid smoke after execution",
+  "failure_observed": false,
+  "gpu_run_observed": false,
+  "model_data_metrics_or_thresholds_changed": false,
+  "fix": {
+    "analyzer_accepts_scope": ["smoke", "formal"],
+    "analyzer_accepts_frozen_indices": true,
+    "smoke_requires_exact_index_zero": true,
+    "formal_requires_exact_indices_zero_through_eleven": true,
+    "all_behavior_memory_hash_and_video_gates_unchanged": true
+  },
+  "smoke_subset": {
+    "indices": [0],
+    "episode_count_per_arm": 1,
+    "paired_trajectory_count": 2
+  },
+  "formal_subset": {
+    "indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "episode_count_per_arm": 12,
+    "paired_trajectory_count": 24
+  },
+  "code_sha256": {
+    "original_analyzer_sha256": "238fe64763d903114f181affe7645b09e48788953ff5f26f09f65957ef004d67",
+    "revised_analyzer_sha256": "89153b5dea2c36178f74006816c447fd0ad48ac3691f958790e29375983a356a",
+    "original_disjoint_pair_runner_sha256": "32323c2ba2b9d00666426ffd233d77a97f72b78eb76ae98b63e023bc3317b088",
+    "revised_disjoint_pair_runner_sha256": "b7c7d26308b2bcbc8e289795152d76dc8835d30fd4613cf86bc8f7cda8e7d3a7"
+  },
+  "interpretation": "infrastructure-only correction made before any E3 smoke or formal outcome; it cannot improve or select navigation or memory results"
+}

@@ -1,0 +1,11 @@
+--- before/v030_zh_literal_review
++++ after/v030_zh_literal_review
+@@ -357,7 +357,7 @@
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/mechanism_comparison.pdf}
+-\caption{\textbf{记忆干预检验几何、对象语义与场景特定证据。} 十个条件使用覆盖 36 个场景的相同 66 个回合。按对照目的分组；蓝色为正确重建，虚线为冻结基线，空心点为在每个回合内先求得的三个复本均值。StopSR/StopSPL 要求在距目标视点 0.25m 内执行 \textsc{Stop}。数值按回合加权，各指标使用独立横轴。图中为点估计，配对差值的不确定性见正文。}
++\caption{\textbf{记忆干预检验几何、对象语义与场景特定证据。} 十个条件使用覆盖 36 个场景的相同 66 个回合。按对照目的分组；蓝色菱形为正确重建，灰色方形和虚线为冻结基线，空心圆为在每个回合内先求得的三个复本均值。StopSR/StopSPL 要求在距目标视点 0.25m 内执行 \textsc{Stop}。数值按回合加权，各指标使用独立横轴。图中为点估计，配对差值的不确定性见正文。}
+ \label{fig:mechanism66}
+ \end{figure*}
+ 

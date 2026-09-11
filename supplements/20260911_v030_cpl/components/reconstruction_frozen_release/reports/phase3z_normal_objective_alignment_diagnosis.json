@@ -1,0 +1,197 @@
+{
+  "changed_report_gate_result": {
+    "eligible_candidate_count": 0,
+    "selected": null
+  },
+  "comparison": {
+    "changed_surface_normal_weight": 0.075,
+    "matched_checkpoint_steps": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500
+    ],
+    "only_intended_change": "surface_normal_weight",
+    "reference_surface_normal_weight": 0.05
+  },
+  "conclusion": "scalar_normal_weight_trades_away_raw_accuracy_without_gate_pass",
+  "official_test_set_used": false,
+  "paired_checkpoints": [
+    {
+      "raw_nc_changed": 0.549262597962576,
+      "raw_nc_reference": 0.5514465044451601,
+      "relative_improvement": {
+        "metric_acc": -0.00033120011635765347,
+        "metric_comp": 0.0002359375506201984,
+        "metric_nc": -0.0008920064296879545,
+        "raw_acc": -0.0003267373889726019,
+        "raw_comp": 0.00024818800453427003,
+        "raw_nc": -0.00396032337675508
+      },
+      "step": 50
+    },
+    {
+      "raw_nc_changed": 0.549208950844016,
+      "raw_nc_reference": 0.5499259024572257,
+      "relative_improvement": {
+        "metric_acc": -0.0003776037079119854,
+        "metric_comp": 0.0003776251441098049,
+        "metric_nc": 0.0007552953131505367,
+        "raw_acc": -0.0007302512366605839,
+        "raw_comp": 0.00013309261399621408,
+        "raw_nc": -0.0013037240290122401
+      },
+      "step": 100
+    },
+    {
+      "raw_nc_changed": 0.5501043520459105,
+      "raw_nc_reference": 0.5501191520476543,
+      "relative_improvement": {
+        "metric_acc": 0.00012611150377946946,
+        "metric_comp": 0.0005388216989890526,
+        "metric_nc": -0.0003916832172680263,
+        "raw_acc": -0.0007257751509715791,
+        "raw_comp": 0.0006962874532948305,
+        "raw_nc": -2.690326575382844e-05
+      },
+      "step": 150
+    },
+    {
+      "raw_nc_changed": 0.5499151983188263,
+      "raw_nc_reference": 0.5497280169352238,
+      "relative_improvement": {
+        "metric_acc": -0.0006138865795102343,
+        "metric_comp": 0.000767336894215624,
+        "metric_nc": 0.00039344471962725694,
+        "raw_acc": -0.0009554220470707413,
+        "raw_comp": 0.000878599855329952,
+        "raw_nc": 0.0003404981697059394
+      },
+      "step": 200
+    },
+    {
+      "raw_nc_changed": 0.5510494109664007,
+      "raw_nc_reference": 0.5518803215826287,
+      "relative_improvement": {
+        "metric_acc": -0.0004944674589989838,
+        "metric_comp": 0.0008132773588442981,
+        "metric_nc": 0.0017953015217931191,
+        "raw_acc": -0.0011275250351622935,
+        "raw_comp": 0.0009754840297707046,
+        "raw_nc": -0.0015055992825494682
+      },
+      "step": 250
+    },
+    {
+      "raw_nc_changed": 0.5510363887233977,
+      "raw_nc_reference": 0.5482586866572076,
+      "relative_improvement": {
+        "metric_acc": -0.00022110377260303672,
+        "metric_comp": 0.0007162221880082444,
+        "metric_nc": 0.004554236041569595,
+        "raw_acc": -0.0012680782322815405,
+        "raw_comp": 0.0009552732470544267,
+        "raw_nc": 0.005066407762959583
+      },
+      "step": 300
+    },
+    {
+      "raw_nc_changed": 0.5471686930498724,
+      "raw_nc_reference": 0.548566301941138,
+      "relative_improvement": {
+        "metric_acc": -0.00011143792071295202,
+        "metric_comp": 0.0005832694383769355,
+        "metric_nc": 0.0026396283938901967,
+        "raw_acc": -0.0008506951822073706,
+        "raw_comp": 0.00035282881581967453,
+        "raw_nc": -0.002547748351147492
+      },
+      "step": 350
+    },
+    {
+      "raw_nc_changed": 0.550151972289289,
+      "raw_nc_reference": 0.548578081739242,
+      "relative_improvement": {
+        "metric_acc": -0.00033516616244944113,
+        "metric_comp": 0.00069074574873376,
+        "metric_nc": -0.0007007066076636158,
+        "raw_acc": -0.001526165774198584,
+        "raw_comp": 0.0011059423515141491,
+        "raw_nc": 0.002869036519025743
+      },
+      "step": 400
+    },
+    {
+      "raw_nc_changed": 0.5519593961964752,
+      "raw_nc_reference": 0.5474688229509957,
+      "relative_improvement": {
+        "metric_acc": -0.0003951356704948376,
+        "metric_comp": 0.0005008183640463528,
+        "metric_nc": 0.0027652247195656013,
+        "raw_acc": -0.0010880838240958008,
+        "raw_comp": 0.0002621492387675003,
+        "raw_nc": 0.008202427347869938
+      },
+      "step": 450
+    },
+    {
+      "raw_nc_changed": 0.5503311675457468,
+      "raw_nc_reference": 0.5494613182489113,
+      "relative_improvement": {
+        "metric_acc": -3.728574476948272e-05,
+        "metric_comp": 0.0008012683699745972,
+        "metric_nc": 2.7453649236875123e-05,
+        "raw_acc": -0.001060528455461735,
+        "raw_comp": 0.0016647908014619276,
+        "raw_nc": 0.001583094692830559
+      },
+      "step": 500
+    }
+  ],
+  "recommendation": "Do not increase the scalar normal weight again. Restore the reference normal weight and change the one-sided coverage term to a bidirectional Chamfer term so the next single-variable pilot directly optimizes both prioritized Raw Accuracy and Raw Completeness.",
+  "status": "complete",
+  "summary": {
+    "metric_acc": {
+      "improved_checkpoint_count": 1,
+      "matched_checkpoint_count": 10,
+      "mean_relative_improvement": -0.00027911756300291377,
+      "median_relative_improvement": -0.0003331831394035473
+    },
+    "metric_comp": {
+      "improved_checkpoint_count": 10,
+      "matched_checkpoint_count": 10,
+      "mean_relative_improvement": 0.0006025322755918868,
+      "median_relative_improvement": 0.0006370075935553478
+    },
+    "metric_nc": {
+      "improved_checkpoint_count": 7,
+      "matched_checkpoint_count": 10,
+      "mean_relative_improvement": 0.0010946188104213584,
+      "median_relative_improvement": 0.0005743700163888968
+    },
+    "raw_acc": {
+      "improved_checkpoint_count": 0,
+      "matched_checkpoint_count": 10,
+      "mean_relative_improvement": -0.0009659262327082832,
+      "median_relative_improvement": -0.0010079752512662382
+    },
+    "raw_comp": {
+      "improved_checkpoint_count": 10,
+      "matched_checkpoint_count": 10,
+      "mean_relative_improvement": 0.000727263641154365,
+      "median_relative_improvement": 0.0007874436543123912
+    },
+    "raw_nc": {
+      "improved_checkpoint_count": 5,
+      "matched_checkpoint_count": 10,
+      "mean_relative_improvement": 0.0008717166187173653,
+      "median_relative_improvement": 0.00015679745197605548
+    }
+  }
+}

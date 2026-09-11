@@ -1,0 +1,11 @@
+--- v030/root.tex (before)
++++ v030/root.tex
+@@ -161,7 +161,7 @@
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/navigation_interface.pdf}
+-\caption{\textbf{Accepted geometry becomes local evidence before it can affect action.} (a) Metric calibration and depth-consistency checks precede atomic commit; a rejected proposal preserves the map/cache and resets the stream. (b) Candidate-centered shells expose frozen PTv3 content with 0.5/1.5/3.0m radii and 32/20/12 capacities. Geometry, quality, and object-only semantics guide keys; PTv3 supplies values. (c) A residual enters between frozen layers 3 and 4. The arbiter selects point-informed or frozen Ground logits at the same state; Decision remains frozen. Spatial sketches are schematic.}
++\caption{\textbf{Admitted geometry reaches a frozen policy through local readout and reversible arbitration.} (a) Nav3R calibrates and admits updates to metric memory; rejection preserves the map/cache and resets the stream. (b) Candidate-centered, disjoint shells expose local PTv3 content. PTv3 supplies both keys and values; geometry, quality, and object-only semantics additionally condition keys. (c) A gated residual enters between frozen layers 3 and 4. Both decoder evaluations share frozen weights; $A_t$ selects Ground, while Decision remains baseline. RGB and geometry show an audited ObjectNav replay. The displayed candidate illustrates local support at an early guarded state ($A_t=0$), not the executed waypoint. Rings are horizontal sections of 3D shells; feature blocks depict the mechanism, not measured attention.}
+ \label{fig:method_overview}
+ \end{figure*}
+ 

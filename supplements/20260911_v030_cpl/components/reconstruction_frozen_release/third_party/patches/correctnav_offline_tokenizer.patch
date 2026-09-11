@@ -1,0 +1,17 @@
+diff --git a/CorrectNav/conversation.py b/CorrectNav/conversation.py
+index 21682cb..e0058c6 100644
+--- a/CorrectNav/conversation.py
++++ b/CorrectNav/conversation.py
+@@ -378,8 +378,11 @@ conv_llava_llama_2 = Conversation(
+ )
+ 
+ def safe_load_tokenizer(tokenizer_id):
++    # Conversation templates are registered at import time.  A tokenizer used
++    # only by an unrelated template must not trigger a network download (or
++    # lengthy Hub retries) when CorrectNav is deployed on an offline robot.
+     try:
+-        return AutoTokenizer.from_pretrained(tokenizer_id)
++        return AutoTokenizer.from_pretrained(tokenizer_id, local_files_only=True)
+     except Exception:
+         return None
+

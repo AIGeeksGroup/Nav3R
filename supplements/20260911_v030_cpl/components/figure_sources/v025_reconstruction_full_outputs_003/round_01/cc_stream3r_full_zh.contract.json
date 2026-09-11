@@ -1,0 +1,453 @@
+{
+  "original_architecture_elements_unchanged": 202,
+  "original_slots_unchanged": {
+    "rgb-view-1": {
+      "x": 20.0,
+      "y": 125.52255639097744,
+      "w": 141.0,
+      "h": 104.95488721804512
+    },
+    "global-illustration-1": {
+      "x": 822.7592592592592,
+      "y": 72.0,
+      "w": 106.48148148148148,
+      "h": 75.0
+    },
+    "conf_global-illustration-1": {
+      "x": 960.15625,
+      "y": 72.0,
+      "w": 109.6875,
+      "h": 75.0
+    },
+    "local-illustration-1": {
+      "x": 824.4375,
+      "y": 189.0,
+      "w": 103.12500000000001,
+      "h": 75.0
+    },
+    "conf_local-illustration-1": {
+      "x": 964.4791666666666,
+      "y": 189.0,
+      "w": 101.04166666666667,
+      "h": 75.0
+    },
+    "rgb-view-2": {
+      "x": 20.0,
+      "y": 355.52255639097746,
+      "w": 141.0,
+      "h": 104.95488721804512
+    },
+    "global-illustration-2": {
+      "x": 829.810975609756,
+      "y": 302.0,
+      "w": 92.3780487804878,
+      "h": 75.0
+    },
+    "conf_global-illustration-2": {
+      "x": 966.5243902439024,
+      "y": 302.0,
+      "w": 96.95121951219512,
+      "h": 75.0
+    },
+    "local-illustration-2": {
+      "x": 825.1438356164383,
+      "y": 419.0,
+      "w": 101.7123287671233,
+      "h": 75.00000000000001
+    },
+    "conf_local-illustration-2": {
+      "x": 965.1712328767123,
+      "y": 419.0,
+      "w": 99.65753424657535,
+      "h": 75.00000000000001
+    },
+    "rgb-view-3": {
+      "x": 20.0,
+      "y": 601.0526315789474,
+      "w": 141.0,
+      "h": 103.89473684210526
+    },
+    "global-illustration-3": {
+      "x": 823.1153846153846,
+      "y": 547.0,
+      "w": 105.76923076923077,
+      "h": 75.0
+    },
+    "conf_global-illustration-3": {
+      "x": 962.5961538461538,
+      "y": 547.0,
+      "w": 104.8076923076923,
+      "h": 75.0
+    },
+    "local-illustration-3": {
+      "x": 825.1438356164383,
+      "y": 664.0,
+      "w": 101.7123287671233,
+      "h": 75.00000000000001
+    },
+    "conf_local-illustration-3": {
+      "x": 965.1712328767123,
+      "y": 664.0,
+      "w": 99.65753424657535,
+      "h": 75.00000000000001
+    },
+    "incremental-render-2": {
+      "x": 1141.9501845018451,
+      "y": 110.0,
+      "w": 423.09963099630994,
+      "h": 273.0
+    },
+    "incremental-render-5": {
+      "x": 1142.7279411764705,
+      "y": 460.0,
+      "w": 421.54411764705884,
+      "h": 273.0
+    }
+  },
+  "all_17_slots_filled": true,
+  "missing_placeholders": 0,
+  "direct_output_fields": true,
+  "native_camera_frustums": 7,
+  "input_grid_schematic": true,
+  "confidence_scale": "sequential, logarithmic, same min/max across all five views within each head; not probabilities",
+  "scales": {
+    "global_confidence": [
+      1.0753965377807617,
+      11.05983829498291
+    ],
+    "depth_confidence": [
+      1.093899130821228,
+      37.75372314453125
+    ],
+    "depth": [
+      0.05932338908314705,
+      1.5088692903518677
+    ]
+  },
+  "projection": {
+    "yaw": -65,
+    "elevation": 12,
+    "common_limits_for_accumulation": true
+  },
+  "records": [
+    {
+      "id": "rgb-view-1",
+      "bbox": {
+        "x": 20.0,
+        "y": 125.52255639097744,
+        "w": 141.0,
+        "h": 104.95488721804512
+      },
+      "field": "images",
+      "display": "full preprocessed RGB, aspect preserved, not center cropped",
+      "sha256": "b89306f186659d991045054de39a7f31440021fb54f4cafebe562999a9dc7655",
+      "projection": null
+    },
+    {
+      "id": "global-illustration-1",
+      "bbox": {
+        "x": 822.7592592592592,
+        "y": 72.0,
+        "w": 106.48148148148148,
+        "h": 75.0
+      },
+      "field": "world_points",
+      "display": "direct point-head map, orthographic RGB or confidence-colored splats",
+      "sha256": "2f809063c19bef8643d9d4be3580a8a3bb35a9d5fef595b980485ae97eadc85e",
+      "projection": {
+        "center": [
+          0.675402771607936,
+          -0.41420195789274106
+        ],
+        "scale": 269.90399774783754,
+        "size": [
+          426,
+          300
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    },
+    {
+      "id": "conf_global-illustration-1",
+      "bbox": {
+        "x": 960.15625,
+        "y": 72.0,
+        "w": 109.6875,
+        "h": 75.0
+      },
+      "field": "world_points_conf",
+      "display": "direct point-head map, orthographic RGB or confidence-colored splats",
+      "sha256": "6e8ec3e470d558b66e79a6424b0cde7e1931c1ba75ae231307a3f5a0ed30a0ee",
+      "projection": {
+        "center": [
+          0.675402771607936,
+          -0.41420195789274106
+        ],
+        "scale": 269.90399774783754,
+        "size": [
+          439,
+          300
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    },
+    {
+      "id": "local-illustration-1",
+      "bbox": {
+        "x": 824.4375,
+        "y": 189.0,
+        "w": 103.12500000000001,
+        "h": 75.0
+      },
+      "field": "depth",
+      "display": "direct depth-head output; full image, no geometry derivation",
+      "sha256": "99336924ef67f26cd840678b6d29b7349750c788f1c8386a186a83377499a006",
+      "projection": null
+    },
+    {
+      "id": "conf_local-illustration-1",
+      "bbox": {
+        "x": 964.4791666666666,
+        "y": 189.0,
+        "w": 101.04166666666667,
+        "h": 75.0
+      },
+      "field": "depth_conf",
+      "display": "direct depth-head output; full image, no geometry derivation",
+      "sha256": "cb91b2e76c983ad7a1d425f4abc4f0338a645b3375b14051ad2b3f1bbd5cc6b0",
+      "projection": null
+    },
+    {
+      "id": "rgb-view-2",
+      "bbox": {
+        "x": 20.0,
+        "y": 355.52255639097746,
+        "w": 141.0,
+        "h": 104.95488721804512
+      },
+      "field": "images",
+      "display": "full preprocessed RGB, aspect preserved, not center cropped",
+      "sha256": "b519fe05abb59de10f7e07dac659b7c805668348f782a73aef5e9f9a0501d153",
+      "projection": null
+    },
+    {
+      "id": "global-illustration-2",
+      "bbox": {
+        "x": 829.810975609756,
+        "y": 302.0,
+        "w": 92.3780487804878,
+        "h": 75.0
+      },
+      "field": "world_points",
+      "display": "direct point-head map, orthographic RGB or confidence-colored splats",
+      "sha256": "b504e3d8ee2c9f9e10c97b27e347237b6ce299ae128ffbcbe602bd5f9bef9b82",
+      "projection": {
+        "center": [
+          0.7270021091986857,
+          -0.42428778001691725
+        ],
+        "scale": 262.38860755304756,
+        "size": [
+          370,
+          300
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    },
+    {
+      "id": "conf_global-illustration-2",
+      "bbox": {
+        "x": 966.5243902439024,
+        "y": 302.0,
+        "w": 96.95121951219512,
+        "h": 75.0
+      },
+      "field": "world_points_conf",
+      "display": "direct point-head map, orthographic RGB or confidence-colored splats",
+      "sha256": "fee28737956d23f38aeda9f4854b5aada8cd907af032c84a4276eb6c230b93b3",
+      "projection": {
+        "center": [
+          0.7270021091986857,
+          -0.42428778001691725
+        ],
+        "scale": 262.38860755304756,
+        "size": [
+          388,
+          300
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    },
+    {
+      "id": "local-illustration-2",
+      "bbox": {
+        "x": 825.1438356164383,
+        "y": 419.0,
+        "w": 101.7123287671233,
+        "h": 75.00000000000001
+      },
+      "field": "depth",
+      "display": "direct depth-head output; full image, no geometry derivation",
+      "sha256": "d45ca1599e5c5db1740aaf56be8df21269add037e287297d663a449449a72393",
+      "projection": null
+    },
+    {
+      "id": "conf_local-illustration-2",
+      "bbox": {
+        "x": 965.1712328767123,
+        "y": 419.0,
+        "w": 99.65753424657535,
+        "h": 75.00000000000001
+      },
+      "field": "depth_conf",
+      "display": "direct depth-head output; full image, no geometry derivation",
+      "sha256": "2e7a5f76a8f0d6e26adbd5f27b96f690acde7a22b653c8f283b3a5d380dfa534",
+      "projection": null
+    },
+    {
+      "id": "rgb-view-3",
+      "bbox": {
+        "x": 20.0,
+        "y": 601.0526315789474,
+        "w": 141.0,
+        "h": 103.89473684210526
+      },
+      "field": "images",
+      "display": "full preprocessed RGB, aspect preserved, not center cropped",
+      "sha256": "5858e0885affb219aad2c27451d21440c3e91a09e89b416b335d64170c53fb5c",
+      "projection": null
+    },
+    {
+      "id": "global-illustration-3",
+      "bbox": {
+        "x": 823.1153846153846,
+        "y": 547.0,
+        "w": 105.76923076923077,
+        "h": 75.0
+      },
+      "field": "world_points",
+      "display": "direct point-head map, orthographic RGB or confidence-colored splats",
+      "sha256": "e8df5a103336a6947fbda147dca400c2714557a92252e72e6772eb3463ab4e76",
+      "projection": {
+        "center": [
+          0.8598260555513997,
+          -0.3676748844326796
+        ],
+        "scale": 274.49639456910455,
+        "size": [
+          423,
+          300
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    },
+    {
+      "id": "conf_global-illustration-3",
+      "bbox": {
+        "x": 962.5961538461538,
+        "y": 547.0,
+        "w": 104.8076923076923,
+        "h": 75.0
+      },
+      "field": "world_points_conf",
+      "display": "direct point-head map, orthographic RGB or confidence-colored splats",
+      "sha256": "b8eeee0583f22033367181f9971e01fd29168291e53ba9f52ca834e591cddb44",
+      "projection": {
+        "center": [
+          0.8598260555513997,
+          -0.3676748844326796
+        ],
+        "scale": 274.49639456910455,
+        "size": [
+          419,
+          300
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    },
+    {
+      "id": "local-illustration-3",
+      "bbox": {
+        "x": 825.1438356164383,
+        "y": 664.0,
+        "w": 101.7123287671233,
+        "h": 75.00000000000001
+      },
+      "field": "depth",
+      "display": "direct depth-head output; full image, no geometry derivation",
+      "sha256": "bbd858e7e0b891c1a921931b825463cb71e587da13b449ace1663414686df325",
+      "projection": null
+    },
+    {
+      "id": "conf_local-illustration-3",
+      "bbox": {
+        "x": 965.1712328767123,
+        "y": 664.0,
+        "w": 99.65753424657535,
+        "h": 75.00000000000001
+      },
+      "field": "depth_conf",
+      "display": "direct depth-head output; full image, no geometry derivation",
+      "sha256": "0a3ca8d44cd724d97bbbe3a1587628439b322cf1cbe06753e83a4e012aef0e3b",
+      "projection": null
+    },
+    {
+      "id": "incremental-render-2",
+      "bbox": {
+        "x": 1141.9501845018451,
+        "y": 110.0,
+        "w": 423.09963099630994,
+        "h": 273.0
+      },
+      "field": "world_points",
+      "display": "first 2 point-head maps accumulated; common view and bounds",
+      "sha256": "6f6ac4525da49f383c053a9857755b5d74bd325fafe711e9d9c01d7442b9ec72",
+      "projection": {
+        "center": [
+          0.6753804239251272,
+          -0.384817902564545
+        ],
+        "scale": 917.5666121548654,
+        "size": [
+          1692,
+          1092
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    },
+    {
+      "id": "incremental-render-5",
+      "bbox": {
+        "x": 1142.7279411764705,
+        "y": 460.0,
+        "w": 421.54411764705884,
+        "h": 273.0
+      },
+      "field": "world_points",
+      "display": "first 5 point-head maps accumulated; common view and bounds",
+      "sha256": "1f5d2ca12fd20d17aebbc3601db77c856635c938aac48dd0307848e2c9bb49f2",
+      "projection": {
+        "center": [
+          0.6753804239251272,
+          -0.384817902564545
+        ],
+        "scale": 917.5666121548654,
+        "size": [
+          1686,
+          1092
+        ],
+        "yaw": -65,
+        "elev": 12
+      }
+    }
+  ],
+  "source_archive_exact_reproduced": true,
+  "warning": "The large panels visualize direct global point-head outputs, NOT evaluator depth-unprojected geometry. This illustration is not a reconstruction-error comparison."
+}

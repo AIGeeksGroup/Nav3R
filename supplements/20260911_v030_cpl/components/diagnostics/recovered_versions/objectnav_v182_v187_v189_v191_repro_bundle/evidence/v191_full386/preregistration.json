@@ -1,0 +1,113 @@
+{
+  "schema": "nav3r-objectnav-v191-full386-preregistration/v1",
+  "created_at": "2026-08-24T08:56:00+08:00",
+  "created_before_fresh320_outcomes": true,
+  "created_after_v187_and_v189_outcomes": true,
+  "purpose": "freeze the v187 selected model after its v189 causal-panel pass and evaluate every remaining official runnable identity in the same 14-scene held-out panel",
+  "dataset": "official HM3D ObjectNav-v2 val",
+  "original_estimate_episode_count": 390,
+  "authoritative_runnable_episode_count": 386,
+  "episode_count_correction_reason": "the frozen v7 all-valid held-out manifest contains 386 official reachable episodes after pre-existing development-scene and invalid-identity exclusions; no navigation outcome was used for this correction",
+  "primary_episode_count": 320,
+  "primary_scope": "all identities in full386 that were not present in the frozen v187/v189 identity66 panel",
+  "primary_scene_count": 14,
+  "primary_category_counts": {
+    "bed": 44,
+    "chair": 70,
+    "plant": 51,
+    "sofa": 62,
+    "toilet": 44,
+    "tv_monitor": 49
+  },
+  "prior_reused_episode_count": 66,
+  "combined_descriptive_episode_count": 386,
+  "fresh_selection_internal_sha256": "38b60c35f4826343f6c2dc515e201c7548e08d9c4521f46b12ee3d70da8be243",
+  "fresh_selection_file_sha256": "113b9f4d29a5da002295b65bfad5900643a8a27d63a9691bce6481d20c6dd057",
+  "full_selection_file_sha256": "fa896cfd5df88c32dacc3ccffb1414f087f1622b74867c51e68780a266692005",
+  "prior_selection_file_sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+  "identity_contract": {
+    "fresh_prior_overlap": 0,
+    "fresh_count": 320,
+    "prior_count": 66,
+    "union_equals_full386": true,
+    "same_scenes_as_v187": true,
+    "claim_boundary": "episode-identity fresh primary confirmation within already-touched scenes; not a new scene-held-out result"
+  },
+  "conditions": [
+    "baseline",
+    "correct",
+    "raw_rgbd"
+  ],
+  "condition_definitions": {
+    "baseline": "frozen MTU3D plus the same frozen point-free v132 task adapter; no point-cloud adapter",
+    "correct": "frozen selected-seed123 v182/v183 candidate-local ZPlusM-to-PTv3 layer3-to-layer4 fusion with defer_commit_until_translation",
+    "raw_rgbd": "deterministic Habitat RGB-D unprojection and voxel accumulation through the same frozen PTv3 and v182/v183 fusion"
+  },
+  "why_selected_seed123_only": "the official-train/held-out-train aggregate preregistered seed123 as the deployment checkpoint and the fail-closed runtime admits only that seed; evaluating other seeds as formal deployment models would override the earlier model-selection protocol",
+  "three_seed_boundary": "seed42/123/777 robustness remains established by the frozen held-out-train aggregate; the final online panel evaluates the preregistered selected model",
+  "frozen_protocol": {
+    "selected_seed": 123,
+    "zplusm_stream3r": "frozen",
+    "sonata_ptv3": "frozen",
+    "mtu3d": "fully frozen",
+    "shared_task_adapter": "frozen",
+    "v183_active_class_safety": true,
+    "initial_target_free_scan_steps": 12,
+    "maximum_episode_steps": 500,
+    "reconstruction_scheduler": "defer_commit_until_translation",
+    "map_commit_minimum_translation_m": 0.05,
+    "videos_required": true,
+    "new_video_count_expected": 960
+  },
+  "primary_gates": {
+    "confidence_intervals": "scene-cluster bootstrap 95% intervals reported but not hard gates",
+    "correct_vs_baseline": "fresh320 correct point estimate must be strictly higher in both SR@0.25 and SPL@0.25",
+    "correct_vs_raw_rgbd": "fresh320 correct point estimate must be strictly higher in both SR@0.25 and SPL@0.25",
+    "all_chains_and_videos": "all three fresh320 arms must contain exactly 320 audited trajectories and 320 decodable videos"
+  },
+  "secondary_reporting": {
+    "full386": "combine immutable v187/v189 prior66 with fresh320 and report paired full-panel estimates and scene bootstrap intervals",
+    "sr_spl_thresholds": [
+      0.1,
+      0.25
+    ],
+    "other_metrics": [
+      "SoftSPL",
+      "final DTG",
+      "collision rate",
+      "path length",
+      "steps",
+      "ZPlusM acceptance and reconstruction error"
+    ]
+  },
+  "immutable_prior_evidence": {
+    "v187_main_analysis_sha256": "af8829cf9cc4cba92a832b93e279c24c3bb856757f81d80f4debdcd55074d5e7",
+    "v189_causal_analysis_sha256": "eefa9903414242c577ad35081ccc89a7600dd79682f2b82b693a735eef896a78",
+    "v189_status": "passed"
+  },
+  "checkpoint_sha256": {
+    "selected_v182_adapter": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+    "shared_v132_task_adapter": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+    "v182_training_report": "000addc6e4f801cab463c88f2fcfb0b8a4775cffa5856db656a0332a06b5b9fb",
+    "v182_three_seed_aggregate": "1228abe3ad57f7c2b3572aab3224bf0235d763c0aefeb8e67f0e360c85df3620",
+    "v183_mechanism_report": "a7810f1ba2467c7d7d3eef16e056b45eb88fe780204385061aab5476cb7aa813"
+  },
+  "gpu_schedule": "GPU4/5/6/7 only; sixteen persistent slots, four per GPU; fixed twenty-episode shards; three condition orders rotated across slots",
+  "expected_runtime_hours": [
+    10,
+    15
+  ],
+  "launcher_sha256": "547d54e34ebd8754134e24029eac918cbfd49829da8f1c79bd6f3db3dc8e251f",
+  "code_sha256": {
+    "nav3r/navigation/objectnav_online.py": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+    "scripts/run_mtu3d_objectnav_ab.py": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "scripts/mtu3d_objectnav_worker.py": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "scripts/run_objectnav_v26_eval_h100.sh": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+    "scripts/audit_objectnav_v26_ggf_chain.py": "6254ac42afc23850daa88e41b2a0622bb7ed49fc9cada0336bb5103b82b26440",
+    "scripts/audit_navigation_videos_v30.py": "38d205a3a8d0d5a7a2e3c675792df41b64612d07a2033255d5a1de24f6a6960b",
+    "scripts/summarize_zplusm_runtime_v26.py": "3e576569909a8322516c5b13b97f7b264ae8ccd9858f7718579368def8400df8",
+    "build_v191_fresh320_selection.py": "b8e9cf268197dcf4c9a5ceee68248fa787a0445ab884b09d1ccb82ecf4810ec4",
+    "analyze_objectnav_v191_full386.py": "48c3eb6e33b2f5a03e086c850a4caf0bdd8852e337476629c02027c3a22ff9fa",
+    "test_analyze_objectnav_v191_full386.py": "d6fd11128baeacc29c6d555058ba847a39e440ad013d9e9168b609c14a0f8ae8"
+  }
+}

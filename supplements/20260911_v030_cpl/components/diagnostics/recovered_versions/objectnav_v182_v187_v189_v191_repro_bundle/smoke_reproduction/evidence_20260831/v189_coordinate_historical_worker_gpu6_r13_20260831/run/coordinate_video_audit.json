@@ -1,0 +1,35 @@
+{
+  "schema": "nav3r-navigation-video-audit/v30",
+  "status": "passed",
+  "video_count": 1,
+  "encoded_resolution_exact": true,
+  "frame_count_equals_recorded_action_count": true,
+  "sampled_frames_nonblank": true,
+  "sampled_video_not_frozen": true,
+  "videos": [
+    {
+      "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v189_coordinate_historical_worker_gpu6_r13_20260831/run/coordinate/gpu6_34/rollout/videos/nav3r_zplusm_mtu3d_4_ef4699a6b3_2020289.mp4",
+      "bytes": 7461337,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 230,
+      "action_count": 230,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        115,
+        229
+      ],
+      "sample_spatial_std": [
+        66.21820068359375,
+        71.36997985839844,
+        63.47557830810547
+      ],
+      "sample_temporal_mean_abs_delta": [
+        59.374908447265625,
+        32.902244567871094
+      ]
+    }
+  ]
+}

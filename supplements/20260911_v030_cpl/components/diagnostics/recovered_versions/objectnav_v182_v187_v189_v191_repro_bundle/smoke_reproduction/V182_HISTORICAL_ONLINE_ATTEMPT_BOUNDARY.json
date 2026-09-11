@@ -1,0 +1,23 @@
+{
+  "schema": "nav3r-v182-historical-online-attempt-boundary/v1",
+  "date": "2026-08-31",
+  "attempt": "rerun pre-v187 V182 two-scene online pilot on indices 200,203",
+  "remote_output_preserved": "runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v182_two_scene_r1_20260831",
+  "result": "not_accepted_as_v182_reproduction",
+  "observed_failures": {
+    "baseline": "process aborted before any complete episode record",
+    "correct": "RuntimeError: ZPlusM/PTv3 has no quality-gated point cache before a navigation decision: no accepted reconstruction"
+  },
+  "interpretation": {
+    "offline_v182_model_failure": false,
+    "evidence_fabrication": false,
+    "protocol_target_mismatch": true,
+    "reason": "V182's supported result is the official-HM3D-train offline layer3-to-layer4 fusion experiment. The attempted online pilot predates the V183 active-class safety and V186 defer_commit_until_translation state-synchronization fixes that define V187."
+  },
+  "corrective_action": {
+    "failed_directory_overwritten": false,
+    "model_or_data_changed": false,
+    "new_v182_target": "actual two-optimizer-step official-HM3D-train offline gate smoke using the historical V182 launcher",
+    "online_target": "V187 and later, with the historically recorded online fixes"
+  }
+}

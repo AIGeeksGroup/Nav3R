@@ -1,0 +1,21 @@
+{
+  "created_for": "Nav3R reconstruction best-result package 2026-07-23",
+  "initial_github_import": {
+    "repository": "https://github.com/AIGeeksGroup/Nav3R",
+    "root_commit": "a994cd9fcc861ff6391886ae246abfb78c7bb716",
+    "commit_subject": "baseline: imported Nav3R source",
+    "weights": "/root/userdata/Nav3R/weights/nav3r/model_mvsplat_prior.safetensors",
+    "weights_sha256": "112dd82a913d97201c130151513cf2a50bf82f43cde218b3a748c395aeaa471c"
+  },
+  "project_phase1_baseline": {
+    "weights": "/root/userdata/Nav3R/experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+    "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed"
+  },
+  "best_phase3am": {
+    "label": "phase3ah_seed42_step400_phase3am_raw_multiseed",
+    "weights": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+    "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1"
+  },
+  "workspace_commit_at_threeway_test": "37154d372f3e867ee5af86256bb5a83e4190926d",
+  "comparison_note": "All three weights are rerun with one frozen current evaluator and one common HM3D official-test protocol. Only architecture-required input-channel and local-fusion switches differ."
+}

@@ -1,0 +1,220 @@
+{
+  "seed_count": 3,
+  "eligible_seed_count": 1,
+  "all_seeds_eligible": false,
+  "seeds": [
+    {
+      "name": "123",
+      "metrics": {
+        "raw_nc": 0.5509180827141964,
+        "trajectory_global_log_scale_error": 0.5299740498885512,
+        "depth_global_log_scale_error": 0.7925672481457392,
+        "trajectory_rpe_rotation_deg": 73.77840995788574,
+        "metric_acc": 0.53467562003712,
+        "depth_scale_consistency": 0.06907453139623006,
+        "metric_comp": 2.3706303742612,
+        "trajectory_ate_sim3": 2.0677895466947582,
+        "metric_nc": 0.5779260193016867,
+        "raw_acc": 1.4946679083237584,
+        "trajectory_log_scale_drift": 2.8076763351758323,
+        "trajectory_rpe_translation": 2.1489631632963815,
+        "raw_comp": 1.27479719369011
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9924089953353106,
+        "raw_comp": 1.0031413638702755,
+        "trajectory_ate_sim3": 1.016672461848532,
+        "trajectory_rpe_translation": 1.001324193532843,
+        "trajectory_rpe_rotation_deg": 0.9942538542978125,
+        "trajectory_log_scale_drift": 1.013512512630359,
+        "trajectory_global_log_scale_error": 0.9656768385810572,
+        "depth_scale_consistency": 1.036759587836597,
+        "depth_global_log_scale_error": 0.9780875288838417
+      },
+      "consistency_ratio": 1.0008981396587202,
+      "raw_nc_ratio": 0.9870311785132103,
+      "best_raw_improvement": 0.007591004664689427,
+      "consistency_metric_gate": true,
+      "metric_anchored_ratios": {
+        "metric_acc": 0.992347995787678,
+        "metric_comp": 0.9979558901578423,
+        "metric_nc": 0.9885519431436718
+      },
+      "metric_anchored_gate": false,
+      "score": 1.0009057347287158,
+      "eligible": false
+    },
+    {
+      "name": "42",
+      "metrics": {
+        "raw_nc": 0.5567779828191828,
+        "trajectory_global_log_scale_error": 0.5309953922405839,
+        "depth_global_log_scale_error": 0.8230024377504984,
+        "trajectory_rpe_rotation_deg": 73.77623494466145,
+        "metric_acc": 0.5305231110305951,
+        "depth_scale_consistency": 0.06421036583681901,
+        "metric_comp": 2.3814241773908282,
+        "trajectory_ate_sim3": 2.0660513768216195,
+        "metric_nc": 0.578915588767712,
+        "raw_acc": 1.4716267330227406,
+        "trajectory_log_scale_drift": 2.804366240898768,
+        "trajectory_rpe_translation": 2.148760279019674,
+        "raw_comp": 1.2770262860159782
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9771104333574382,
+        "raw_comp": 1.0048954426578915,
+        "trajectory_ate_sim3": 1.0158178538702398,
+        "trajectory_rpe_translation": 1.0012296582061213,
+        "trajectory_rpe_rotation_deg": 0.9942245433478661,
+        "trajectory_log_scale_drift": 1.0123176377347878,
+        "trajectory_global_log_scale_error": 0.9675378479150563,
+        "depth_scale_consistency": 0.9637519223684645,
+        "depth_global_log_scale_error": 1.0156468394171432
+      },
+      "consistency_ratio": 0.995789471837097,
+      "raw_nc_ratio": 0.9975298429935973,
+      "best_raw_improvement": 0.02288956664256181,
+      "consistency_metric_gate": true,
+      "metric_anchored_ratios": {
+        "metric_acc": 0.9846410163861687,
+        "metric_comp": 1.0024997193128928,
+        "metric_nc": 0.9902446179598998
+      },
+      "metric_anchored_gate": true,
+      "score": 0.9944797263158187,
+      "eligible": true
+    },
+    {
+      "name": "777",
+      "metrics": {
+        "raw_nc": 0.5558075725884337,
+        "trajectory_global_log_scale_error": 0.5290556512773037,
+        "depth_global_log_scale_error": 0.7914317101240158,
+        "trajectory_rpe_rotation_deg": 73.78023910522461,
+        "metric_acc": 0.5346601465345834,
+        "depth_scale_consistency": 0.06870575311283271,
+        "metric_comp": 2.3685977007352244,
+        "trajectory_ate_sim3": 2.0666416371572374,
+        "metric_nc": 0.5797421254437573,
+        "raw_acc": 1.4979146310660367,
+        "trajectory_log_scale_drift": 2.801352928082148,
+        "trajectory_rpe_translation": 2.1492317616939545,
+        "raw_comp": 1.274003119163223
+      },
+      "ratios_vs_baseline": {
+        "raw_acc": 0.9945647095490521,
+        "raw_comp": 1.0025165044747113,
+        "trajectory_ate_sim3": 1.0161080678475294,
+        "trajectory_rpe_translation": 1.0014493488069898,
+        "trajectory_rpe_rotation_deg": 0.9942785042840725,
+        "trajectory_log_scale_drift": 1.0112298947475171,
+        "trajectory_global_log_scale_error": 0.9640034051975676,
+        "depth_scale_consistency": 1.031224488091874,
+        "depth_global_log_scale_error": 0.9766861896533605
+      },
+      "consistency_ratio": 0.999282842661273,
+      "raw_nc_ratio": 0.9957912448539634,
+      "best_raw_improvement": 0.005435290450947927,
+      "consistency_metric_gate": true,
+      "metric_anchored_ratios": {
+        "metric_acc": 0.9923192772550675,
+        "metric_comp": 0.9971002027676698,
+        "metric_nc": 0.9916584225125505
+      },
+      "metric_anchored_gate": true,
+      "score": 1.0000973232581614,
+      "eligible": false
+    }
+  ],
+  "aggregate": {
+    "raw_acc": {
+      "mean": 1.4880697574708452,
+      "population_std": 0.011702281597820484,
+      "min": 1.4716267330227406,
+      "max": 1.4979146310660367
+    },
+    "raw_comp": {
+      "mean": 1.2752755329564371,
+      "population_std": 0.0012797111119785842,
+      "min": 1.274003119163223,
+      "max": 1.2770262860159782
+    },
+    "trajectory_ate_sim3": {
+      "mean": 2.0668275202245385,
+      "population_std": 0.0007216753716197065,
+      "min": 2.0660513768216195,
+      "max": 2.0677895466947582
+    },
+    "trajectory_rpe_translation": {
+      "mean": 2.1489850680033364,
+      "population_std": 0.00019310418634647489,
+      "min": 2.148760279019674,
+      "max": 2.1492317616939545
+    },
+    "trajectory_rpe_rotation_deg": {
+      "mean": 73.77829466925726,
+      "population_std": 0.0016367231602146463,
+      "min": 73.77623494466145,
+      "max": 73.78023910522461
+    },
+    "trajectory_log_scale_drift": {
+      "mean": 2.8044651680522494,
+      "population_std": 0.0025824677157563584,
+      "min": 2.801352928082148,
+      "max": 2.8076763351758323
+    },
+    "trajectory_global_log_scale_error": {
+      "mean": 0.5300083644688129,
+      "population_std": 0.0007922675764204512,
+      "min": 0.5290556512773037,
+      "max": 0.5309953922405839
+    },
+    "depth_scale_consistency": {
+      "mean": 0.06733021678196059,
+      "population_std": 0.0022111990405663013,
+      "min": 0.06421036583681901,
+      "max": 0.06907453139623006
+    },
+    "depth_global_log_scale_error": {
+      "mean": 0.8023337986734177,
+      "population_std": 0.014622285334918581,
+      "min": 0.7914317101240158,
+      "max": 0.8230024377504984
+    },
+    "raw_nc": {
+      "mean": 0.5545012127072709,
+      "population_std": 0.0025644413835425603,
+      "min": 0.5509180827141964,
+      "max": 0.5567779828191828
+    },
+    "metric_acc": {
+      "mean": 0.5332862925340995,
+      "population_std": 0.001953874590534015,
+      "min": 0.5305231110305951,
+      "max": 0.53467562003712
+    },
+    "metric_comp": {
+      "mean": 2.3735507507957507,
+      "population_std": 0.005628858686972234,
+      "min": 2.3685977007352244,
+      "max": 2.3814241773908282
+    },
+    "metric_nc": {
+      "mean": 0.5788612445043854,
+      "population_std": 0.0007424173821752569,
+      "min": 0.5779260193016867,
+      "max": 0.5797421254437573
+    }
+  },
+  "selection_split": "HM3D scans_train held-out validation scenes",
+  "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+  "baseline_metrics": "experiments/recon_phase3_20260721/val_phase1_fixed_binary_scale_metrics/HM3D/metrics.json",
+  "seed_metric_paths": {
+    "42": "experiments/recon_phase3_20260721/val_phase3u_camera_alpha030_seed42/HM3D/metrics.json",
+    "123": "experiments/recon_phase3_20260721/val_phase3u_camera_alpha030_seed123/HM3D/metrics.json",
+    "777": "experiments/recon_phase3_20260721/val_phase3u_camera_alpha030_seed777/HM3D/metrics.json"
+  },
+  "test_set_used_for_selection": false,
+  "require_metric_anchored": true
+}

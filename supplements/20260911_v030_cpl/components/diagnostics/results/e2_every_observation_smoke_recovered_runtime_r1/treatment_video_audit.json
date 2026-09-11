@@ -1,0 +1,59 @@
+{
+  "schema": "nav3r-navigation-video-audit/v30",
+  "status": "passed",
+  "video_count": 2,
+  "encoded_resolution_exact": true,
+  "frame_count_equals_recorded_action_count": true,
+  "sampled_frames_nonblank": true,
+  "sampled_video_not_frozen": true,
+  "videos": [
+    {
+      "identity_sha256": "07bf910eb21f1a740ac3f05f125a56a0373ec554a281fcc5f4d24bae64539b6e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_every_observation_smoke_recovered_runtime_r1/treatment/worker5_render4_0_1/rollout/videos/nav3r_zplusm_mtu3d_4_07bf910eb2_2442048.mp4",
+      "bytes": 7632097,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 254,
+      "action_count": 254,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        127,
+        253
+      ],
+      "sample_spatial_std": [
+        55.85580062866211,
+        68.76724243164062,
+        60.13107681274414
+      ],
+      "sample_temporal_mean_abs_delta": [
+        31.9074649810791,
+        71.85478210449219
+      ]
+    },
+    {
+      "identity_sha256": "f1cbf073bea88438376193a3ea11c99392dbc267de9d6d89b3fe05d719f89f58",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_every_observation_smoke_recovered_runtime_r1/treatment/worker5_render4_0_1/rollout/videos/nav3r_zplusm_mtu3d_2_f1cbf073be_2442048.mp4",
+      "bytes": 10534702,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 356,
+      "action_count": 356,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        178,
+        355
+      ],
+      "sample_spatial_std": [
+        61.35678482055664,
+        67.96421813964844,
+        65.2412338256836
+      ],
+      "sample_temporal_mean_abs_delta": [
+        56.85428237915039,
+        44.82084274291992
+      ]
+    }
+  ]
+}

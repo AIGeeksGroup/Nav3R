@@ -1,0 +1,37 @@
+--- v030-before/root.tex
++++ v030-stop025/root.tex
+@@ -321,13 +321,13 @@
+ 
+ After local extraction, PTv3-zero clears backbone features and semantic-zero clears semantic features, retaining validity masks. Semantic-shuffle cyclically exchanges valid semantic rows between candidates, repeating donor rows to fill recipient slots; fewer than two eligible candidates causes zeroing. Wrong-scene replicas transplant PTv3 content, relative geometry, local quality, and semantics from three same-category training scenes. Donors are matched by decision index, candidate count, covered-candidate count, and token count, with fixed ties and no outcomes or goal coordinates. Recentered offsets and repeated rows preserve recipient point and semantic-valid counts. These substitutions leave admission, occupancy, and candidate generation unchanged at that state but can alter attention and arbitration; they do not replace the map.
+ 
+-Let $d_0,d_T$ be initial and terminal navmesh geodesic distances to the nearest official target viewpoint, and $L$ the sum of 3D agent displacements over primitive actions, including the initial scan. StopSR@0.10m equals $\mathbf1[\textsc{Stop}\wedge d_T<0.10]$, analogously at 0.25m. Prox@0.25m removes the \textsc{Stop} requirement. The mechanism panel reports endpoint Prox and ProxSPL ($d_T\leq0.25$), where ProxSPL weights Prox by path efficiency. For the full split, StopSR/SPL@0.25m are post-hoc secondary metrics using $d_T\leq0.25$; there are no boundary cases. With $\eta=d_0/\max(d_0,L)$, SPL is success times $\eta$, and SoftSPL is $\max(0,1-d_T/d_0)\eta$. Values and deltas are episode-weighted. We use 100,000 fixed-seed scene bootstrap draws: the full panel resamples 36 scenes with all paired episodes, retaining episode weighting; other panels resample scene-mean differences with equal scene weights. The policy selects waypoints; GreedyGeodesicFollower supplies primitive actions without the target coordinate.
++Let $d_0,d_T$ be initial and terminal navmesh geodesic distances to the nearest official target viewpoint, and $L$ the sum of 3D agent displacements over primitive actions, including the initial scan. StopSR@0.10m equals $\mathbf1[\textsc{Stop}\wedge d_T<0.10]$, analogously at 0.25m; Prox removes the \textsc{Stop} requirement. The full split and mechanism panel report post-hoc StopSR/SPL@0.25m requiring \textsc{Stop} and $d_T\leq0.25$; neither has boundary cases. With $\eta=d_0/\max(d_0,L)$, SPL is success times $\eta$, and SoftSPL is $\max(0,1-d_T/d_0)\eta$. Values and deltas are episode-weighted. We use 100,000 fixed-seed scene bootstrap draws: the full and mechanism panels resample 36 scenes with all paired episodes, retaining episode weighting; the primary and diagnostic panels resample scene-mean differences with equal scene weights. Intervals are unadjusted for multiple comparisons. The policy selects waypoints; GreedyGeodesicFollower supplies primitive actions without the target coordinate.
+ 
+ 
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/mechanism_comparison.pdf}
+-\caption{\textbf{Memory interventions test geometry, object semantics, and scene-specific evidence.} All ten conditions use the same 66 episodes across 36 scenes. Rows are grouped by comparison purpose; blue marks correct reconstruction, dashed lines the frozen baseline, and open dots the three-replica mean. Prox/ProxSPL measure endpoint proximity within 0.25m without requiring \textsc{Stop}. Values are episode-weighted; each metric has its own axis. These are point estimates, with paired contrast uncertainty discussed in the text.}
++\caption{\textbf{Memory interventions test geometry, object semantics, and scene-specific evidence.} All ten conditions use the same 66 episodes across 36 scenes. Rows are grouped by comparison purpose; blue marks correct reconstruction, dashed lines the frozen baseline, and open dots the three-replica mean, averaged within each episode. StopSR/StopSPL require \textsc{Stop} within 0.25m of a target viewpoint. Values are episode-weighted; each metric has its own axis. These are point estimates; paired contrast uncertainty is discussed in the text.}
+ \label{fig:mechanism66}
+ \end{figure*}
+ 
+@@ -373,11 +373,13 @@
+ 
+ \subsection{Which Properties of Reconstructed Memory Matter?}
+ 
+-Correct reconstruction leads all four metrics (Fig.~\ref{fig:mechanism66}), with Prox/ProxSPL@0.25m gains of 7.58/1.61 percentage points over baseline and 7.58/1.87 over Raw RGB-D. Direct accumulation does not reproduce these point estimates under this interface; a separately trained raw-depth system is not tested.
+-
+-Coordinate corruption produces the largest episode-weighted Prox@0.25m contrast, 12.12 points; the equally weighted 36-scene contrast is 11.11 points, with 95\% interval $[+1.39,+20.83]$. Correct reconstruction exceeds the wrong-scene mean by 8.08 Prox and 2.38 ProxSPL points. Removing or shuffling semantics lowers both 0.25m point estimates. PTv3-zero yields episode-weighted gaps of 3.21 ProxSPL and 2.75 SoftSPL points; their equally weighted scene-mean intervals are $[+0.80,+5.87]$ and $[+0.14,+5.19]$.
+-
+-The equally weighted scene-mean correct-minus-baseline intervals, $[-4.17,+18.06]$ Prox points and $[-1.22,+4.40]$ ProxSPL points, cross zero on this 66-episode panel, so this panel diagnoses memory content; the larger panels establish the STOP-aware baseline comparison. PTv3-zero passed the pre-outcome same-state gate: all 661 Ground vectors and all 661 Decision vectors recover the frozen outputs exactly. This audits sampled same-state outputs; independent-rollout differences remain causally unresolved.
++Correct reconstruction leads all four point estimates (Fig.~\ref{fig:mechanism66}), with StopSR/StopSPL@0.25m gains of 7.58/1.61 percentage points over baseline and 7.58/1.87 over Raw RGB-D under the shared interface.
++
++Coordinate corruption gives a 12.12-point StopSR gap (95\% CI $[+4.35,+20.63]$) and a 2.99-point StopSPL gap ($[+0.88,+5.28]$). PTv3-zero yields gaps of 10.61 StopSR, 3.39 StopSPL, and 2.75 SoftSPL points, with intervals $[+1.49,+20.00]$, $[+0.99,+6.28]$, and $[+0.37,+5.55]$.
++
++Correct reconstruction exceeds the wrong-scene mean by 8.08 StopSR and 2.38 StopSPL points (intervals $[-0.51,+16.41]$ and $[+0.05,+4.78]$). Semantic removal or shuffling lowers both 0.25m point estimates. The comparisons do not uniformly exclude zero; under equal scene weighting, coordinate and wrong-scene StopSPL intervals include zero.
++
++Baseline contrasts span zero: $[-4.48,+19.70]$ StopSR and $[-1.43,+4.59]$ StopSPL points. These 66 episodes are a subset of the full 983. Pre-outcome audits show exact frozen-output recovery for all 661 Ground and 661 Decision vectors at matched states. PTv3-zero is a representation ablation, not a complete no-point baseline or a guarantee of independent-rollout equivalence.
+ 
+ \subsection{Interface Diagnostics}
+ 

@@ -1,0 +1,146 @@
+{
+  "schema": "nav3r-zplusm-runtime-summary/v26",
+  "episodes": [
+    {
+      "episode_id": "4",
+      "scene_id": "6s7QHgap2fW",
+      "accepted": 238,
+      "valid_update_attempts": 252,
+      "acceptance_rate": 0.9444444444444444,
+      "skipped": 0,
+      "rejected": 14,
+      "decision_count": 13,
+      "final_dtg_m": 0.071834035217762,
+      "success_010m": 1.0,
+      "success_025m": 1.0
+    },
+    {
+      "episode_id": "2",
+      "scene_id": "bxsVRursffK",
+      "accepted": 292,
+      "valid_update_attempts": 319,
+      "acceptance_rate": 0.9153605015673981,
+      "skipped": 35,
+      "rejected": 27,
+      "decision_count": 13,
+      "final_dtg_m": 4.611122131347656,
+      "success_010m": 0.0,
+      "success_025m": 0.0
+    }
+  ],
+  "combined": {
+    "accepted": 530,
+    "valid_update_attempts": 571,
+    "acceptance_rate": 0.9281961471103327,
+    "metric_depth_error_median_median_m": 0.011465132236480713,
+    "metric_depth_error_p90_median_m": 0.032008515670895576,
+    "trusted_voxels_median": 77598.0,
+    "trusted_voxels_min": 3507,
+    "rejection_reason_counts": {
+      "metric_residual_gate": 41
+    },
+    "acceptance_by_phase": {
+      "initial_scan": {
+        "accepted": 18,
+        "rejected": 4,
+        "attempted": 22,
+        "acceptance_rate": 0.8181818181818182
+      },
+      "navigation": {
+        "accepted": 512,
+        "rejected": 37,
+        "attempted": 549,
+        "acceptance_rate": 0.9326047358834244
+      }
+    },
+    "acceptance_by_action": {
+      "MOVE_FORWARD": {
+        "accepted": 305,
+        "rejected": 15,
+        "attempted": 320,
+        "acceptance_rate": 0.953125
+      },
+      "STOP": {
+        "accepted": 2,
+        "rejected": 0,
+        "attempted": 2,
+        "acceptance_rate": 1.0
+      },
+      "TURN_LEFT": {
+        "accepted": 138,
+        "rejected": 21,
+        "attempted": 159,
+        "acceptance_rate": 0.8679245283018868
+      },
+      "TURN_RIGHT": {
+        "accepted": 85,
+        "rejected": 5,
+        "attempted": 90,
+        "acceptance_rate": 0.9444444444444444
+      }
+    },
+    "acceptance_by_observation_preceding_action": {
+      "MOVE_FORWARD": {
+        "accepted": 295,
+        "rejected": 25,
+        "attempted": 320,
+        "acceptance_rate": 0.921875
+      },
+      "TURN_LEFT": {
+        "accepted": 150,
+        "rejected": 11,
+        "attempted": 161,
+        "acceptance_rate": 0.9316770186335404
+      },
+      "TURN_RIGHT": {
+        "accepted": 85,
+        "rejected": 5,
+        "attempted": 90,
+        "acceptance_rate": 0.9444444444444444
+      }
+    },
+    "acceptance_by_reconstruction_input_source": {
+      "recent_observation_window": {
+        "accepted": 530,
+        "rejected": 41,
+        "attempted": 571,
+        "acceptance_rate": 0.9281961471103327
+      }
+    },
+    "acceptance_by_reconstruction_motion": {
+      "rotation_le_30deg": {
+        "accepted": 235,
+        "rejected": 16,
+        "attempted": 251,
+        "acceptance_rate": 0.9362549800796812
+      },
+      "translated_ge_0.05m": {
+        "accepted": 295,
+        "rejected": 25,
+        "attempted": 320,
+        "acceptance_rate": 0.921875
+      }
+    },
+    "rejections_by_phase": {
+      "initial_scan": 4,
+      "navigation": 37
+    },
+    "rejections_by_action": {
+      "TURN_LEFT": 21,
+      "MOVE_FORWARD": 15,
+      "TURN_RIGHT": 5
+    },
+    "rejections_by_observation_preceding_action": {
+      "TURN_LEFT": 11,
+      "MOVE_FORWARD": 25,
+      "TURN_RIGHT": 5
+    },
+    "metric_gate_failure_breakdown": {
+      "median_only": 0,
+      "p90_only": 10,
+      "both": 31
+    },
+    "rejected_metric_depth_error_median_median_m": 0.2663700580596924,
+    "rejected_metric_depth_error_p90_median_m": 1.3825184106826782
+  }
+}

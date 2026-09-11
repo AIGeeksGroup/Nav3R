@@ -1,0 +1,22 @@
+{
+  "identity_sha256": "1cdfaa6ac2cbd1eae7386e1ffa77e573212d09345cadfe6aa928d410203134ef",
+  "scene_id": "Dd4bFSTQ8gi",
+  "steps": 124,
+  "capture_audit_passed": true,
+  "per_step_dtg_max_error_m": 0.0,
+  "depth_clearance_rows": 111,
+  "depth_clearance_max_error_m": 0.0,
+  "depth_clearance_mismatch_steps": [],
+  "vertical_span_m": 0.05000309646129608,
+  "historical_raw_rgbd_and_cloud_hashes_available": false,
+  "claim_limit": "Trajectory, encoded RGB, recorded depth statistics and reconstruction telemetry can be verified; historical per-pixel depth or cloud bitwise identity cannot be proved without original hashes.",
+  "reconstruction_seconds": 130.33907083421946,
+  "reconstruction_acceptance_matches": 124,
+  "reconstruction_frames": 124,
+  "final_points": 131072,
+  "point_count_comparable_steps": 122,
+  "point_count_matching_steps": 122,
+  "reconstruction_telemetry_fields_compared": 1335,
+  "reconstruction_telemetry_mismatches": [],
+  "available_evidence_consistency_passed": true
+}

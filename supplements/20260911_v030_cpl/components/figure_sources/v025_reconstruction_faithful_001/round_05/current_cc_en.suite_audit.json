@@ -1,0 +1,326 @@
+{
+  "ok": false,
+  "svg": "D:\\Desktop\\Nav3R\\paper\\icra2027\\figure_candidates\\v025_reconstruction_faithful_001\\round_05\\current_cc_en.svg",
+  "stats": {
+    "texts": 48,
+    "shapes": 155,
+    "canvas": [
+      0.0,
+      0.0,
+      1620.0,
+      1000.0
+    ],
+    "min_text_px": 22.0,
+    "cleanliness": 0.645,
+    "bytes": 814375
+  },
+  "errors": [
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "rgb-view-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "rgb-view-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "global-measured-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "global-measured-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "local-derived-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "local-derived-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "rgb-view-2"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "rgb-view-2"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "global-measured-2"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "global-measured-2"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "local-derived-2"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "local-derived-2"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "rgb-view-3"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "rgb-view-3"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "global-measured-3"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "global-measured-3"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "local-derived-3"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "local-derived-3"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "incremental-render-2"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "incremental-render-2"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "incremental-render-5"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "incremental-render-5"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "floating_text",
+      "detail": "'CC-STream3R' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-1"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Geometric hints enrich a causal reconstruction stream' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-2"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Camera token' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-4"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Register token' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-6"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Image 1' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-13"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'ViT' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-16"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Encoder' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-17"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Global point map' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-55"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Local axial depth' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-56"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Image 2' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-61"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'ViT' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-64"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Encoder' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-65"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Global point map' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-108"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Local axial depth' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-109"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Image 3' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-114"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'ViT' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-117"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Encoder' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-118"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Global point map' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-164"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Local axial depth' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-165"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'. . .' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-190"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Streaming RGB' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-191"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Incremental 3D reconstruction' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-198"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Prediction heads' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-199"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Real CC-STream3R archive: five-view training-scene illustrat' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-214"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='rgb-to-vit-1'> endpoint (186,180) docks on nothing (> 6.0 from any card edge)",
+      "id": "rgb-to-vit-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='frozen-vit-1'> endpoint (186,124) docks on nothing (> 6.0 from any card edge)",
+      "id": "frozen-vit-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='path-18'> endpoint (259,180) docks on nothing (> 6.0 from any card edge)",
+      "id": "path-18"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='global-output-1'> endpoint (875,114) docks on nothing (> 6.0 from any card edge)",
+      "id": "global-output-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='local-output-1'> endpoint (902,226) docks on nothing (> 6.0 from any card edge)",
+      "id": "local-output-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='rgb-to-vit-2'> endpoint (186,410) docks on nothing (> 6.0 from any card edge)",
+      "id": "rgb-to-vit-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='frozen-vit-2'> endpoint (186,354) docks on nothing (> 6.0 from any card edge)",
+      "id": "frozen-vit-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='path-66'> endpoint (259,410) docks on nothing (> 6.0 from any card edge)",
+      "id": "path-66"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='global-output-2'> endpoint (875,344) docks on nothing (> 6.0 from any card edge)",
+      "id": "global-output-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='local-output-2'> endpoint (902,456) docks on nothing (> 6.0 from any card edge)",
+      "id": "local-output-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='rgb-to-vit-3'> endpoint (186,655) docks on nothing (> 6.0 from any card edge)",
+      "id": "rgb-to-vit-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='frozen-vit-3'> endpoint (186,599) docks on nothing (> 6.0 from any card edge)",
+      "id": "frozen-vit-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='path-119'> endpoint (259,655) docks on nothing (> 6.0 from any card edge)",
+      "id": "path-119"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='global-output-3'> endpoint (875,589) docks on nothing (> 6.0 from any card edge)",
+      "id": "global-output-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='local-output-3'> endpoint (902,702) docks on nothing (> 6.0 from any card edge)",
+      "id": "local-output-3"
+    }
+  ]
+}

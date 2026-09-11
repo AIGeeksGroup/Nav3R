@@ -1,0 +1,30 @@
+{
+  "schema": "nav3r-icra2027-v011-e3-resource-scheduling-amendment/v1",
+  "created_before_e3_smoke_outcomes": true,
+  "reason": "A preceding E1/E2 resource smoke showed that multiple concurrent Habitat contexts sharing one physical render GPU can terminate before the first valid decision. E3 had not started when this amendment was written.",
+  "scope": "resource scheduling only",
+  "unchanged": [
+    "selection and episode identities",
+    "baseline and correct treatments",
+    "model and adapter weights",
+    "navigation protocol and thresholds",
+    "memory instrumentation and analysis",
+    "statistical reporting"
+  ],
+  "smoke_schedule": [
+    {"arm": "baseline", "index": 0, "worker_gpu": 5, "render_gpu": 4},
+    {"arm": "correct", "index": 0, "worker_gpu": 7, "render_gpu": 6}
+  ],
+  "formal_schedule": {
+    "indices_per_wave": 2,
+    "jobs_per_wave": 4,
+    "worker_gpus_by_slot": [5, 6, 7, 4],
+    "render_gpus_by_slot": [4, 5, 6, 7],
+    "constraints": [
+      "worker_gpu differs from render_gpu within every job",
+      "render_gpu is unique within every wave",
+      "only physical GPUs 4, 5, 6, and 7 are used"
+    ]
+  },
+  "failure_policy": "Retain any resource failure. A retry may change scheduling only and may not alter experimental parameters."
+}

@@ -1,0 +1,39 @@
+diff --git a/scripts/mtu3d_objectnav_worker.py b/scripts/mtu3d_objectnav_worker.py
+--- a/scripts/mtu3d_objectnav_worker.py
++++ b/scripts/mtu3d_objectnav_worker.py
+@@ -5562,10 +5562,35 @@
+             geometry_update_requested = bool(request.get("update_geometry", True))
+             commit_point_map = bool(request.get("commit_point_map", True))
+             if request_type == "decide" and not commit_point_map:
+                 raise ValueError("decision requests must commit requested geometry")
++            # The historical v187/v189/v191 worker seeded the frozen MTU3D
++            # decision below, after update_point_branch().  Consequently the
++            # ZPlusM/Stream3R reconstruction and its quality gate consumed an
++            # inherited RNG state, and scan_update requests were never seeded.
++            # Bind reconstruction randomness to the episode and request before
++            # any candidate point-map update.  This changes neither model,
++            # checkpoint, quality threshold, data nor navigation action policy.
++            reconstruction_request_index = int(
++                request["scan_index"]
++                if request_type == "scan_update"
++                else request["decision_index"]
++            )
++            reconstruction_seed = int.from_bytes(
++                hashlib.sha256(
++                    (
++                        f"{current_episode_identity}|{request_type}|"
++                        f"{reconstruction_request_index}|reconstruction"
++                    ).encode("utf-8")
++                ).digest()[:4],
++                "little",
++            )
++            random.seed(reconstruction_seed)
++            np.random.seed(reconstruction_seed)
++            torch.manual_seed(reconstruction_seed)
++            torch.cuda.manual_seed_all(reconstruction_seed)
+             capture_limit_reached = bool(
+                 args.capture_training_cache
+                 and args.maximum_training_cache_decisions > 0
+                 and current_decision_index
+                 >= args.maximum_training_cache_decisions - 1
+             )

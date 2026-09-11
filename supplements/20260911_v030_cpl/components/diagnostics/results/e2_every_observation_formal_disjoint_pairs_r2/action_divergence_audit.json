@@ -1,0 +1,202 @@
+{
+  "schema": "nav3r-icra2027-v011-e2-action-divergence-audit/v1",
+  "status": "passed",
+  "source_analysis": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r2/analysis.json",
+    "sha256": "9d1b135d6fae5022caf1ee21c2676277c3bb589c329f21d91a4aca3ff7d17c78"
+  },
+  "episode_count": 66,
+  "identity_set_exact": true,
+  "primitive_action_trace_exact": {
+    "count": 65,
+    "rate": 0.9848484848484849
+  },
+  "high_level_decision_signature_exact": {
+    "count": 59,
+    "rate": 0.8939393939393939,
+    "target_coordinates_rounded_to": "1e-5 m"
+  },
+  "all_reported_scalar_metrics_exact": {
+    "count": 65,
+    "rate": 0.9848484848484849
+  },
+  "different_episode_count": 7,
+  "differences": [
+    {
+      "identity_sha256": "024b80225b608377f2bf71234792e046e395909f488a463e590cdc96f4b37890",
+      "scene_id": "k1cupFYWXJ6",
+      "episode_id": "5",
+      "object_category": "chair",
+      "first_action_difference_index": null,
+      "treatment_action_count": 273,
+      "control_action_count": 273,
+      "first_decision_difference_index": 4,
+      "treatment_decision_count": 11,
+      "control_decision_count": 11,
+      "scalar_deltas_treatment_minus_control": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.0,
+        "final_dtg_m": 0.0,
+        "stop_called": 0.0
+      },
+      "treatment_schedule": "every_observation",
+      "control_schedule": "defer_commit_until_translation",
+      "treatment_map_commits": 260,
+      "control_map_commits": 159
+    },
+    {
+      "identity_sha256": "26a18b5626b5b6d76858eef9edb6db5f5c6b54085d8d634f49be7f5ef54ba6ad",
+      "scene_id": "6s7QHgap2fW",
+      "episode_id": "4",
+      "object_category": "toilet",
+      "first_action_difference_index": null,
+      "treatment_action_count": 107,
+      "control_action_count": 107,
+      "first_decision_difference_index": 6,
+      "treatment_decision_count": 8,
+      "control_decision_count": 8,
+      "scalar_deltas_treatment_minus_control": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.0,
+        "final_dtg_m": 0.0,
+        "stop_called": 0.0
+      },
+      "treatment_schedule": "every_observation",
+      "control_schedule": "defer_commit_until_translation",
+      "treatment_map_commits": 94,
+      "control_map_commits": 48
+    },
+    {
+      "identity_sha256": "707c7d109a591369638261b0d5aef9b66134981daf25507ee068f9ba1c246344",
+      "scene_id": "p53SfW6mjZe",
+      "episode_id": "5",
+      "object_category": "chair",
+      "first_action_difference_index": null,
+      "treatment_action_count": 105,
+      "control_action_count": 105,
+      "first_decision_difference_index": 4,
+      "treatment_decision_count": 6,
+      "control_decision_count": 6,
+      "scalar_deltas_treatment_minus_control": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.0,
+        "final_dtg_m": 0.0,
+        "stop_called": 0.0
+      },
+      "treatment_schedule": "every_observation",
+      "control_schedule": "defer_commit_until_translation",
+      "treatment_map_commits": 92,
+      "control_map_commits": 56
+    },
+    {
+      "identity_sha256": "9181e0c435d87309a6ca4db37d336648cf91c9ee8005d9a185a22a1320af3834",
+      "scene_id": "k1cupFYWXJ6",
+      "episode_id": "6",
+      "object_category": "plant",
+      "first_action_difference_index": null,
+      "treatment_action_count": 131,
+      "control_action_count": 131,
+      "first_decision_difference_index": 5,
+      "treatment_decision_count": 6,
+      "control_decision_count": 6,
+      "scalar_deltas_treatment_minus_control": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.0,
+        "final_dtg_m": 0.0,
+        "stop_called": 0.0
+      },
+      "treatment_schedule": "every_observation",
+      "control_schedule": "defer_commit_until_translation",
+      "treatment_map_commits": 118,
+      "control_map_commits": 65
+    },
+    {
+      "identity_sha256": "9289d8e0425e95f821daee2ad51a8672d5bf1a698d6545a2869a565dedc30916",
+      "scene_id": "qyAac8rV8Zk",
+      "episode_id": "2",
+      "object_category": "bed",
+      "first_action_difference_index": null,
+      "treatment_action_count": 151,
+      "control_action_count": 151,
+      "first_decision_difference_index": 4,
+      "treatment_decision_count": 8,
+      "control_decision_count": 8,
+      "scalar_deltas_treatment_minus_control": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.0,
+        "final_dtg_m": 0.0,
+        "stop_called": 0.0
+      },
+      "treatment_schedule": "every_observation",
+      "control_schedule": "defer_commit_until_translation",
+      "treatment_map_commits": 138,
+      "control_map_commits": 69
+    },
+    {
+      "identity_sha256": "b8d8e37d04fe6ea27611c113975cc3056d9eb2795bd7650899fac861d8a26941",
+      "scene_id": "5cdEh9F2hJL",
+      "episode_id": "1",
+      "object_category": "tv_monitor",
+      "first_action_difference_index": null,
+      "treatment_action_count": 500,
+      "control_action_count": 500,
+      "first_decision_difference_index": 4,
+      "treatment_decision_count": 15,
+      "control_decision_count": 15,
+      "scalar_deltas_treatment_minus_control": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.0,
+        "final_dtg_m": 0.0,
+        "stop_called": 0.0
+      },
+      "treatment_schedule": "every_observation",
+      "control_schedule": "defer_commit_until_translation",
+      "treatment_map_commits": 487,
+      "control_map_commits": 290
+    },
+    {
+      "identity_sha256": "c72307a640b24f655bf7d6b38268874bb1d4eb652ff8951ed7c2494b4e2962e3",
+      "scene_id": "p53SfW6mjZe",
+      "episode_id": "2",
+      "object_category": "tv_monitor",
+      "first_action_difference_index": 107,
+      "treatment_action_count": 500,
+      "control_action_count": 500,
+      "first_decision_difference_index": 4,
+      "treatment_decision_count": 22,
+      "control_decision_count": 19,
+      "scalar_deltas_treatment_minus_control": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": -0.021342195844927067,
+        "final_dtg_m": 1.6568589210510254,
+        "stop_called": 0.0
+      },
+      "treatment_schedule": "every_observation",
+      "control_schedule": "defer_commit_until_translation",
+      "treatment_map_commits": 487,
+      "control_map_commits": 293
+    }
+  ],
+  "interpretation_boundary": "This audit measures paired behavioral divergence only. Exact or near-exact behavior does not prove the internal maps are identical; schedule counters and the primary E2 mechanism audit must be reported alongside it."
+}

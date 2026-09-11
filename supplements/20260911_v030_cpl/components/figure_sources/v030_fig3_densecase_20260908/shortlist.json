@@ -1,0 +1,750 @@
+[
+  {
+    "case": "case_01_plant_Dd4bFSTQ8gi",
+    "scene": "Dd4bFSTQ8gi",
+    "episode": "2",
+    "goal": "plant",
+    "identity": "1cdfaa6ac2cbd1eae7386e1ffa77e573212d09345cadfe6aa928d410203134ef",
+    "step": 35,
+    "decision_index": 1,
+    "candidate": 7,
+    "candidate_world": [
+      -1.8711225986480713,
+      1.4305129051208496,
+      -0.9180966019630432
+    ],
+    "snapshot": "clouds/0035.npz",
+    "map_points": 89116,
+    "raw_cumulative_counts": [
+      6361,
+      28870,
+      51165
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1771,
+      8157,
+      15356
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.37721841832305286,
+    "nearest_point_m": 0.12956906091662154,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 27.676314250988977,
+    "shortlist_index": 1
+  },
+  {
+    "case": "case_01_plant_Dd4bFSTQ8gi",
+    "scene": "Dd4bFSTQ8gi",
+    "episode": "2",
+    "goal": "plant",
+    "identity": "1cdfaa6ac2cbd1eae7386e1ffa77e573212d09345cadfe6aa928d410203134ef",
+    "step": 35,
+    "decision_index": 1,
+    "candidate": 8,
+    "candidate_world": [
+      -2.106356382369995,
+      1.400767207145691,
+      -1.6024783849716187
+    ],
+    "snapshot": "clouds/0035.npz",
+    "map_points": 89116,
+    "raw_cumulative_counts": [
+      4888,
+      26559,
+      47522
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1340,
+      7434,
+      14033
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.35749343387178933,
+    "nearest_point_m": 0.03657232847228594,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 27.003605184410674,
+    "shortlist_index": 2
+  },
+  {
+    "case": "case_01_plant_Dd4bFSTQ8gi",
+    "scene": "Dd4bFSTQ8gi",
+    "episode": "2",
+    "goal": "plant",
+    "identity": "1cdfaa6ac2cbd1eae7386e1ffa77e573212d09345cadfe6aa928d410203134ef",
+    "step": 120,
+    "decision_index": 5,
+    "candidate": 71,
+    "candidate_world": [
+      8.046844482421875,
+      0.9236212372779846,
+      1.171656608581543
+    ],
+    "snapshot": "clouds/0119.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      59,
+      3633,
+      27628
+    ],
+    "occupied_5cm_cumulative_counts": [
+      33,
+      1454,
+      8747
+    ],
+    "near_octants": 5,
+    "near_spread_m": 0.30827104716070036,
+    "nearest_point_m": 0.254374626169207,
+    "selected_action_candidate": true,
+    "point_branch_accepted": true,
+    "score": 17.545014534516653,
+    "shortlist_index": 3
+  },
+  {
+    "case": "case_01_plant_Dd4bFSTQ8gi",
+    "scene": "Dd4bFSTQ8gi",
+    "episode": "2",
+    "goal": "plant",
+    "identity": "1cdfaa6ac2cbd1eae7386e1ffa77e573212d09345cadfe6aa928d410203134ef",
+    "step": 89,
+    "decision_index": 4,
+    "candidate": 53,
+    "candidate_world": [
+      3.072570562362671,
+      0.7982833385467529,
+      1.7768114805221558
+    ],
+    "snapshot": "clouds/0089.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      1565,
+      15956,
+      69239
+    ],
+    "occupied_5cm_cumulative_counts": [
+      571,
+      4880,
+      20055
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.33666359475510615,
+    "nearest_point_m": 0.04860275485738722,
+    "selected_action_candidate": false,
+    "point_branch_accepted": true,
+    "score": 24.94890228111357,
+    "shortlist_index": 4
+  },
+  {
+    "case": "case_02_bed_ziup5kvtCCR",
+    "scene": "ziup5kvtCCR",
+    "episode": "3",
+    "goal": "bed",
+    "identity": "4311d22b8657d91950b8739db5063c72a555cc5f429a854c39cb7d01c8c817c4",
+    "step": 76,
+    "decision_index": 3,
+    "candidate": 0,
+    "candidate_world": [
+      2.9841527938842773,
+      1.0242178440093994,
+      -0.9574124813079834
+    ],
+    "snapshot": "clouds/0076.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      3581,
+      20493,
+      39929
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1026,
+      6593,
+      12288
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3561555992080181,
+    "nearest_point_m": 0.032685026005959544,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 26.316824801559942,
+    "shortlist_index": 5
+  },
+  {
+    "case": "case_02_bed_ziup5kvtCCR",
+    "scene": "ziup5kvtCCR",
+    "episode": "3",
+    "goal": "bed",
+    "identity": "4311d22b8657d91950b8739db5063c72a555cc5f429a854c39cb7d01c8c817c4",
+    "step": 76,
+    "decision_index": 3,
+    "candidate": 16,
+    "candidate_world": [
+      5.247976779937744,
+      1.1009118556976318,
+      -0.833940327167511
+    ],
+    "snapshot": "clouds/0076.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      3895,
+      19600,
+      59561
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1018,
+      5748,
+      17647
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3363060675707259,
+    "nearest_point_m": 0.03966511589104976,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 26.234966946828816,
+    "shortlist_index": 6
+  },
+  {
+    "case": "case_02_bed_ziup5kvtCCR",
+    "scene": "ziup5kvtCCR",
+    "episode": "3",
+    "goal": "bed",
+    "identity": "4311d22b8657d91950b8739db5063c72a555cc5f429a854c39cb7d01c8c817c4",
+    "step": 266,
+    "decision_index": 11,
+    "candidate": 79,
+    "candidate_world": [
+      -2.028390884399414,
+      0.7128653526306152,
+      -0.6499999165534973
+    ],
+    "snapshot": "clouds/0265.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      522,
+      8935,
+      19468
+    ],
+    "occupied_5cm_cumulative_counts": [
+      191,
+      3041,
+      6581
+    ],
+    "near_octants": 4,
+    "near_spread_m": 0.2669133444902646,
+    "nearest_point_m": 0.330020498938288,
+    "selected_action_candidate": true,
+    "point_branch_accepted": true,
+    "score": 21.514589477093853,
+    "shortlist_index": 7
+  },
+  {
+    "case": "case_02_bed_ziup5kvtCCR",
+    "scene": "ziup5kvtCCR",
+    "episode": "3",
+    "goal": "bed",
+    "identity": "4311d22b8657d91950b8739db5063c72a555cc5f429a854c39cb7d01c8c817c4",
+    "step": 116,
+    "decision_index": 4,
+    "candidate": 34,
+    "candidate_world": [
+      6.508607387542725,
+      0.9160584211349487,
+      2.0077147483825684
+    ],
+    "snapshot": "clouds/0115.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      2752,
+      24686,
+      61028
+    ],
+    "occupied_5cm_cumulative_counts": [
+      815,
+      7469,
+      18671
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3389438798536665,
+    "nearest_point_m": 0.008693533030615557,
+    "selected_action_candidate": false,
+    "point_branch_accepted": true,
+    "score": 26.07037961933476,
+    "shortlist_index": 8
+  },
+  {
+    "case": "case_03_tv_monitor_yr17PDCnDDW",
+    "scene": "yr17PDCnDDW",
+    "episode": "5",
+    "goal": "tv_monitor",
+    "identity": "9dec520725de1885bcde22a5d9acb2b956acae0ee84e0f3d9db852cd2250e5e1",
+    "step": 89,
+    "decision_index": 3,
+    "candidate": 41,
+    "candidate_world": [
+      -10.936222076416016,
+      3.776353597640991,
+      -3.7421131134033203
+    ],
+    "snapshot": "clouds/0089.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      2833,
+      29156,
+      76336
+    ],
+    "occupied_5cm_cumulative_counts": [
+      771,
+      7878,
+      22587
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3161325941424542,
+    "nearest_point_m": 0.01364467526447215,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 26.0278368806255,
+    "shortlist_index": 9
+  },
+  {
+    "case": "case_03_tv_monitor_yr17PDCnDDW",
+    "scene": "yr17PDCnDDW",
+    "episode": "5",
+    "goal": "tv_monitor",
+    "identity": "9dec520725de1885bcde22a5d9acb2b956acae0ee84e0f3d9db852cd2250e5e1",
+    "step": 129,
+    "decision_index": 4,
+    "candidate": 31,
+    "candidate_world": [
+      -11.578804016113281,
+      3.501302719116211,
+      3.999660015106201
+    ],
+    "snapshot": "clouds/0129.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      2307,
+      16210,
+      40332
+    ],
+    "occupied_5cm_cumulative_counts": [
+      704,
+      4764,
+      11637
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3638725725585848,
+    "nearest_point_m": 0.04374520142167973,
+    "selected_action_candidate": false,
+    "point_branch_accepted": true,
+    "score": 25.225956143016994,
+    "shortlist_index": 10
+  },
+  {
+    "case": "case_03_tv_monitor_yr17PDCnDDW",
+    "scene": "yr17PDCnDDW",
+    "episode": "5",
+    "goal": "tv_monitor",
+    "identity": "9dec520725de1885bcde22a5d9acb2b956acae0ee84e0f3d9db852cd2250e5e1",
+    "step": 129,
+    "decision_index": 4,
+    "candidate": 56,
+    "candidate_world": [
+      -15.762786865234375,
+      3.4660086631774902,
+      -0.8751672506332397
+    ],
+    "snapshot": "clouds/0129.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      14,
+      2235,
+      8683
+    ],
+    "occupied_5cm_cumulative_counts": [
+      8,
+      716,
+      2830
+    ],
+    "near_octants": 2,
+    "near_spread_m": 0.08088005564620185,
+    "nearest_point_m": 0.41355302354824663,
+    "selected_action_candidate": true,
+    "point_branch_accepted": true,
+    "score": 13.272164253187466,
+    "shortlist_index": 11
+  },
+  {
+    "case": "case_04_chair_mL8ThkuaVTM",
+    "scene": "mL8ThkuaVTM",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a",
+    "step": 43,
+    "decision_index": 2,
+    "candidate": 24,
+    "candidate_world": [
+      6.157554626464844,
+      1.0400168895721436,
+      -2.2768661975860596
+    ],
+    "snapshot": "clouds/0042.npz",
+    "map_points": 114727,
+    "raw_cumulative_counts": [
+      5991,
+      38807,
+      82467
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1744,
+      11098,
+      23440
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.35247403318477033,
+    "nearest_point_m": 0.02498061615345505,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 28.05919043864928,
+    "shortlist_index": 12
+  },
+  {
+    "case": "case_04_chair_mL8ThkuaVTM",
+    "scene": "mL8ThkuaVTM",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a",
+    "step": 43,
+    "decision_index": 2,
+    "candidate": 18,
+    "candidate_world": [
+      3.1965830326080322,
+      1.1697112321853638,
+      -1.1428771018981934
+    ],
+    "snapshot": "clouds/0042.npz",
+    "map_points": 114727,
+    "raw_cumulative_counts": [
+      4578,
+      18368,
+      49944
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1400,
+      6115,
+      15203
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3614393243950366,
+    "nearest_point_m": 0.025304400846262676,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 26.915875117250252,
+    "shortlist_index": 13
+  },
+  {
+    "case": "case_04_chair_mL8ThkuaVTM",
+    "scene": "mL8ThkuaVTM",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a",
+    "step": 88,
+    "decision_index": 4,
+    "candidate": 74,
+    "candidate_world": [
+      5.559140205383301,
+      0.4760633409023285,
+      1.2260198593139648
+    ],
+    "snapshot": "clouds/0088.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      582,
+      11118,
+      53567
+    ],
+    "occupied_5cm_cumulative_counts": [
+      226,
+      3846,
+      17376
+    ],
+    "near_octants": 4,
+    "near_spread_m": 0.25379455071228607,
+    "nearest_point_m": 0.30875570064709085,
+    "selected_action_candidate": true,
+    "point_branch_accepted": false,
+    "score": 22.308238274520356,
+    "shortlist_index": 14
+  },
+  {
+    "case": "case_04_chair_mL8ThkuaVTM",
+    "scene": "mL8ThkuaVTM",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a",
+    "step": 97,
+    "decision_index": 5,
+    "candidate": 30,
+    "candidate_world": [
+      7.781422138214111,
+      1.3726961612701416,
+      -2.358505964279175
+    ],
+    "snapshot": "clouds/0096.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      3996,
+      22741,
+      57857
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1063,
+      6296,
+      15663
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3700252948796268,
+    "nearest_point_m": 0.02338864772501788,
+    "selected_action_candidate": false,
+    "point_branch_accepted": true,
+    "score": 26.402190039484495,
+    "shortlist_index": 15
+  },
+  {
+    "case": "case_05_chair_7MXmsvcQjpJ",
+    "scene": "7MXmsvcQjpJ",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "2b7e9052526984d87bdff03179b53be9ee474e45f956a66825501420cf227c87",
+    "step": 102,
+    "decision_index": 5,
+    "candidate": 62,
+    "candidate_world": [
+      5.406575679779053,
+      5.818457126617432,
+      -3.2741525173187256
+    ],
+    "snapshot": "clouds/0101.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      5893,
+      40860,
+      70626
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1544,
+      10356,
+      19027
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.346495692315128,
+    "nearest_point_m": 0.01736822041604896,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 27.68938683780508,
+    "shortlist_index": 16
+  },
+  {
+    "case": "case_05_chair_7MXmsvcQjpJ",
+    "scene": "7MXmsvcQjpJ",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "2b7e9052526984d87bdff03179b53be9ee474e45f956a66825501420cf227c87",
+    "step": 102,
+    "decision_index": 5,
+    "candidate": 67,
+    "candidate_world": [
+      5.479514122009277,
+      5.778191089630127,
+      -2.1604034900665283
+    ],
+    "snapshot": "clouds/0101.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      5319,
+      35809,
+      68353
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1383,
+      9323,
+      18274
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.35643017834942103,
+    "nearest_point_m": 0.03609720319313498,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 27.359135593665375,
+    "shortlist_index": 17
+  },
+  {
+    "case": "case_05_chair_7MXmsvcQjpJ",
+    "scene": "7MXmsvcQjpJ",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "2b7e9052526984d87bdff03179b53be9ee474e45f956a66825501420cf227c87",
+    "step": 102,
+    "decision_index": 5,
+    "candidate": 70,
+    "candidate_world": [
+      5.2800116539001465,
+      5.032192707061768,
+      -1.6977285146713257
+    ],
+    "snapshot": "clouds/0101.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      1134,
+      19749,
+      63062
+    ],
+    "occupied_5cm_cumulative_counts": [
+      283,
+      5307,
+      16732
+    ],
+    "near_octants": 4,
+    "near_spread_m": 0.2742739308268723,
+    "nearest_point_m": 0.248972109895267,
+    "selected_action_candidate": true,
+    "point_branch_accepted": false,
+    "score": 23.0980232970794,
+    "shortlist_index": 18
+  },
+  {
+    "case": "case_06_sofa_5cdEh9F2hJL",
+    "scene": "5cdEh9F2hJL",
+    "episode": "2",
+    "goal": "sofa",
+    "identity": "67ab74a73cb682e0feed24171ace8a80784c5e2bb1c3d66052fbe7667adf0537",
+    "step": 42,
+    "decision_index": 1,
+    "candidate": 27,
+    "candidate_world": [
+      8.672149658203125,
+      0.9112114906311035,
+      1.3919482231140137
+    ],
+    "snapshot": "clouds/0042.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      5206,
+      21146,
+      36308
+    ],
+    "occupied_5cm_cumulative_counts": [
+      1557,
+      6760,
+      11521
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.35151697619988825,
+    "nearest_point_m": 0.05346588616519825,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 27.159245922525145,
+    "shortlist_index": 19
+  },
+  {
+    "case": "case_06_sofa_5cdEh9F2hJL",
+    "scene": "5cdEh9F2hJL",
+    "episode": "2",
+    "goal": "sofa",
+    "identity": "67ab74a73cb682e0feed24171ace8a80784c5e2bb1c3d66052fbe7667adf0537",
+    "step": 66,
+    "decision_index": 2,
+    "candidate": 51,
+    "candidate_world": [
+      2.109680652618408,
+      0.9034253358840942,
+      5.669280052185059
+    ],
+    "snapshot": "clouds/0066.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      3118,
+      23009,
+      58762
+    ],
+    "occupied_5cm_cumulative_counts": [
+      939,
+      6523,
+      17125
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3793678727477022,
+    "nearest_point_m": 0.09766674483678608,
+    "selected_action_candidate": false,
+    "point_branch_accepted": false,
+    "score": 26.212090978165538,
+    "shortlist_index": 20
+  },
+  {
+    "case": "case_06_sofa_5cdEh9F2hJL",
+    "scene": "5cdEh9F2hJL",
+    "episode": "2",
+    "goal": "sofa",
+    "identity": "67ab74a73cb682e0feed24171ace8a80784c5e2bb1c3d66052fbe7667adf0537",
+    "step": 135,
+    "decision_index": 5,
+    "candidate": 45,
+    "candidate_world": [
+      4.313734531402588,
+      0.5475145578384399,
+      5.526264190673828
+    ],
+    "snapshot": "clouds/0135.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      990,
+      20364,
+      55934
+    ],
+    "occupied_5cm_cumulative_counts": [
+      273,
+      5846,
+      16534
+    ],
+    "near_octants": 4,
+    "near_spread_m": 0.2504606966878951,
+    "nearest_point_m": 0.3290248349905566,
+    "selected_action_candidate": true,
+    "point_branch_accepted": true,
+    "score": 23.086049852574206,
+    "shortlist_index": 21
+  },
+  {
+    "case": "case_06_sofa_5cdEh9F2hJL",
+    "scene": "5cdEh9F2hJL",
+    "episode": "2",
+    "goal": "sofa",
+    "identity": "67ab74a73cb682e0feed24171ace8a80784c5e2bb1c3d66052fbe7667adf0537",
+    "step": 175,
+    "decision_index": 6,
+    "candidate": 33,
+    "candidate_world": [
+      1.7590622901916504,
+      1.6535835266113281,
+      2.6063060760498047
+    ],
+    "snapshot": "clouds/0175.npz",
+    "map_points": 131072,
+    "raw_cumulative_counts": [
+      2648,
+      16717,
+      67960
+    ],
+    "occupied_5cm_cumulative_counts": [
+      766,
+      5190,
+      20505
+    ],
+    "near_octants": 8,
+    "near_spread_m": 0.3346079568842206,
+    "nearest_point_m": 0.03781820511076888,
+    "selected_action_candidate": false,
+    "point_branch_accepted": true,
+    "score": 25.599784806846706,
+    "shortlist_index": 22
+  }
+]

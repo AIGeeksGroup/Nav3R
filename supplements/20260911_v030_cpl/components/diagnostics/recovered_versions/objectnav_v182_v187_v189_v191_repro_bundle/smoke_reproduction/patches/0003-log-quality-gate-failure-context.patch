@@ -1,0 +1,28 @@
+diff --git a/scripts/mtu3d_objectnav_worker.py b/scripts/mtu3d_objectnav_worker.py
+--- a/scripts/mtu3d_objectnav_worker.py
++++ b/scripts/mtu3d_objectnav_worker.py
+@@ -5674,6 +5674,24 @@ def main() -> None:
+                 rejected = (zplusm_runtime or {}).get(
+                     "zplusm_update_rejected_reason", "no accepted reconstruction"
+                 )
++                print(
++                    json.dumps(
++                        {
++                            "event": "point_quality_gate_failure",
++                            "episode_identity": current_episode_identity,
++                            "decision_index": int(request["decision_index"]),
++                            "rejected_reason": rejected,
++                            "current_zplusm_runtime": zplusm_runtime,
++                            "last_point_attempt_runtime": last_point_attempt_runtime,
++                            "attempted_updates": reconstruction_attempted_updates,
++                            "accepted_updates": reconstruction_accepted_updates,
++                            "rejected_updates": reconstruction_rejected_updates,
++                        },
++                        default=str,
++                    ),
++                    file=sys.stderr,
++                    flush=True,
++                )
+                 raise RuntimeError(
+                     "ZPlusM/PTv3 has no quality-gated point cache before a "
+                     f"navigation decision: {rejected}"

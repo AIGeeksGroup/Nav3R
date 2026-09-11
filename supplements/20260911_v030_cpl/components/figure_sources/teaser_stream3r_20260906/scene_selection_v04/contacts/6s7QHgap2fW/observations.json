@@ -1,0 +1,101 @@
+{
+  "scene": "6s7QHgap2fW",
+  "all_unique_views": 25,
+  "rendered_views": 12,
+  "sensor_hfov_deg": 42,
+  "resolution_wh": [
+    640,
+    360
+  ],
+  "input_poses_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_multiwindow_131072_canonicalref_5val/scans_train/6s7QHgap2fW/zplusm_scene_input.npz",
+  "not_a_navigation_policy_rollout": true,
+  "not_a_benchmark": true,
+  "source_files_unchanged": true,
+  "path_length_m": 7.876528739929199,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 0,
+      "source_frame_name": "00015.jpg",
+      "valid_depth_fraction": 0.0,
+      "depth_median": null
+    },
+    {
+      "index": 1,
+      "archive_index": 2,
+      "source_frame_name": "00018.jpg",
+      "valid_depth_fraction": 0.0,
+      "depth_median": null
+    },
+    {
+      "index": 2,
+      "archive_index": 4,
+      "source_frame_name": "00020.jpg",
+      "valid_depth_fraction": 0.0,
+      "depth_median": null
+    },
+    {
+      "index": 3,
+      "archive_index": 6,
+      "source_frame_name": "00022.jpg",
+      "valid_depth_fraction": 0.0,
+      "depth_median": null
+    },
+    {
+      "index": 4,
+      "archive_index": 8,
+      "source_frame_name": "00033.jpg",
+      "valid_depth_fraction": 0.0,
+      "depth_median": null
+    },
+    {
+      "index": 5,
+      "archive_index": 10,
+      "source_frame_name": "00036.jpg",
+      "valid_depth_fraction": 0.0,
+      "depth_median": null
+    },
+    {
+      "index": 6,
+      "archive_index": 13,
+      "source_frame_name": "00041.jpg",
+      "valid_depth_fraction": 1.0,
+      "depth_median": 1.1060199737548828
+    },
+    {
+      "index": 7,
+      "archive_index": 15,
+      "source_frame_name": "00057.jpg",
+      "valid_depth_fraction": 1.0,
+      "depth_median": 1.0995795726776123
+    },
+    {
+      "index": 8,
+      "archive_index": 17,
+      "source_frame_name": "00080.jpg",
+      "valid_depth_fraction": 0.459921875,
+      "depth_median": 0.8152989149093628
+    },
+    {
+      "index": 9,
+      "archive_index": 19,
+      "source_frame_name": "00083.jpg",
+      "valid_depth_fraction": 0.6199348958333334,
+      "depth_median": 1.7496490478515625
+    },
+    {
+      "index": 10,
+      "archive_index": 21,
+      "source_frame_name": "00098.jpg",
+      "valid_depth_fraction": 0.8882682291666667,
+      "depth_median": 2.1834747791290283
+    },
+    {
+      "index": 11,
+      "archive_index": 24,
+      "source_frame_name": "00109.jpg",
+      "valid_depth_fraction": 1.0,
+      "depth_median": 1.119089126586914
+    }
+  ]
+}

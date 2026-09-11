@@ -1,0 +1,160 @@
+{
+  "schema": "nav3r-v182-v187-v189-v191-reproduction-confirmation/v1",
+  "date": "2026-08-31",
+  "verdict": "all_four_versions_confirmed_reproducible_with_disclosed_boundaries",
+  "confirmed_versions": [
+    "v182",
+    "v187",
+    "v189",
+    "v191"
+  ],
+  "scope": {
+    "actual_remote_execution": true,
+    "new_training": "v182_two_optimizer_step_architecture_data_freeze_smoke_only",
+    "new_habitat_episodes": 7,
+    "new_navigation_videos": 7,
+    "efficacy_claim_source": "unchanged_formal_v182_v187_v189_v191_runs",
+    "small_reproduction_is_not_new_statistical_efficacy_evidence": true
+  },
+  "immutable_artifacts": {
+    "formal_runner_sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "formal_worker_sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "formal_eval_launcher_sha256": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+    "split_device_eval_launcher_sha256": "4b64c090d47c6e8db6c208a8629adbab2061b9c84ecf0272c12827c61a460b48",
+    "selected_v182_seed123_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+    "split_device_patch_sha256": "998835ef675ace63faaf0cdc259c30eac536fd2ed84efef07b17527fb50b1d0d"
+  },
+  "runtime_recovery": {
+    "reason": "On the current host, Habitat EGL rendering and the CUDA model worker sharing one physical GPU can return stale RGB observations after the first model decision.",
+    "fix": "Keep the historical model-worker GPU mapping but expose a second GPU and place Habitat rendering on that second GPU.",
+    "changes_model_data_loss_or_threshold": false,
+    "required_environment_contract": {
+      "OBJECTNAV_V26_CUDA_VISIBLE_DEVICES": "worker_gpu,render_gpu",
+      "OBJECTNAV_V26_HABITAT_GPU_INDEX": 1
+    }
+  },
+  "behavioral_reproduction_gate": {
+    "core_metrics_exact": true,
+    "action_count_and_selected_action_fields_exact": true,
+    "decision_count_and_discrete_semantics_exact": true,
+    "decision_target_tolerance_m": 0.00001,
+    "initial_scan_acceptance_sequence_exact": true,
+    "continuous_logits_required_bitwise_equal": false,
+    "continuous_logits_and_candidate_enumeration_drift_reported_separately": true
+  },
+  "versions": {
+    "v182": {
+      "verdict": "confirmed_training_path_and_selected_checkpoint_identity",
+      "run": "v182_offline_gate_smoke_r1_20260831",
+      "optimizer_steps": 2,
+      "official_hm3d_train_only": true,
+      "formal_hm3d_validation_touched": false,
+      "audits": {
+        "onpolicy_label_acceptance": true,
+        "dynamic_layer3_to_layer4_insertion": true,
+        "ptv3_zero_exact_cached_baseline": true,
+        "frozen_integrity": true,
+        "nonzero_trainable_gradient": true
+      },
+      "boundary": "The two-step smoke does not reproduce the formal efficacy number. The selected seed123 checkpoint is independently SHA-pinned and was actually loaded in the accepted online runs below."
+    },
+    "v187": {
+      "verdict": "confirmed_behaviorally_exact",
+      "identity_sha256": "07bf910eb21f1a740ac3f05f125a56a0373ec554a281fcc5f4d24bae64539b6e",
+      "accepted_runs": {
+        "baseline": {
+          "run": "v187_baseline_split_render_worker_r12_20260831",
+          "worker_gpu": 4,
+          "render_gpu": 7,
+          "steps": 232,
+          "decisions": 13,
+          "success_025m": 1,
+          "spl_025m": 0.05460958500664936,
+          "final_dtg_m": 0.07848882675170898
+        },
+        "correct_zplusm": {
+          "run": "v187_split_render_worker_gpu_full_r9_20260831",
+          "worker_gpu": 5,
+          "render_gpu": 6,
+          "steps": 254,
+          "decisions": 13,
+          "success_025m": 1,
+          "spl_025m": 0.05104498933510059,
+          "final_dtg_m": 0.071834035217762
+        }
+      }
+    },
+    "v189": {
+      "verdict": "confirmed_behaviorally_exact_for_two_real_controls",
+      "accepted_runs": {
+        "coordinate": {
+          "run": "v189_coordinate_historical_worker_gpu6_r13_20260831",
+          "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+          "worker_gpu": 6,
+          "render_gpu": 5,
+          "steps": 230,
+          "decisions": 15,
+          "success_025m": 0,
+          "final_dtg_m": 5.185317039489746
+        },
+        "ptv3_zero": {
+          "run": "v189_ptv3_zero_short_historical_gpu5_r18_20260831",
+          "identity_sha256": "6464f30fcaf247ae69b3fc0737c83ca6afe72fcff38318895513d697da8460ea",
+          "worker_gpu": 5,
+          "render_gpu": 6,
+          "steps": 135,
+          "decisions": 7,
+          "success_025m": 0,
+          "final_dtg_m": 10.193464279174805
+        }
+      },
+      "preserved_nonaccepted_run": {
+        "run": "v189_ptv3_zero_historical_worker_gpu6_r16_20260831",
+        "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+        "chain_and_video_audits_passed": true,
+        "historical_behavioral_reproduction_passed": false,
+        "first_action_divergence_step": 90,
+        "historical_steps": 230,
+        "reproduced_steps": 121,
+        "treatment": "retained_as_nondeterministic_negative_audit_not_counted_as_confirmation"
+      }
+    },
+    "v191": {
+      "verdict": "confirmed_behaviorally_exact_for_all_three_published_arms",
+      "identity_sha256": "6450ac2dd91f69a3834d878c5b4c4854ef6aa1cbe1c467570eb89c1531ae12b6",
+      "worker_gpu": 7,
+      "render_gpu": 4,
+      "common_metrics": {
+        "steps": 153,
+        "decisions": 6,
+        "success_025m": 0,
+        "soft_spl": 0.3899560309151293,
+        "final_dtg_m": 0.7610578536987305,
+        "path_length_m": 22.472374469041824
+      },
+      "accepted_runs": {
+        "baseline": "v191_baseline_historical_worker_gpu7_r15_20260831",
+        "correct_zplusm": "v191_correct_historical_worker_gpu7_r14_20260831",
+        "raw_rgbd": "v191_raw_rgbd_historical_worker_gpu7_r17_20260831"
+      }
+    }
+  },
+  "preserved_runtime_failures": [
+    {
+      "run": "v187_split_gpu_baseline_pair_r10_20260831",
+      "reason": "same-GPU model/render execution passed the legacy chain/video audits but diverged to a 284-step failed trajectory",
+      "lesson": "legacy chain/video audits alone are insufficient; historical behavioral comparison is now required"
+    },
+    {
+      "run": "v189_ptv3_zero_historical_worker_gpu6_r16_20260831",
+      "reason": "valid chain and video but a long trajectory diverged at action 90",
+      "lesson": "small replay confirmation must report numerical/runtime nondeterminism instead of silently selecting a passing trajectory"
+    }
+  ],
+  "locations": {
+    "remote_recovery_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831",
+    "remote_smoke_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/smoke_reproduction",
+    "local_lightweight_bundle": "paper/icra2027/versions/v011/new_experiments_20260831/recovered_versions/objectnav_v182_v187_v189_v191_repro_bundle",
+    "hf_assets": "https://huggingface.co/AIGeeksGroup/Nav3R/tree/main/experiments/objectnav_v182_v187_v189_v191"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/v1",
+  "amendment_id": "r10-alternating-dedicated2-execution",
+  "created_at_utc": "2026-09-01T17:00:00Z",
+  "scope": "execution scheduling only",
+  "reason": "The cross-mapped four-slot smoke completed 4/4 single episodes, but the longer formal run exposed an intermittent Habitat CubeMap framebuffer-incomplete abort after repeated scene switches. Completed identities remain valid; only missing identities are resumed. The already validated two-slot topology keeps renderer GPUs dedicated and avoids CUDA/GL co-residency.",
+  "evidence": {
+    "cross4_short_complete": 4,
+    "cross4_short_attempted": 4,
+    "long_run_failure_signature": "CubeMap Framebuffer::Status::Complete assertion followed by exit 134",
+    "dedicated_two_slot_complete": 2,
+    "dedicated_two_slot_attempted": 2,
+    "formal_complete_identities_preserved": true,
+    "navigation_metrics_read_or_used_for_retry_or_amendment": false
+  },
+  "execution_change": {
+    "maximum_concurrent_episodes": 2,
+    "phase_a": ["shard0:4->5", "shard2:6->7"],
+    "phase_b": ["shard1:5->4", "shard3:7->6"],
+    "renderer_gpu_is_dedicated_within_each_phase": true,
+    "identity_to_worker_renderer_mapping_preserved_from_r3": true,
+    "resume_rule": "Execute only pre-registered identities without exactly one status=complete record; retain all completed identities and every prior attempt artifact.",
+    "new_attempt_namespace": "r4_dedicated2"
+  },
+  "unchanged": [
+    "HM3D val selections and all 36 scenes",
+    "balanced66 ten-condition mechanism panel",
+    "full983 baseline-versus-correct main comparison",
+    "per-shard worker and renderer GPU mapping",
+    "models, frozen weights and adapters",
+    "ZPlusM, Stream3R and PTv3 implementation",
+    "sensor, scan, action and navigation configuration",
+    "condition definitions, random seeds, thresholds and metrics",
+    "paired analysis and scene-cluster bootstrap"
+  ],
+  "prohibited": [
+    "rerunning status=complete identities",
+    "using navigation outcomes to choose retries",
+    "overwriting or deleting prior attempts",
+    "changing model or evaluation parameters"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "nav3r-v182-formal-phase-a-preregistration-amendment/v1",
+  "created_before_r2_training_results": true,
+  "date": "2026-08-23",
+  "affected_runs": [
+    "objectnav_v182_layer34_source_formal_seed42_20260823",
+    "objectnav_v182_layer34_source_formal_seed123_20260823",
+    "objectnav_v182_layer34_source_formal_seed777_20260823"
+  ],
+  "r1_outcome": {
+    "classification": "protocol_compatibility_failure_before_model_load_or_optimizer_step",
+    "error": "phase-1 causal deferral requires a nonempty OOF fold",
+    "performance_result_available": false
+  },
+  "root_cause": "A legacy three-way OOF guard required a nonempty external fold whenever causal controls were deferred. The preregistered v182 two-phase protocol instead uses 116 official-HM3D-train scenes for optimization and 29 scene-disjoint official-HM3D-train scenes for checkpoint selection; causal controls are intentionally evaluated only after both phases are frozen.",
+  "implementation_change": {
+    "scope": "only fusion modes objectnav_v182_source and objectnav_v182_gate",
+    "change": "permit deferred external causal evaluation with the preregistered 116/29 train/selection split and no third external fold",
+    "trainer_sha256": "f9f02a87a19d5b1d286d82e8581ab97e3d942d3fc665c26f275e31aa16d3ee89"
+  },
+  "unchanged": [
+    "official HM3D train data and scene split",
+    "rollout cache and teacher labels",
+    "architecture and frozen/trainable parameter sets",
+    "losses and weights",
+    "learning rates and optimization steps",
+    "random seeds",
+    "checkpoint-selection metric and interval",
+    "causal controls, thresholds, and final evaluation order"
+  ],
+  "r2_outputs": [
+    "objectnav_v182_layer34_source_formal_r2_seed42_20260823",
+    "objectnav_v182_layer34_source_formal_r2_seed123_20260823",
+    "objectnav_v182_layer34_source_formal_r2_seed777_20260823"
+  ],
+  "result_dependent_patch": false
+}

@@ -1,0 +1,695 @@
+{
+  "schema": "nav3r-correctnav-fis-preparation-manifest/v1",
+  "status": "complete",
+  "readiness": "ready_for_feature_materialization_and_formal_training",
+  "pending_gates": [],
+  "not_a_formal_result": true,
+  "created_at": "2026-08-10T19:50:24.967829+00:00",
+  "project_root": "/opt/data/gaomingju/Nav3R0805",
+  "sources": {
+    "CorrectNav": {
+      "path": "/opt/data/gaomingju/Nav3R0805/third_party/CorrectNav",
+      "commit": "f719e7fd77dd115572b9829ff4d43956b9c75467"
+    },
+    "VLN-CE": {
+      "path": "/opt/data/gaomingju/Nav3R0805/third_party/VLN-CE",
+      "commit": "729d141b2ee10628061ada74dd3a5b9f70faeba5"
+    },
+    "Habitat-Lab": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab",
+      "commit": "094d6be2f9d057e4781a68ae792132895fd4d3d0"
+    }
+  },
+  "artifacts": {
+    "data": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_required_data_manifest.json",
+      "sha256": "b7c423f44836ac20b0feec4f5bfba41bdc57c8bc533c56efb71a94457bb6fbb9",
+      "payload": {
+        "schema": "nav3r-correctnav-required-data-manifest/v2",
+        "status": "complete",
+        "created_at": "2026-08-10T16:52:18.796896+00:00",
+        "mp3d": {
+          "source": "https://huggingface.co/datasets/Believe0029/MP3D_hab",
+          "revision": "31f46e98d75a7958a8eebc6683e0093ed1403a60",
+          "archive": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/downloads/Believe0029_MP3D_hab/mp3d_habitat.zip",
+          "archive_bytes": 16085306031,
+          "archive_sha256": "470948ee78ff4d6dc4c4870395d1e790a0f15c72065d1f62cdd229b2bcbe0d36",
+          "scene_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/scenes/mp3d",
+          "scene_count": 90,
+          "glb_count": 90,
+          "navmesh_count": 90
+        },
+        "r2r_vlnce_v1_3": {
+          "official_source": "https://github.com/jacobkrantz/VLN-CE#episodes-room-to-room-r2r",
+          "official_google_drive_file_id": "1T9SjqZWyR2PCLSXYkFckfDeIs6Un0Rjm",
+          "transport_note": "Google Drive timed out from the remote node; four split files were recovered from a pinned public Hugging Face mirror and verified by pinned SHA256 plus official episode counts.",
+          "mirror_repo": "alexzyqi/VLN-Ego-making",
+          "mirror_revision": "fe9e673519804c55bd5d50e2573b62f6e2a6cf0c",
+          "dataset_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r",
+          "splits": {
+            "train": {
+              "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/train/train.json.gz",
+              "bytes": 1772932,
+              "sha256": "f411066b53f96d1241c045fd05a6a9e01b484c2ed9369f5b6f41806969056a34",
+              "episode_count": 10819,
+              "scene_count": 61
+            },
+            "val_seen": {
+              "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_seen/val_seen.json.gz",
+              "bytes": 172881,
+              "sha256": "7fc94841ebbd2eac0d398e020a2f638426948beaf4a561f6ee310dd67cddce55",
+              "episode_count": 778,
+              "scene_count": 53
+            },
+            "val_unseen": {
+              "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_unseen/val_unseen.json.gz",
+              "bytes": 325775,
+              "sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+              "episode_count": 1839,
+              "scene_count": 11
+            },
+            "test": {
+              "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/test/test.json.gz",
+              "bytes": 335501,
+              "sha256": "69ed5962fac658d34be5739c1f8f15805cf5ce9bfa28f64a338da338244578b7",
+              "episode_count": 3408,
+              "scene_count": 18
+            }
+          }
+        },
+        "vlnce_code": {
+          "source": "https://github.com/jacobkrantz/VLN-CE",
+          "root": "/opt/data/gaomingju/Nav3R0805/third_party/VLN-CE",
+          "git_sha": "729d141b2ee10628061ada74dd3a5b9f70faeba5",
+          "archive": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/downloads/VLN-CE-729d141b2ee10628061ada74dd3a5b9f70faeba5.tar.gz",
+          "archive_sha256": "1c5d515a80556ed8006c3275edaa9e863b42134adea5dcc8589c1aa8bd92ebac"
+        },
+        "correctnav_code": {
+          "source": "https://github.com/owlet914/CorrectNav",
+          "root": "/opt/data/gaomingju/Nav3R0805/third_party/CorrectNav",
+          "git_sha": "f719e7fd77dd115572b9829ff4d43956b9c75467"
+        },
+        "not_downloaded": [
+          "R2R_VLNCE_v1-3_preprocessed (not needed for the first CorrectNav collection pass)",
+          "RxR_VLNCE_v0 (optional second-stage multilingual expansion)",
+          "LLaVA-Video-178K recall subsets (optional full-paper mixed-data reproduction)"
+        ]
+      }
+    },
+    "model_assets": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_model_assets_manifest.json",
+      "sha256": "43b3cfbf7f7eb36c11538307278b496074504b7fdb481139f17648c6740ec4ec",
+      "payload": {
+        "schema": "nav3r-correctnav-model-assets-manifest/v1",
+        "status": "complete",
+        "created_at": "2026-08-10T18:40:55.057802+00:00",
+        "correctnav": {
+          "source": "https://disk.pku.edu.cn/link/AAFD453AC93DEE4A5F8C84C14CC73D0AC1",
+          "share_title": "correctnav-ckpt",
+          "checkpoint_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/correctnav-ckpt",
+          "file_count": 18,
+          "total_bytes": 16072623674,
+          "model_shards": [
+            {
+              "name": "model-00001-of-00004.safetensors",
+              "bytes": 4877668032,
+              "sha256": "2b1f802e17674b4fd638e962afe20460147c07059dfb8de2cc444388fe49707c"
+            },
+            {
+              "name": "model-00002-of-00004.safetensors",
+              "bytes": 4932751008,
+              "sha256": "898833feb7d39a33b47bdd121185824836540febfabba05b394fd1906fdae872"
+            },
+            {
+              "name": "model-00003-of-00004.safetensors",
+              "bytes": 4994571904,
+              "sha256": "bdc239c11e809ec805b3739c515ef422758916b8892aa2cf1568fdefa7529530"
+            },
+            {
+              "name": "model-00004-of-00004.safetensors",
+              "bytes": 1255812224,
+              "sha256": "f4d6c6738c86c0387e271d109c446eb83d57145b012586d49b6b10aefe9f5315"
+            }
+          ],
+          "config_sha256": "060b77fc237c74a52605980a8deb3e82cab4a15f7d8619c75238b7c6c77d28d3",
+          "index_sha256": "2c5e4f760960cb00a85de88caf55a798eed0685773cdd9d04a6d4438238c134c"
+        },
+        "ddppo_depth": {
+          "source": "https://dl.fbaipublicfiles.com/habitat/data/baselines/v1/ddppo/ddppo-models/gibson-4plus-resnet50.pth",
+          "training_data": "Gibson 4+ only",
+          "mp3d_validation_leakage": false,
+          "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/ddppo/gibson-4plus-resnet50.pth",
+          "bytes": 49853716,
+          "sha256": "f5b1fec8b7a169c5bb96a17d4afde94da3115d77958c944b0f595f7999458b4a"
+        }
+      }
+    },
+    "siglip": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_siglip_manifest.json",
+      "sha256": "eb1523ede63c26bf38ee54e171694b1e1c89313b31df29e5baf1f021f44c8b8f",
+      "payload": {
+        "schema": "nav3r-correctnav-siglip-manifest/v1",
+        "status": "complete",
+        "source": "https://huggingface.co/google/siglip-so400m-patch14-384",
+        "repo_id": "google/siglip-so400m-patch14-384",
+        "requested_revision": "main",
+        "resolved_revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+        "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/siglip-so400m-patch14-384",
+        "file_count": 9,
+        "total_bytes": 3515156215,
+        "files": [
+          {
+            "name": ".gitattributes",
+            "bytes": 1519,
+            "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+          },
+          {
+            "name": "README.md",
+            "bytes": 4321,
+            "sha256": "96a172e58539296eadb939acf544287c14e20a0a426fbbff116518c2c8024a8b"
+          },
+          {
+            "name": "config.json",
+            "bytes": 576,
+            "sha256": "adc04928d8fd19a61822584fe0cf2e813e5ebac17f3e49fb1ea096860ae6457b"
+          },
+          {
+            "name": "model.safetensors",
+            "bytes": 3511950624,
+            "sha256": "ea2abad2b7f8a9c1aa5e49a244d5d57ffa71c56f720c94bc5d240ef4d6e1d94a"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "bytes": 368,
+            "sha256": "f59da2f87c3cd079bd4f8f3037e81b277c60c498e279a8020331f67a5a3157e8"
+          },
+          {
+            "name": "special_tokens_map.json",
+            "bytes": 409,
+            "sha256": "2b6a1ff67a27e0df9ac0c7d93250fc0d87431c7b366b3d5669217104f9088a26"
+          },
+          {
+            "name": "spiece.model",
+            "bytes": 798330,
+            "sha256": "1e5036bed065526c3c212dfbe288752391797c4bb1a284aa18c9a0b23fcaf8ec"
+          },
+          {
+            "name": "tokenizer.json",
+            "bytes": 2399357,
+            "sha256": "c6e405cb7c670d56636a9402c81023a55bc6c3c53d89cf02b92f5c5005bfe920"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "bytes": 711,
+            "sha256": "d6423dae508cc3a129d22ea443841c111832a1a73125b8f25ea8736951698bcb"
+          }
+        ],
+        "created_at": "2026-08-10T18:57:02.139336+00:00"
+      }
+    },
+    "habitat": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_habitat_lab_setup.json",
+      "sha256": "a08a55748a7a9cde3e008c7ba0778a4f9412017a2b86133b06be7d641ffa83c2",
+      "payload": {
+        "schema": "nav3r-correctnav-habitat-lab-setup/v1",
+        "status": "complete",
+        "stage": "verified",
+        "message": "Habitat-Lab/Baselines R2R environment is ready",
+        "source_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab",
+        "commit": "094d6be2f9d057e4781a68ae792132895fd4d3d0",
+        "habitat_module": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-lab/habitat/__init__.py",
+        "habitat_sim_version": "0.3.3",
+        "r2r_config": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-lab/habitat/config/benchmark/nav/vln_r2r.yaml",
+        "shortest_path_follower": "habitat.tasks.nav.shortest_path_follower",
+        "ddppo_resnet_policy": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-baselines/habitat_baselines/rl/ddppo/policy/resnet_policy.py",
+        "updated_at": "2026-08-10T18:40:27.325766+00:00"
+      }
+    },
+    "python_environment": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_fis_python_setup.json",
+      "sha256": "de30079fb75115d286ba7d06799593681413dac87d4562f666597ade3e6395eb",
+      "payload": {
+        "schema": "nav3r-correctnav-fis-python-setup/v1",
+        "status": "complete",
+        "message": "CorrectNav FIS training and Habitat evaluation imports passed",
+        "versions": {
+          "torch": "2.1.2+cu121",
+          "transformers": "4.40.0",
+          "peft": "0.10.0",
+          "accelerate": "0.29.3",
+          "av": "12.0.0",
+          "habitat_sim": "0.3.3",
+          "imageio": "2.37.0"
+        },
+        "correctnav_class": "CorrectNav.model.language_model.llava_qwen",
+        "fis_adapter_class": "nav3r_fis.model.correctnav_fis",
+        "fis_training_wrapper_class": "nav3r_fis.model.training_wrapper",
+        "updated_at": "2026-08-10T19:12:10.570679+00:00"
+      }
+    },
+    "cache_index": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/index/manifest.json",
+      "sha256": "0e97ce1cc4adf2266e870e80b1cbd95e8b5a360fb9ae427889e157a6bd3ca124",
+      "payload": {
+        "schema": "nav3r-r2r-fis-cache-index-manifest/v1",
+        "status": "complete",
+        "created_at": "2026-08-10T18:19:09.653511+00:00",
+        "r2r_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r",
+        "cache_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/materialized",
+        "feature_contract": {
+          "rgb": "CorrectNav SigLIP image-processor frames in temporal order",
+          "depth": "metric depth plus frozen DD-PPO ResNet50 features",
+          "point": "canonical-reference zplusm package plus frozen Sonata/PTv3 tokens",
+          "pose": "Habitat world camera-to-world pose and timestamp per action step",
+          "labels": "oracle R2R discrete action chunks; Stop/Forward/Left/Right"
+        },
+        "split_policy": {
+          "train": "gradient updates and train-only flywheel rollouts",
+          "val_seen": "checkpoint/scheduler/safety-gate selection only",
+          "val_unseen": "single frozen formal report only"
+        },
+        "identity_overlap_count": 0,
+        "splits": {
+          "train": {
+            "source": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/train/train.json.gz",
+            "source_sha256": "f411066b53f96d1241c045fd05a6a9e01b484c2ed9369f5b6f41806969056a34",
+            "index": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/index/train.jsonl",
+            "index_sha256": "baddc6225b4e14e7fea367cf6490cd1a858c06b3f9aa85ce0a9932b5f40c4588",
+            "episode_count": 10819,
+            "scene_count": 61,
+            "scene_episode_counts": {
+              "17DRP5sb8fy": 75,
+              "1LXtFkjw3qL": 162,
+              "1pXnuDYAj8r": 256,
+              "29hnd4uzFmX": 192,
+              "2n8kARJN3HM": 268,
+              "5LpN3gDmAk7": 243,
+              "5q7pvUzZiYa": 150,
+              "759xd9YjKW5": 210,
+              "7y3sRwLe3Va": 196,
+              "82sE5b5pLXE": 195,
+              "8WUmhLawc2A": 279,
+              "B6ByNegPMKs": 252,
+              "D7G3Y4RVNrH": 34,
+              "D7N2EKCX4Sj": 201,
+              "E9uDoFAP3SH": 265,
+              "EDJbREhghzL": 249,
+              "GdvgFV5R1Z5": 21,
+              "HxpKQynjfin": 15,
+              "JF19kD82Mey": 63,
+              "JeFG25nYj2p": 279,
+              "JmbYfDe2QKZ": 210,
+              "PX4nDJXEHrG": 240,
+              "Pm6F8kyY3z2": 24,
+              "PuKPg4mmafe": 57,
+              "S9hNv5qa7GM": 246,
+              "SN83YJsR3w2": 232,
+              "ULsKaCPVFJR": 234,
+              "Uxmj2M2itWa": 228,
+              "V2XKFyX4ASd": 198,
+              "VFuaQ6m2Qom": 150,
+              "VLzqgDo317F": 162,
+              "VVfe2KiqLaN": 105,
+              "Vvot9Ly1tCj": 276,
+              "VzqfbhrpDEA": 237,
+              "XcA2TqTSSAj": 18,
+              "YmJkqBEsHnH": 9,
+              "ZMojNkEp431": 225,
+              "aayBHfsNo7d": 145,
+              "ac26ZMwG7aT": 273,
+              "b8cTxDM8gDG": 144,
+              "cV4RVeZvu5T": 147,
+              "dhjEzFoUFzH": 33,
+              "e9zR4mvMWw7": 141,
+              "gTV8FGcVJC9": 202,
+              "gZ6f7yhEvPG": 3,
+              "i5noydFURQK": 177,
+              "jh4fc5c5qoQ": 147,
+              "kEZ7cmS4wCh": 196,
+              "mJXqzFtmKg4": 267,
+              "p5wJjkQkbXX": 202,
+              "pRbA3pwrgk9": 135,
+              "qoiz87JEwZ2": 174,
+              "r1Q1Z4BcV1o": 222,
+              "r47D5H71a5s": 279,
+              "rPc6DW4iMge": 231,
+              "s8pcmisQ38h": 84,
+              "sKLMLpTHeUy": 237,
+              "sT4fr6TAbpF": 252,
+              "uNb9QFRL6hY": 159,
+              "ur6pFq6Qu1A": 279,
+              "vyrNrziPKCB": 234
+            }
+          },
+          "val_seen": {
+            "source": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_seen/val_seen.json.gz",
+            "source_sha256": "7fc94841ebbd2eac0d398e020a2f638426948beaf4a561f6ee310dd67cddce55",
+            "index": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/index/val_seen.jsonl",
+            "index_sha256": "8f866a9185e553f864bbf8d0acc0d138bb35067b0369a91f1bbd54f2ab51d698",
+            "episode_count": 778,
+            "scene_count": 53,
+            "scene_episode_counts": {
+              "17DRP5sb8fy": 6,
+              "1LXtFkjw3qL": 21,
+              "1pXnuDYAj8r": 24,
+              "29hnd4uzFmX": 15,
+              "2n8kARJN3HM": 6,
+              "5LpN3gDmAk7": 30,
+              "5q7pvUzZiYa": 15,
+              "759xd9YjKW5": 15,
+              "7y3sRwLe3Va": 9,
+              "82sE5b5pLXE": 15,
+              "8WUmhLawc2A": 21,
+              "B6ByNegPMKs": 24,
+              "D7N2EKCX4Sj": 12,
+              "E9uDoFAP3SH": 21,
+              "EDJbREhghzL": 9,
+              "JF19kD82Mey": 6,
+              "JeFG25nYj2p": 21,
+              "PX4nDJXEHrG": 12,
+              "Pm6F8kyY3z2": 9,
+              "S9hNv5qa7GM": 21,
+              "SN83YJsR3w2": 3,
+              "ULsKaCPVFJR": 24,
+              "Uxmj2M2itWa": 12,
+              "V2XKFyX4ASd": 15,
+              "VFuaQ6m2Qom": 9,
+              "VLzqgDo317F": 12,
+              "Vvot9Ly1tCj": 18,
+              "VzqfbhrpDEA": 18,
+              "XcA2TqTSSAj": 3,
+              "ZMojNkEp431": 15,
+              "aayBHfsNo7d": 12,
+              "ac26ZMwG7aT": 24,
+              "b8cTxDM8gDG": 18,
+              "cV4RVeZvu5T": 12,
+              "dhjEzFoUFzH": 9,
+              "e9zR4mvMWw7": 18,
+              "gTV8FGcVJC9": 9,
+              "i5noydFURQK": 18,
+              "jh4fc5c5qoQ": 15,
+              "kEZ7cmS4wCh": 24,
+              "mJXqzFtmKg4": 21,
+              "p5wJjkQkbXX": 12,
+              "pRbA3pwrgk9": 6,
+              "qoiz87JEwZ2": 3,
+              "r1Q1Z4BcV1o": 21,
+              "r47D5H71a5s": 21,
+              "rPc6DW4iMge": 16,
+              "s8pcmisQ38h": 6,
+              "sKLMLpTHeUy": 18,
+              "sT4fr6TAbpF": 21,
+              "uNb9QFRL6hY": 9,
+              "ur6pFq6Qu1A": 12,
+              "vyrNrziPKCB": 12
+            }
+          },
+          "val_unseen": {
+            "source": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_unseen/val_unseen.json.gz",
+            "source_sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+            "index": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/index/val_unseen.jsonl",
+            "index_sha256": "00e23591d4a8258603b3f6e8a4e56e42974f11b4570f185bbb7e6266dba12f64",
+            "episode_count": 1839,
+            "scene_count": 11,
+            "scene_episode_counts": {
+              "2azQ1b91cZZ": 252,
+              "8194nk5LbLH": 39,
+              "EU6Fwq7SyZv": 132,
+              "QUCTc6BB5sX": 255,
+              "TbHJrupSAjP": 264,
+              "X7HyMhZNoso": 141,
+              "Z6MFQCViBuw": 159,
+              "oLBMNvg9in8": 177,
+              "pLe4wQe7qrG": 18,
+              "x8F5xyUWy9e": 102,
+              "zsNo4HB9uLZ": 300
+            }
+          }
+        }
+      }
+    },
+    "rgbd_pose_smoke": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_fis_cache_smoke_result.json",
+      "sha256": "8a47b4afb6cb3ef96b871d2cae2aed3a8a35e20fbdc21d9e36e4b91718675494",
+      "payload": {
+        "schema": "nav3r-r2r-fis-rgbd-cache-result/v1",
+        "status": "complete",
+        "split": "train",
+        "index_jsonl": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/index/train.jsonl",
+        "index_sha256": "baddc6225b4e14e7fea367cf6490cd1a858c06b3f9aa85ce0a9932b5f40c4588",
+        "requested_episode_count": 1,
+        "materialized_episode_count": 1,
+        "already_complete_episode_count": 0,
+        "episodes": [
+          {
+            "episode_id": "4991",
+            "trajectory_id": "3279",
+            "scene_id": "mp3d/JeFG25nYj2p/JeFG25nYj2p.glb",
+            "sample_identity_sha256": "70eaae86dd0c2a8ad687e4baea6d536902db0fee009e51127a4dc3acf20bc60e",
+            "episode_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/materialized/train/JeFG25nYj2p/70eaae86dd0c2a8ad687e4baea6d536902db0fee009e51127a4dc3acf20bc60e",
+            "trajectory_manifest": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/materialized/train/JeFG25nYj2p/70eaae86dd0c2a8ad687e4baea6d536902db0fee009e51127a4dc3acf20bc60e/trajectory.json",
+            "state": "materialized",
+            "frame_count": 52
+          }
+        ]
+      }
+    },
+    "rgb_model_smoke_status": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_rgb_smoke_val_seen.json",
+      "sha256": "a4e00882b6a7b5d8ed89c5641473057637e2fd59ef31958763eb7ac0ef4c3fdd",
+      "payload": {
+        "schema": "nav3r-correctnav-r2r-smoke-status/v1",
+        "status": "complete",
+        "message": "CorrectNav RGB R2R smoke and video passed",
+        "split": "val_seen",
+        "output_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_smoke/correctnav_rgb_smoke_val_seen",
+        "updated_at": "2026-08-10T19:48:51.478769+00:00"
+      }
+    },
+    "remote_tests": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/status/correctnav_fis_remote_tests.json",
+      "sha256": "2f8dc58d5636f5cc61345cc6bc9c8620a11d149f1237b6081f433b802cd50546",
+      "payload": {
+        "schema": "nav3r-correctnav-fis-remote-tests/v1",
+        "status": "complete",
+        "passed": 14,
+        "failed": 0,
+        "duration_seconds": 8.84,
+        "python": "/home/ubuntu/miniconda3/envs/nav3r-habitat/bin/python",
+        "prechecks": [
+          "CorrectNav/SigLIP meta-parameter audit passed in model smoke"
+        ],
+        "test_scope": [
+          "projector-memory-scheduler-collator",
+          "cache-index-split-integrity",
+          "training-wrapper-freeze-gradient",
+          "geometry-gate-ablation-summary",
+          "R2R-video-metrics"
+        ],
+        "updated_at": "2026-08-10T19:49:56.861Z"
+      }
+    }
+  },
+  "extra_assets": {
+    "mp3d_scene_dataset_config": {
+      "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/scenes/mp3d/mp3d.scene_dataset_config.json",
+      "sha256": "b56050135d429839ca7066f335de51897d27e9741810bff8e13972fe539b0f5f",
+      "source": "https://dl.fbaipublicfiles.com/habitat/mp3d/config_v1/mp3d.scene_dataset_config.json"
+    }
+  },
+  "rgb_model_smoke_summary": {
+    "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_smoke/correctnav_rgb_smoke_val_seen/episode_metrics.summary.json",
+    "sha256": "898a5d85f8bf24b3e1ac3d915ef303cac8d73a39a0ce052e8ec12d56b332384a",
+    "payload": {
+      "schema": "nav3r-r2r-summary/v1",
+      "policy_mode": "single1",
+      "split": "val_seen",
+      "target_episodes": 1,
+      "protocol": {
+        "official_source": "CorrectNav/eval_vln_r2r_6.py",
+        "forward_step_m": 0.25,
+        "turn_angle_deg": 30,
+        "success_distance_m": 3.0,
+        "prediction_horizon": 6,
+        "execution_chunk": 1,
+        "max_steps": 162,
+        "sensor_size": 384,
+        "rgb_hfov": 120.0,
+        "resume_safe_jsonl": true,
+        "single_gpu": true,
+        "video_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_smoke/correctnav_rgb_smoke_val_seen/videos",
+        "video_fps": 4
+      },
+      "paths": {
+        "CorrectNav source": "/opt/data/gaomingju/Nav3R0805/third_party/CorrectNav",
+        "CorrectNav model": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/correctnav-ckpt",
+        "CorrectNav SigLIP vision tower": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/siglip-so400m-patch14-384",
+        "R2R-CE episodes": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_seen/val_seen.json.gz",
+        "MP3D scene dataset config": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/scenes/mp3d/mp3d.scene_dataset_config.json",
+        "Habitat R2R config": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-lab/habitat/config/benchmark/nav/vln_r2r.yaml"
+      },
+      "metrics": {
+        "episodes_complete": 1,
+        "episodes_error": 0,
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "sdtw": 0.0,
+        "ne": 11.90771484375,
+        "os": 1.0,
+        "mean_collisions": 52.0,
+        "total_overrides": 1,
+        "total_steps": 162,
+        "total_inference_calls": 162,
+        "total_reconstruction_calls": 0
+      }
+    }
+  },
+  "code": [
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r_fis/model/multimodal_projectors.py",
+      "sha256": "d2b64fb79a929cf2a0e92dc41a72ea2fc504689857e4240ab04c63b15e2402e7"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r_fis/model/slow_memory.py",
+      "sha256": "df9d8acfd0e7f2688bb2d05d4f9a6a27928afbe8eae4b0709c5a8c0c6b2a40e2"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r_fis/model/fast_policy.py",
+      "sha256": "040998b641e0fa6423086a252dd4117df2273982469bf8f86d57359700e22abe"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r_fis/model/correctnav_fis.py",
+      "sha256": "23bc5c1ac97a772fd3610821c948c2b3d68245e644769bbb3210bc3971319a7d"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r_fis/model/training_wrapper.py",
+      "sha256": "d37d3a56035f065245e21dbd509142f5a79cf435058760e74a5d5937a6d87466"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r_fis/data/multimodal_collator.py",
+      "sha256": "7e68936a716e39c31dc010b0ebb7203f7a3bbccac423fe4c081cc81b2ba5f1c6"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r/navigation/correctnav_policy.py",
+      "sha256": "2e52daeaeaeeb7fb4b4a057d4bae7f5f53a6805b0bcbde4be02da748c5e67224"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r/navigation/r2r_closed_loop.py",
+      "sha256": "edbd6dde46169f310d988cb7f96847f279edb6d2078c673f15dc5f6ffa5d4015"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/build_r2r_fis_cache_index.py",
+      "sha256": "388f5c59996bb6b55e84e753b76f507787669917a3da889235bc6528d0194c11"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/audit_correctnav_fis_inputs.py",
+      "sha256": "1983d9a041ea65b2fed774c62e7b5119cc06406b1f2bb6a16ad62de4fed265a6"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/collect_r2r_fis_rgbd_cache.py",
+      "sha256": "a2ccc74848b9952f887073aa0f638c467dcc5cdcb77802423af7b9cdcb9bc690"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/run_correctnav_fis_cache_smoke_h800.sh",
+      "sha256": "81b16d01239e9f331e8407b7d8f09c12b02eed29a9ab34ecc8c32f337473c51d"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/train_correctnav_fis_lora.py",
+      "sha256": "4c63e46dfc4e3816cbc50fa7449f58aa814f8322f728b8b3ff1086817be5ce0e"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/run_correctnav_fis_lora_seed_h800.sh",
+      "sha256": "4317ea39579bc837597bc9bc48d9314b4c68abb277fed1f66222b1119b8d541b"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/eval_correctnav_r2r_single_gpu.py",
+      "sha256": "3b486ee298a7bd987285afad0c8cffa98d006356e1eea823d6525f3653804553"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/run_correctnav_r2r_smoke_h800.sh",
+      "sha256": "f3531d2552acfc76202f80ae4008fbed2e8b743d1eabda082c6e91471687d269"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/summarize_correctnav_fis_ablation.py",
+      "sha256": "79b6793f76513789a748bc89baea012d2c27edbc9001fed3c7b57ee69513abbd"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/finalize_correctnav_fis_preparation.py",
+      "sha256": "6184e9d1d5053bfa3a3614feb8cbcbf1740c47ca5d5087939a58815526a09226"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/run_correctnav_fis_python_setup.sh",
+      "sha256": "4192e3bddcfe1d3c9449ec9d31289af8243b829e3b9c3722b40aa8076f8cbd1f"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/run_correctnav_model_assets_download.sh",
+      "sha256": "565fa37fb5362ae425345b4c0fbc46cea7ba854d16ee7239107ce5c234998d95"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/install_mp3d_scene_dataset_config.sh",
+      "sha256": "6c654999d2bffbfe6e28e06a6387890895a72115f8c71f1118f10b012fd0bfaf"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/download_correctnav_siglip_remote.py",
+      "sha256": "e0c31fc91e0336b0d35e4fd945531cbbe5acc37d1d56c816da1ca49a4f03d449"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/scripts/run_correctnav_siglip_download.sh",
+      "sha256": "2cd113c0f08d1dbb89a124e58d52b43e175ee901ebf52aec33d153962d061a03"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/configs/correctnav_fis_r2r.yaml",
+      "sha256": "101da4014ea2f1065bcb1a0b87a48d58cc2624eea7f2037d3fc19dfc918848d4"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/tests/test_correctnav_fis.py",
+      "sha256": "18578bade95d7caa328dfa72f4edb0da117e4e2248106f52f40e7d83e46d4481"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/tests/test_r2r_fis_cache_index.py",
+      "sha256": "b129482584735638fd5db7412a44c98fdc8893371961a8345d79a319dda755eb"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/tests/test_training_wrapper.py",
+      "sha256": "05b36c69cccc0ed7297f3f9e107ed56dd532057191f13545a8a6e79ce7f4fa05"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/tests/test_correctnav_fis_ablation.py",
+      "sha256": "1c78373f1669f224a86f66191b866059a0573006dda711c78ef33994fe8d6512"
+    },
+    {
+      "path": "/opt/data/gaomingju/Nav3R0805/nav3r/tests/test_r2r_closed_loop.py",
+      "sha256": "49aa23be4f9b820bcc4854f62ded0ca6c77de4e8d0dede248e22b3d631cf617b"
+    }
+  ],
+  "experiment_boundaries": {
+    "completed": [
+      "MP3D and R2R split integrity audit",
+      "CorrectNav, SigLIP and Gibson-only DD-PPO weight pinning",
+      "Habitat-Lab/Baselines and minimal public FIS environment verification",
+      "leakage-free train/val_seen/val_unseen cache index",
+      "real Habitat RGB-D/pose trajectory cache smoke",
+      "real CorrectNav RGB R2R val_seen model-load/inference/video smoke",
+      "CPU mechanical tests for projectors, memory, scheduler, collator and video writer"
+    ],
+    "not_completed": [
+      "full R2R train depth/PTv3/zplusm feature materialization",
+      "CorrectNav RGB-only same-protocol baseline reproduction",
+      "three-seed Fast-in-Slow LoRA training and flywheel",
+      "paired val_seen and one-shot val_unseen video evaluation",
+      "official performance claim for the new Fast-in-Slow system"
+    ]
+  },
+  "formal_split_policy": {
+    "train": "gradient updates and train-only flywheel",
+    "val_seen": "checkpoint, scheduler and geometry-gate selection",
+    "val_unseen": "single frozen formal report; no tuning"
+  },
+  "mandatory_geometry_ablation": [
+    "G0 RGB-only without safety gate",
+    "G1 RGB-only with safety gate",
+    "G2 full Fast-in-Slow without safety gate",
+    "G3 full Fast-in-Slow with safety gate"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Update existing Figure 4 measurements and labels to STOP-required reanalysis; preserve Figure 1/2/3 assets and Figure 4 styling.",
+  "style_references": [
+    "v029/figures/reconstruction.svg",
+    "v029/figures/teaser.pdf"
+  ],
+  "palette": {
+    "ink": "#253341",
+    "blue": "#276C94",
+    "peach": "#EFAC7E",
+    "sage": "#A9CF89",
+    "lavender": "#ABADE5",
+    "pale_blue": "#F1F7FA"
+  },
+  "style": "Times New Roman/SimSun, thin connectors, pastel feature tiles, restrained grouped regions; printed minimum font target >=8 pt; vector text retained.",
+  "navigation_interface": {
+    "question": "Which geometry persists, what is read for each candidate, and where can the frozen policy recover?",
+    "facts": [
+      "only admitted updates commit",
+      "rejection keeps map and cache; resets stream",
+      "32/20/12 capacities for disjoint 0.5/1.5/3m shells",
+      "keys include geometry/quality/object semantics; values PTv3 only",
+      "between layers3/4 residual",
+      "fixed same-state Ground arbitration; Decision always frozen"
+    ],
+    "must_not_appear": [
+      "rejected points entering accepted map",
+      "episode safety guarantee",
+      "fake measured trajectory"
+    ]
+  },
+  "mechanism_comparison": {
+    "question": "Which controlled changes reduce the utility of reconstructed memory under a shared interface?",
+    "facts_source": "results.facts.json, objectnav_mechanism_66_complete; source analysis_stop025.json, 2026-09-08 report Section 7",
+    "display": "all 10 conditions plus explicitly labeled three-replica mean; independent metric axes; exact values; grouped comparison purposes",
+    "must_not_appear": [
+      "fabricated uncertainty",
+      "best-point-estimate implies significance",
+      "mean counted as extra experiment"
+    ],
+    "metric_definition": "StopSR/StopSPL at final DTG <=0.25m require STOP. SoftSPL and DTG unchanged.",
+    "uncertainty": "Episode-weighted paired scene-cluster intervals in text; no per-group error bars invented."
+  },
+  "skill_adaptation": "ts-paper-figure new-placeholder/PaperBanana raster stages do not apply to existing editable vector edits. ts-figure-svg native craft, four measured review checkpoints and final PDF inspection apply."
+}

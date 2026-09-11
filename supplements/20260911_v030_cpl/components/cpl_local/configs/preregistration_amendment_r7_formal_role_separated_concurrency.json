@@ -1,0 +1,43 @@
+{
+  "schema": "nav3r-objectnav-v187-v189-v191-cpl-preregistration-amendment/v7",
+  "created_at": "2026-09-01T21:20:00+08:00",
+  "created_before_formal_outcomes": true,
+  "scope": "Formal execution scheduling and infrastructure recovery only",
+  "evidence_basis": {
+    "r3": "Mixed worker/renderer roles under high concurrency caused native exit 134 without Python traceback or CUDA OOM.",
+    "r4": "Dedicated worker GPU5 and renderer GPU6 completed every previously missing PTv3-zero and semantic control trajectory, chain audit, and video audit.",
+    "historical_runtime": {
+      "v187_mean_episode_seconds": 193.75993832543662,
+      "v189_mean_episode_seconds": 391.0996016595468,
+      "v191_mean_episode_seconds": 223.14143703662072
+    }
+  },
+  "formal_schedule": {
+    "concurrent_slots": 12,
+    "worker_render_pairs": [[4, 5], [6, 7]],
+    "slots_per_pair": 6,
+    "gpu_roles": {
+      "4": "model/Stream3R/ZPlusM/PTv3/MTU3D worker only",
+      "5": "Habitat/EGL renderer only",
+      "6": "model/Stream3R/ZPlusM/PTv3/MTU3D worker only",
+      "7": "Habitat/EGL renderer only"
+    },
+    "paired_condition_rule": "Every condition for one balanced66 shard stays on the same physical worker/render pair; every baseline/correct/raw group for one fresh917 shard stays in one slot and pair.",
+    "maximum_identity_only_attempts": 8
+  },
+  "resource_safety": {
+    "gpu_memory_total_mib_each": 81559,
+    "smoke_worker_memory_observed_mib_approx": 3900,
+    "smoke_renderer_memory_observed_mib_approx": 600,
+    "oom_policy": "Preserve logs and completed identities, then lower only concurrency for missing identities; never change model, batch, seed, data, threshold, or metric."
+  },
+  "unchanged": [
+    "all model and adapter weights and frozen state",
+    "all pre-registered selections and episode identities",
+    "condition definitions and controls",
+    "navigation state machine, sensors, action budget and metrics",
+    "statistical analysis and report-only effect gates",
+    "episode execution code"
+  ],
+  "estimated_wall_time": "18-36 hours, based on 235 approximate serial GPU-hours and 12 concurrent slots plus contention/retry overhead"
+}

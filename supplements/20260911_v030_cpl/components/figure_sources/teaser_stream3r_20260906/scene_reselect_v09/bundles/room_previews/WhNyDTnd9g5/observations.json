@@ -1,0 +1,104 @@
+{
+  "scene": "WhNyDTnd9g5",
+  "mesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/train_v192/00330-WhNyDTnd9g5/WhNyDTnd9g5.basis.glb",
+  "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/teaser_scene_reselect_20260907_009/previews/WhNyDTnd9g5",
+  "rows": [
+    {
+      "index": 0,
+      "base_index": 0,
+      "height_offset_m": 0.8,
+      "yaw_offset_deg": -35,
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.000234375
+    },
+    {
+      "index": 1,
+      "base_index": 0,
+      "height_offset_m": 0.8,
+      "yaw_offset_deg": 0,
+      "valid_depth_fraction": 0.4921050347222222,
+      "black_fraction": 0.03592881944444445
+    },
+    {
+      "index": 2,
+      "base_index": 0,
+      "height_offset_m": 0.8,
+      "yaw_offset_deg": 35,
+      "valid_depth_fraction": 0.37622395833333333,
+      "black_fraction": 0.004223090277777778
+    },
+    {
+      "index": 3,
+      "base_index": 0,
+      "height_offset_m": 1.2,
+      "yaw_offset_deg": -35,
+      "valid_depth_fraction": 0.9999956597222223,
+      "black_fraction": 0.00010850694444444444
+    },
+    {
+      "index": 4,
+      "base_index": 0,
+      "height_offset_m": 1.2,
+      "yaw_offset_deg": 0,
+      "valid_depth_fraction": 0.43657552083333334,
+      "black_fraction": 0.028394097222222223
+    },
+    {
+      "index": 5,
+      "base_index": 0,
+      "height_offset_m": 1.2,
+      "yaw_offset_deg": 35,
+      "valid_depth_fraction": 0.17819010416666667,
+      "black_fraction": 0.0002734375
+    },
+    {
+      "index": 6,
+      "base_index": 2,
+      "height_offset_m": 0.8,
+      "yaw_offset_deg": -35,
+      "valid_depth_fraction": 0.8003211805555556,
+      "black_fraction": 0.03804253472222222
+    },
+    {
+      "index": 7,
+      "base_index": 2,
+      "height_offset_m": 0.8,
+      "yaw_offset_deg": 0,
+      "valid_depth_fraction": 0.9973567708333333,
+      "black_fraction": 0.0032725694444444443
+    },
+    {
+      "index": 8,
+      "base_index": 2,
+      "height_offset_m": 0.8,
+      "yaw_offset_deg": 35,
+      "valid_depth_fraction": 0.7112934027777778,
+      "black_fraction": 0.0014236111111111112
+    },
+    {
+      "index": 9,
+      "base_index": 2,
+      "height_offset_m": 1.2,
+      "yaw_offset_deg": -35,
+      "valid_depth_fraction": 0.7967144097222222,
+      "black_fraction": 0.03745659722222222
+    },
+    {
+      "index": 10,
+      "base_index": 2,
+      "height_offset_m": 1.2,
+      "yaw_offset_deg": 0,
+      "valid_depth_fraction": 0.9996484375,
+      "black_fraction": 0.00046875
+    },
+    {
+      "index": 11,
+      "base_index": 2,
+      "height_offset_m": 1.2,
+      "yaw_offset_deg": 35,
+      "valid_depth_fraction": 0.6177387152777778,
+      "black_fraction": 0.0002560763888888889
+    }
+  ],
+  "pose_provenance": "Explicit synthetic camera-height offsets and local rotations at archived navigation-scene horizontal positions; genuine simulator RGB-D, not an archived policy rollout."
+}

@@ -1,0 +1,730 @@
+{
+  "mode": "data_aware",
+  "policy": "Only measurements already present in the local repository are reported; no missing experiment is represented by a placeholder.",
+  "reconstruction_corpus": {
+    "source": "D:/Desktop/Nav3R/github_release_20260729/Nav3R_重建模块优化实验报告_2026-07-21.md",
+    "train_scene_count": 57,
+    "test_scene_count": 6,
+    "total_scene_count": 63,
+    "npz_file_count": 10330,
+    "image_count": 10267,
+    "modalities": [
+      "RGB",
+      "depth",
+      "camera intrinsics",
+      "camera pose"
+    ],
+    "validation_split": "none; later frozen validation manifests are described separately"
+  },
+  "reconstruction_historical": {
+    "source": "D:/Desktop/Nav3R/Nav3R_重建模块优化实验报告_2026-07-21.md",
+    "protocol": "six fixed HM3D scenes, at most eight views, legacy camera/assembly evaluator",
+    "pure_stream3r": {
+      "raw_accuracy": 2.896931,
+      "raw_completeness": 2.430722,
+      "raw_normal_consistency": 0.668275
+    },
+    "five_channel_depth_validity_precursor": {
+      "raw_accuracy": 2.896475,
+      "raw_completeness": 2.385707,
+      "raw_normal_consistency": 0.673599,
+      "relative_completeness_error_reduction_percent": 1.852
+    },
+    "comparability_note": "Historical values are not compared numerically with the later frozen formal protocol."
+  },
+  "reconstruction_formal_hm3d": {
+    "binary_source": "D:/Desktop/Nav3R/experiments/recon_phase3_20260721/final_test/phase1_fixed_binary_input_both/HM3D/metrics.json",
+    "confidence_source": "D:/Desktop/Nav3R/experiments/recon_phase3_20260721/final_test/candidate/HM3D/metrics.json",
+    "sequence_count": 6,
+    "binary_five_channel": {
+      "raw_accuracy": 0.648474486778079,
+      "raw_completeness": 1.0344704441359667,
+      "metric_accuracy": 0.5028806686079522,
+      "metric_completeness": 1.068200001257477
+    },
+    "confidence_six_channel": {
+      "raw_accuracy": 0.628857753084329,
+      "raw_completeness": 1.00312427046712,
+      "metric_accuracy": 0.49640384532637,
+      "metric_completeness": 1.04217405883891
+    },
+    "relative_error_reduction_percent": {
+      "raw_accuracy": 3.0251,
+      "raw_completeness": 3.0302,
+      "metric_accuracy": 1.2879,
+      "metric_completeness": 2.4364
+    },
+    "stress_test_pairs_positive": 9
+  },
+  "reconstruction_external": {
+    "binary_sources": [
+      "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/7scenes/metrics.json",
+      "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/NRGBD/metrics.json"
+    ],
+    "confidence_sources": [
+      "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/phase3am/7scenes/metrics.json",
+      "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/phase3am/NRGBD/metrics.json"
+    ],
+    "sequence_count": 27,
+    "binary_raw_accuracy": 0.483067581565529,
+    "confidence_raw_accuracy": 0.465751036456793,
+    "binary_raw_completeness": 0.521525524600397,
+    "confidence_raw_completeness": 0.497111018733194,
+    "relative_raw_accuracy_error_reduction_percent": 3.58,
+    "relative_raw_completeness_error_reduction_percent": 4.68
+  },
+  "objectnav_primary_320": {
+    "source": "D:/Desktop/Nav3R/reports/v191_v187_full386_20260824/analysis.json",
+    "episode_count": 320,
+    "trajectory_count": 960,
+    "frozen_baseline": {
+      "sr_010_percent": 20.0,
+      "spl_010": 0.0447,
+      "prox_025_percent": 41.88,
+      "prox_spl_025": 0.0904,
+      "softspl": 0.1455,
+      "final_dtg_m": 3.1136,
+      "collision_per_action_percent": 0.46
+    },
+    "raw_rgbd": {
+      "sr_010_percent": 19.38,
+      "spl_010": 0.0457,
+      "prox_025_percent": 41.25,
+      "prox_spl_025": 0.0895,
+      "softspl": 0.1468,
+      "final_dtg_m": 3.1284,
+      "collision_per_action_percent": 0.46
+    },
+    "nav3r": {
+      "sr_010_percent": 22.5,
+      "spl_010": 0.0522,
+      "prox_025_percent": 52.5,
+      "prox_spl_025": 0.1238,
+      "softspl": 0.1644,
+      "final_dtg_m": 2.7692,
+      "collision_per_action_percent": 0.52
+    },
+    "nav3r_minus_baseline": {
+      "prox_025_percentage_points": 10.63,
+      "prox_spl_025": 0.03345,
+      "rescues": 54,
+      "harms": 20,
+      "net_successes": 34,
+      "equal_scene_prox_025_range_points": [
+        5.1,
+        16.52
+      ],
+      "equal_scene_prox_spl_025_range": [
+        0.0177,
+        0.0532
+      ]
+    }
+  },
+  "objectnav_stopaware_e0_320": {
+    "source": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e0_stop_latency/e0_stop_latency_analysis.json",
+    "episode_count_per_arm": 320,
+    "scene_count": 14,
+    "gates_passed": true,
+    "baseline": {
+      "stop_sr_010": 0.2,
+      "stop_spl_010": 0.04474566571700687,
+      "stop_sr_025": 0.415625,
+      "stop_spl_025": 0.09025830518622856,
+      "prox_025": 0.41875,
+      "stop_call_rate": 0.9
+    },
+    "raw_rgbd": {
+      "stop_sr_010": 0.19375,
+      "stop_spl_010": 0.045736762101134344,
+      "stop_sr_025": 0.40625,
+      "stop_spl_025": 0.08935068654955232,
+      "prox_025": 0.4125,
+      "stop_call_rate": 0.896875
+    },
+    "nav3r": {
+      "stop_sr_010": 0.225,
+      "stop_spl_010": 0.05222596961562661,
+      "stop_sr_025": 0.51875,
+      "stop_spl_025": 0.12331921727466776,
+      "prox_025": 0.525,
+      "stop_call_rate": 0.9
+    },
+    "nav3r_minus_baseline": {
+      "stop_sr_025_percentage_points": 10.3125,
+      "stop_spl_025": 0.0330609120884392,
+      "rescues": 54,
+      "harms": 21,
+      "ties": 245,
+      "equal_scene_stop_sr_025_point_percentage_points": 10.276317885013539,
+      "equal_scene_stop_sr_025_range_percentage_points": [
+        4.968944099378882,
+        15.969899665551837
+      ],
+      "equal_scene_stop_spl_025_point": 0.03352296933514525,
+      "equal_scene_stop_spl_025_range": [
+        0.017393385816095862,
+        0.0528547841905289
+      ]
+    }
+  },
+  "objectnav_mechanism_66_complete": {
+    "report_source": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/reports/CPL机制对照完整66结果_20260905.md",
+    "analysis_source": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/results/mechanism66_final_20260905/analysis_cpl66.json",
+    "episode_count_per_condition": 66,
+    "scene_count": 36,
+    "condition_count": 10,
+    "trajectory_count": 660,
+    "new_control_video_count": 462,
+    "reported_metrics_note": "The manuscript mechanism table is deliberately focused on 0.25m and omits SR@0.10m at the author's request; no claim is made from that negative result.",
+    "conditions_percent_except_dtg_m": {
+      "baseline": {
+        "sr_025": 39.39,
+        "spl_010": 4.86,
+        "spl_025": 10.5,
+        "softspl": 13.97,
+        "final_dtg_m": 3.316
+      },
+      "correct": {
+        "sr_025": 46.97,
+        "spl_010": 4.94,
+        "spl_025": 12.11,
+        "softspl": 16.11,
+        "final_dtg_m": 3.17
+      },
+      "coordinate": {
+        "sr_025": 34.85,
+        "spl_010": 4.98,
+        "spl_025": 9.11,
+        "softspl": 15.04,
+        "final_dtg_m": 3.27
+      },
+      "raw_rgbd": {
+        "sr_025": 39.39,
+        "spl_010": 4.82,
+        "spl_025": 10.23,
+        "softspl": 14.85,
+        "final_dtg_m": 3.539
+      },
+      "ptv3_zero": {
+        "sr_025": 37.88,
+        "spl_010": 4.06,
+        "spl_025": 8.9,
+        "softspl": 13.37,
+        "final_dtg_m": 3.673
+      },
+      "semantic_zero": {
+        "sr_025": 37.88,
+        "spl_010": 5.42,
+        "spl_025": 9.5,
+        "softspl": 14.69,
+        "final_dtg_m": 3.332
+      },
+      "semantic_shuffle": {
+        "sr_025": 37.88,
+        "spl_010": 4.75,
+        "spl_025": 9.95,
+        "softspl": 13.89,
+        "final_dtg_m": 3.753
+      },
+      "wrong_scene_1": {
+        "sr_025": 36.36,
+        "spl_010": 5.15,
+        "spl_025": 9.27,
+        "softspl": 14.65,
+        "final_dtg_m": 3.881
+      },
+      "wrong_scene_2": {
+        "sr_025": 42.42,
+        "spl_010": 3.63,
+        "spl_025": 10.15,
+        "softspl": 14.82,
+        "final_dtg_m": 3.307
+      },
+      "wrong_scene_3": {
+        "sr_025": 37.88,
+        "spl_010": 3.91,
+        "spl_025": 9.76,
+        "softspl": 14.51,
+        "final_dtg_m": 3.735
+      },
+      "wrong_scene_mean": {
+        "sr_025": 38.89,
+        "spl_010": 4.23,
+        "spl_025": 9.73,
+        "softspl": 14.66,
+        "final_dtg_m": 3.641
+      }
+    },
+    "correct_minus_comparator_percentage_points": {
+      "baseline": {
+        "sr_025": 7.58,
+        "sr_025_ci95": [
+          -4.17,
+          18.06
+        ],
+        "spl_025": 1.61,
+        "spl_025_ci95": [
+          -1.22,
+          4.4
+        ]
+      },
+      "coordinate": {
+        "sr_025": 12.12,
+        "sr_025_ci95": [
+          1.39,
+          20.83
+        ],
+        "spl_025": 2.99,
+        "spl_025_ci95": [
+          -0.04,
+          5.0
+        ]
+      },
+      "raw_rgbd": {
+        "sr_025": 7.58,
+        "sr_025_ci95": [
+          -4.17,
+          18.06
+        ],
+        "spl_025": 1.87,
+        "spl_025_ci95": [
+          -1.14,
+          3.96
+        ]
+      },
+      "ptv3_zero": {
+        "sr_025": 9.09,
+        "sr_025_ci95": [
+          0.0,
+          19.44
+        ],
+        "spl_025": 3.21,
+        "spl_025_ci95": [
+          0.8,
+          5.87
+        ],
+        "softspl": 2.75,
+        "softspl_ci95": [
+          0.14,
+          5.19
+        ]
+      },
+      "semantic_zero": {
+        "sr_025": 9.09,
+        "sr_025_ci95": [
+          -2.78,
+          19.44
+        ],
+        "spl_025": 2.61,
+        "spl_025_ci95": [
+          -0.4,
+          4.66
+        ]
+      },
+      "semantic_shuffle": {
+        "sr_025": 9.09,
+        "sr_025_ci95": [
+          -2.78,
+          19.44
+        ],
+        "spl_025": 2.16,
+        "spl_025_ci95": [
+          -0.98,
+          4.44
+        ]
+      },
+      "wrong_scene_1": {
+        "sr_025": 10.61,
+        "sr_025_ci95": [
+          -1.39,
+          20.83
+        ],
+        "spl_025": 2.83,
+        "spl_025_ci95": [
+          -0.7,
+          5.51
+        ]
+      },
+      "wrong_scene_2": {
+        "sr_025": 4.55,
+        "sr_025_ci95": [
+          -8.33,
+          12.5
+        ],
+        "spl_025": 1.95,
+        "spl_025_ci95": [
+          -1.42,
+          4.45
+        ]
+      },
+      "wrong_scene_3": {
+        "sr_025": 9.09,
+        "sr_025_ci95": [
+          0.0,
+          20.83
+        ],
+        "spl_025": 2.35,
+        "spl_025_ci95": [
+          0.01,
+          4.85
+        ]
+      },
+      "wrong_scene_mean": {
+        "sr_025": 8.08,
+        "spl_025": 2.38,
+        "ci95": null
+      }
+    },
+    "audit": {
+      "all_conditions_complete": true,
+      "all_new_controls_have_video_and_chain_audits": true,
+      "wrong_scene_strong_contract_counts": [
+        619,
+        602,
+        612
+      ],
+      "ptv3_zero_same_state_ground_and_decision_logits_exact": [
+        661,
+        661
+      ],
+      "ptv3_zero_independent_trajectory_matches_baseline": [
+        18,
+        66
+      ],
+      "ptv3_zero_interpretation": "representation ablation, not a complete no-point baseline",
+      "archived_finalizer_status": "failed",
+      "archived_finalizer_interpretation": "obsolete cross-rollout trajectory-equivalence diagnostic failed; formal same-state hard gate passed before outcomes"
+    }
+  },
+  "arbiter_removal_e1_66": {
+    "source": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/analysis.json",
+    "episode_count": 66,
+    "scene_count": 14,
+    "single_variable_gates_passed": true,
+    "with_arbiter": {
+      "stop_sr_025": 0.6060606060606061,
+      "stop_spl_025": 0.15780339425816317,
+      "final_dtg_m": 2.379371412239517
+    },
+    "without_arbiter": {
+      "stop_sr_025": 0.42424242424242425,
+      "stop_spl_025": 0.114536761415819,
+      "final_dtg_m": 3.672867297251342
+    },
+    "removal_effect": {
+      "stop_sr_025_percentage_points": -18.181818181818183,
+      "stop_spl_025": -0.043266632842344166,
+      "equal_scene_stop_sr_025_range_percentage_points": [
+        -30.0,
+        0.714285714285713
+      ],
+      "rescues": 5,
+      "harms": 17,
+      "ties": 44
+    }
+  },
+  "commit_schedule_e2_66": {
+    "source": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r2/analysis.json",
+    "action_audit_source": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r2/action_divergence_audit.json",
+    "episode_count": 66,
+    "scene_count": 14,
+    "single_variable_gates_passed": true,
+    "control_schedule": "defer_commit_until_translation",
+    "treatment_schedule": "every_observation",
+    "binary_navigation_metrics_identical": true,
+    "control": {
+      "map_commits": 6796,
+      "rotation_only_commits": 0,
+      "stop_sr_025": 0.6060606060606061,
+      "stop_spl_025": 0.15780339425816317,
+      "soft_spl": 0.18098941111613878,
+      "final_dtg_m": 2.379371412239517
+    },
+    "every_observation": {
+      "map_commits": 12578,
+      "rotation_only_commits": 5786,
+      "stop_sr_025": 0.6060606060606061,
+      "stop_spl_025": 0.15780339425816317,
+      "soft_spl": 0.18066604451242776,
+      "final_dtg_m": 2.404475335285745
+    },
+    "treatment_minus_control": {
+      "map_commits": 5782,
+      "map_commits_percent": 85.08,
+      "soft_spl": -0.0003233666037110172,
+      "final_dtg_m": 0.025103923046227994
+    },
+    "primitive_action_traces_identical": 65,
+    "high_level_decision_signatures_identical": 59,
+    "interpretation_boundary": "Schedule ablation only; both arms use the same point-cloud model. Binary metrics tie exactly, while the continuous differences arise from one divergent primitive trajectory."
+  },
+  "archived_runtime_e3a": {
+    "source": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e0_stop_latency/e0_stop_latency_analysis.json",
+    "baseline_episode_p50_p95_s": [
+      41.97257783031091,
+      141.5557853725273
+    ],
+    "nav3r_episode_p50_p95_s": [
+      241.62854145281017,
+      715.5417544018943
+    ],
+    "baseline_roundtrip_decision_p50_p95_s": [
+      2.2510389909148216,
+      7.8982940225861915
+    ],
+    "nav3r_roundtrip_decision_p50_p95_s": [
+      2.917375400196761,
+      7.805107418773668
+    ],
+    "claim_boundary": "archived-run empirical overhead; not a normalized single-stream model benchmark and not real-time evidence"
+  },
+  "objectnav_allscene_full983": {
+    "report_source": "D:\\Desktop\\Nav3R\\publication\\objectnav_v187_v189_v191_cpl_20260901\\reports\\full983_r21_20260908\\全量983配对结果与完整性验收报告.md",
+    "analysis_source": "D:\\Desktop\\Nav3R\\publication\\objectnav_v187_v189_v191_cpl_20260901\\reports\\full983_r21_20260908\\statistics_r22b.json",
+    "stop025_analysis_source": "D:\\Desktop\\Nav3R\\publication\\objectnav_v187_v189_v191_cpl_20260901\\reports\\full983_r21_20260908\\statistics_stop025.json",
+    "status": "navigation_identity_chain_video_audits_passed",
+    "role": "Full983 is descriptive union on all36 validation scenes; 917 is identity-fresh, not scene-fresh. Not a new untouched confirmatory split.",
+    "episode_count_per_arm": 983,
+    "scene_count": 36,
+    "composition": {
+      "prior66": 66,
+      "interim216": 216,
+      "remainder701": 701
+    },
+    "frozen_deployment_seed": 123,
+    "no_retraining": true,
+    "stop025_definition": "stop_called AND final_dtg_m <= 0.25",
+    "stop025_role": "user-requested post-hoc supplementary analysis, not the preregistered endpoint metric",
+    "exact025_boundary_count_per_arm": 0,
+    "bootstrap": {
+      "unit": "scene, preserving all paired episodes",
+      "scenes": 36,
+      "samples": 100000,
+      "seed": 2026082421,
+      "estimand": "episode weighted; resample scenes with replacement and preserve all paired episodes",
+      "multiplicity_correction": false
+    },
+    "audit": {
+      "baseline_chain_video_passed": 983,
+      "nav3r_chain_video_passed": 983,
+      "total_videos_passed": 1966
+    },
+    "publication_status": "GitHub/Hugging Face publication and self-contained reproduction verification still pending",
+    "source_manifest_sha256": "f442c5723d040db5bbd16ca1180e4fdbbc85801ff70f8113346c4fa3a80dd2c3",
+    "baseline": {
+      "stop_sr_010_percent": 14.852492370295014,
+      "stop_spl_010_percent": 3.198311214686696,
+      "stop_sr_025_percent": 40.590030518819944,
+      "stop_spl_025_percent": 8.71897277125129,
+      "prox_025_percent": 41.20040691759919,
+      "endpoint_spl_025_percent": 8.761395610253082,
+      "soft_spl_percent": 14.143187342786149,
+      "final_dtg_m": 2.871714124691958,
+      "collision_per_action_percent": 0.4914657940707846,
+      "collision_aggregation": "mean of per-episode collision/action ratios",
+      "path_length_m": 29.026897970214176,
+      "steps": 222.26042726347916,
+      "stop025_success_count": 399,
+      "within025_without_stop_count": 6
+    },
+    "nav3r": {
+      "stop_sr_010_percent": 16.88708036622584,
+      "stop_spl_010_percent": 4.027167231704753,
+      "stop_sr_025_percent": 50.15259409969482,
+      "stop_spl_025_percent": 11.856165597874451,
+      "prox_025_percent": 50.76297049847406,
+      "endpoint_spl_025_percent": 11.90867526202247,
+      "soft_spl_percent": 15.889055385819143,
+      "final_dtg_m": 2.594682809508558,
+      "collision_per_action_percent": 0.5288508486100347,
+      "collision_aggregation": "mean of per-episode collision/action ratios",
+      "path_length_m": 27.36180492810311,
+      "steps": 211.78433367243133,
+      "stop025_success_count": 493,
+      "within025_without_stop_count": 6
+    },
+    "paired_statistics": {
+      "success_010m": {
+        "delta_correct_minus_baseline_episode_weighted": 0.02034587995930824,
+        "episode_weighted_scene_cluster_ci95": [
+          -0.004098360655737705,
+          0.044579533941236066
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": 0.020971145065347963,
+        "scene_equal_weighted_cluster_ci95": [
+          -0.003504819009046059,
+          0.04473827299914257
+        ],
+        "episode_benefit_direction": {
+          "positive": 92,
+          "negative": 72,
+          "ties": 819
+        }
+      },
+      "spl_010m": {
+        "delta_correct_minus_baseline_episode_weighted": 0.008288560170180573,
+        "episode_weighted_scene_cluster_ci95": [
+          0.0016280129265781136,
+          0.014898587170997091
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": 0.008420684042895905,
+        "scene_equal_weighted_cluster_ci95": [
+          0.0018351578905535391,
+          0.01492561468899471
+        ],
+        "episode_benefit_direction": {
+          "positive": 121,
+          "negative": 87,
+          "ties": 775
+        }
+      },
+      "success_025m": {
+        "delta_correct_minus_baseline_episode_weighted": 0.09562563580874874,
+        "episode_weighted_scene_cluster_ci95": [
+          0.06091370558375635,
+          0.12964824120603016
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": 0.09682011493605695,
+        "scene_equal_weighted_cluster_ci95": [
+          0.06221672768321318,
+          0.13050792471082323
+        ],
+        "episode_benefit_direction": {
+          "positive": 176,
+          "negative": 82,
+          "ties": 725
+        }
+      },
+      "spl_025m": {
+        "delta_correct_minus_baseline_episode_weighted": 0.03147279651769388,
+        "episode_weighted_scene_cluster_ci95": [
+          0.02165306797670237,
+          0.041213011339614525
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": 0.03162116690453761,
+        "scene_equal_weighted_cluster_ci95": [
+          0.021848549266152803,
+          0.04132415285555136
+        ],
+        "episode_benefit_direction": {
+          "positive": 318,
+          "negative": 173,
+          "ties": 492
+        }
+      },
+      "soft_spl": {
+        "delta_correct_minus_baseline_episode_weighted": 0.01745868043032995,
+        "episode_weighted_scene_cluster_ci95": [
+          0.01099863008735624,
+          0.02380900318176626
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": 0.017450922132583806,
+        "scene_equal_weighted_cluster_ci95": [
+          0.011071406874635755,
+          0.023729003097746146
+        ],
+        "episode_benefit_direction": {
+          "positive": 408,
+          "negative": 297,
+          "ties": 278
+        }
+      },
+      "final_dtg_m": {
+        "delta_correct_minus_baseline_episode_weighted": -0.27703131518339963,
+        "episode_weighted_scene_cluster_ci95": [
+          -0.4811563609362957,
+          -0.0665419591197534
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": -0.2680840668812707,
+        "scene_equal_weighted_cluster_ci95": [
+          -0.47356310031166604,
+          -0.05799491047687828
+        ],
+        "episode_benefit_direction": {
+          "positive": 433,
+          "negative": 342,
+          "ties": 208
+        }
+      },
+      "collision_per_action_rate": {
+        "delta_correct_minus_baseline_episode_weighted": 0.0003738505453925014,
+        "episode_weighted_scene_cluster_ci95": [
+          9.697942676378112e-07,
+          0.000802956209370366
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": 0.0003636473773773472,
+        "scene_equal_weighted_cluster_ci95": [
+          -8.02343449715364e-06,
+          0.0007895973692242086
+        ],
+        "episode_benefit_direction": {
+          "positive": 273,
+          "negative": 289,
+          "ties": 421
+        }
+      },
+      "path_length_m": {
+        "delta_correct_minus_baseline_episode_weighted": -1.6650930421110646,
+        "episode_weighted_scene_cluster_ci95": [
+          -2.4540129613099078,
+          -0.8819245436237714
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": -1.6891587670515806,
+        "scene_equal_weighted_cluster_ci95": [
+          -2.478906791590855,
+          -0.902685282675355
+        ],
+        "episode_benefit_direction": {
+          "positive": 432,
+          "negative": 344,
+          "ties": 207
+        }
+      },
+      "steps": {
+        "delta_correct_minus_baseline_episode_weighted": -10.476093591047812,
+        "episode_weighted_scene_cluster_ci95": [
+          -16.007232502239066,
+          -4.984846175166298
+        ],
+        "delta_correct_minus_baseline_scene_equal_weighted": -10.620978793080242,
+        "scene_equal_weighted_cluster_ci95": [
+          -16.13649073545662,
+          -5.1115337692255
+        ],
+        "episode_benefit_direction": {
+          "positive": 407,
+          "negative": 338,
+          "ties": 238
+        }
+      }
+    },
+    "stop025_paired_statistics": {
+      "sr_delta": 0.09562563580874874,
+      "sr_episode_weighted_scene_cluster_ci95": [
+        0.05989847715736041,
+        0.13052415210688592
+      ],
+      "spl_delta": 0.03137192826623148,
+      "spl_episode_weighted_scene_cluster_ci95": [
+        0.021482937192589476,
+        0.04118878497855571
+      ],
+      "rescue": 177,
+      "harm": 83,
+      "ties": 723
+    }
+  },
+  "incomplete_experiments": {
+    "e3_peak_memory": "not run",
+    "e4_confidence_intervention": "not run",
+    "e5_online_seed42_seed777": "not eligible under immutable runner; not run"
+  },
+  "v030_metric_definition_audit": {
+    "mechanism66_success025_requires_stop": false,
+    "mechanism66_labels": "Prox@0.25m and ProxSPL@0.25m",
+    "numerical_outcomes_unchanged": true,
+    "source": "publication/objectnav_v187_v189_v191_cpl_20260901/results/mechanism66_final_20260905/formal_finalize_mechanism66_r11.log",
+    "coordinate_scene_weighted_prox_gap_pp": 11.11111111111111,
+    "main320_and_full983_stop_metrics_unchanged": true
+  }
+}

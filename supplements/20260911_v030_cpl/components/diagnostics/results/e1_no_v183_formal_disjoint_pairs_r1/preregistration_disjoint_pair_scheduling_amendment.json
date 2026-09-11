@@ -1,0 +1,43 @@
+{
+  "schema": "nav3r-icra2027-v011-e1-e2-resource-scheduling-amendment/v2",
+  "created_after_four_way_concurrency_smoke_failure": true,
+  "created_before_any_e1_or_e2_formal_outcomes": true,
+  "failed_smoke_output": "results/e1_no_v183_concurrency_smoke_unique_render_r1",
+  "observed_resource_failure": {
+    "planned_jobs": 4,
+    "completed_records_before_controller_exit": 1,
+    "native_abort_count": 2,
+    "native_abort_signal": "SIGABRT/core dumped",
+    "python_traceback_count": 0,
+    "cuda_oom_count": 0,
+    "host_memory_exhaustion": false,
+    "interpretation": "Four jobs used each physical GPU once as a model worker and once as another job's Habitat renderer. Unique renderer assignment alone was insufficient to isolate native CUDA/EGL contexts."
+  },
+  "replacement_schedule": {
+    "concurrent_jobs": 2,
+    "gpu_pairs": [
+      {"worker_gpu": 5, "render_gpu": 4},
+      {"worker_gpu": 7, "render_gpu": 6}
+    ],
+    "physical_gpu_disjoint_across_concurrent_jobs": true,
+    "formal_shards_unchanged": [
+      "0-16",
+      "17-33",
+      "34-49",
+      "50-65"
+    ],
+    "formal_wave_count": 2,
+    "formal_jobs_per_wave": 2,
+    "preferred_physical_gpus": [4, 5, 6, 7]
+  },
+  "experimental_protocol_changed": false,
+  "unchanged": [
+    "selection and all 66 episode identities",
+    "model, adapter and task-adapter weights",
+    "E1 and E2 treatment flags",
+    "navigation protocol, initial scan and 500-step budget",
+    "metrics, thresholds, bootstrap and acceptance rules",
+    "failure retention policy"
+  ],
+  "retry_gate": "A two-job pair smoke must complete both records and pass chain, ZPlusM and video audits before either formal run starts."
+}

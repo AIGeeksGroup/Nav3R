@@ -1,0 +1,11 @@
+--- before/v030
++++ after/v030
+@@ -327,7 +327,7 @@
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/mechanism_comparison.pdf}
+-\caption{\textbf{Memory interventions test geometry, object semantics, and scene-specific evidence.} All ten conditions use the same 66 episodes across 36 scenes. Rows are grouped by comparison purpose; blue marks correct reconstruction, dashed lines the frozen baseline, and open dots the three-replica mean, averaged within each episode. StopSR/StopSPL require \textsc{Stop} within 0.25m of a target viewpoint. Values are episode-weighted; each metric has its own axis. These are point estimates; paired contrast uncertainty is discussed in the text.}
++\caption{\textbf{Memory interventions test geometry, object semantics, and scene-specific evidence.} All ten conditions use the same 66 episodes across 36 scenes. Rows group controls by purpose; blue diamonds mark correct reconstruction, gray squares and dashed lines the baseline, and open circles the three-replica mean, averaged within each episode. StopSR/StopSPL require \textsc{Stop} within 0.25m of a target viewpoint. Values are episode-weighted; each metric has its own axis. These are point estimates; paired contrast uncertainty is discussed in the text.}
+ \label{fig:mechanism66}
+ \end{figure*}
+ 

@@ -1,0 +1,118 @@
+{
+  "schema": "nav3r-remote-result-content-inventory/v1",
+  "generated_at_utc": "2026-08-31T13:11:38.292879+00:00",
+  "root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_failure_identity_isolated_reproduction_r2",
+  "status": "passed",
+  "gates": {
+    "nonempty": true,
+    "no_symlinks": true,
+    "completed_at_present": true,
+    "record_lines_exact": true,
+    "video_count_exact": true
+  },
+  "summary": {
+    "file_count": 17,
+    "total_bytes": 1485168,
+    "record_jsonl_rows": 2,
+    "video_count": 2,
+    "extension_counts": {
+      ".json": 5,
+      ".jsonl": 2,
+      ".log": 4,
+      ".mp4": 2,
+      ".tsv": 1,
+      ".txt": 3
+    },
+    "symlink_count": 0
+  },
+  "symlinks": [],
+  "files": [
+    {
+      "path": "completed_at.txt",
+      "bytes": 26,
+      "sha256": "baae6108b68987197662535155428f8d9cb82c340c15425cde1cc9bf7eeedf18"
+    },
+    {
+      "path": "defer_commit_until_translation/run/provenance_nav3r_zplusm_mtu3d_768310.json",
+      "bytes": 14489,
+      "sha256": "1735cbfc222ffe6c505cdea66ad90e68b3e963ebfc9eb019b265f40f5f2b9640"
+    },
+    {
+      "path": "defer_commit_until_translation/run/records_nav3r_zplusm_mtu3d_768310.jsonl",
+      "bytes": 71244,
+      "sha256": "ab742f234eb99206084e34e6546fc445bc3c0d7d86ef530e90b21d24ff279e2e",
+      "jsonl_rows": 1
+    },
+    {
+      "path": "defer_commit_until_translation/run/requests/nav3r_zplusm_mtu3d_768310/nav3r_zplusm_mtu3d.worker.stderr.log",
+      "bytes": 4733,
+      "sha256": "6d749b5fb861fe484b14aed00583d986a063421ab261114ff1019e3a6c2ca5cf"
+    },
+    {
+      "path": "defer_commit_until_translation/run/videos/nav3r_zplusm_mtu3d_4_02e111f1dc_768310.mp4",
+      "bytes": 652108,
+      "sha256": "77be704f46fbc3070c5f8a68889679223b0296805092b6ed1469076ffe5d3911"
+    },
+    {
+      "path": "every_observation/run/provenance_nav3r_zplusm_mtu3d_743085.json",
+      "bytes": 14475,
+      "sha256": "ea5f19fe6d58aabe753160bce53c280cbe37ec33aba3dd83ff518dcb12c508d5"
+    },
+    {
+      "path": "every_observation/run/records_nav3r_zplusm_mtu3d_743085.jsonl",
+      "bytes": 70944,
+      "sha256": "0cf1b41449afe300efa9ef2be1a116cd19c30daac238701f61fe8df1b779fa2a",
+      "jsonl_rows": 1
+    },
+    {
+      "path": "every_observation/run/requests/nav3r_zplusm_mtu3d_743085/nav3r_zplusm_mtu3d.worker.stderr.log",
+      "bytes": 4733,
+      "sha256": "6d749b5fb861fe484b14aed00583d986a063421ab261114ff1019e3a6c2ca5cf"
+    },
+    {
+      "path": "every_observation/run/videos/nav3r_zplusm_mtu3d_4_02e111f1dc_743085.mp4",
+      "bytes": 611459,
+      "sha256": "9a3d4f1a64e15e6b887c8382e673bb22ea011d27fc7404706922275b07c2ed66"
+    },
+    {
+      "path": "exit_status.tsv",
+      "bytes": 53,
+      "sha256": "bcd31c6e9ad9da00112c6c921f71f822899f320a9ada3392de5c4a0cb39878cc"
+    },
+    {
+      "path": "input_sha256s.txt",
+      "bytes": 1669,
+      "sha256": "000b4144406bbe778c4f45b3806cd677ce54b8e178281bc24dc3fe84e94473d5"
+    },
+    {
+      "path": "launched_at.txt",
+      "bytes": 26,
+      "sha256": "adf4fad3e01cfbf5cd5d8df5a3bf55fbf29e30e662f32f2406531b4b546216f7"
+    },
+    {
+      "path": "logs/defer_commit_until_translation.log",
+      "bytes": 768,
+      "sha256": "4e206b06be81de56bd1d5345207f3f8493747584e2cfb80d96a120af2d582e6f"
+    },
+    {
+      "path": "logs/every_observation.log",
+      "bytes": 755,
+      "sha256": "a1e8b468e758252afb9ccf8d82b8f488b2e5d340da599c60535f42cebb8e1577"
+    },
+    {
+      "path": "preregistration.json",
+      "bytes": 2407,
+      "sha256": "1e8666bb0f559e7daa4070efd6914b24318fef87175ec7f0a343a52bc4ca274d"
+    },
+    {
+      "path": "preregistration_amendment_r1.json",
+      "bytes": 1154,
+      "sha256": "fc79961d9c41c84d3037579591542ab8bddeebec209a0b60bebeb42c31da699b"
+    },
+    {
+      "path": "selection.json",
+      "bytes": 34125,
+      "sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b"
+    }
+  ]
+}

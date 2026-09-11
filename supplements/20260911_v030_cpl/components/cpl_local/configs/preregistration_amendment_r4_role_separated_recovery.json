@@ -1,0 +1,25 @@
+{
+  "schema": "nav3r-objectnav-v187-v189-v191-cpl-preregistration-amendment/v4",
+  "created_at": "2026-09-01T19:31:00+08:00",
+  "created_before_formal_outcomes": true,
+  "scope": "smoke infrastructure recovery only",
+  "trigger": {
+    "smoke_root": "runtime/objectnav_hm3d_v2/v187_v189_v191_cpl_smoke2_r4_20260901",
+    "observation": "cyclic GPU assignment still produced native exit 134 without traceback or OOM; PTv3-zero and semantic-zero exhausted four attempts while other conditions completed",
+    "scientific_result_interpretable": false
+  },
+  "changes": [
+    "recover only missing identities in the same immutable r4 output root",
+    "separate CUDA worker and Habitat renderer roles: recovery uses worker GPU5 and renderer GPU6 while the remaining original pipeline uses worker GPU7 and renderer GPU4",
+    "allow up to eight infrastructure attempts for each missing smoke condition",
+    "write the completion marker when the final permitted attempt completes all identities"
+  ],
+  "unchanged": [
+    "all model weights and frozen state",
+    "episode identities and execution order within each retry",
+    "condition definitions and controls",
+    "navigation protocol, metrics and statistical plan",
+    "identity/status-only retry decision"
+  ],
+  "scientific_rationale": "GPU role isolation tests and mitigates native runtime contention without changing any model or navigation computation. All failed attempts remain archived."
+}

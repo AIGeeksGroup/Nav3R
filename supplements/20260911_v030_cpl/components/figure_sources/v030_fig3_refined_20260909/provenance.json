@@ -1,0 +1,203 @@
+{
+  "case": {
+    "scene": "mL8ThkuaVTM",
+    "episode": "0",
+    "goal": "chair",
+    "identity": "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a"
+  },
+  "selection": {
+    "archives_screened": 6,
+    "decision_states_screened": 49,
+    "object_candidate_state_pairs_screened": 3078,
+    "shortlisted_pairs_visually_compared": 22,
+    "finalist_views_compared": 48,
+    "chosen_shortlist_index": 12,
+    "additional_same_candidate_decision_states_compared": 6,
+    "additional_step_views_compared": 24,
+    "scope": "Six available audited qualitative success replays; not the entire evaluation set.",
+    "rationale": "Recognizable sofa, windows, coffee table and floor; strongest geometric support score; central candidate with more balanced visible neighborhood coverage than candidate 30 at step 97; cleaner room coverage than earlier or later states."
+  },
+  "source_directory": "source\\case_04_chair_mL8ThkuaVTM",
+  "point_source": "Audited post-hoc replay of the recorded ObjectNav actions; original reconstruction and admission code.",
+  "map_step": 42,
+  "decision_step": 43,
+  "rgb_steps": [
+    35,
+    42
+  ],
+  "candidate_index": 24,
+  "candidate_world": [
+    6.157554626464844,
+    1.0400168895721436,
+    -2.2768661975860596
+  ],
+  "candidate_is_real_object": true,
+  "candidate_is_selected_action": false,
+  "actual_selected_action_candidate": null,
+  "shells": {
+    "radii_m": [
+      0.5,
+      1.5,
+      3.0
+    ],
+    "capacities": [
+      32,
+      20,
+      12
+    ],
+    "visualization": "Horizontal cross-sections of spherical 3D support. Not attention weights or an exact saved PTv3 token sample."
+  },
+  "arbitration": {
+    "schema": "nav3r-v183-active-class-safe-early-fusion/v1",
+    "decision_index": 2,
+    "accept_point_branch": false,
+    "online_choose_object": false,
+    "active_top2_margin": 0.02502131462097168,
+    "early_forced_frontier": true,
+    "point_decision_prediction_changed": true,
+    "frontier_margin_safe": true,
+    "frontier_margin_threshold": 0.025,
+    "decision_logits_exact_frozen_baseline": true,
+    "goal_coordinates_used": false,
+    "teacher_labels_used": false,
+    "navigation_outcomes_used": false
+  },
+  "raw_cumulative_counts": [
+    5991,
+    38807,
+    82467
+  ],
+  "previous_candidate_raw_cumulative_counts": [
+    59,
+    3633,
+    27628
+  ],
+  "local_geometric_counts": [
+    5991,
+    32816,
+    43660
+  ],
+  "global": {
+    "yaw_deg": 45,
+    "pitch_deg": 30,
+    "basis": [
+      [
+        0.7071067811865476,
+        0.35355339059327373,
+        0.6123724356957946
+      ],
+      [
+        0.0,
+        0.8660254037844387,
+        -0.5
+      ],
+      [
+        -0.7071067811865476,
+        0.35355339059327373,
+        0.6123724356957946
+      ]
+    ],
+    "center": [
+      4.165134429931641,
+      1.2694846391677856,
+      0.03319406509399414
+    ],
+    "limits": [
+      -5.473879248992914,
+      5.334490348660715,
+      -3.3644666596073773,
+      3.18606036927361
+    ],
+    "width": 1980,
+    "height": 1200,
+    "point_count": 114727,
+    "point_size_pt2": 1.05
+  },
+  "local": {
+    "yaw_deg": 45,
+    "pitch_deg": 30,
+    "basis": [
+      [
+        0.7071067811865476,
+        0.35355339059327373,
+        0.6123724356957946
+      ],
+      [
+        0.0,
+        0.8660254037844387,
+        -0.5
+      ],
+      [
+        -0.7071067811865476,
+        0.35355339059327373,
+        0.6123724356957946
+      ]
+    ],
+    "center": [
+      6.157554626464844,
+      1.0400168895721436,
+      -2.2768661975860596
+    ],
+    "limits": [
+      -3.2715082890599163,
+      3.2715082890599163,
+      -1.6637118409871516,
+      2.301752751812747
+    ],
+    "width": 1980,
+    "height": 1200,
+    "point_count": 82467,
+    "point_size_pt2": 1.05
+  },
+  "source_files": {
+    "source\\case_04_chair_mL8ThkuaVTM\\capture_audit.json": "28bbd9526d389563f970d3a7658154777ca652571f4a14a4670f8ab0287718ce",
+    "source\\case_04_chair_mL8ThkuaVTM\\reconstruction_audit.json": "a79bbfd232eb381bdb3105e7237457a983df7fa7adfb93cb9ee79bd2076c8680",
+    "source\\case_04_chair_mL8ThkuaVTM\\source_record.json": "1e927883da21ccacae51ff5429e8de10271bea7527401b8cde088c27617d7b70",
+    "source\\case_04_chair_mL8ThkuaVTM\\three_video_consistency_audit.json": "a0fdd4435e117a0ed7a41334caf2762d4c0acd5ec2c873b85ad3c78c4f59dd54",
+    "source\\case_04_chair_mL8ThkuaVTM\\clouds\\0028.npz": "0d4baadc5bc68c206528e3a6d1646a2bfa86623c21ff9eefec03de5fe44cc35f",
+    "source\\case_04_chair_mL8ThkuaVTM\\clouds\\0042.npz": "a208a4c471bee3ae2f36a5af5a8fa87b0f11a6a2c793716229db674bf9faf20a",
+    "source\\case_04_chair_mL8ThkuaVTM\\clouds\\0059.npz": "d28b9ccc03b60cf8fefd64a7bae1e376d0458ad82b0ba4b2a55bdd63d6c7e947",
+    "source\\case_04_chair_mL8ThkuaVTM\\clouds\\0088.npz": "d7eb258dda512f163963ec07645c7e1c4823e324ed50a5201851f79ee12e43ba",
+    "source\\case_04_chair_mL8ThkuaVTM\\clouds\\0096.npz": "8e9db4f9f2352de7a8ef095086003cd2bad960c95277d9d73b30b5cecf4dcb73",
+    "source\\case_04_chair_mL8ThkuaVTM\\clouds\\0117.npz": "90197efd133ff86d0d8520956caad2a9b2fc418bf1e68836087414b21b9482ca",
+    "source\\case_04_chair_mL8ThkuaVTM\\observations\\0028.npz": "6e8c8f3599208e4602b174676e4c57fa045ffe5bfd9984085c5f7b51d1599712",
+    "source\\case_04_chair_mL8ThkuaVTM\\observations\\0035.npz": "fbf2858f804f2ea12e96b290f2aef9b360296667d0ee4440352a4e80cd2f09bb",
+    "source\\case_04_chair_mL8ThkuaVTM\\observations\\0039.npz": "8ed73ee8964967bcf57ba8867508e96f4072d93ec9c9960f8a2cf7987b6c56d6",
+    "source\\case_04_chair_mL8ThkuaVTM\\observations\\0042.npz": "59600ee33ce0e6bd8291575377fc5f06efad8cc8e7421205e08bae45e020dc9f",
+    "source\\case_04_chair_mL8ThkuaVTM\\observations\\0043.npz": "34120ed0340b884710a7bee8fe5c9d86354271919c43e33f0938f16778a2cd40",
+    "source\\case_04_chair_mL8ThkuaVTM\\observations\\0088.npz": "817d94df9bdf2f1e6ffbadb11bdcfb9d022482a62d9e24366308b7488433c1ad",
+    "source\\case_04_chair_mL8ThkuaVTM\\observations\\0097.npz": "c267f53055ff9c9a1df7c19562d0122fa52642c4a2284112e785d0d5dddcd52f"
+  },
+  "asset_hashes": {
+    "rgb_35.png": "c0076ef9587591ddb87c90c081499e8686df378417ef955b0e409b02113a0db8",
+    "rgb_42.png": "05a98263a5aafe65946c1de1e51d65ce16dbc92b19083c162e3213abdf83d2cd",
+    "accepted_map.png": "8c7c5c1ccd15f94b48a033ce74233e9947dfb0be8be54376601fbb175d957d39",
+    "local_geometry.png": "5a0a89e30b55da50963a1e78e55b7ec9f0acd03a853924a903b55ea390812ed9"
+  },
+  "source_archive_directory": "../v030_fig3_densecase_20260908",
+  "figure_refinement": {
+    "date": "2026-09-09",
+    "coordinates_and_rgb_changed": false,
+    "explicit_ptv3_key_value_paths": true,
+    "disjoint_shell_intervals_m": [
+      [
+        0,
+        0.5
+      ],
+      [
+        0.5,
+        1.5
+      ],
+      [
+        1.5,
+        3.0
+      ]
+    ],
+    "actual_early_guard_state": "A_t=0; retained in proposed caption",
+    "figure_role": "general mechanism illustrated by measured geometric support, not an executed-action trace",
+    "pdf_dimensions_pt": [
+      504,
+      268.8
+    ]
+  }
+}

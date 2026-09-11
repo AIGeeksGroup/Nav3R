@@ -1,0 +1,54 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/v1",
+  "amendment_id": "r12-interim216-all36-scenes",
+  "created_at_utc": "2026-09-02T01:00:00Z",
+  "scope": "pre-registered interim sample size and execution order",
+  "reason": "Running all 917 fresh identities before any result delays a useful all-scene readout. Freeze a metric-blind interim subset now, before any fresh917 arm has been evaluated, and retain the complementary identities for optional later completion.",
+  "interim_design": {
+    "source_fresh_episode_count": 917,
+    "new_interim_episode_count": 216,
+    "reused_balanced_episode_count": 66,
+    "combined_interim_episode_count": 282,
+    "scene_count": 36,
+    "new_episodes_per_scene": 6,
+    "new_episodes_per_scene_initial_distance_tertile": 2,
+    "new_episodes_per_target_category": 36,
+    "paired_conditions": ["baseline", "correct"],
+    "fixed_selection_seed": 2026090201,
+    "selection_uses": ["scene identity", "target category", "initial task distance tertile", "fixed identity hash"],
+    "model_outcome_metrics_read_or_used": false,
+    "interim_selection_internal_sha256": "237719569f68689e48b2e37f262ffc63176c43cba57afc21cf279b079a8f0d4c",
+    "interim_selection_file_sha256": "3bcf347a88a028ad34cb3bce42e9015b6e5baa3047afcf61557370fdcb53ca31",
+    "remainder_episode_count": 701,
+    "remainder_selection_internal_sha256": "e59f39ba55e5edb1c322010e009f356ef5fc8c02b2eb05ca590c25e744581680",
+    "remainder_selection_file_sha256": "badabd11bc27f05408803139cb18f51c9da2742009209dd4bb988f819369834d"
+  },
+  "analysis": {
+    "integrity_gates": ["exact identity set", "chain audit", "video audit"],
+    "reported_scopes": ["identity-fresh interim216", "combined prior66 plus interim216 equals 282"],
+    "statistics": ["paired point estimate", "episode win/loss/tie", "36-scene cluster bootstrap 95% CI"],
+    "effect_threshold": "none; effect checks are report-only",
+    "interpretation": "basic all-scene interim evidence; full983 remains the final confirmatory population"
+  },
+  "execution": {
+    "maximum_concurrent_habitat_contexts": 2,
+    "gpu_topology": ["pair45: worker4->render5 then worker5->render4", "pair67: worker6->render7 then worker7->render6"],
+    "order": ["finish balanced66 baseline/correct", "run interim216 baseline/correct", "audit and report", "pause before remainder701 and secondary controls"],
+    "resume_rule": "Only identities without exactly one status=complete row are run; all prior artifacts remain immutable.",
+    "new_attempt_namespace": "r6_interim216"
+  },
+  "unchanged": [
+    "models, frozen weights and adapters",
+    "ZPlusM, Stream3R, PTv3 and MTU3D implementation",
+    "sensor, scan, action, navigation and video configuration",
+    "success thresholds and all reported metrics",
+    "all 36 HM3D validation scenes",
+    "final full983 identity population"
+  ],
+  "prohibited": [
+    "selecting interim identities from SR, SPL or any model outcome",
+    "rerunning completed identities",
+    "changing the frozen interim or remainder selection after outcomes",
+    "claiming interim282 as the final full983 result"
+  ]
+}

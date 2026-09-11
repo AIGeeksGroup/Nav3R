@@ -1,0 +1,38 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/r16-single-context-formal-resume",
+  "created_at": "2026-09-03T04:10:00+08:00",
+  "parent": "preregistration_amendment_r15_single_context_infra_isolation.json",
+  "evidence": {
+    "fixed_identity": 18,
+    "condition": "coordinate",
+    "role_pair": {"worker_gpu": 5, "render_gpu": 6},
+    "concurrent_habitat_contexts": 1,
+    "attempts_used": 1,
+    "status_complete": true,
+    "exit_code": 0,
+    "navigation_metrics_read_for_decision": false
+  },
+  "formal_resume": {
+    "maximum_concurrent_habitat_contexts": 1,
+    "worker_gpu": 5,
+    "render_gpu": 6,
+    "fixed_shards": ["0-16", "17-33", "34-49", "50-65"],
+    "primary_conditions": ["coordinate", "ptv3_zero", "wrong_scene_1"],
+    "secondary_conditions": ["wrong_scene_2", "wrong_scene_3", "raw_rgbd", "semantic_shuffle", "semantic_zero"],
+    "resume_key": ["identity_sha256", "status=complete"],
+    "completed_identities_reused_without_overwrite": true,
+    "expected_primary_hours_remaining": [6, 10],
+    "expected_secondary_hours_after_primary": [16, 27]
+  },
+  "unchanged": [
+    "selection",
+    "episode identities and order",
+    "conditions",
+    "model and checkpoints",
+    "policy",
+    "metrics",
+    "thresholds",
+    "analysis"
+  ],
+  "outcome_based_retry_or_selection": false
+}

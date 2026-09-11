@@ -1,0 +1,363 @@
+{
+  "scene": "hm3d-DoSbsoo4EAg",
+  "split": "illustrative training scene, not held-out evaluation",
+  "seed": 20260010,
+  "mode": "causal",
+  "geometry_camera_policy": "input_both",
+  "input_labels": [
+    [
+      "hm3d-DoSbsoo4EAg/00000"
+    ],
+    [
+      "hm3d-DoSbsoo4EAg/00001"
+    ],
+    [
+      "hm3d-DoSbsoo4EAg/00002"
+    ],
+    [
+      "hm3d-DoSbsoo4EAg/00003"
+    ],
+    [
+      "hm3d-DoSbsoo4EAg/00004"
+    ]
+  ],
+  "fields": {
+    "pose_enc": {
+      "shape": [
+        1,
+        5,
+        9
+      ],
+      "dtype": "float32"
+    },
+    "world_points": {
+      "shape": [
+        1,
+        5,
+        392,
+        518,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "world_points_conf": {
+      "shape": [
+        1,
+        5,
+        392,
+        518
+      ],
+      "dtype": "float32"
+    },
+    "depth": {
+      "shape": [
+        1,
+        5,
+        392,
+        518,
+        1
+      ],
+      "dtype": "float32"
+    },
+    "depth_conf": {
+      "shape": [
+        1,
+        5,
+        392,
+        518
+      ],
+      "dtype": "float32"
+    },
+    "images": {
+      "shape": [
+        1,
+        5,
+        3,
+        392,
+        518
+      ],
+      "dtype": "float32"
+    },
+    "depth_hints": {
+      "shape": [
+        1,
+        5,
+        3,
+        392,
+        518
+      ],
+      "dtype": "float32"
+    },
+    "predicted_extrinsic": {
+      "shape": [
+        1,
+        5,
+        3,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "predicted_intrinsic": {
+      "shape": [
+        1,
+        5,
+        3,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "extrinsic": {
+      "shape": [
+        1,
+        5,
+        3,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "intrinsic": {
+      "shape": [
+        1,
+        5,
+        3,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "geometry_poses_c2w": {
+      "shape": [
+        1,
+        5,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "gt_poses_c2w": {
+      "shape": [
+        1,
+        5,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "supplied_intrinsics": {
+      "shape": [
+        1,
+        5,
+        3,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "world_points_from_depth": {
+      "shape": [
+        1,
+        5,
+        392,
+        518,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "gt_valid": {
+      "shape": [
+        1,
+        5,
+        392,
+        518
+      ],
+      "dtype": "bool"
+    },
+    "gt_depth": {
+      "shape": [
+        1,
+        5,
+        392,
+        518
+      ],
+      "dtype": "float32"
+    },
+    "archive_images_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "archive_pts_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "archive_pts_gt_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "archive_metric_pts_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "archive_metric_pts_gt_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "archive_masks_all": {
+      "shape": [
+        5,
+        224,
+        224
+      ],
+      "dtype": "bool"
+    },
+    "archive_camera_poses_c2w": {
+      "shape": [
+        5,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "archive_predicted_camera_poses_c2w": {
+      "shape": [
+        5,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "archive_geometry_camera_poses_c2w": {
+      "shape": [
+        5,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    }
+  },
+  "old_archive_comparison": {
+    "images_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "pts_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "pts_gt_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "metric_pts_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "metric_pts_gt_all": {
+      "shape": [
+        5,
+        224,
+        224,
+        3
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "masks_all": {
+      "shape": [
+        5,
+        224,
+        224
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "camera_poses_c2w": {
+      "shape": [
+        5,
+        4,
+        4
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "predicted_camera_poses_c2w": {
+      "shape": [
+        5,
+        4,
+        4
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    },
+    "geometry_camera_poses_c2w": {
+      "shape": [
+        5,
+        4,
+        4
+      ],
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0
+    }
+  },
+  "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+  "full_predictions_sha256": "2498873affe033a471d2067f532c9ced5e8c9bc496d46cd7573204061ce9847a",
+  "interpretation": "Five-frame causal decoder with the original fixed offline MVSplat clip prior. Two/five panels are cumulative subsets, not separately inferred online prefixes.",
+  "global_head": "world_points and world_points_conf are direct model outputs; no substitutions from depth.",
+  "local_head": "depth and depth_conf are direct model outputs.",
+  "restriction": "OS read-only root; only this fresh run directory is writable; original code executed with an in-memory export hook."
+}

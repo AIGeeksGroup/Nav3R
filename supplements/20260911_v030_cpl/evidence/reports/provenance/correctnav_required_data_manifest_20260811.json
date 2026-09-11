@@ -1,0 +1,71 @@
+{
+  "schema": "nav3r-correctnav-required-data-manifest/v2",
+  "status": "complete",
+  "created_at": "2026-08-10T16:52:18.796896+00:00",
+  "mp3d": {
+    "source": "https://huggingface.co/datasets/Believe0029/MP3D_hab",
+    "revision": "31f46e98d75a7958a8eebc6683e0093ed1403a60",
+    "archive": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/downloads/Believe0029_MP3D_hab/mp3d_habitat.zip",
+    "archive_bytes": 16085306031,
+    "archive_sha256": "470948ee78ff4d6dc4c4870395d1e790a0f15c72065d1f62cdd229b2bcbe0d36",
+    "scene_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/scenes/mp3d",
+    "scene_count": 90,
+    "glb_count": 90,
+    "navmesh_count": 90
+  },
+  "r2r_vlnce_v1_3": {
+    "official_source": "https://github.com/jacobkrantz/VLN-CE#episodes-room-to-room-r2r",
+    "official_google_drive_file_id": "1T9SjqZWyR2PCLSXYkFckfDeIs6Un0Rjm",
+    "transport_note": "Google Drive timed out from the remote node; four split files were recovered from a pinned public Hugging Face mirror and verified by pinned SHA256 plus official episode counts.",
+    "mirror_repo": "alexzyqi/VLN-Ego-making",
+    "mirror_revision": "fe9e673519804c55bd5d50e2573b62f6e2a6cf0c",
+    "dataset_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r",
+    "splits": {
+      "train": {
+        "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/train/train.json.gz",
+        "bytes": 1772932,
+        "sha256": "f411066b53f96d1241c045fd05a6a9e01b484c2ed9369f5b6f41806969056a34",
+        "episode_count": 10819,
+        "scene_count": 61
+      },
+      "val_seen": {
+        "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_seen/val_seen.json.gz",
+        "bytes": 172881,
+        "sha256": "7fc94841ebbd2eac0d398e020a2f638426948beaf4a561f6ee310dd67cddce55",
+        "episode_count": 778,
+        "scene_count": 53
+      },
+      "val_unseen": {
+        "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_unseen/val_unseen.json.gz",
+        "bytes": 325775,
+        "sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+        "episode_count": 1839,
+        "scene_count": 11
+      },
+      "test": {
+        "file": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/test/test.json.gz",
+        "bytes": 335501,
+        "sha256": "69ed5962fac658d34be5739c1f8f15805cf5ce9bfa28f64a338da338244578b7",
+        "episode_count": 3408,
+        "scene_count": 18
+      }
+    }
+  },
+  "vlnce_code": {
+    "source": "https://github.com/jacobkrantz/VLN-CE",
+    "root": "/opt/data/gaomingju/Nav3R0805/third_party/VLN-CE",
+    "git_sha": "729d141b2ee10628061ada74dd3a5b9f70faeba5",
+    "archive": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/downloads/VLN-CE-729d141b2ee10628061ada74dd3a5b9f70faeba5.tar.gz",
+    "archive_sha256": "1c5d515a80556ed8006c3275edaa9e863b42134adea5dcc8589c1aa8bd92ebac"
+  },
+  "correctnav_code": {
+    "source": "https://github.com/owlet914/CorrectNav",
+    "root": "/opt/data/gaomingju/Nav3R0805/third_party/CorrectNav",
+    "git_sha": "f719e7fd77dd115572b9829ff4d43956b9c75467"
+  },
+  "not_downloaded": [
+    "R2R_VLNCE_v1-3_preprocessed (not needed for the first CorrectNav collection pass)",
+    "RxR_VLNCE_v0 (optional second-stage multilingual expansion)",
+    "LLaVA-Video-178K recall subsets (optional full-paper mixed-data reproduction)"
+  ]
+}

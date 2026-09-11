@@ -1,0 +1,47 @@
+{
+  "schema": "nav3r-icra2027-v011-e1-e2-unique-render-amendment/v1",
+  "created_before_unique_render_smoke_outcomes": true,
+  "created_before_unique_render_formal_outcomes": true,
+  "reason": "The first formal scheduling attempt assigned all eight concurrent Habitat processes to physical render GPU7. Seven pipelines failed before a valid first decision with no accepted reconstruction, while the earlier isolated split-device E1 and E2 smokes had passed. One E2 pipeline remained viable. This identifies renderer oversubscription as an invalid resource schedule, not a model or treatment result.",
+  "failed_attempts_retained": {
+    "e1": "results/e1_no_v183_formal_recovered_runtime_r1",
+    "e2": "results/e2_every_observation_formal_recovered_runtime_r1",
+    "observed_failure": "ZPlusM/PTv3 has no quality-gated point cache before a navigation decision: no accepted reconstruction",
+    "e1_controller_exited": true,
+    "e2_controller_was_terminated_after_diagnosis": true,
+    "e2_complete_records_before_termination": 2,
+    "use_for_efficacy": false
+  },
+  "new_resource_schedule": {
+    "concurrent_pipelines": 4,
+    "worker_gpus": [5, 6, 7, 4],
+    "render_gpus": [4, 5, 6, 7],
+    "render_gpu_unique_across_concurrent_pipelines": true,
+    "worker_and_render_gpu_differ_within_every_pipeline": true,
+    "e1_and_e2_formal_runs_are_sequential": true,
+    "reason_for_sequential_experiments": "preserve one Habitat renderer per physical GPU across the full machine"
+  },
+  "pre_formal_gate": {
+    "scope": "four concurrent one-episode E1 pipelines using the exact new GPU topology",
+    "required": [
+      "all four trajectories complete",
+      "all four have at least one accepted reconstruction",
+      "chain audit passes",
+      "video audit passes",
+      "no stale or frozen RGB diagnostic",
+      "no CUDA OOM or EGL error"
+    ]
+  },
+  "unchanged": [
+    "selection and identity order",
+    "immutable v187 runner, worker, adapter, task adapter and weights",
+    "E1 and E2 treatment definitions",
+    "navigation and reconstruction hyperparameters",
+    "metrics, bootstrap plan and acceptance rules",
+    "video saving",
+    "no outcome-dependent episode replacement"
+  ],
+  "model_or_method_changed": false,
+  "data_or_threshold_changed": false,
+  "failure_policy": "retain the failed shared-render attempt; if the unique-render smoke fails, stop and diagnose without launching another formal run"
+}

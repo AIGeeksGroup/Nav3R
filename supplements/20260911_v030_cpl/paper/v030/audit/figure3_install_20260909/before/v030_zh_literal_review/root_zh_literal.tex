@@ -1,0 +1,434 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Nav3R ICRA 2027 v030 中文逐字翻译审阅版。
+% 本文件仅供中文审阅，不用于英文投稿；英文 v030 原稿位于相邻目录。
+% 章节、公式、表格、引用和数值与英文 v030 一一对应。
+% 保留 ICLR 流式重建图的时间结构，采用矢量结构与真实输出局部位图。
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}
+
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  \setmainfont{Times New Roman}
+  \setsansfont{Arial}
+  \setmonofont{Courier New}
+  \setCJKmainfont{SimSun}[AutoFakeBold=2]
+  \setCJKsansfont{Microsoft YaHei}[AutoFakeBold=2]
+  \setCJKmonofont{Microsoft YaHei}
+\else
+  \PackageError{Nav3R Chinese review}{请使用 XeLaTeX 编译中文审阅版}{}
+\fi
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{url}
+\usetikzlibrary{arrows.meta,calc,fit,positioning,shapes.geometric}
+
+\definecolor{navblue}{HTML}{2F6B9A}
+\definecolor{navorange}{HTML}{D9792B}
+\definecolor{navgreen}{HTML}{348A63}
+\definecolor{navred}{HTML}{B34A4A}
+
+\newcommand{\method}{\textsc{Nav3R}}
+\newcommand{\ccstream}{\textsc{Nav3R}}
+\makeatletter
+\def\fnum@figure{图~\thefigure}
+\def\fnum@table{表~\thetable}
+\def\abstract{\normalfont%
+    \if@twocolumn%
+      \@IEEEabskeysecsize\bfseries\textit{摘要}---\,%
+    \else%
+      \begin{center}\vspace{-1.78ex}\@IEEEabskeysecsize\textbf{摘要}\end{center}\quotation\@IEEEabskeysecsize%
+    \fi\@IEEEgobbleleadPARNLSP}
+\def\thebibliography#1{\section*{参考文献}%
+    \addcontentsline{toc}{section}{参考文献}%
+    \footnotesize \vskip 0.3\baselineskip plus 0.1\baselineskip minus 0.1\baselineskip%
+    \list{\@biblabel{\@arabic\c@enumiv}}%
+    {\settowidth\labelwidth{\@biblabel{#1}}%
+    \leftmargin\labelwidth
+    \advance\leftmargin\labelsep\relax
+    \itemsep 0pt plus .5pt\relax%
+    \usecounter{enumiv}%
+    \let\p@enumiv\@empty
+    \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+    \let\@IEEElatexbibitem\bibitem%
+    \def\bibitem{\@IEEEbibitemprefix\@IEEElatexbibitem}%
+    \def\newblock{\hskip .11em plus .33em minus .07em}%
+    \if@technote\sloppy\clubpenalty4000\widowpenalty4000\interlinepenalty100%
+    \else\sloppy\clubpenalty4000\widowpenalty4000\interlinepenalty500\fi%
+    \sfcode46=1000\relax}
+\makeatother
+
+\title{\LARGE \bf
+Nav3R：用于具身理解与导航的流式场景重建
+}
+
+\author{匿名作者}
+
+
+% First-page figure through the existing ieeeconf title-area interface.
+% No class, font, margin, column-width, or body-spacing modification.
+\makeatletter
+\IEEEaftertitletext{%
+  \begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/teaser.pdf}
+    \def\@captype{figure}% use the template's original caption formatter
+    \caption{\textbf{Nav3R 从流式 RGB--D 中累积几何。} 图中展示选取的输入，以及经过 1、7 和 45 次观测后的点云，重建采用共同尺度。特征记忆保留首帧锚点和至多五个最近接纳的视图。这一定性的 HM3D 相机扫描使用预测深度和已知内参，位于导航压缩之前，且不进行几何补全；它不是策略执行轨迹或导航基准实验。}
+    \label{fig:teaser}
+  \end{minipage}\endgraf
+  \vspace{\baselineskip}% separation from the normal two-column text
+}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+因果重建能否把 RGB--D 转化成比直接深度累积更有用的导航记忆？\method{} 向冻结的查询记忆 ObjectNav 策略提供持久几何。重叠感知视图选择与冻结的 MVSplat 为因果 STream3R 提供深度、有效性和置信度提示；ObjectNav 绕过二者，使用经过有效性掩码处理的传感器深度。几何检查先于地图提交，候选项局部读取提供策略残差，固定仲裁器可以恢复冻结 logits。六通道前端在留出的 HM3D 和 27 个外部序列上降低了全部六项聚合重建误差。在 320 个匹配的 ObjectNav 回合上，重建记忆将 0.25\,m 阈值下要求 STOP 的 SR 从 41.56\% 提高到 51.88\%，并将 SPL 从 0.0903 提高到 0.1233；通过相同点云路径输入的直接深度累积仍接近基线。覆盖全部 36 个验证场景的全量 983 回合评估得到 9.56 个百分点和 0.0314 的增益。因此，在这一设置中，学习得到、对齐且来自当前场景的点云提供了有用的导航记忆。
+\end{abstract}
+
+\section{引言}
+
+ObjectNav 智能体可能隔着门口瞥见一把椅子，转身，然后选择是返回还是进入另一个房间。RGB--D 帧记录随后离开视野的表面。查询记忆保存目标物体与前沿假设；度量地图使表面布局在跨视角后仍然可访问~\cite{chaplot2020objectnav,ramakrishnan2022poni,zhu2025mtu3d}。但策略本来就观测 RGB--D。
+
+已知内参与位姿已足以直接累积深度，我们的 Raw RGB-D 控制条件即采用此方法。因果学习式重建组织相同测量~\cite{liu2024slam3r,wang2025cut3r,lan2025stream3r}，但可能放大错误：配准错误的更新持续存在，几何可能与候选项无关，不可靠读取可能损害已有能力的策略。我们比较重建与直接累积，同时控制持久化内容、读取位置及其决策影响。
+
+在重建训练与评估中，\method{} 利用重叠视图与稀疏 MVSplat 先验~\cite{chen2024mvsplat}，通过独立的深度/有效性/置信度词元化器调节因果 STream3R~\cite{lan2025stream3r}（图~\ref{fig:iclr_reconstruction}）。ObjectNav 绕过视图选择和 MVSplat，在线使用经过有效性掩码处理的 Habitat 深度。图~\ref{fig:teaser} 展示 RGB--D 流式重建。
+
+事务式准入拒绝不一致的更新，按候选项索引的读取将几何局部化，可撤销仲裁在残差被拒绝时恢复同状态冻结 logits。这在不重新训练基线策略的情况下控制辅助记忆。
+
+\begin{samepage}
+本文贡献为：
+\begin{itemize}
+  \item 一条流式点云管线，结合重叠感知视图选择、冻结的 MVSplat 先验以及因果 STream3R 的独立深度/有效性/置信度提示路径；
+  \item 通过原子更新、按候选项索引的读取和同状态精确恢复，与冻结查询记忆导航建立的连接；以及
+  \item 跨重建、闭环导航和记忆干预的证据，表明学习得到、度量化且来自当前场景的点云相较冻结策略和原始深度累积能改善 0.25\,m ObjectNav。
+\end{itemize}
+\end{samepage}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/reconstruction.pdf}
+\caption{\textbf{Nav3R 以几何提示为条件进行因果重建。} 独立词元化器在 RGB 编码后加入经过门控的深度/有效性/置信度提示。因果解码器传递记忆，并预测全局点图、局部深度及其置信度分数。插图是 \ccstream{} 在 HM3D 训练场景 DoSbsoo4EAg 上一次五视图运行中的配套真实输出，而非留出集评估。右侧面板采用共同投影与显示范围累积两个和五个全局点图；视锥使用预测内参与位姿。置信度采用每个预测头内部跨视图共享的对数尺度，而非经过校准的概率。图像块网格为示意。离线 MVSplat 先验在整个片段中固定；累积子集不是分别推理得到的在线前缀。}
+\label{fig:iclr_reconstruction}
+\end{figure*}
+
+\section{相关工作}
+\textbf{经典三维重建。}
+运动恢复结构与 SLAM 通过匹配和优化恢复相机运动与稀疏几何~\cite{schoenberger2016sfm,murartal2017orbslam2}。神经场景表示与三维高斯泼溅能够高效渲染稠密外观，但往往逐场景优化~\cite{kerbl2023gaussians,chen2024mvsplat}，这不同于移动过程中持续更新的智能体。
+
+\textbf{学习型三维重建。}
+DUSt3R 回归成对点图~\cite{wang2024dust3r}，而 VGGT 联合预测相机、深度、点图和轨迹~\cite{wang2025vggt}。这类模型多数处理有界集合；我们以稀疏视图先验调节因果序列模型。
+
+\textbf{用于具身场景的流式重建。}
+NeuralRecon 把单目特征逐步融合为体积几何~\cite{sun2021neuralrecon}。SLAM3R 将局部重建与全局配准结合~\cite{liu2024slam3r}；CUT3R、Spann3R 和 STream3R 通过学习型记忆处理连续观测流~\cite{wang2025cut3r,wang2025spann3r,lan2025stream3r}。MVSplat 提供稀疏视图几何~\cite{chen2024mvsplat}，Pow3R 使用相机与场景先验进行条件化~\cite{jang2025pow3r}，TTT3R 则按对齐置信度门控循环更新~\cite{chen2026ttt3r}。与之不同，\ccstream{} 分别词元化深度、有效性和置信度，随后由独立的导航记忆治理所得几何。
+
+\textbf{用于 ObjectNav 的重建引导记忆。}
+ObjectNav 在 Habitat/HM3D~\cite{savva2019habitat,ramakrishnan2021hm3d} 中结合语义建图、探索与学习型控制~\cite{chaplot2020objectnav,ramakrishnan2022poni,yokoyama2024vlfm}。MTU3D 在动态记忆中排序目标物体与前沿查询~\cite{zhu2025mtu3d}；SoftNav 向冻结的视觉语言模型注入三维实体 token~\cite{wu2026softnav}；Nav-R1 面向长程推理~\cite{liu2025navr1}。本文关注重建几何与既有策略之间的接口：在保留 MTU3D 生成器与任务头的同时，引入原子准入、按候选项索引的读取和同状态回退。
+
+\section{流式点云重建}
+\label{sec:method}
+
+\subsection{概览}
+
+重建阶段把标定图像流转换为随后由导航查询的因果点云。系统首先选择既有有效基线、又保持足够重叠的视图。冻结的 MVSplat~\cite{chen2024mvsplat} 随后重建稀疏几何先验，其投影深度、有效性和置信度调节 \ccstream{}，使几何沿后续观测因果传播~\cite{lan2025stream3r}（图~\ref{fig:iclr_reconstruction}）。
+
+\subsection{动态视图选择}
+
+我们选择在视角变化与重叠之间权衡的标定图像对：相邻视图具有冗余，而远距离视图可能无法可靠匹配。对于标定图像片段 $\mathcal S=\{I_t\}_{t=1}^{T}$，候选集合包含所有 $1\leq i<j\leq T$。令 $b_{ij}=\lVert t_i-t_j\rVert_2$ 表示相机基线，$o_{ij}$ 表示较小的跨视图投影有效比例。在基线最大的 $K=16$ 个候选图像对中，我们选择
+\begin{equation}
+(i^*,j^*)=\arg\max_{(i,j)\in\mathcal C_K:\,o_{ij}\geq0.18} b_{ij}o_{ij},
+\label{eq:view_selection}
+\end{equation}
+若没有候选项通过重叠阈值，则使用最大基线图像对。选择在能够访问完整图像片段的离线阶段执行一次；只有后续 STream3R 传播具有因果性，ObjectNav 不执行图像对选择。
+
+\subsection{稀疏视图重建}
+
+冻结的 MVSplat 从选定图像对生成三维几何先验。其平面扫描代价体在不同深度假设下聚合跨视图特征匹配，并解码高斯均值 $\mu_k$、不透明度 $\alpha_k$、协方差 $\Sigma_k$ 和颜色 $c_k$。我们保留满足下式的世界坐标系中心及权重：
+\begin{equation}
+G_{ij}=\{(\mu_k,\alpha_k)\mid \alpha_k>0.2\},
+\label{eq:sparse_prior}
+\end{equation}
+并以确定性方式最多子采样 120,000 个点。协方差与颜色不传递给流式模型。最近可见投影把保留的中心转换为稀疏轴向深度 $D_t^h$、有效性 $M_t$ 和截断到 $[0,1]$ 的不透明度 $C_t$。这三幅图分别为下一模块提供几何位置、支持范围和相对置信度。
+
+\subsection{增强流式重建}
+
+\ccstream{} 为 $X_t=[D_t^h,M_t,C_t]$ 设置独立词元化器，在注入几何提示的同时保留 STream3R 预训练的 RGB PatchEmbed。
+
+令 $F^{\rm rgb}_{t,p}$ 为图块 $p$ 处的冻结 RGB token，$H_{t,p}=\operatorname{LN}(E_h(X_t)_p)$ 为提示 PatchEmbed 产生的 token。只在有效像素上汇聚置信度，融合 token 为
+\begin{align}
+\bar c_{t,p}&=\frac{\sum_{j\in p}M_{t,j}C_{t,j}}{\sum_{j\in p}M_{t,j}+\epsilon}, \nonumber\\
+F_{t,p}&=F^{\rm rgb}_{t,p}+\tanh(g)\,(2\bar c_{t,p})\,\mathbf1\!\left[\sum_{j\in p}M_{t,j}>0\right]H_{t,p}.
+\label{eq:confidence_fusion}
+\end{align}
+因此，置信度同时控制提示内容及其图块级贡献；$C=0.5$ 时保持全局门控的尺度。两种运行模式只在 $X_t$ 的来源上不同。重建训练与基准评测把 MVSplat 先验投影为连续的 $D_t^h,M_t,C_t$。ObjectNav 评估期间不执行 MVSplat：有效 Habitat 深度提供 $D_t^h$，并令 $M_t=C_t=1$；无效深度把两个支持通道都置零。这条在线路径表达的是有效性，而不是学习得到的传感器不确定性。提示 PatchEmbed、归一化层和标量门控共包含 605,185 个参数。Phase3X 将该分支与相机头和深度头共同训练 500 个八视图步骤，基础学习率为 $5\!\times\!10^{-6}$，相机头学习率乘数为 0.3，预热比例为 10\%，并采用相对 RMS 防遗忘；RGB 聚合路径、点图预测头和零初始化的局部修正保持冻结。冻结检查点采用随机种子 42、步骤 400。然而，产生持久几何并不能说明它何时应当影响一个原本已有能力的策略。
+
+\section{重建到导航的接口}
+\label{sec:navigation}
+
+\subsection{概览}
+
+准入、候选项局部读取与仲裁分别控制持久错误、无关几何和有害残差（图~\ref{fig:method_overview}）。冻结策略产生候选状态 $h_{t,i}$ 和无点云 Ground logits $\ell^0_{t,i}$：Decision 选择对象或前沿类别，Ground 在该类别内排序。\method{} 由 $(I_t,D_t)$、内参 $K_t$ 与传感器位姿 $T_t$ 构建辅助点云 $\mathcal M_t$，供局部读取。
+
+各实验臂均保留基于传感器的候选项生成：RGB--D 更新 MTU3D 对象记忆，深度与碰撞信息更新占据图和前沿。重建点只进入辅助点云。基线不使用辅助点云，Raw RGB-D 直接累积深度，PTv3-zero 保留重建记忆但清零局部 PTv3 内容。准入保护该点云/缓存，不保护占据图或对象记忆。仲裁选择 logits，不撤销地图或观测历史。因此，各臂在匹配状态下共享候选项生成，独立 rollout 仍可产生不同候选项。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/navigation_interface.pdf}
+\caption{\textbf{已接纳几何先成为局部证据，再影响动作。} (a) 度量标定与深度一致性检查先于原子提交；拒绝提议时保留地图/缓存并重置观测流。(b) 以候选项为中心的壳层提供冻结 PTv3 内容，半径为 0.5/1.5/3.0m，容量为 32/20/12。几何、质量与仅用于对象的语义引导键；PTv3 提供值。(c) 残差进入冻结第 3 层与第 4 层之间。仲裁器在相同状态下选择点云信息或冻结 Ground logits；Decision 保持冻结。空间图形为示意。}
+\label{fig:method_overview}
+\end{figure*}
+
+\subsection{事务式重建记忆}
+
+我们把每个预测窗口对齐到度量传感器深度，将其一次变换到 Habitat 世界坐标系，并以事务方式提交。令当前帧 \ccstream{} 输出为 $\mathcal P_t^{\rm cv}=\{(p_j^{\rm cv},c_j)\}$，其中 $p_j^{\rm cv}$ 是相机坐标系点，$c_j$ 是置信度，预测轴向深度 $z_j=(p_j^{\rm cv})_z$ 位于射线 $K_t^{-1}[u_j,v_j,1]^\top$ 上。有效匹配要求传感器深度位于 $[0.05,5.0]$m，并且预测值与置信度为正。我们首先估计深度比值中位数，随后在比值的中间 80\% 上拟合 $D_j=s z_j+b$。仅当仿射拟合降低 P90 残差，且 $s\in(0.05,20)$、$b\in(-2,2)$m 时才保留它。使用 $C=\operatorname{diag}(1,-1,-1)$ 将 OpenCV 坐标转换为 Habitat/OpenGL 轴系，并令实测传感器相机到世界变换为 $T_t=[R_t\mid t_t]$，则每个点变为
+\begin{equation}
+\widehat p_j^{\,w}=R_t C\!\left(\frac{s z_j+b}{z_j}p_j^{\rm cv}\right)+t_t.
+\label{eq:camerachain}
+\end{equation}
+经过筛选的点构成世界坐标系提议 $\widehat{\mathcal P}_t$，使用传感器位姿而非预测轨迹或离线 Sim(3)。令 $n_m$ 计数有效深度匹配，$n_v$ 计数可信 PTv3 输入体素，$e_{50},e_{90}$ 表示深度残差分位数。几何接纳要求 $n_m,n_v\geq128$、$e_{50}\leq0.10$m 且 $e_{90}\leq0.20$m。提交指示量 $a_t$ 还要求处于初始化阶段，或之后发生至少 0.05m 平移：
+\begin{equation}
+\mathcal M_t=\begin{cases}
+\operatorname{Merge}(\mathcal M_{t-1},\widehat{\mathcal P}_t),&a_t=1,\\
+\mathcal M_{t-1},&a_t=0,
+\end{cases}\quad a_t\in\{0,1\}.
+\label{eq:transaction}
+\end{equation}
+已接受点进入 3cm 体素地图；该地图保留置信度最高的代表点，累积观测次数与最近观测步骤，并限制在 131,072 个点以内。候选项数组在替换持久引用之前构建。若拒绝或出现异常，系统恢复数组与累计步骤，保留已接受的 PTv3 缓存并重置循环会话，使失败窗口无法部分修改地图。一个与目标无关的 $12\times30^\circ$ 扫描初始化 $\mathcal M_0$。通过质量检查的旋转更新会推进循环会话，但不改变地图或缓存；之后的平移只提交新提议。拒绝会重置该会话，不过失败观测可以保留为下一图像对的较早视图。所有策略、观测流、缓存与地图状态均在回合之间重置。
+
+\subsection{按候选项索引的三维读取}
+
+已接纳几何在缓存创建时的智能体坐标系中编码，范围为 12m；剔除低于本次更新置信度第 25 百分位的点，并以 2cm 体素保留最高置信度点。输入须至少含 128 个体素。冻结 Sonata/PTv3~\cite{wu2025sonata,wu2024ptv3} 产生 1,088 维特征。复用缓存前，当前候选项与分割段中心均变换到其存储坐标系。
+
+对于智能体坐标系中的度量候选位置 $x_i$，最近点选择形成三个壳层：$[0,0.5]$、$(0.5,1.5]$ 和 $(1.5,3.0]$m，容量分别为 32、20 和 12。同源语义使用 1m 内最近分割段或扩展后的来源框；未匹配的点不获得语义 token。令 $f_j\in\mathbb R^{1088}$ 表示 PTv3 内容，$\rho_{ij}\in\mathbb R^7$ 表示相对 XYZ、归一化距离和独热壳层编码，$\kappa_j\in\mathbb R^3$ 表示置信度、对数计数和归一化年龄，$e_j\in\mathbb R^{768}$ 表示匹配的 MTU3D 分割段特征。若 $g_k\in\mathbb R^{768}$ 是有效的冻结目标 token，则 $\bar g$ 是其掩码均值；$\bar f_j$ 与 $\bar e_j$ 表示无仿射参数的 LayerNorm 输出。目标条件化查询在每个壳层内进行注意力读取：
+\begin{align}
+q_i &= W_q\mathrm{LN}(h^{(3)}_i+\bar g)+W_g\bar g, \nonumber\\
+k_{ij} &= \mathrm{LN}(W_f\bar f_j+W_r\rho_{ij}+W_c\kappa_j
+ +\mathbf1_i^{\rm obj}W_s\bar e_j), \nonumber\\
+v_{ij} &= W_v\bar f_j,\qquad
+u_i^s=\sum_{j\in\mathcal S_i^s}\mathrm{softmax}_j(q_i^\top k_{ij}/8)v_{ij}.
+\label{eq:localread}
+\end{align}
+这里 $W_q,W_g,W_f,W_r,W_c,W_s$ 投影到 64 维注意力空间，$W_v$ 投影到 768 维内容空间；$8=\sqrt{64}$。前沿候选项的语义被屏蔽；空壳层贡献为零。几何、可靠性和语义引导键；只有无偏置的 PTv3 投影提供值。无偏置的 $2304\!\rightarrow\!768$ 投影融合三个拼接的壳层上下文，随后由 $768\!\rightarrow\!8\!\rightarrow\!768$ 残差路径产生 $\Delta h_i$。
+
+\subsection{可撤销策略仲裁}
+
+我们只在冻结 MTU3D 第 3 层与第 4 层之间写入一次候选项残差；独立仲裁器可以拒绝它：
+\begin{equation}
+\widetilde h_i^{(3)}=h_i^{(3)}+\tanh(s_i)Q_t
+\mathbf1[\text{local PTv3}]\,\Delta h_i,
+\label{eq:write}
+\end{equation}
+分数 $s_i$ 由 $82\!\rightarrow\!32\!\rightarrow\!1$ 的 GELU MLP 输出。其输入拼接归一化查询与残差的投影（各为 $768\!\rightarrow\!16$）、归一化质量投影（$32\!\rightarrow\!32$）、查询与残差投影的 16 维逐元素乘积，以及两个对数范数标量。质量向量包括候选项及其相对统计、重建质量与可用性。这些投影与末端 MLP 合计含 28,321 个可训练参数。定义 $\ell(n;c)=\operatorname{clip}[\log(1+n)/\log(1+c),0,1]$。固定物理乘子为
+\begin{equation}
+\begin{aligned}
+Q_t=\tfrac16\big[&r_t+e^{-e_{50}/.10}+e^{-e_{90}/.25}+\ell(n_v;131072)\\[-1mm]
+&+\ell(n_p;131072)+\ell(n_s;65536)\big],
+\end{aligned}
+\label{eq:quality}
+\end{equation}
+其中 $r_t$ 是从回合开始到 $t$ 为止累计的“已接受提议数/已尝试提议数”（尝试前为零），$n_v,n_p,n_s$ 分别表示可信体素数、累计点数与尺度匹配数。没有质量特征时，$Q_t=0$。
+
+在地图成熟期间，决策 0--3 遵循冻结策略。令 $c_t^0$ 与 $c_t^{\rm point}$ 分别表示冻结 Decision 头和临时点云信息 Decision 头的 argmax，令 $m_t^0$ 表示冻结分支在活跃类别内第一大与第二大 Ground logit 的间隔。并列时间隔为零，活跃类别为空时拒绝。对于后续决策，接受规则为
+\begin{equation}
+\begin{aligned}
+A_t={}&\mathbf1[t\geq4]\mathbf1[\mathrm{local\ PTv3}]\\[-1mm]
+&\cdot\mathbf1[c_t^{\rm point}=c_t^0]
+\mathbf1[c_t^0=\mathrm{object}\ \vee\ m_t^0\geq0.025].
+\end{aligned}
+\label{eq:arbiter_rule}
+\end{equation}
+临时的点云信息 Decision 只用于该守卫。对外发布的 Decision 张量始终来自冻结策略，而 Ground logits 在两个分支之间选择：
+\begin{equation}
+\ell_t^{\rm Ground}=A_t\ell_t^{\rm point}+(1-A_t)\ell_t^0,
+\qquad \ell_t^{\rm Decision}\equiv\ell_t^{0,\rm Decision}.
+\label{eq:arbiter}
+\end{equation}
+值投影、壳层融合与残差投影均无偏置，因此缺少局部 PTv3 内容时有 $\Delta h_i=0$。式~\eqref{eq:write} 随即保持第 3 层状态不变，冻结的下游层恢复相同 logits。另一种情况是 $A_t=0$，此时式~\eqref{eq:arbiter} 直接选择冻结 logits。两项结论均限定在当前观测与策略状态。
+
+\subsection{训练与冻结组件}
+
+训练决策由较早版本的冻结点云信息策略在官方 HM3D 训练回合上采集，每场景至多 96 个决策，近似均分回合配额，并沿时间间隔采样。离线教师将距目标视点测地距离不超过 1m 的全部合格对象候选项标为正例；否则，选择最近的可达前沿作为唯一正例。对象资格检查包括 1m 欧氏距离预筛和至多 1m 导航网格吸附。无有效教师标签的状态被排除。标签在动作选择后计算，教师目标坐标不进入策略输入。Decision 预测正例类别；Ground 最小化该类别内正例概率总和的负对数。
+
+含 2.93M 参数的读取模块在 4,075 个决策上以 AdamW 训练 3,000 步，学习率为 $10^{-4}$；使用单位权重的 Ground 与 Decision 损失，以及权重为 0.5、间隔为 0.2 的排序 hinge，分离最弱正例与最强全局负例。两个阶段还在基线在线动作正确时，以单位权重惩罚教师类别内最佳正例 Ground 裕量及 Decision 类别裕量相对基线的下降。随后冻结读取模块，28,321 参数的门控器以 $5\!\times\!10^{-4}$ 训练 1,500 步。基线动作错误但冻结的未门控源策略动作正确时，门控训练额外重复 Ground 与 Decision 损失。此外，所有门控训练决策均加入 $0.01\,\operatorname{mean}_i|\gamma_i|$，其中 $\gamma_i=\tanh(s_i)Q_t\mathbf1[\mathrm{local\ PTv3}]$。该项惩罚门控系数。基于“挽救数减受损数”的准则在来自 29 个场景互斥留出训练场景的 1,758 个决策上选择 seed 123、步骤 500。重建、PTv3、MTU3D 记忆、第 4 层与两个预测头始终冻结；$Q_t$ 和 $A_t$ 为确定性规则。
+
+\section{评估}
+
+\subsection{数据与评估设计}
+
+我们的 3R-HM3D 观测流使用 Habitat~\cite{savva2019habitat} 系统化探索 HM3D 场景~\cite{ramakrishnan2021hm3d}，记录同步的 $1920\!\times\!1080$ RGB、度量深度、内参与位姿。10,267 张图像来自 63 个互不重叠的场景：51 个用于拟合，6 个用于选择，6 个用于冻结测试。18 个 7-Scenes 序列和 9 个 NRGBD 序列检验迁移。
+
+导航使用官方 HM3D ObjectNav-v2 验证集。经过审计的主要面板覆盖 14 个场景；机制面板平衡六种类别，在全部 36 个场景中每个场景包含一至两个回合。表~\ref{tab:data} 区分各面板；结果分别报告。
+
+\begin{table}[t]
+\caption{评估中的数据用途。}
+\label{tab:data}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\columnwidth}{@{}lr>{\raggedright\arraybackslash}X@{}}
+\toprule
+资源 & 规模 & 用途 \\
+\midrule
+3R-HM3D 拟合/验证/测试 & 51/6/6 个场景 & 训练/选择/冻结测试 \\
+ObjectNav 主面板 & 320 个回合 & 主要闭环比较 \\
+ObjectNav 全场景面板 & 983 回合/36 场景 & 全量配对比较 \\
+ObjectNav 机制面板 & 66 回合/36 场景 & 十条件控制 \\
+外部重建数据 & 27 个序列 & 跨数据集迁移 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\caption{置信度条件化前端降低了全部六项聚合重建误差。将冻结的六通道模型与其二值提示前身比较。Metric 行单位为米；raw 行使用尺度归一化评估器单位。越低越好。}
+\label{tab:reconstruction}
+\centering
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+数据 & 指标 & 二值提示 & 置信度 & 改善 \\
+\midrule
+\multirow{4}{*}{HM3D (6)} & Raw Acc. & 0.6485 & \textbf{0.6289} & 3.03\% \\
+ & Raw Comp. & 1.0345 & \textbf{1.0031} & 3.03\% \\
+ & Metric Acc. & 0.5029 & \textbf{0.4964} & 1.29\% \\
+ & Metric Comp. & 1.0682 & \textbf{1.0422} & 2.44\% \\
+\addlinespace[1.5pt]
+\multirow{2}{*}{外部数据 (27)} & Raw Acc. & 0.4831 & \textbf{0.4658} & 3.58\% \\
+ & Raw Comp. & 0.5215 & \textbf{0.4971} & 4.68\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\caption{冻结后在 320 个回合标识上的配对 ObjectNav 结果（960 条轨迹）。\ccstream{} 的增益在 0.25m 上最明确。StopSR/SPL 要求执行 \textsc{Stop}；Prox 不要求。粗体标出描述性最佳值。}
+\label{tab:main320}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lccccccc}
+\toprule
+方法 & StopSR@.10 $\uparrow$ & StopSPL@.10 $\uparrow$ & StopSR@.25 $\uparrow$ & StopSPL@.25 $\uparrow$ & Prox@.25 $\uparrow$ & SoftSPL $\uparrow$ & DTG (m) $\downarrow$ \\
+\midrule
+冻结的 MTU3D 策略 & 20.00\% & .0447 & 41.56\% & .0903 & 41.88\% & .1455 & 3.1136 \\
+Raw RGB-D $\rightarrow$ PTv3 & 19.38\% & .0457 & 40.63\% & .0894 & 41.25\% & .1468 & 3.1284 \\
+\addlinespace[1.5pt]
+\textbf{\method{}（重建点云 $\rightarrow$ PTv3）} & \textbf{22.50\%} & \textbf{.0522} & \textbf{51.88\%} & \textbf{.1233} & \textbf{52.50\%} & \textbf{.1644} & \textbf{2.7692} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{重建}
+
+图~\ref{fig:iclr_reconstruction} 中的全局点预测头点图用于说明结构；重建误差由深度反投影几何计算得到。
+
+准确度是从预测点到参考点的平均最近邻距离；完整度反转该方向。Raw 评估联合使用整个序列的有效点：各点云减去自身的 $z$ 中位数，计算相对于逐坐标中位中心的径向距离中位数，再以参考与预测径向尺度之比缩放预测点云。恢复参考深度偏移后，在中央 $224\!\times\!224$ 裁剪区的 GT 有效点上、ICP 之前计算距离。Metric 评估使用给定相机反投影轴向深度，仅移除第一相机规范自由度，不使用 ICP 或 Sim(3)。六通道模型在五通道 Phase1 前身模型上加入连续置信度与 Phase3X 微调。检查点在六场景验证集上选出，早于留出、外部或导航评估。表~\ref{tab:reconstruction} 报告等权均值，未提供逐序列不确定性。
+
+\subsection{闭环 ObjectNav}
+
+匹配方法使用相同的 Habitat 传感器/动作协议、无噪声位姿、目标标签、与目标无关的 12 动作扫描，以及 500 动作预算。基线是内部复现并冻结的 MTU3D。Raw RGB-D 使用测得位姿反投影有效传感器深度，并使用与重建记忆相同的冻结 PTv3 和适配器。这一比较在一个下游接口下检验表示，而非给出与接口无关的排名。
+
+Raw RGB-D 每隔一个像素采样 0.5--5m 深度，赋予单位置信度，在每个 3cm 体素中保留最新点，并确定性地将地图限制为 131,072 个点。它不进行学习式深度校准。其质量快照保留点数/体素数，但重建接纳计数与尺度匹配计数保持为零；缺失的残差在式~\eqref{eq:quality} 中默认为零。因此，相同的适配器权重不意味着质量乘子相同。
+
+320 回合主要面板比较三个实验臂（960 条轨迹）。部分回合曾用于早期开发；检查点、规则与分析均在本次结果产生前冻结。验证回合不更新学习参数或阈值。十个机制条件共用覆盖 36 个场景的 66 个回合标识（图~\ref{fig:mechanism66}）。全量验证集比较在这 36 个验证场景的全部 983 个回合上评估基线与 \method{}，使用同一 seed-123 检查点。这些场景也曾用于早期开发。
+
+坐标破坏在准入与体素预处理之后、PTv3 编码之前，独立置换每个坐标轴且无固定点。度量、网格与智能体坐标共用逐轴置换，保持点数、各轴边缘分布与非坐标特征。基于回合/决策的确定性置换不加噪声，但破坏表面及特征与位置的关联。重新编码可能改变邻域支持与门控；它检验几何结构，而非仅检验刚性对齐。
+
+局部提取后，PTv3-zero 清零主干特征，semantic-zero 清零语义特征，均保留有效性掩码。Semantic-shuffle 在候选项间循环交换有效语义行，以重复供体行填满接收方槽位；合格候选项不足两个时清零。错误场景复本从三个同类别训练场景移植 PTv3 内容、相对几何、局部质量与语义。供体依据决策索引、候选项数、有覆盖候选项数和词元数匹配，使用固定平局规则，不使用结果或目标坐标。偏移重新中心化并重复行，以保留接收方的点数与语义有效计数。这些替换不改变该状态下的准入、占据图与候选项生成，但可能影响注意力和仲裁；它们不替换地图。
+
+令 $d_0,d_T$ 分别为初始与终止位置到最近官方目标视点的导航网格测地距离，$L$ 为基元动作产生的三维位移之和，包括初始扫描。StopSR@0.10m 为 $\mathbf1[\textsc{Stop}\wedge d_T<0.10]$，0.25m 使用类似定义；Prox 移除 \textsc{Stop} 要求。全量与机制面板报告事后补充的 StopSR/SPL@0.25m，要求执行 \textsc{Stop} 且 $d_T\leq0.25$；两者均无边界回合。记 $\eta=d_0/\max(d_0,L)$，则 SPL 为成功指示量乘以 $\eta$，SoftSPL 为 $\max(0,1-d_T/d_0)\eta$。数值与差值按回合加权。以固定种子做 100,000 次场景 bootstrap：全量与机制面板重采样 36 个场景，保留场景内全部配对回合并按回合加权；主要与诊断面板对场景均值差等权重采样。区间未作多重比较校正。策略选择航点；GreedyGeodesicFollower 在无法访问目标坐标的情况下提供基元动作。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mechanism_comparison.pdf}
+\caption{\textbf{记忆干预检验几何、对象语义与场景特定证据。} 十个条件使用覆盖 36 个场景的相同 66 个回合。按对照目的分组；蓝色菱形为正确重建，灰色方形和虚线为冻结基线，空心圆为在每个回合内先求得的三个复本均值。StopSR/StopSPL 要求在距目标视点 0.25m 内执行 \textsc{Stop}。数值按回合加权，各指标使用独立横轴。图中为点估计，配对差值的不确定性见正文。}
+\label{fig:mechanism66}
+\end{figure*}
+
+\section{结果}
+\label{sec:results}
+
+我们先评估重建质量，再在共享的冻结接口下检验导航效用。受控记忆干预用于检验导航增益的替代解释。
+
+\subsection{\ccstream{} 是否改善点云重建？}
+
+全部六项聚合误差均下降（表~\ref{tab:reconstruction}）。HM3D 上的改善范围为 1.29\% 至 3.03\%，外部数据上为 3.58\% 至 4.68\%。共享的视图选择与 MVSplat 先验隔离了完整前端的变化，而非某个单独组件。
+
+\subsection{重建点云是否改善导航？}
+
+在固定导航接口下，重建的 \ccstream{} 记忆将主要面板的 StopSR@0.25m 提高 10.31 个百分点，将 StopSPL 提高 0.03306（表~\ref{tab:main320}）。均匀场景加权得到 10.28 个百分点和 0.03352 的增益，95\% 区间分别为 $[+4.97,+15.97]$ 和 $[+0.0174,+0.0529]$。
+
+全量 983 回合的结果保持了这一增益：StopSR@0.25m 和 StopSPL 分别提高 9.56 个百分点和 0.0314（表~\ref{tab:allscene983}）。SoftSPL 提高 0.0175、最终 DTG 降低 0.277\,m，也表明朝目标的推进得到改善。下文对照检验这一增益是否依赖几何结构与当前场景内容。
+
+\begin{table}[H]
+\caption{HM3D 全量验证集上 36 个场景、983 个配对回合的 ObjectNav 结果。差值为 \method{} 减去基线；95\% 区间采用按回合加权的配对场景聚类 bootstrap，未作多重比较校正。}
+\label{tab:allscene983}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{lrrrr}
+\toprule
+指标 & 基线 & \method{} & $\Delta$ & 95\% 区间 \\
+\midrule
+StopSR@.10 (\%) & 14.85 & 16.89 & +2.03 & $[-0.41,4.46]$ \\
+StopSPL@.10 & .0320 & .0403 & +.0083 & $[.0016,.0149]$ \\
+StopSR@.25 (\%) & 40.59 & 50.15 & +9.56 & $[5.99,13.05]$ \\
+StopSPL@.25 & .0872 & .1186 & +.0314 & $[.0215,.0412]$ \\
+SoftSPL & .1414 & .1589 & +.0175 & $[.0110,.0238]$ \\
+DTG (m) $\downarrow$ & 2.872 & 2.595 & $-0.277$ & $[-.481,-.067]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在 0.25m 阈值上，主要面板的 StopSR 与 Prox 增益相近（10.31 与 10.63 个百分点）；基线和 \method{} 中最终满足 Prox 但未执行 \textsc{Stop} 的成功回合分别只有 1 个和 2 个。碰撞频率在主要面板上从 0.46\% 变为 0.52\%，在全量面板上从 0.4915\% 变为 0.5289\%（逐回合碰撞/动作比例的均值）。
+
+主要面板的 Prox 在每个初始 DTG 分箱中均得到改善，包括距目标至少 10m 的起点。这一描述性核查独立于经过平衡的全场景机制面板。
+
+\subsection{重建记忆的哪些属性重要？}
+
+正确重建的四项点估计均领先（图~\ref{fig:mechanism66}）；在共享接口下，其相对基线的 StopSR/StopSPL@0.25m 增益为 7.58/1.61 个百分点，相对 Raw RGB-D 为 7.58/1.87 个百分点。
+
+坐标破坏产生 12.12 个百分点的 StopSR 差距（95\% 区间 $[+4.35,+20.63]$），以及 2.99 个百分点的 StopSPL 差距（$[+0.88,+5.28]$）。PTv3-zero 的 StopSR、StopSPL 和 SoftSPL 差距分别为 10.61、3.39 和 2.75 个百分点，对应区间为 $[+1.49,+20.00]$、$[+0.99,+6.28]$ 和 $[+0.37,+5.55]$。
+
+正确重建超过错误场景均值 8.08 个 StopSR 百分点和 2.38 个 StopSPL 百分点（区间为 $[-0.51,+16.41]$ 和 $[+0.05,+4.78]$）。移除或打乱语义降低两项 0.25m 点估计。并非所有比较的区间都排除零；采用场景等权时，坐标破坏和错误场景均值的 StopSPL 区间均包含零。
+
+相对基线的区间跨零：$[-4.48,+19.70]$ 个 StopSR 百分点和 $[-1.43,+4.59]$ 个 StopSPL 百分点。这 66 个回合是全量 983 的子集。结果产生前的审计显示，在匹配状态下，全部 661 个 Ground 与 661 个 Decision 向量均精确恢复冻结输出。PTv3-zero 是表示消融，不能替代完整无点云基线，也不保证独立 rollout 等价。
+
+\subsection{接口诊断}
+
+320 条 \method{} 运行的 39,107 个重建提议中，35,603 个被接纳。已接纳更新的深度误差中位数与 P90 的跨更新中位数分别为 1.51cm 和 4.42cm，被拒绝更新对应为 14.48cm 和 1.047m。在独立的 66 回合、14 场景面板上，仲裁接受 696/1,082 次决策；移除仲裁后，714 次合格决策中有 309 次的点云与冻结活跃类别 argmax 不同。移除仲裁使按回合加权 StopSR@0.25m 从 60.61\% 降至 42.42\%，DTG 恶化 1.293m。场景加权 SR 区间为 $[-30.00,+0.71]$ 个百分点；DTG 恶化区间不含零。
+
+在另一独立 66 回合面板上，提交每次观测使全部四项 SR/SPL 指标保持不变，但写入由 6,796 增至 12,578（$+85.08\%$），其中 5,786 次仅旋转提交。65/66 回合的动作相同，另一回合的分歧未改变成功结果。因此，平移门控在该面板中避免了冗余写入。
+
+\section{讨论}
+
+实验支持以下收益：在候选项局部、可撤销的接口下，对齐的当前场景 \ccstream{} 点云改善冻结 ObjectNav 在 0.25m 阈值上的表现。它们并未表明降低基准重建误差会带来导航增益：基准评测使用 MVSplat 提示；ObjectNav 使用传感器深度。坐标破坏提供了区间支持最明确的几何对照。
+
+坐标与错误场景对照表明，场景特定几何与收益有关；语义替换提示对象关联很重要。这些干预改变编码内容或局部支持，未隔离时间学习，也未确立候选项索引的独立必要性。同状态仲裁并非回合级安全保证。诊断确立了 DTG 收益和更少的写入，而非每个组件的必要性。
+
+导航检验单种子、模拟器位姿与导航网格跟随器下的航点选择。第二个基准、峰值内存与能耗尚未测量。历史基线/\method{} 时间为 41.97/141.56s（回合 P50）、241.63/715.54s（P95）、2.251/7.898s（决策 P50）与 2.917/7.805s（P95），决策数为 3,244/3,382。硬件元数据缺失，且模型、状态、I/O 与轨迹成本混合，无法归因几何开销或声称实时运行。
+
+\section{结论}
+
+\method{} 将持久重建转化为候选项局部决策记忆。原子接纳限制持久化内容，局部读取提供相关几何，仲裁保留精确的同状态回退。在共享的冻结接口下，重建记忆相对基线与直接深度累积改善了 0.25m ObjectNav；全量 983 回合比较支持相对基线的增益。几何与场景内容干预有助于解释所测试接口下的效用。这些结果针对使用模拟器位姿的航点选择；在传感器定位与独立训练的接口下能否保持这些收益，仍是开放问题。
+
+\bibliographystyle{IEEEtran}
+\bibliography{nav3r_references}
+
+\end{document}

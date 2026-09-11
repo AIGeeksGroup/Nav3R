@@ -1,0 +1,49 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/v1",
+  "amendment_id": "r11-independent-dedicated-pairs-main-first",
+  "created_at_utc": "2026-09-02T00:00:00Z",
+  "scope": "execution scheduling and finalization infrastructure only",
+  "reason": "Runtime-only capacity analysis found that Habitat rollout latency is highly variable and that the r10 global phase barrier leaves one validated dedicated GPU pair idle while the other finishes a long episode. The primary full983 comparison also unnecessarily waited behind eight secondary balanced66 mechanism conditions. A stale twelve-record-file check remained from the rejected twelve-slot topology even though exact identity audits define completeness.",
+  "evidence": {
+    "stable_topology": ["worker4->renderer5", "worker5->renderer4", "worker6->renderer7", "worker7->renderer6"],
+    "maximum_concurrent_habitat_contexts": 2,
+    "dedicated_pair_validation_complete": "2/2",
+    "cross4_long_run_failure_signature": "CubeMap framebuffer incomplete / exit 134",
+    "completed_identity_resume_supported": true,
+    "navigation_metrics_read_or_used_for_scheduling": false
+  },
+  "execution_change": {
+    "pair45_queue": ["shard0:4->5", "shard1:5->4"],
+    "pair67_queue": ["shard2:6->7", "shard3:7->6"],
+    "queues_are_independent": true,
+    "maximum_concurrent_episodes": 2,
+    "priority_order": [
+      "balanced66 baseline and correct",
+      "fresh917 baseline and correct",
+      "balanced66 coordinate and seven remaining mechanism controls"
+    ],
+    "early_main_analysis": "Run exact chain/video audits and the preregistered baseline-versus-correct full983 analysis once both main queues finish; secondary controls continue afterward.",
+    "fresh_record_file_minimum": 4,
+    "fresh_completeness_authority": "exact identity set for all 917 preregistered episodes",
+    "resume_rule": "Run only preregistered identities without exactly one status=complete record; retain every completed identity and all prior attempts.",
+    "new_attempt_namespace": "r5_independentq"
+  },
+  "unchanged": [
+    "HM3D val selections and all 36 scenes",
+    "balanced66 ten-condition mechanism panel",
+    "full983 baseline-versus-correct main comparison",
+    "identity-to-worker-renderer mapping",
+    "models, frozen weights, adapters and checkpoints",
+    "ZPlusM, Stream3R, PTv3 and MTU3D implementation",
+    "sensor, scan, action, navigation and video configuration",
+    "condition definitions, seeds, thresholds and metrics",
+    "paired analysis and scene-cluster bootstrap"
+  ],
+  "prohibited": [
+    "rerunning status=complete identities",
+    "using navigation outcomes to choose retries or scheduling",
+    "overwriting or deleting previous attempts",
+    "increasing Habitat concurrency beyond the validated stable topology",
+    "changing model or evaluation parameters"
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "errors": [],
+  "minimum_font_pt": 7.957894736842105,
+  "text_count": 20,
+  "raster_regions": [
+    {
+      "id": "observation-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_000.png",
+      "bbox": [
+        24.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "observation-2",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_001.png",
+      "bbox": [
+        210.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "observation-4",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_003.png",
+      "bbox": [
+        396.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "observation-16",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_015.png",
+      "bbox": [
+        582.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "observation-19",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_018.png",
+      "bbox": [
+        768.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "observation-31",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_030.png",
+      "bbox": [
+        954.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "observation-34",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_033.png",
+      "bbox": [
+        1140.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "observation-38",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\bundles\\livingroom_source\\observations\\rgb_037.png",
+      "bbox": [
+        1326.0,
+        91.0,
+        174.0,
+        97.87499999999999
+      ]
+    },
+    {
+      "id": "geometry-stage-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\round_02\\assets\\geometry_1.png",
+      "bbox": [
+        30.0,
+        294.0,
+        210.0,
+        176.0
+      ]
+    },
+    {
+      "id": "geometry-stage-7",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\round_02\\assets\\geometry_7.png",
+      "bbox": [
+        245.0,
+        286.0,
+        365.0,
+        188.0
+      ]
+    },
+    {
+      "id": "geometry-stage-45",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\round_02\\assets\\geometry_45.png",
+      "bbox": [
+        60.0,
+        546.0,
+        540.0,
+        215.0
+      ]
+    },
+    {
+      "id": "rendered-interior",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_reselect_v09\\round_02\\assets\\interior_final.png",
+      "bbox": [
+        636.0,
+        286.0,
+        864.0,
+        486.0
+      ]
+    }
+  ],
+  "native_structure_count": 39,
+  "labels": [
+    {
+      "text": "CC-STream3R",
+      "x0": 20,
+      "y0": 7.399999999999999,
+      "x1": 226.1875,
+      "y1": 40.04,
+      "size": 32
+    },
+    {
+      "text": "Streaming indoor reconstruction",
+      "x0": 1137.640625,
+      "y0": 10.599999999999998,
+      "x1": 1500.0,
+      "y1": 39.16,
+      "size": 28
+    },
+    {
+      "text": "Selected RGB-D observations",
+      "x0": 20,
+      "y0": 54.0,
+      "x1": 335.24658203125,
+      "y1": 79.5,
+      "size": 25
+    },
+    {
+      "text": "View 1",
+      "x0": 76.0078125,
+      "y0": 204.8,
+      "x1": 145.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "View 2",
+      "x0": 262.0078125,
+      "y0": 204.8,
+      "x1": 331.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "View 4",
+      "x0": 448.0078125,
+      "y0": 204.8,
+      "x1": 517.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "View 16",
+      "x0": 628.0078125,
+      "y0": 204.8,
+      "x1": 709.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "View 19",
+      "x0": 814.0078125,
+      "y0": 204.8,
+      "x1": 895.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "View 31",
+      "x0": 1000.0078125,
+      "y0": 204.8,
+      "x1": 1081.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "View 34",
+      "x0": 1186.0078125,
+      "y0": 204.8,
+      "x1": 1267.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "View 38",
+      "x0": 1372.0078125,
+      "y0": 204.8,
+      "x1": 1453.9921875,
+      "y1": 229.28,
+      "size": 24
+    },
+    {
+      "text": "(a) Accumulating geometry",
+      "x0": 20,
+      "y0": 248.4,
+      "x1": 334.91650390625,
+      "y1": 275.94,
+      "size": 27
+    },
+    {
+      "text": "(b) Interior view at the marked camera",
+      "x0": 636,
+      "y0": 248.4,
+      "x1": 1087.36669921875,
+      "y1": 275.94,
+      "size": 27
+    },
+    {
+      "text": "1 view",
+      "x0": 101.326904296875,
+      "y0": 480.0,
+      "x1": 168.673095703125,
+      "y1": 505.5,
+      "size": 25
+    },
+    {
+      "text": "7 views",
+      "x0": 388.96240234375,
+      "y0": 480.0,
+      "x1": 466.03759765625,
+      "y1": 505.5,
+      "size": 25
+    },
+    {
+      "text": "Viewpoint",
+      "x0": 518.6796875,
+      "y0": 719.8,
+      "x1": 620.0,
+      "y1": 744.28,
+      "size": 24
+    },
+    {
+      "text": "45 views",
+      "x0": 285.21240234375,
+      "y0": 768.0,
+      "x1": 374.78759765625,
+      "y1": 793.5,
+      "size": 25
+    },
+    {
+      "text": "Shared scale; bounded feature cache",
+      "x0": 155.42578125,
+      "y0": 826.8,
+      "x1": 504.57421875,
+      "y1": 851.28,
+      "size": 24
+    },
+    {
+      "text": "Known intrinsics; predicted depth preserved",
+      "x0": 829.114501953125,
+      "y0": 793.0,
+      "x1": 1306.885498046875,
+      "y1": 818.5,
+      "size": 25
+    },
+    {
+      "text": "Uncompressed; no geometric completion",
+      "x0": 870.38671875,
+      "y0": 826.8,
+      "x1": 1265.61328125,
+      "y1": 851.28,
+      "size": 24
+    }
+  ]
+}
