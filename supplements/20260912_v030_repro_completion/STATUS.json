@@ -1,0 +1,23 @@
+{
+  "schema": "nav3r-v030-reproduction-completion-status/v1",
+  "date": "2026-09-12",
+  "existing_github_main": "fceadb7b6e141636f05e1ac31ec6c2f4268b784d",
+  "existing_verified_hf_revision": "51538542907802c566f5f1cf7dfaa49e36729c16",
+  "additive_hf_prefix": "experiments/nav3r_v030_repro_completion_20260912",
+  "additive_hf_revision": null,
+  "additive_upload_status": "prepared_and_local_archive_restore_verified_not_uploaded",
+  "additive_files_sha_verified_on_remote": 1325,
+  "static_figure_input_audit": "passed",
+  "external_selected_files_sha_exported": 330,
+  "original_paper_numerical_recalculation": "passed",
+  "large_feature_cache_policy": "regenerate_using_own_published_inputs_and_public_dependencies",
+  "full_donor_regeneration_independently_validated": false,
+  "full_v177_capture_and_v182_retraining_independently_validated": false,
+  "hm3d_63_scene_original_data_complete": false,
+  "six_channel_reconstruction_single_gpu_check": "not_started_remote_connection_closed_before_launch",
+  "binary_five_channel_baseline": "deferred_by_user",
+  "all_paper_experiments_reproducible_and_verified": false,
+  "old_assets_modified": false,
+  "videos_uploaded_in_this_supplement": false,
+  "new_models_or_data_downloaded_to_user_pc": false
+}
