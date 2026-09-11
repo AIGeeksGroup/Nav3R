@@ -1,0 +1,144 @@
+{
+  "status": "reconstruction_delivery_verified",
+  "date": "2026-07-23",
+  "scope": {
+    "reconstruction": "complete_for_current_delivery",
+    "navigation": "deferred_by_user_request",
+    "official_hm3d_test_rerun": false,
+    "new_training_after_external_blind_result": false
+  },
+  "delivered_candidate": {
+    "label": "phase3ah_seed42_step400_phase3am_raw_multiseed",
+    "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+    "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+    "camera_policy": "input_both",
+    "hint_confidence_mode": "mask_confidence",
+    "local_hint_fusion": true
+  },
+  "requirement_audit": {
+    "multiseed_long_training": {
+      "status": "proved",
+      "training_seeds": [42, 123, 777],
+      "full_training_horizon_steps": 500,
+      "fixed_selected_checkpoint_step": 400,
+      "all_seeds_eligible": true,
+      "validation_raw_accuracy_improvement_fraction": 0.03190000323283231,
+      "validation_raw_completeness_improvement_fraction": 0.04390255477112604,
+      "evidence": "reports/phase3ah_step400_input_camera_multiseed.json",
+      "evidence_sha256": "995a37e8fa0a165c30c2a4c947e1b2e0ddd84fa3f6e3dc78ba67a1e08076037d"
+    },
+    "global_scale_and_pose_consistency": {
+      "status": "proved",
+      "all_three_seed_system_gates_passed": true,
+      "validation_depth_average_candidate_over_baseline": {
+        "42": 0.9328338425445055,
+        "123": 0.9372245146632732,
+        "777": 0.9330736648186878
+      },
+      "official_test_depth_scale_consistency_improvement_fraction": 0.11481045620896047,
+      "official_test_depth_global_log_scale_error_improvement_fraction": 0.04173784456455642,
+      "geometry_camera_policy": "input_both",
+      "evidence": [
+        "reports/phase3ah_step400_input_camera_multiseed.json",
+        "reports/phase3_final_reconstruction_test.json"
+      ]
+    },
+    "local_confidence_fusion": {
+      "status": "delivered_with_documented_limit",
+      "formal_candidate_uses_local_hint_fusion": true,
+      "clean_local_gate_confidence_error_correlation": -0.05196445994079113,
+      "clean_local_gate_high_minus_low_error": -0.16328047215938568,
+      "explicit_pose_uncertainty_variants_promoted": false,
+      "phase3an_result": "complete_no_candidate",
+      "phase3ap_result": "complete_no_candidate",
+      "phase3ap_diagnosis": "Mass preservation reduced the depth-average regression to 0.0497%, but the predeclared no-regression gate still failed. The formal Phase3am candidate was therefore kept unchanged.",
+      "evidence": [
+        "reports/frozen_reconstruction_candidate_phase3am.json",
+        "reports/phase3an_pose_uncertainty_local_confidence_seed42.json",
+        "reports/phase3ap_pose_uncertainty_mass_preserved_diagnostic.json"
+      ]
+    },
+    "real_pose_error": {
+      "status": "proved",
+      "training_seeds": [42, 123, 777],
+      "trajectory_noise_seeds": [20260721, 20260722, 20260723],
+      "pose_residual_sampling": "trajectory",
+      "pose_residual_scale": 0.1,
+      "passed_pairs": 9,
+      "required_pairs": 9,
+      "overall_raw_accuracy_improvement_fraction": 0.010044910139575203,
+      "overall_raw_completeness_improvement_fraction": 0.030723413695984414,
+      "evidence": "reports/phase3am_real_pose_raw_multiseed.json",
+      "evidence_sha256": "f9ddb7c5770b839aa39cd9f46ba26d0ea983bfef44d020766e14a831da7a796b"
+    },
+    "one_time_official_reconstruction_test": {
+      "status": "proved",
+      "passed_final_test_gate": true,
+      "promotion_decision": "promote_reconstruction_candidate",
+      "raw_accuracy_improvement_fraction": 0.030250586713464256,
+      "raw_completeness_improvement_fraction": 0.030301661924263645,
+      "metric_accuracy_improvement_fraction": 0.012879443744597812,
+      "metric_completeness_improvement_fraction": 0.0243642973113009,
+      "evidence": "reports/phase3_final_reconstruction_test.json",
+      "evidence_sha256": "920920513744801a700059725bdbe09be36a1c8e6c449c4280e5e915d31b6399"
+    },
+    "external_blind_generalization": {
+      "status": "proved",
+      "datasets": ["7scenes", "NRGBD"],
+      "sequence_count": 27,
+      "all_datasets_passed": true,
+      "aggregate_candidate_over_baseline_ratios": {
+        "raw_acc": 0.9641529554671915,
+        "raw_comp": 0.9531863643952818,
+        "metric_acc": 0.9746606199743008,
+        "metric_comp": 0.9762203833199727,
+        "raw_nc": 1.0141717762409979,
+        "metric_nc": 1.0243937469419668
+      },
+      "aggregate_raw_accuracy_improvement_fraction": 0.0358470445328085,
+      "aggregate_raw_completeness_improvement_fraction": 0.0468136356047182,
+      "per_dataset": {
+        "7scenes": {
+          "sequence_count": 18,
+          "passed": true,
+          "raw_accuracy_improvement_fraction": 0.0287676723129299,
+          "raw_completeness_improvement_fraction": 0.0553156963938214
+        },
+        "NRGBD": {
+          "sequence_count": 9,
+          "passed": true,
+          "raw_accuracy_improvement_fraction": 0.0417008908898049,
+          "raw_completeness_improvement_fraction": 0.0391702200784101
+        }
+      },
+      "evidence": "reports/phase3aq_external_blind_reconstruction.json",
+      "evidence_sha256": "aa338571b8240cf3bfb2732f22663713385f3ad476a9ccf6eb4cebbd9b9eaa28"
+    }
+  },
+  "final_decision": {
+    "reconstruction_candidate": "keep_and_deliver_phase3am",
+    "reason": "It passed three-seed long training, scale/pose gates, 9/9 empirical trajectory-pose pairs, the one-time official reconstruction test, and all frozen gates on two previously unused external datasets.",
+    "next_reconstruction_work": [
+      "Treat Phase3am as the immutable default reconstruction baseline.",
+      "Do not continue local-confidence parameter sweeps on the disclosed validation data.",
+      "If more reconstruction work is funded, prioritize inference speed, peak memory, and longer sequences while preserving Raw Accuracy and Raw Completeness.",
+      "A future pose-uncertainty replacement must be predeclared and validated on new data; Phase3an and Phase3ap must remain disabled by default."
+    ],
+    "navigation_allowed_now": false,
+    "navigation_reason": "The user explicitly limited the current phase to reconstruction."
+  },
+  "frozen_artifacts": {
+    "candidate_manifest": {
+      "path": "reports/frozen_reconstruction_candidate_phase3am.json",
+      "sha256": "c2a435ca78261fe7dc634b26f4dbf488d07ae9b7c8f875181c27587fe36c5e9b"
+    },
+    "official_test_report": {
+      "path": "reports/phase3_final_reconstruction_test.json",
+      "sha256": "920920513744801a700059725bdbe09be36a1c8e6c449c4280e5e915d31b6399"
+    },
+    "external_blind_report": {
+      "path": "reports/phase3aq_external_blind_reconstruction.json",
+      "sha256": "aa338571b8240cf3bfb2732f22663713385f3ad476a9ccf6eb4cebbd9b9eaa28"
+    }
+  }
+}
