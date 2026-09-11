@@ -1,0 +1,868 @@
+{
+  "cross_seed_trajectory_divergence_overlap": {
+    "intersection_all_three_episode_count": 6,
+    "seed123_seed42": {
+      "intersection_episode_count": 12,
+      "jaccard": 0.4,
+      "union_episode_count": 30
+    },
+    "seed123_seed777": {
+      "intersection_episode_count": 9,
+      "jaccard": 0.5,
+      "union_episode_count": 18
+    },
+    "seed42_seed777": {
+      "intersection_episode_count": 7,
+      "jaccard": 0.25,
+      "union_episode_count": 28
+    },
+    "union_episode_count": 30
+  },
+  "interpretation": {
+    "after_first_action_divergence_is_closed_loop_outcome_not_same_state_counterfactual": true,
+    "ground_argmax_audit_is_global_over_all_candidates_not_active_class_only": true,
+    "same_action_prefix_is_same_state": true
+  },
+  "per_seed": {
+    "seed123": {
+      "decision_argmax_changed_count": 0,
+      "decision_count": 401,
+      "episode_count": 66,
+      "follower_failure_count": 3,
+      "frontier_decision_count": 338,
+      "global_ground_argmax_changed_count": 27,
+      "global_ground_argmax_changed_on_frontier_decision_count": 23,
+      "global_ground_argmax_changed_on_object_decision_count": 4,
+      "goal_coordinates_passed_to_policy_any": false,
+      "ground_residual_max_abs_delta": {
+        "maximum": 3.5582799911499023,
+        "median": 1.808823585510254,
+        "p90": 2.453577995300293
+      },
+      "maximum_follower_endpoint_error": {
+        "budget_truncated": true,
+        "decision_index": 11,
+        "episode_id": "3",
+        "follower_actions_executed": 16,
+        "follower_actions_planned": 20,
+        "follower_endpoint_error_m": 1.1000300645828247,
+        "follower_error": null,
+        "identity_sha256": "13e5732b0d5bf6c1e95a7f8da17be32565075a6e23f5261e0561008f8c54aa20",
+        "object_category": "toilet",
+        "scene_id": "h1zeeAwLh9Z",
+        "termination_reason": "max_steps"
+      },
+      "object_decision_count": 63,
+      "point_branch_active_decision_count": 401,
+      "point_updates": {
+        "acceptance_rate": 0.9968477934554187,
+        "accepted": 13282,
+        "decision_updates_accepted": 401,
+        "rejected": 42
+      },
+      "trajectory_divergence": {
+        "diverged_episode_count": 17,
+        "final_dtg_direction_on_diverged_episodes": {
+          "harmed": 7,
+          "improved": 10,
+          "tied": 0
+        },
+        "first_decision_histogram": {
+          "0": 1,
+          "1": 7,
+          "2": 3,
+          "3": 1,
+          "4": 2,
+          "6": 1,
+          "7": 1,
+          "8": 1
+        },
+        "rows": [
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": 1.680835247039795,
+            "first_action_step": 208,
+            "first_decision_index": 6,
+            "identity_sha256": "13e5732b0d5bf6c1e95a7f8da17be32565075a6e23f5261e0561008f8c54aa20",
+            "object_category": "toilet",
+            "scene_id": "h1zeeAwLh9Z",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.01827964186668396,
+            "first_action_step": 65,
+            "first_decision_index": 2,
+            "identity_sha256": "22f73198b7d590f8a1cb95067e7fafcf64737fd0e34ccb33db83a9bc75de3da7",
+            "object_category": "bed",
+            "scene_id": "5cdEh9F2hJL",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.060082174837589264,
+            "first_action_step": 72,
+            "first_decision_index": 2,
+            "identity_sha256": "365b35f11897922069fc7576880712129ee1d8525e724152bf79499ea147c5da",
+            "object_category": "plant",
+            "scene_id": "ziup5kvtCCR",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -0.7486391067504883,
+            "first_action_step": 277,
+            "first_decision_index": 7,
+            "identity_sha256": "3ce026bac23d4a64fdf01e10da4916f12b18f182588586fb880d940b5d2963b1",
+            "object_category": "tv_monitor",
+            "scene_id": "p53SfW6mjZe",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.053127311170101166,
+            "first_action_step": 35,
+            "first_decision_index": 1,
+            "identity_sha256": "3ec763f535401261a96cdebe50ea7af89b9c669700e265a3a6abe117d4683432",
+            "object_category": "tv_monitor",
+            "scene_id": "4ok3usBNeis",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.00048607587814331055,
+            "first_action_step": 32,
+            "first_decision_index": 1,
+            "identity_sha256": "3f29ca0c759a985af5cda9ea708f299a8eeac1e0bbbfdb866da531cff6ca7248",
+            "object_category": "chair",
+            "scene_id": "mL8ThkuaVTM",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -2.575057029724121,
+            "first_action_step": 72,
+            "first_decision_index": 2,
+            "identity_sha256": "401aed33354988fa9a11ad49b40dccfca1e7ccbf86bbdeb409b3bad1a4eca83c",
+            "object_category": "plant",
+            "scene_id": "bxsVRursffK",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.012963732704520226,
+            "first_action_step": 34,
+            "first_decision_index": 1,
+            "identity_sha256": "5ecb1fc5e9e4d24611774993199cd19eb6256ecdf4a731a9c32a808ef6717367",
+            "object_category": "tv_monitor",
+            "scene_id": "4ok3usBNeis",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.02712533576413989,
+            "first_action_step": 146,
+            "first_decision_index": 4,
+            "identity_sha256": "67ab74a73cb682e0feed24171ace8a80784c5e2bb1c3d66052fbe7667adf0537",
+            "object_category": "sofa",
+            "scene_id": "5cdEh9F2hJL",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.03056715428829193,
+            "first_action_step": 36,
+            "first_decision_index": 1,
+            "identity_sha256": "8610e3d17ec00405d51adc7ddf0868a57358e2c2ed1fa0cb48e282ea873fb8b6",
+            "object_category": "bed",
+            "scene_id": "bxsVRursffK",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -8.222022376954556,
+            "first_action_step": 273,
+            "first_decision_index": 8,
+            "identity_sha256": "86237a30da6c03c726e8bdf1fbed2ee18e2662c30c6b553e08cfaec760e47e9c",
+            "object_category": "tv_monitor",
+            "scene_id": "GLAQ4DNUx5U",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.0324566513299942,
+            "first_action_step": 147,
+            "first_decision_index": 4,
+            "identity_sha256": "874703184c8df8cab72874dbb4200664ac163059032caf0f1db6a589ab99da56",
+            "object_category": "plant",
+            "scene_id": "yr17PDCnDDW",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -5.39877038449049,
+            "first_action_step": 20,
+            "first_decision_index": 0,
+            "identity_sha256": "92db237d8d02ddfc3b69c4515dc3d973bef4d9329ae0f7fe10ea61ea2566fab6",
+            "object_category": "plant",
+            "scene_id": "mL8ThkuaVTM",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.007996678352355957,
+            "first_action_step": 145,
+            "first_decision_index": 3,
+            "identity_sha256": "b484744361d50f65edf1cd79487d55f2993cb32897ff5ac7590dd7d913a04ca3",
+            "object_category": "plant",
+            "scene_id": "yr17PDCnDDW",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -1.0723996087908745,
+            "first_action_step": 42,
+            "first_decision_index": 1,
+            "identity_sha256": "c30e5b6d44997d65f3e92ab119d1ded58ad1a509a8d5aab5eef12d6b3a4e60a9",
+            "object_category": "plant",
+            "scene_id": "yr17PDCnDDW",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -1.4465265274047852,
+            "first_action_step": 33,
+            "first_decision_index": 1,
+            "identity_sha256": "d491d1aadcd72e52d6e426738d583819490ed99509a27923ec9ac919d97640b4",
+            "object_category": "sofa",
+            "scene_id": "GLAQ4DNUx5U",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.033108823001384735,
+            "first_action_step": 42,
+            "first_decision_index": 1,
+            "identity_sha256": "ef084c270c5dd6e5642dfef8c2ee6a06155b4be073120ccaa19aa7b16a7b8c4d",
+            "object_category": "sofa",
+            "scene_id": "ziup5kvtCCR",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          }
+        ],
+        "unchanged_episode_count": 49
+      },
+      "trusted_voxel_count": {
+        "maximum": 119431.0,
+        "median": 82983.0,
+        "minimum": 15344.0,
+        "p10": 60546.0,
+        "p90": 115152.0
+      },
+      "zplusm_error_count": 0
+    },
+    "seed42": {
+      "decision_argmax_changed_count": 0,
+      "decision_count": 404,
+      "episode_count": 66,
+      "follower_failure_count": 5,
+      "frontier_decision_count": 342,
+      "global_ground_argmax_changed_count": 49,
+      "global_ground_argmax_changed_on_frontier_decision_count": 46,
+      "global_ground_argmax_changed_on_object_decision_count": 3,
+      "goal_coordinates_passed_to_policy_any": false,
+      "ground_residual_max_abs_delta": {
+        "maximum": 3.494007110595703,
+        "median": 2.352736473083496,
+        "p90": 2.7720956802368164
+      },
+      "maximum_follower_endpoint_error": {
+        "budget_truncated": true,
+        "decision_index": 12,
+        "episode_id": "5",
+        "follower_actions_executed": 24,
+        "follower_actions_planned": 72,
+        "follower_endpoint_error_m": 10.791507720947266,
+        "follower_error": null,
+        "identity_sha256": "3ce026bac23d4a64fdf01e10da4916f12b18f182588586fb880d940b5d2963b1",
+        "object_category": "tv_monitor",
+        "scene_id": "p53SfW6mjZe",
+        "termination_reason": "max_steps"
+      },
+      "object_decision_count": 62,
+      "point_branch_active_decision_count": 404,
+      "point_updates": {
+        "acceptance_rate": 0.9969593310528316,
+        "accepted": 13115,
+        "decision_updates_accepted": 404,
+        "rejected": 40
+      },
+      "trajectory_divergence": {
+        "diverged_episode_count": 25,
+        "final_dtg_direction_on_diverged_episodes": {
+          "harmed": 13,
+          "improved": 12,
+          "tied": 0
+        },
+        "first_decision_histogram": {
+          "0": 4,
+          "1": 7,
+          "2": 3,
+          "3": 2,
+          "4": 5,
+          "5": 2,
+          "6": 2
+        },
+        "rows": [
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.028689540922641754,
+            "first_action_step": 38,
+            "first_decision_index": 1,
+            "identity_sha256": "044c2e9c8536b14395061f504e3f95467ee20f0e2f787499c672271c28f14dd6",
+            "object_category": "toilet",
+            "scene_id": "bxsVRursffK",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": 0.615969181060791,
+            "first_action_step": 123,
+            "first_decision_index": 4,
+            "identity_sha256": "13e5732b0d5bf6c1e95a7f8da17be32565075a6e23f5261e0561008f8c54aa20",
+            "object_category": "toilet",
+            "scene_id": "h1zeeAwLh9Z",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.07595562189817429,
+            "first_action_step": 55,
+            "first_decision_index": 2,
+            "identity_sha256": "1f3f0ddbbaf38fee48c3b04c2297bdf77401738efa596ee15a455e2dba15a431",
+            "object_category": "bed",
+            "scene_id": "bxsVRursffK",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.01827964186668396,
+            "first_action_step": 65,
+            "first_decision_index": 2,
+            "identity_sha256": "22f73198b7d590f8a1cb95067e7fafcf64737fd0e34ccb33db83a9bc75de3da7",
+            "object_category": "bed",
+            "scene_id": "5cdEh9F2hJL",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -0.8158907890319824,
+            "first_action_step": 113,
+            "first_decision_index": 3,
+            "identity_sha256": "2380ca2e045278eddf2a126802681a362a7a5bb9ea52a11e8d67ca619795f87e",
+            "object_category": "toilet",
+            "scene_id": "4ok3usBNeis",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -2.3096799850463867e-07,
+            "first_action_step": 166,
+            "first_decision_index": 6,
+            "identity_sha256": "301831d0430b1903bc46de0054646e5dfd9acdd7c91f5ced74be1fb4965e2de4",
+            "object_category": "chair",
+            "scene_id": "ziup5kvtCCR",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.060082174837589264,
+            "first_action_step": 72,
+            "first_decision_index": 2,
+            "identity_sha256": "365b35f11897922069fc7576880712129ee1d8525e724152bf79499ea147c5da",
+            "object_category": "plant",
+            "scene_id": "ziup5kvtCCR",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -4.58212423324585,
+            "first_action_step": 218,
+            "first_decision_index": 6,
+            "identity_sha256": "3ce026bac23d4a64fdf01e10da4916f12b18f182588586fb880d940b5d2963b1",
+            "object_category": "tv_monitor",
+            "scene_id": "p53SfW6mjZe",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.053127311170101166,
+            "first_action_step": 35,
+            "first_decision_index": 1,
+            "identity_sha256": "3ec763f535401261a96cdebe50ea7af89b9c669700e265a3a6abe117d4683432",
+            "object_category": "tv_monitor",
+            "scene_id": "4ok3usBNeis",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.4152244050055742,
+            "first_action_step": 98,
+            "first_decision_index": 3,
+            "identity_sha256": "4022a21cd4db9df17c504eed5e70ffd8371f7c0a239f465a9ffe44cd5726b6ef",
+            "object_category": "sofa",
+            "scene_id": "qyAac8rV8Zk",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.012963732704520226,
+            "first_action_step": 34,
+            "first_decision_index": 1,
+            "identity_sha256": "5ecb1fc5e9e4d24611774993199cd19eb6256ecdf4a731a9c32a808ef6717367",
+            "object_category": "tv_monitor",
+            "scene_id": "4ok3usBNeis",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.9347511902451515,
+            "first_action_step": 162,
+            "first_decision_index": 5,
+            "identity_sha256": "69f5d2f4dce60a7fbfb8a8a50af4905da8c8b80db4b8c976b6779095087d8f1f",
+            "object_category": "tv_monitor",
+            "scene_id": "ziup5kvtCCR",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.023748505860567093,
+            "first_action_step": 37,
+            "first_decision_index": 1,
+            "identity_sha256": "6a73a01a64eacfa4c06409fe7cc25ada1b183e8014dcee0e6038cd9158f74571",
+            "object_category": "plant",
+            "scene_id": "h1zeeAwLh9Z",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.1680515632033348,
+            "first_action_step": 12,
+            "first_decision_index": 0,
+            "identity_sha256": "851bc2833df63451d4a42dbbe5ea5bc44e6bd7fb9fd405e55d769cafed14ff1d",
+            "object_category": "chair",
+            "scene_id": "k1cupFYWXJ6",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -8.150056183338165,
+            "first_action_step": 135,
+            "first_decision_index": 4,
+            "identity_sha256": "86237a30da6c03c726e8bdf1fbed2ee18e2662c30c6b553e08cfaec760e47e9c",
+            "object_category": "tv_monitor",
+            "scene_id": "GLAQ4DNUx5U",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.0324566513299942,
+            "first_action_step": 147,
+            "first_decision_index": 4,
+            "identity_sha256": "874703184c8df8cab72874dbb4200664ac163059032caf0f1db6a589ab99da56",
+            "object_category": "plant",
+            "scene_id": "yr17PDCnDDW",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -5.39877038449049,
+            "first_action_step": 20,
+            "first_decision_index": 0,
+            "identity_sha256": "92db237d8d02ddfc3b69c4515dc3d973bef4d9329ae0f7fe10ea61ea2566fab6",
+            "object_category": "plant",
+            "scene_id": "mL8ThkuaVTM",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.010833077132701874,
+            "first_action_step": 118,
+            "first_decision_index": 4,
+            "identity_sha256": "94605f0a412e78bbce822f68b357efb5e498f6aef5486ffd911d1b543f3f087e",
+            "object_category": "chair",
+            "scene_id": "p53SfW6mjZe",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.0634397566318512,
+            "first_action_step": 168,
+            "first_decision_index": 5,
+            "identity_sha256": "959193c2b77924abeca570d47981444d513703a3e0181a413dd9f1480280b53a",
+            "object_category": "toilet",
+            "scene_id": "5cdEh9F2hJL",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.20143382251262665,
+            "first_action_step": 13,
+            "first_decision_index": 0,
+            "identity_sha256": "b484744361d50f65edf1cd79487d55f2993cb32897ff5ac7590dd7d913a04ca3",
+            "object_category": "plant",
+            "scene_id": "yr17PDCnDDW",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": 0.013659358024597168,
+            "first_action_step": 41,
+            "first_decision_index": 1,
+            "identity_sha256": "b78ce92d286e6dd31f5040cd5f6dd85c63ef5b3c3054ed52428050ca4ea18f79",
+            "object_category": "bed",
+            "scene_id": "VBzV5z6i1WS",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -1.0723996087908745,
+            "first_action_step": 42,
+            "first_decision_index": 1,
+            "identity_sha256": "c30e5b6d44997d65f3e92ab119d1ded58ad1a509a8d5aab5eef12d6b3a4e60a9",
+            "object_category": "plant",
+            "scene_id": "yr17PDCnDDW",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -4.92486572265625,
+            "first_action_step": 33,
+            "first_decision_index": 1,
+            "identity_sha256": "d491d1aadcd72e52d6e426738d583819490ed99509a27923ec9ac919d97640b4",
+            "object_category": "sofa",
+            "scene_id": "GLAQ4DNUx5U",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.02001676708459854,
+            "first_action_step": 131,
+            "first_decision_index": 4,
+            "identity_sha256": "d64149d9426acfda898257cd929c44769c2dafb781b76bf4b18358a2a1d9e7b2",
+            "object_category": "bed",
+            "scene_id": "GLAQ4DNUx5U",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 2.596515119075775,
+            "first_action_step": 13,
+            "first_decision_index": 0,
+            "identity_sha256": "f079ce2dda18e37e9d2fcb3e647ca2ea0bb77a31cb0afacb27b6fef99f64c9be",
+            "object_category": "toilet",
+            "scene_id": "ziup5kvtCCR",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          }
+        ],
+        "unchanged_episode_count": 41
+      },
+      "trusted_voxel_count": {
+        "maximum": 119431.0,
+        "median": 82901.0,
+        "minimum": 15344.0,
+        "p10": 61124.0,
+        "p90": 115079.0
+      },
+      "zplusm_error_count": 0
+    },
+    "seed777": {
+      "decision_argmax_changed_count": 0,
+      "decision_count": 398,
+      "episode_count": 66,
+      "follower_failure_count": 3,
+      "frontier_decision_count": 335,
+      "global_ground_argmax_changed_count": 17,
+      "global_ground_argmax_changed_on_frontier_decision_count": 14,
+      "global_ground_argmax_changed_on_object_decision_count": 3,
+      "goal_coordinates_passed_to_policy_any": false,
+      "ground_residual_max_abs_delta": {
+        "maximum": 2.2531423568725586,
+        "median": 1.239858627319336,
+        "p90": 1.643686294555664
+      },
+      "maximum_follower_endpoint_error": {
+        "budget_truncated": true,
+        "decision_index": 11,
+        "episode_id": "3",
+        "follower_actions_executed": 16,
+        "follower_actions_planned": 20,
+        "follower_endpoint_error_m": 1.1000300645828247,
+        "follower_error": null,
+        "identity_sha256": "13e5732b0d5bf6c1e95a7f8da17be32565075a6e23f5261e0561008f8c54aa20",
+        "object_category": "toilet",
+        "scene_id": "h1zeeAwLh9Z",
+        "termination_reason": "max_steps"
+      },
+      "object_decision_count": 63,
+      "point_branch_active_decision_count": 398,
+      "point_updates": {
+        "acceptance_rate": 0.9968349660889224,
+        "accepted": 13228,
+        "decision_updates_accepted": 398,
+        "rejected": 42
+      },
+      "trajectory_divergence": {
+        "diverged_episode_count": 10,
+        "final_dtg_direction_on_diverged_episodes": {
+          "harmed": 4,
+          "improved": 6,
+          "tied": 0
+        },
+        "first_decision_histogram": {
+          "0": 1,
+          "1": 3,
+          "2": 2,
+          "3": 1,
+          "4": 2,
+          "6": 1
+        },
+        "rows": [
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": 1.680835247039795,
+            "first_action_step": 208,
+            "first_decision_index": 6,
+            "identity_sha256": "13e5732b0d5bf6c1e95a7f8da17be32565075a6e23f5261e0561008f8c54aa20",
+            "object_category": "toilet",
+            "scene_id": "h1zeeAwLh9Z",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.01827964186668396,
+            "first_action_step": 65,
+            "first_decision_index": 2,
+            "identity_sha256": "22f73198b7d590f8a1cb95067e7fafcf64737fd0e34ccb33db83a9bc75de3da7",
+            "object_category": "bed",
+            "scene_id": "5cdEh9F2hJL",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.04350091516971588,
+            "first_action_step": 98,
+            "first_decision_index": 3,
+            "identity_sha256": "365b35f11897922069fc7576880712129ee1d8525e724152bf79499ea147c5da",
+            "object_category": "plant",
+            "scene_id": "ziup5kvtCCR",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -2.575057029724121,
+            "first_action_step": 72,
+            "first_decision_index": 2,
+            "identity_sha256": "401aed33354988fa9a11ad49b40dccfca1e7ccbf86bbdeb409b3bad1a4eca83c",
+            "object_category": "plant",
+            "scene_id": "bxsVRursffK",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.0016538947820663452,
+            "first_action_step": 149,
+            "first_decision_index": 4,
+            "identity_sha256": "4022a21cd4db9df17c504eed5e70ffd8371f7c0a239f465a9ffe44cd5726b6ef",
+            "object_category": "sofa",
+            "scene_id": "qyAac8rV8Zk",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 1,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": 0.02712533576413989,
+            "first_action_step": 146,
+            "first_decision_index": 4,
+            "identity_sha256": "67ab74a73cb682e0feed24171ace8a80784c5e2bb1c3d66052fbe7667adf0537",
+            "object_category": "sofa",
+            "scene_id": "5cdEh9F2hJL",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 1,
+            "final_dtg_treatment_minus_baseline_m": -0.03056715428829193,
+            "first_action_step": 36,
+            "first_decision_index": 1,
+            "identity_sha256": "8610e3d17ec00405d51adc7ddf0868a57358e2c2ed1fa0cb48e282ea873fb8b6",
+            "object_category": "bed",
+            "scene_id": "bxsVRursffK",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -5.39877038449049,
+            "first_action_step": 20,
+            "first_decision_index": 0,
+            "identity_sha256": "92db237d8d02ddfc3b69c4515dc3d973bef4d9329ae0f7fe10ea61ea2566fab6",
+            "object_category": "plant",
+            "scene_id": "mL8ThkuaVTM",
+            "treatment_success_010m": 1,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -1.0723996087908745,
+            "first_action_step": 42,
+            "first_decision_index": 1,
+            "identity_sha256": "c30e5b6d44997d65f3e92ab119d1ded58ad1a509a8d5aab5eef12d6b3a4e60a9",
+            "object_category": "plant",
+            "scene_id": "yr17PDCnDDW",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 1
+          },
+          {
+            "baseline_success_010m": 0,
+            "baseline_success_025m": 0,
+            "final_dtg_treatment_minus_baseline_m": -1.4465265274047852,
+            "first_action_step": 33,
+            "first_decision_index": 1,
+            "identity_sha256": "d491d1aadcd72e52d6e426738d583819490ed99509a27923ec9ac919d97640b4",
+            "object_category": "sofa",
+            "scene_id": "GLAQ4DNUx5U",
+            "treatment_success_010m": 0,
+            "treatment_success_025m": 0
+          }
+        ],
+        "unchanged_episode_count": 56
+      },
+      "trusted_voxel_count": {
+        "maximum": 119431.0,
+        "median": 82987.0,
+        "minimum": 15344.0,
+        "p10": 60546.0,
+        "p90": 115079.0
+      },
+      "zplusm_error_count": 0
+    }
+  },
+  "record_file_sha256": {
+    "baseline": {
+      "records_mtu3d_baseline_1690804.jsonl": "131331298ee9c3b4317a612bbe92550fd8985c0e522eb7a50a4f5c0c96f38191",
+      "records_mtu3d_baseline_1690806.jsonl": "449c729f397bd0cad971f7158421c68db0990b590b1bc0fc56d2c69f4d9a0d6c"
+    },
+    "seed123": {
+      "records_nav3r_zplusm_mtu3d_1690805.jsonl": "53d39c7ffe7f2419008b9ca4948b63ffd6eb1ac73fb522478d4db5e26c9f88c8",
+      "records_nav3r_zplusm_mtu3d_1690811.jsonl": "aab1e78109c1d61339a42de8ed79f27800a2f7d01e198cc96287d9095f157ed1"
+    },
+    "seed42": {
+      "records_nav3r_zplusm_mtu3d_1690808.jsonl": "87d710698bcdb1abc7fb6a937d3f611d824ffdd9a27cf4a58848bcb41646fcc1",
+      "records_nav3r_zplusm_mtu3d_1690810.jsonl": "8be67580d70dcfdfcb6f286c48095fdbc8abf5346ad0af8a0befbd05b3823305"
+    },
+    "seed777": {
+      "records_nav3r_zplusm_mtu3d_1690807.jsonl": "b30f4f441dfc176559b1618d094d8c5e5c8e5dd66f8bf2922ffac6cc5f3532a0",
+      "records_nav3r_zplusm_mtu3d_1690809.jsonl": "066ab9a71a69ffe1455fec3a0a51e491c7f3008f2a08261908f8d94708368760"
+    }
+  },
+  "schema": "nav3r-v179-large66-mechanism-audit/v1",
+  "selection_sha256": "3b83f0df74191430b0377a139868101ef685ce4b034e919e0f6ab34281a59515",
+  "status": "complete"
+}

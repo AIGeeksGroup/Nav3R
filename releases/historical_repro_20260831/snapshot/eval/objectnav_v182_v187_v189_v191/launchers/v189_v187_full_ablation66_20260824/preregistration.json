@@ -1,0 +1,101 @@
+{
+  "schema": "nav3r-objectnav-v189-v187-full-ablation66-preregistration/v1",
+  "created_at": "2026-08-24T00:36:00+08:00",
+  "created_before_new_control_outcomes": true,
+  "created_after_v187_main_and_coordinate_outcomes": true,
+  "role": "complete the frozen v187 causal attribution panel without changing weights, thresholds, identities, or navigation protocol",
+  "dataset": "official HM3D ObjectNav-v2 val",
+  "freshness_scope": "same already-frozen v187 episode-identity-fresh66 panel; not a new independent main-effect panel",
+  "selection_internal_sha256": "e05e36befc492b6cd872fc933b2ef2acdd448062aee9c3231038a7abc0ac5ccf",
+  "selection_file_sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+  "episode_count_per_condition": 66,
+  "scene_count": 14,
+  "category_counts": {
+    "bed": 11,
+    "chair": 11,
+    "plant": 11,
+    "sofa": 11,
+    "toilet": 11,
+    "tv_monitor": 11
+  },
+  "immutable_existing_arms": {
+    "baseline_root": "runtime/objectnav_hm3d_v2/v187_state_synced_confirmatory66_r1_20260823/baseline",
+    "correct_root": "runtime/objectnav_hm3d_v2/v187_state_synced_confirmatory66_r1_20260823/correct",
+    "coordinate_root": "runtime/objectnav_hm3d_v2/v187_state_synced_coordinate66_r1_20260823/coordinate",
+    "main_analysis_sha256": "af8829cf9cc4cba92a832b93e279c24c3bb856757f81d80f4debdcd55074d5e7",
+    "coordinate_analysis_sha256": "b5d365a1002e397c9a6dc4f61bcc7ae1aab80aa7a98f39a31beaadd0eadbf0d0"
+  },
+  "conditions": [
+    "raw_rgbd",
+    "ptv3_zero",
+    "semantic_zero",
+    "semantic_shuffle",
+    "wrong_scene_1",
+    "wrong_scene_2",
+    "wrong_scene_3"
+  ],
+  "control_definitions": {
+    "raw_rgbd": "replace ZPlusM reconstruction with deterministic Habitat RGB-D unprojection/voxel accumulation; keep frozen PTv3 and the identical v182/v183 fusion",
+    "ptv3_zero": "keep the same ZPlusM/local semantic memory and fusion code but zero the frozen PTv3 backbone features; must return the complete closed-loop trajectory and metrics exactly to baseline",
+    "semantic_zero": "keep XYZ and frozen PTv3 features but zero same-source lifted visual semantics",
+    "semantic_shuffle": "keep XYZ/PTv3 evidence but deterministically shuffle same-source lifted semantic features",
+    "wrong_scene_1": "use fixed official-HM3D-train wrong-scene replica 1, matching target category/stage/candidate point counts/semantic coverage without outcomes or goal coordinates",
+    "wrong_scene_2": "same as wrong_scene_1 with independent identity-hash replica 2",
+    "wrong_scene_3": "same as wrong_scene_1 with independent identity-hash replica 3"
+  },
+  "wrong_scene_bank": {
+    "path": "runtime/objectnav_hm3d_v2/online_candidate_v49_rotation_reset_official600_15way_20260817/wrong_scene_bank_safe.jsonl",
+    "sha256": "a19f9b51b3222684a25643fa612a8bf7936fb8956f6154777ff3ed5e7acba238",
+    "row_count": 6640,
+    "source_split": "official HM3D train",
+    "contains_teacher_decisions": false,
+    "contains_navigation_outcomes": false,
+    "contains_goal_coordinates": false
+  },
+  "frozen_protocol": {
+    "selected_v182_seed": 123,
+    "v132_task_adapter": true,
+    "v183_active_class_safety": true,
+    "zplusm_stream3r": "frozen",
+    "sonata_ptv3": "frozen",
+    "mtu3d": "fully frozen",
+    "initial_target_free_scan_steps": 12,
+    "maximum_episode_steps": 500,
+    "reconstruction_scheduler": "defer_commit_until_translation",
+    "map_commit_minimum_translation_m": 0.05,
+    "videos_required": true,
+    "new_video_count_expected": 462
+  },
+  "primary_causal_gates": {
+    "confidence_intervals": "scene-cluster bootstrap 95% intervals are fully reported but are not hard gates",
+    "complete_vs_raw_rgbd": "correct point estimate must be strictly higher in both SR@0.25 and SPL@0.25",
+    "complete_vs_no_ptv3": "correct point estimate must be strictly higher in both SR@0.25 and SPL@0.25; PTv3-zero must exactly reproduce baseline trajectories and metrics",
+    "complete_vs_semantic_shuffle": "correct point estimate must be strictly higher in both SR@0.25 and SPL@0.25",
+    "complete_vs_wrong_scene": "correct point estimate must be strictly higher than the predeclared mean of wrong_scene_1/2/3 in both SR@0.25 and SPL@0.25",
+    "complete_vs_coordinate": "reuse the already passed v187 same-panel result; correct must be strictly higher in both SR@0.25 and SPL@0.25",
+    "semantic_zero": "diagnostic contribution decomposition only; not a hard gate"
+  },
+  "chain_gates": [
+    "66 exact paired identities and 66 decodable videos per new condition",
+    "candidate-local control mode exactly matches each condition",
+    "Stream3R state synchronization and target-independent scheduling remain enabled",
+    "Decision logits remain exactly the frozen MTU3D baseline at every point decision",
+    "wrong-scene sources come only from official train scenes different from the target scene and match per-candidate point and semantic counts",
+    "raw RGB-D uses the declared raw_habitat_rgbd_accumulation source",
+    "PTv3-zero trajectories, metrics, Ground logits, and Decision logits exactly match baseline"
+  ],
+  "gpu_schedule": "GPU4/5/6/7 only; four concurrent slots per GPU; 28 condition-shards dispatched in two waves without changing batch or model parameters",
+  "gpu_condition_balance": "each four-shard condition has exactly one shard on each of GPU4, GPU5, GPU6, and GPU7",
+  "expected_runtime_minutes": [140, 220],
+  "launcher_sha256": "fbdffc36aa37bdd45687a70a1c8e1c515ebf2726ab677096ce843b57b7d86b55",
+  "code_sha256": {
+    "nav3r/navigation/objectnav_online.py": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+    "scripts/run_mtu3d_objectnav_ab.py": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "scripts/mtu3d_objectnav_worker.py": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "scripts/run_objectnav_v26_eval_h100.sh": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+    "scripts/audit_objectnav_v26_ggf_chain.py": "6254ac42afc23850daa88e41b2a0622bb7ed49fc9cada0336bb5103b82b26440",
+    "scripts/audit_navigation_videos_v30.py": "38d205a3a8d0d5a7a2e3c675792df41b64612d07a2033255d5a1de24f6a6960b",
+    "scripts/summarize_zplusm_runtime_v26.py": "3e576569909a8322516c5b13b97f7b264ae8ccd9858f7718579368def8400df8",
+    "analyze_objectnav_v189_v187_full_ablation66.py": "cd29d8a26a2ebda87454ff02f0e5ce8e16c924073f11a056729627d6d983386d"
+  }
+}

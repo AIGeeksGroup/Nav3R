@@ -1,0 +1,19 @@
+{
+  "schema": "nav3r-v182-small-real-offline-reproduction-summary/v1",
+  "version": "v182",
+  "purpose": "actual_official_hm3d_train_two_optimizer_step_architecture_data_and_freeze_smoke_not_efficacy_evidence",
+  "selected_online_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "reproduced_smoke_adapter_sha256": "c910acfe6efa7ad9ff89ee8b345368893b63b0aa01f632d9fe0680ebae2e28eb",
+  "source_adapter_sha256": "da1504698cf91d0794925745db1cb904f74672f003f24adc321fe76ed600a353",
+  "training_report_sha256": "a232cf4ffdf6419b2beeac9639ec0738777e80b080bd6d7f35459daf2d3c9286",
+  "optimizer_steps": 2,
+  "formal_hm3d_validation_touched": false,
+  "required_audits": {
+    "onpolicy_label_acceptance": true,
+    "dynamic_layer3_to_layer4_insertion": true,
+    "ptv3_zero_exact_cached_baseline": true,
+    "frozen_integrity": true,
+    "nonzero_trainable_gradient": true
+  },
+  "passed": true
+}

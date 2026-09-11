@@ -1,0 +1,35 @@
+{
+  "schema": "nav3r-offline-confirmatory4-expanded16-preregistration-amendment/v1",
+  "date": "2026-08-23",
+  "reason": "formal_r1 implementation-control failure before any formal metric was produced",
+  "formal_r1_status": "invalid_no_metrics",
+  "observed_exception": "RuntimeError: Cannot finalize empty validation metrics",
+  "root_cause": {
+    "evaluation_manifest_selected_train_scene_ids": 0,
+    "steps": 0,
+    "selection_decisions_per_scene": 32,
+    "calibration_decisions_per_scene": 32,
+    "control_flow": "the nonzero selection count selected an empty training-scene selection panel instead of the 16-scene validation panel"
+  },
+  "amendment": {
+    "selection_decisions_per_scene": 0,
+    "calibration_decisions_per_scene": 0,
+    "train_decisions_per_scene": 1,
+    "explanation": "steps=0 loads the adapter's already-fitted calibration and performs no training or checkpoint selection; these parameters are therefore inactive evaluation infrastructure and must not select a nonexistent training panel"
+  },
+  "unchanged": [
+    "16 validation scenes",
+    "64 decisions per validation scene",
+    "decision offset 0",
+    "all three adapter files and SHA256 values",
+    "frozen MTU3D checkpoint",
+    "frozen Sonata/PTv3 checkpoint",
+    "four authoritative source files and SHA256 values",
+    "point cloud preprocessing and model forward",
+    "metrics, bootstrap policy and acceptance rules",
+    "GPU assignment"
+  ],
+  "evidence_policy": "formal_r1 is retained as an implementation failure and excluded from all performance summaries; formal_r2 is the first valid formal evaluation",
+  "not_result_contingent": true
+}
+

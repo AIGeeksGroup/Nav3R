@@ -1,0 +1,95 @@
+{
+  "schema": "nav3r-offline-confirmatory4-expanded16-preregistration/v1",
+  "created_at": "2026-08-23T00:00:00+08:00",
+  "status": "preregistered_before_evaluation",
+  "objective": "冻结旧离线最佳 global_semantic_v2_b64_noappend_confirmatory4，在更大的独立未见 HM3D 场景集上复测点云对离线理解指标的增益",
+  "claim_scope": "offline_heldout_ovon_grounding_and_decision_only",
+  "closed_loop_navigation_claim_allowed": false,
+  "sr_spl_claim_allowed": false,
+  "data": {
+    "source_split": "official HM3D OVON val_seen features/annotations plus fixed-reference reconstructed geometry packages",
+    "scene_count": 16,
+    "decisions_per_scene": 64,
+    "decision_offset": 0,
+    "expected_decisions_per_seed": 1024,
+    "scene_ids": [
+      "7MXmsvcQjpJ",
+      "a8BtkwhxdRV",
+      "BAbdmeyTvMZ",
+      "bxsVRursffK",
+      "Dd4bFSTQ8gi",
+      "GLAQ4DNUx5U",
+      "LT9Jq6dN3Ea",
+      "mv2HUxq3B53",
+      "Nfvxx8J5NCo",
+      "q3zU7Yy5E5s",
+      "svBbv1Pavdk",
+      "VBzV5z6i1WS",
+      "XB4GS9ShBRE",
+      "y9hTuugGdiq",
+      "ziup5kvtCCR",
+      "zt1RVoi7PcG"
+    ],
+    "excluded_original_confirmatory_scenes": [
+      "5cdEh9F2hJL",
+      "6s7QHgap2fW",
+      "cvZr5TUy5C5",
+      "p53SfW6mjZe",
+      "wcojb4TFT35"
+    ],
+    "required_train_scene_overlap": 0,
+    "required_original_confirmatory_scene_overlap": 0,
+    "local_payload_persistence_allowed": false
+  },
+  "frozen_adapters": {
+    "42": "5e1f360483acff9b43d4e42ab28faea5b133c4965acc42646912312e101c713b",
+    "123": "1cc590fc4280a81b265ddada7831a89f29a72233b849d3a03906a0189110a94e",
+    "777": "5c620c3e4722b148f474642a71b7c04f7e0d9de415acc436f6f1f91f8eb89de3"
+  },
+  "frozen_backbones": {
+    "mtu3d_sha256": "0bd24d081257ecba1b58df4203ecaa657763a6c2928e59fb3a0efe8aef3fc791",
+    "sonata_ptv3_sha256": "c5ced5acdae30d1c469713398073a866e25e6e414e23feed5dc025373657ac50"
+  },
+  "required_source_sha256": {
+    "training_source_sha256": "7d7df8aaf84c8f8599bea01911fd759745906fb8d0c7f594af782cff1b91b9ff",
+    "bridge_source_sha256": "85da4b42b10b332b2f9314d672db72480d43eb6689e50f2548552ade3583f1b9",
+    "token_encoder_source_sha256": "a06f756d697dc7c73d5069357556a2d0995de6b387d2103e900a87d825fc340e",
+    "mtu3d_query3d_source_sha256": "d9c315a54b092da96e74279c46e331ca02c6cac6891c06c4b2f962637a49ac99"
+  },
+  "architecture": {
+    "point_encoder": "frozen Sonata/PTv3",
+    "adapter": "bottleneck64 explicit global scene semantic grounding-only residual",
+    "point_memory_append": false,
+    "decision_logits": "frozen MTU3D, unchanged by point adapter",
+    "evaluation_steps": 0,
+    "adapter_training_allowed": false
+  },
+  "conditions": {
+    "seed42": "full point cloud",
+    "seed123": "full point cloud",
+    "seed777": "full point cloud",
+    "no_point_seed42": "no_point_signal exact-baseline control"
+  },
+  "primary_metrics": [
+    "ground_accuracy",
+    "joint_accuracy",
+    "ground_top5_accuracy",
+    "mean_loss"
+  ],
+  "analysis": {
+    "paired_unit": "same scene/episode/sub_episode/time_step",
+    "uncertainty": "scene-cluster bootstrap 95% CI",
+    "bootstrap_seed": 20260823,
+    "bootstrap_resamples": 10000
+  },
+  "acceptance": {
+    "integrity_required": true,
+    "mean_ground_gain_strictly_positive": true,
+    "positive_ground_gain_seeds_at_least": 2,
+    "mean_joint_gain_strictly_positive": true,
+    "no_point_ground_and_joint_exactly_equal_baseline": true,
+    "confidence_intervals_are_reported_not_used_as_a_hard_gate": true
+  },
+  "interpretation_note": "该扩大集与原确认集在场景上独立，并采用另一批经 fixed-reference/alignment 审计的重建包；若结果不一致，必须先区分场景泛化、重建域差异和实现链路，不允许按结果修改门槛。"
+}
+

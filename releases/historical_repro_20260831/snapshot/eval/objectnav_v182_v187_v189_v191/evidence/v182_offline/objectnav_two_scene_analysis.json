@@ -1,0 +1,45 @@
+{
+  "schema": "nav3r-objectnav-v182-two-scene-analysis/v1",
+  "status": "passed",
+  "role": "chain_and_direction_pilot_not_final_efficacy_evidence",
+  "selected_seed": 123,
+  "episode_count": 2,
+  "video_count": 4,
+  "active_point_decision_count": 21,
+  "quality_audited_decision_count": 21,
+  "mean_abs_candidate_quality_gate": 0.17870393253508068,
+  "baseline": {
+    "success_010m": 0.0,
+    "success_025m": 1.0,
+    "spl_010m": 0.0,
+    "spl_025m": 0.08109475548443697,
+    "soft_spl": 0.0758773468354375,
+    "final_dtg_m": 0.1559625267982483,
+    "collision_per_action_rate": 0.008262585758591522
+  },
+  "correct": {
+    "success_010m": 0.0,
+    "success_025m": 0.5,
+    "spl_010m": 0.0,
+    "spl_025m": 0.027407883998530856,
+    "soft_spl": 0.06374808884894705,
+    "final_dtg_m": 0.676427811384201,
+    "collision_per_action_rate": 0.010158150851581508
+  },
+  "correct_minus_baseline": {
+    "success_010m": 0.0,
+    "success_025m": -0.5,
+    "spl_010m": 0.0,
+    "spl_025m": -0.05368687148590611,
+    "soft_spl": -0.012129257986490442,
+    "final_dtg_m": 0.5204652845859528,
+    "collision_per_action_rate": 0.0018955650929899856
+  },
+  "expand_gate": {
+    "definition": "positive SR@0.25 or SPL@0.25, or jointly positive SoftSPL and lower final DTG",
+    "passed": false
+  },
+  "controls_deferred_until_positive_correct_cloud_result": true,
+  "runtime_acceptance_recovered_from_sidecar": true,
+  "runtime_acceptance_recovery_sha256": "b663084b070b7a52ae9ad695d0f6d5164000990616ce6e42953d478a3ca1a464"
+}

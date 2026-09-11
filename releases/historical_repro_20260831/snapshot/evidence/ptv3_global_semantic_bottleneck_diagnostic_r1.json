@@ -1,0 +1,120 @@
+{
+  "schema": "nav3r-ptv3-global-semantic-bottleneck-diagnostic/v1",
+  "status": "diagnostic_complete",
+  "metric_scope": "already_observed_third_split_architecture_diagnostic_not_delivery",
+  "rows": [
+    {
+      "name": "global_semantic_v2_bottleneck_diag_b32_seed42",
+      "bottleneck_size": 32,
+      "best_step": 1632,
+      "baseline": {
+        "mean_loss": 0.7129820594534977,
+        "ground_accuracy": 0.403125,
+        "ground_top5_accuracy": 0.7625,
+        "decision_accuracy": 0.675,
+        "decision_balanced_accuracy": 0.6841269841269841,
+        "decision_precision": 0.6022727272727273,
+        "decision_recall": 0.7571428571428571,
+        "decision_f1": 0.6708860759493671,
+        "joint_accuracy": 0.35,
+        "sample_count": 320
+      },
+      "fused": {
+        "mean_loss": 0.6628820650104899,
+        "ground_accuracy": 0.4125,
+        "ground_top5_accuracy": 0.790625,
+        "decision_accuracy": 0.675,
+        "decision_balanced_accuracy": 0.6841269841269841,
+        "decision_precision": 0.6022727272727273,
+        "decision_recall": 0.7571428571428571,
+        "decision_f1": 0.6708860759493671,
+        "joint_accuracy": 0.353125,
+        "sample_count": 320
+      },
+      "joint_gain": 0.0031250000000000444,
+      "ground_gain": 0.009374999999999967,
+      "loss_gain": 0.050099994443007834,
+      "adapter": {
+        "path": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v2_bottleneck_diag_b32_seed42/best_adapter.pt",
+        "sha256": "9cabf7aa0a6bf30d172e3adf3301036dd63ec23b9ba6730208b469a9f8315372",
+        "trainable_parameter_count": 907331
+      }
+    },
+    {
+      "name": "global_semantic_v2_bottleneck_diag_b64_seed42",
+      "bottleneck_size": 64,
+      "best_step": 1632,
+      "baseline": {
+        "mean_loss": 0.7129820594534977,
+        "ground_accuracy": 0.403125,
+        "ground_top5_accuracy": 0.7625,
+        "decision_accuracy": 0.675,
+        "decision_balanced_accuracy": 0.6841269841269841,
+        "decision_precision": 0.6022727272727273,
+        "decision_recall": 0.7571428571428571,
+        "decision_f1": 0.6708860759493671,
+        "joint_accuracy": 0.35,
+        "sample_count": 320
+      },
+      "fused": {
+        "mean_loss": 0.6625004234549123,
+        "ground_accuracy": 0.415625,
+        "ground_top5_accuracy": 0.8,
+        "decision_accuracy": 0.675,
+        "decision_balanced_accuracy": 0.6841269841269841,
+        "decision_precision": 0.6022727272727273,
+        "decision_recall": 0.7571428571428571,
+        "decision_f1": 0.6708860759493671,
+        "joint_accuracy": 0.35625,
+        "sample_count": 320
+      },
+      "joint_gain": 0.006250000000000033,
+      "ground_gain": 0.012500000000000011,
+      "loss_gain": 0.05048163599858535,
+      "adapter": {
+        "path": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v2_bottleneck_diag_b64_seed42/best_adapter.pt",
+        "sha256": "f0d35270b49f1ada58f8c23d9032698809f07ff794a6d0a91d7afcb3240c7027",
+        "trainable_parameter_count": 984451
+      }
+    },
+    {
+      "name": "global_semantic_v2_bottleneck_diag_b128_seed42",
+      "bottleneck_size": 128,
+      "best_step": 1632,
+      "baseline": {
+        "mean_loss": 0.7129820594534977,
+        "ground_accuracy": 0.403125,
+        "ground_top5_accuracy": 0.7625,
+        "decision_accuracy": 0.675,
+        "decision_balanced_accuracy": 0.6841269841269841,
+        "decision_precision": 0.6022727272727273,
+        "decision_recall": 0.7571428571428571,
+        "decision_f1": 0.6708860759493671,
+        "joint_accuracy": 0.35,
+        "sample_count": 320
+      },
+      "fused": {
+        "mean_loss": 0.662532859572093,
+        "ground_accuracy": 0.4125,
+        "ground_top5_accuracy": 0.8,
+        "decision_accuracy": 0.675,
+        "decision_balanced_accuracy": 0.6841269841269841,
+        "decision_precision": 0.6022727272727273,
+        "decision_recall": 0.7571428571428571,
+        "decision_f1": 0.6708860759493671,
+        "joint_accuracy": 0.35,
+        "sample_count": 320
+      },
+      "joint_gain": 0.0,
+      "ground_gain": 0.009374999999999967,
+      "loss_gain": 0.05044919988140473,
+      "adapter": {
+        "path": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v2_bottleneck_diag_b128_seed42/best_adapter.pt",
+        "sha256": "f2ee9357e049b0faae2388e90d19d411ae99dc965003337cd6d82a7e773592e3",
+        "trainable_parameter_count": 1193987
+      }
+    }
+  ],
+  "selection_rule_for_next_formal": "choose maximum joint_gain, then ground_gain, then loss_gain; run all delivery seeds on fresh offset192",
+  "next_formal_split_must_be_fresh": true
+}

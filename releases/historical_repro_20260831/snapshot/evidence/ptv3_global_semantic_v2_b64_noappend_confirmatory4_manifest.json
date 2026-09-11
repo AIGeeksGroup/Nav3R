@@ -1,0 +1,185 @@
+{
+  "schema": "nav3r-ptv3-global-semantic-delivery-manifest/v2",
+  "delivery_id": "global_semantic_v2_b64_noappend_confirmatory4",
+  "status": "accepted",
+  "metric_scope": "offline_heldout_ovon_grounding_decision_joint_loss",
+  "closed_loop_navigation_claim_allowed": false,
+  "sr_spl_claim_allowed": false,
+  "architecture": "bottleneck64_explicit_global_scene_semantic_grounding_only_noappend_frozen_mtu3d_decision",
+  "default_adapter_policy": "seed42 is the deterministic default; seeds123 and 777 are frozen robustness replicas and were not used to select seed42 on heldout",
+  "adapters": [
+    {
+      "seed": 42,
+      "best_step": 1632,
+      "path": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v2_b64_noappend_confirmatory4_seed42/best_adapter.pt",
+      "sha256": "5e1f360483acff9b43d4e42ab28faea5b133c4965acc42646912312e101c713b",
+      "readonly": true,
+      "trainable_parameter_count": 984451,
+      "baseline": {
+        "mean_loss": 0.8366726895479587,
+        "ground_accuracy": 0.353125,
+        "ground_top5_accuracy": 0.78125,
+        "decision_accuracy": 0.671875,
+        "decision_balanced_accuracy": 0.7337781266352694,
+        "decision_precision": 0.17355371900826447,
+        "decision_recall": 0.8076923076923077,
+        "decision_f1": 0.28571428571428575,
+        "joint_accuracy": 0.33125,
+        "sample_count": 320
+      },
+      "fused": {
+        "mean_loss": 0.761980432105338,
+        "ground_accuracy": 0.3875,
+        "ground_top5_accuracy": 0.821875,
+        "decision_accuracy": 0.671875,
+        "decision_balanced_accuracy": 0.7337781266352694,
+        "decision_precision": 0.17355371900826447,
+        "decision_recall": 0.8076923076923077,
+        "decision_f1": 0.28571428571428575,
+        "joint_accuracy": 0.3375,
+        "sample_count": 320
+      },
+      "calibration": {
+        "enabled": true,
+        "ground_temperature": 1.2067605257034302,
+        "ground_bias": -0.5912991762161255,
+        "decision_temperature": 1.2093175649642944,
+        "argmax_preserving": true,
+        "source_split": "disjoint_training_scene_calibration_decisions",
+        "sample_count": 544,
+        "loss_before": 0.4617607295513153,
+        "loss_after": 0.45653945207595825
+      }
+    },
+    {
+      "seed": 123,
+      "best_step": 2176,
+      "path": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v2_b64_noappend_confirmatory4_seed123/best_adapter.pt",
+      "sha256": "1cc590fc4280a81b265ddada7831a89f29a72233b849d3a03906a0189110a94e",
+      "readonly": true,
+      "trainable_parameter_count": 984451,
+      "baseline": {
+        "mean_loss": 0.8366726895479587,
+        "ground_accuracy": 0.353125,
+        "ground_top5_accuracy": 0.78125,
+        "decision_accuracy": 0.671875,
+        "decision_balanced_accuracy": 0.7337781266352694,
+        "decision_precision": 0.17355371900826447,
+        "decision_recall": 0.8076923076923077,
+        "decision_f1": 0.28571428571428575,
+        "joint_accuracy": 0.33125,
+        "sample_count": 320
+      },
+      "fused": {
+        "mean_loss": 0.7608248065414955,
+        "ground_accuracy": 0.41875,
+        "ground_top5_accuracy": 0.85625,
+        "decision_accuracy": 0.671875,
+        "decision_balanced_accuracy": 0.7337781266352694,
+        "decision_precision": 0.17355371900826447,
+        "decision_recall": 0.8076923076923077,
+        "decision_f1": 0.28571428571428575,
+        "joint_accuracy": 0.35,
+        "sample_count": 320
+      },
+      "calibration": {
+        "enabled": true,
+        "ground_temperature": 1.2326772212982178,
+        "ground_bias": -0.38877007365226746,
+        "decision_temperature": 1.2093675136566162,
+        "argmax_preserving": true,
+        "source_split": "disjoint_training_scene_calibration_decisions",
+        "sample_count": 544,
+        "loss_before": 0.46129778027534485,
+        "loss_after": 0.45630785822868347
+      }
+    },
+    {
+      "seed": 777,
+      "best_step": 2176,
+      "path": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v2_b64_noappend_confirmatory4_seed777/best_adapter.pt",
+      "sha256": "5c620c3e4722b148f474642a71b7c04f7e0d9de415acc436f6f1f91f8eb89de3",
+      "readonly": true,
+      "trainable_parameter_count": 984451,
+      "baseline": {
+        "mean_loss": 0.8366726895479587,
+        "ground_accuracy": 0.353125,
+        "ground_top5_accuracy": 0.78125,
+        "decision_accuracy": 0.671875,
+        "decision_balanced_accuracy": 0.7337781266352694,
+        "decision_precision": 0.17355371900826447,
+        "decision_recall": 0.8076923076923077,
+        "decision_f1": 0.28571428571428575,
+        "joint_accuracy": 0.33125,
+        "sample_count": 320
+      },
+      "fused": {
+        "mean_loss": 0.7623790638339415,
+        "ground_accuracy": 0.390625,
+        "ground_top5_accuracy": 0.815625,
+        "decision_accuracy": 0.671875,
+        "decision_balanced_accuracy": 0.7337781266352694,
+        "decision_precision": 0.17355371900826447,
+        "decision_recall": 0.8076923076923077,
+        "decision_f1": 0.28571428571428575,
+        "joint_accuracy": 0.340625,
+        "sample_count": 320
+      },
+      "calibration": {
+        "enabled": true,
+        "ground_temperature": 1.214176893234253,
+        "ground_bias": -0.6257956027984619,
+        "decision_temperature": 1.2093591690063477,
+        "argmax_preserving": true,
+        "source_split": "disjoint_training_scene_calibration_decisions",
+        "sample_count": 544,
+        "loss_before": 0.4618982672691345,
+        "loss_after": 0.4566005766391754
+      }
+    }
+  ],
+  "base_mtu3d_checkpoint": {
+    "path": "${NAV3R_ROOT}/Nav-R1/model_archive/extracted_7z/Nav-R1/pytorch_model.bin",
+    "sha256": "0bd24d081257ecba1b58df4203ecaa657763a6c2928e59fb3a0efe8aef3fc791"
+  },
+  "sonata_checkpoint": {
+    "path": "${NAV3R_ROOT}/runtime/ptv3/checkpoints/sonata.pth",
+    "sha256": "c5ced5acdae30d1c469713398073a866e25e6e414e23feed5dc025373657ac50"
+  },
+  "source_sha256": {
+    "training_source_sha256": "7d7df8aaf84c8f8599bea01911fd759745906fb8d0c7f594af782cff1b91b9ff",
+    "bridge_source_sha256": "85da4b42b10b332b2f9314d672db72480d43eb6689e50f2548552ade3583f1b9",
+    "token_encoder_source_sha256": "a06f756d697dc7c73d5069357556a2d0995de6b387d2103e900a87d825fc340e",
+    "mtu3d_query3d_source_sha256": "d9c315a54b092da96e74279c46e331ca02c6cac6891c06c4b2f962637a49ac99"
+  },
+  "panel": {
+    "path": "${NAV3R_ROOT}/runtime/ptv3/status/ptv3_global_semantic_delivery_v2_b64_noappend_confirmatory4.json",
+    "sha256": "a63e17efbf1d866ce40722caced593ac16ec9b240df52fc301f60f4d7098bee5"
+  },
+  "causal_audit": {
+    "path": "${NAV3R_ROOT}/runtime/ptv3/status/ptv3_global_semantic_v2_b64_noappend_confirmatory4_causal_audit.json",
+    "sha256": "302e2122f40f6d41a34c62b737d31fcbc0d6631a2db0d1f7b03e3a1838bc42a2"
+  },
+  "aggregate": {
+    "mean_joint_gain": 0.011458333333333348,
+    "mean_loss_gain": 0.07494458872103371,
+    "positive_joint_seeds": 3,
+    "loss_nonworse_seeds": 3
+  },
+  "acceptance": {
+    "mean_joint_gain_at_least_1pp": true,
+    "positive_joint_gain_in_at_least_2_of_3_seeds": true,
+    "mean_loss_not_worse": true,
+    "loss_nonworse_in_at_least_2_of_3_seeds": true,
+    "no_point_joint_returns_to_baseline": true,
+    "all_integrity_gates_passed": true
+  },
+  "validation_decision_offset": 192,
+  "validation_sample_count": 320,
+  "training_split_per_scene": {
+    "train": 128,
+    "selection": 32,
+    "calibration": 32
+  },
+  "manifest_payload_sha256": "ceff1fba50fd91ff4dbccae92d594609f1af904243a97081a7d0e38a4b779f7c"
+}

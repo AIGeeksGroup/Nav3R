@@ -1,0 +1,57 @@
+{
+  "schema": "nav3r-objectnav-v187-state-synced-coordinate66-preregistration/v1",
+  "created_at": "2026-08-23T22:01:00+08:00",
+  "created_before_main_effect_results_were_inspected": true,
+  "main_effect_process_already_running_when_created": true,
+  "launch_condition": "v187_main_effect_analysis_status_passed",
+  "role": "conditional causal coordinate control after a positive identity-fresh main effect",
+  "dataset": "official HM3D ObjectNav-v2 val",
+  "episode_count": 66,
+  "scene_count": 14,
+  "condition": "pre_ptv3_axis_scramble",
+  "reference_condition": "correct",
+  "selection_reused_exactly": true,
+  "navigation_metrics_used_for_control_design": false,
+  "intervention": {
+    "position": "before frozen Sonata/PTv3 encoding",
+    "mode": "identity-hash deterministic per-axis coordinate scramble",
+    "coordinate_changed_fraction_minimum": 0.99,
+    "grid_coordinate_changed_fraction_minimum": 0.99,
+    "input_feature_tensor_must_remain_exact": true,
+    "batch_tensor_must_remain_exact": true,
+    "ptv3_reencoded_after_intervention": true,
+    "goal_coordinates_used": false,
+    "navigation_outcomes_used": false
+  },
+  "reconstruction_scheduler": "defer_commit_until_translation",
+  "hard_acceptance_gate_scope": "navigation translation commits at least 90 percent; initial scan and combined rates remain reported",
+  "positive_small_gain_definition": "correct has positive SR@0.25 or SPL@0.25 versus coordinate, or jointly positive SoftSPL and lower final DTG",
+  "preregistered_hard_gates": [
+    "v187 main-effect analysis status is passed before launch",
+    "66 paired correct-coordinate identities complete",
+    "every coordinate decision changes at least 99 percent of coordinate and grid-coordinate entries while preserving features exactly and rerunning PTv3",
+    "navigation translation map commit acceptance is at least 90 percent",
+    "state-only cumulative map remains exact and scheduler remains target-independent",
+    "decision logits remain bit-exact frozen MTU3D baseline",
+    "correct exceeds coordinate by the positive-small-gain definition",
+    "all 66 coordinate videos pass the existing v30 audit"
+  ],
+  "gpu_schedule": "GPU4/5/6/7 only; two coordinate shards per GPU; eight concurrent frozen processes",
+  "expected_runtime_hours": [
+    0.75,
+    1.17
+  ],
+  "selection_internal_sha256": "e05e36befc492b6cd872fc933b2ef2acdd448062aee9c3231038a7abc0ac5ccf",
+  "code_sha256": {
+    "nav3r/navigation/objectnav_online.py": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+    "scripts/run_mtu3d_objectnav_ab.py": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "scripts/mtu3d_objectnav_worker.py": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+    "scripts/run_objectnav_v26_eval_h100.sh": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+    "scripts/analyze_objectnav_v187_state_synced_confirmatory66.py": "cdfd5e6ef64d1945fc461e4c85badf47c65b6312deea286cfa74fe0864e0f9fb",
+    "scripts/analyze_objectnav_v187_state_synced_coordinate66.py": "a1c93daaeef5e96627906bf006e11ae8bedbefdb1f7bf9074f5b3f2b07baaa1e",
+    "scripts/run_objectnav_v187_state_synced_coordinate66_h100.sh": "f6f68dcfeed5bb6b7003ffea8887f2f6537284740e7db9b323fc13cdf0b91473",
+    "scripts/audit_objectnav_v26_ggf_chain.py": "6254ac42afc23850daa88e41b2a0622bb7ed49fc9cada0336bb5103b82b26440",
+    "scripts/audit_navigation_videos_v30.py": "38d205a3a8d0d5a7a2e3c675792df41b64612d07a2033255d5a1de24f6a6960b",
+    "scripts/summarize_zplusm_runtime_v26.py": "3e576569909a8322516c5b13b97f7b264ae8ccd9858f7718579368def8400df8"
+  }
+}

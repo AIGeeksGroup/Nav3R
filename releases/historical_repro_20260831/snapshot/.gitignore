@@ -1,0 +1,74 @@
+# Runtime state and experiment outputs
+runtime/
+logs/
+outputs/
+output/
+experiments/
+eval_results/
+demo_cache/
+
+# Models, adapters and tokenizers
+weights/
+checkpoints/
+tokenizers/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+
+# Point clouds, features, simulator assets and datasets
+data/
+datasets/
+features/
+scenes/
+*.npy
+*.npz
+*.ply
+*.pcd
+*.obj
+*.glb
+*.pkl
+*.pickle
+*.h5
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*_rsa
+*_rsa.pub
+.ssh/
+
+# Python/editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.pid
+*.lock
+*.tmp
+*.bak
+*~

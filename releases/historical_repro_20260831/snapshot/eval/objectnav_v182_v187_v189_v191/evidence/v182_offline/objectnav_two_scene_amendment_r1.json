@@ -1,0 +1,20 @@
+{
+  "schema": "nav3r-objectnav-v182-two-scene-preregistration-amendment/v1",
+  "created_after_baseline_and_before_any_v182_correct_episode_outcome": true,
+  "reason": "The v182 worker exited before ready because the runtime constructor passed the obsolete keyword lora_alpha, which is not accepted by MTU3DPTV3Layer34QualityV182System.",
+  "failure_scope": "runtime construction before point-cloud inference or episode execution",
+  "repair": "Remove the unsupported keyword through a tested v182-only constructor helper.",
+  "unchanged": [
+    "selected seed and checkpoint",
+    "model parameters",
+    "dataset split and episode indices",
+    "initial scan and maximum episode steps",
+    "metrics and expansion gate",
+    "baseline outcomes"
+  ],
+  "worker_sha256_before": "7cb5a479400ebc493116993651ac9862628ffb4855bdeb719f1f5b5f208d2588",
+  "worker_sha256_after": "ebf58d12f22ea47a3c5259b81de74f99e33ca931942f9edc4c204c5df7b7a3c3",
+  "regression_test": "nav3r/tests/test_mtu3d_objectnav_worker_v182.py::test_v182_runtime_constructor_matches_module_contract",
+  "remote_tests": "7 passed",
+  "performance_result_interpreted_from_failed_run": false
+}
