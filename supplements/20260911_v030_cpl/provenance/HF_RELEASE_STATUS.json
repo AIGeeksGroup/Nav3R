@@ -1,10 +1,14 @@
 {
-  "status": "data_only_pending_upload_after_github_pr",
+  "status": "data_only_upload_not_verified_ssh_transport_unavailable",
   "repository": "AIGeeksGroup/Nav3R",
   "prefix": "experiments/nav3r_v030_supplement_cpl_20260911",
   "revision": null,
   "previous_first_shard_withdrawn": true,
   "videos_included": false,
   "full_training_feature_cache_included": false,
-  "note": "See RELEASE_SCOPE.md. Will be updated only after remote commit and verification."
+  "code_pr": "https://github.com/AIGeeksGroup/Nav3R/pull/3",
+  "prepared_archives": 4,
+  "prepared_compressed_bytes": 321621624,
+  "prepared_manifest_files": 1827,
+  "note": "Data-only package prepared remotely. After code PR, SSH banner exchange timed out; upload completion is unverified. No claim of successful HF publication. Earlier private quota error remains relevant."
 }

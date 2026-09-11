@@ -2,6 +2,8 @@
 
 建议Python3.10+、NumPy；下载数据额外需要 `huggingface_hub`。不要运行历史 launcher 来做数值复算。
 
+Windows用户注意恢复包含长路径：克隆时使用 `git -c core.longpaths=true clone --branch 20260911 ...`，并在独立克隆中设置 `git config core.longpaths true`。否则Git可能把实际存在的深层文件错误报告为删除。GPU推理仍使用Linux环境。
+
 ## 1. 核验代码
 
 ```bash
