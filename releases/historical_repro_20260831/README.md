@@ -39,8 +39,7 @@ agent/publish-ptv3-global-semantic-v2
 ## 不重复创建的PR
 
 - [PR #3](https://github.com/AIGeeksGroup/Nav3R/pull/3)：20260911补充，已合入main。
-- [PR #1](https://github.com/AIGeeksGroup/Nav3R/pull/1)：重建包，已经存在。
-- [PR #2](https://github.com/AIGeeksGroup/Nav3R/pull/2)：重建/CorrectNav集成，已经存在；与PR #1有重叠，不能不经检查连续覆盖合并。
+- PR #1、#2已由用户关闭，将分别建立替代PR；它们不属于本导航分支链，也不混入本目录。替代PR使用独立目录，避免相互覆盖。
 - `website`：独立展示网页分支，不属于本次缺失实验复现代码范围，不提PR。
 
-本次只创建PR，不自动合并、不关闭旧PR、不删除或重写任何历史分支。
+本次只创建PR，不自动合并、不删除或重写任何历史分支。
