@@ -1,0 +1,65 @@
+{
+  "scene": "BAbdmeyTvMZ",
+  "archive": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_geometry_path_16unseen/scans_train/BAbdmeyTvMZ",
+  "mesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val/00827-BAbdmeyTvMZ/BAbdmeyTvMZ.basis.glb",
+  "unique_frames": 8,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 0,
+      "source_frame_name": "00053.jpg",
+      "valid_depth_fraction": 0.07833767361111112,
+      "black_fraction": 0.17353298611111112
+    },
+    {
+      "index": 1,
+      "archive_index": 1,
+      "source_frame_name": "00054.jpg",
+      "valid_depth_fraction": 0.12206597222222222,
+      "black_fraction": 0.20978298611111112
+    },
+    {
+      "index": 2,
+      "archive_index": 2,
+      "source_frame_name": "00055.jpg",
+      "valid_depth_fraction": 0.13917534722222222,
+      "black_fraction": 0.2333376736111111
+    },
+    {
+      "index": 3,
+      "archive_index": 3,
+      "source_frame_name": "00056.jpg",
+      "valid_depth_fraction": 0.13383680555555555,
+      "black_fraction": 0.26536458333333335
+    },
+    {
+      "index": 4,
+      "archive_index": 4,
+      "source_frame_name": "00057.jpg",
+      "valid_depth_fraction": 0.10552083333333333,
+      "black_fraction": 0.26415798611111113
+    },
+    {
+      "index": 5,
+      "archive_index": 5,
+      "source_frame_name": "00058.jpg",
+      "valid_depth_fraction": 0.04275607638888889,
+      "black_fraction": 0.35052083333333334
+    },
+    {
+      "index": 6,
+      "archive_index": 6,
+      "source_frame_name": "00059.jpg",
+      "valid_depth_fraction": 0.038250868055555554,
+      "black_fraction": 0.14888020833333335
+    },
+    {
+      "index": 7,
+      "archive_index": 7,
+      "source_frame_name": "00060.jpg",
+      "valid_depth_fraction": 0.05095486111111111,
+      "black_fraction": 0.16815972222222222
+    }
+  ],
+  "not_a_navigation_rollout": true
+}

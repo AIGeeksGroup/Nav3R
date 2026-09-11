@@ -1,0 +1,95 @@
+{
+  "status": "preregistered_before_phase3y_seed42_evaluation_complete",
+  "purpose": "Prevent post-hoc parameter fishing and restrict the next experiment to one diagnosis-driven variable.",
+  "authoritative_inputs": {
+    "phase3x_seed42_selection": {
+      "path": "reports/phase3_phase3x_ratio_preserved_global_seed42_n500_checkpoint_selection.json",
+      "sha256": "df030baca529b6fcabf8b183278b62d91e286d1bd0dfbfca30b57431540a8249"
+    },
+    "phase3x_multiseed": {
+      "path": "reports/phase3x_step50_multiseed.json",
+      "sha256": "3b3ebc2383913886636d150acd9c65ad082d798723039a4ef5e2ac160678d73e"
+    },
+    "phase3y_core_manifest": {
+      "path": "reports/provenance/phase3y_accum2_core.sha256",
+      "sha256": "33d84a14ee14ca8ed706b53f75d03ad5c154fb1e36826164c8aa8126e3ed849e"
+    }
+  },
+  "fixed_gate": {
+    "raw_accuracy_max_regression": 0.005,
+    "raw_completeness_max_regression": 0.005,
+    "raw_normal_consistency_max_regression": 0.01,
+    "minimum_raw_accuracy_or_completeness_improvement": 0.02,
+    "each_consistency_metric_max_regression": 0.05,
+    "consistency_average_must_not_regress": true,
+    "metric_accuracy_max_regression": 0.005,
+    "metric_completeness_max_regression": 0.005,
+    "metric_normal_consistency_max_regression": 0.01,
+    "required_training_seeds": [42, 123, 777]
+  },
+  "evaluation_invariants": {
+    "selection_split": "HM3D scans_train held-out validation scenes",
+    "required_optimizer_step_grid": [50, 100, 150, 200, 250, 300, 350, 400, 450, 500],
+    "all_checkpoints_must_be_evaluated_before_decision": true,
+    "official_test_set_must_not_be_used": true,
+    "navigation_must_not_start": true
+  },
+  "decision_tree": [
+    {
+      "condition": "phase3y_seed42_has_an_eligible_checkpoint",
+      "action": "Freeze the already-tested Phase3y multiseed runner and a new core manifest, then run complete seed123 and seed777 reproductions with no hyperparameter change."
+    },
+    {
+      "condition": "material_raw_improvement_is_reached_but_raw_completeness_is_the_only_primary_gate_failure",
+      "diagnosis": "The evaluator-aligned coverage force is too strong for the accuracy-completeness trade-off; Phase3s already showed that increasing it improves accuracy while monotonically worsening completeness.",
+      "only_allowed_changed_mechanism": "point_coverage_weight",
+      "automatic_launch": false
+    },
+    {
+      "condition": "material_raw_improvement_is_reached_but_raw_or_metric_normal_consistency_is_the_only_geometry_gate_failure",
+      "diagnosis": "Local surface orientation is under-constrained.",
+      "only_allowed_changed_mechanism": "surface_normal_weight",
+      "automatic_launch": false
+    },
+    {
+      "condition": "a_trajectory_consistency_gate_is_the_dominant_failure",
+      "diagnosis": "The pose-scale objective is insufficient or over-coupled.",
+      "only_allowed_changed_mechanism": "pose_global_scale_weight",
+      "automatic_launch": false
+    },
+    {
+      "condition": "a_depth_scale_consistency_gate_is_the_dominant_failure",
+      "diagnosis": "The depth-scale objective is insufficient or over-coupled.",
+      "only_allowed_changed_mechanism": "depth_global_scale_weight",
+      "automatic_launch": false
+    },
+    {
+      "condition": "all_guardrails_pass_but_best_raw_improvement_is_below_two_percent",
+      "diagnosis": "Signal strength, not safety, is the blocker.",
+      "required_prelaunch_check": "Measure update-level variance and checkpoint-curve stability. If variance remains dominant, the only permitted training change is accumulation 2 to 4 with the same 500 optimizer updates; otherwise stop this loss family and redesign the evaluator-aligned objective instead of sweeping weights.",
+      "automatic_launch": false
+    },
+    {
+      "condition": "multiple_gate_families_fail",
+      "action": "Rank violations by normalized distance beyond the frozen tolerance, address only the dominant mechanism, and require a new seed42 gate before any multiseed run.",
+      "automatic_launch": false
+    },
+    {
+      "condition": "seed42_passes_but_seed123_or_seed777_fails_and_between_seed_variance_remains_dominant",
+      "only_allowed_changed_mechanism": "effective_batch_data_coverage",
+      "candidate_change": "accumulation 2 to 4 while preserving 500 optimizer updates and all losses, learning rates, freeze scope, and scheduler ratios",
+      "automatic_launch": false
+    },
+    {
+      "condition": "all_three_phase3y_seeds_pass",
+      "action": "Promote the frozen global candidate to Phase3w local-confidence fusion; do not use the official test set yet."
+    }
+  ],
+  "prohibited_actions": [
+    "random_hyperparameter_sweeps",
+    "changing_multiple_training_variables_in_one_experiment",
+    "selecting_on_the_official_test_set",
+    "starting_local_confidence_before_three_global_seeds_pass",
+    "starting_navigation_during_the_current_reconstruction_only_scope"
+  ]
+}

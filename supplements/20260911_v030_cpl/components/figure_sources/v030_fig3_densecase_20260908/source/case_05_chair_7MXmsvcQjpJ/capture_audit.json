@@ -1,0 +1,4456 @@
+{
+  "schema": "nav3r-posthoc-fixed-action-replay/v1",
+  "source_record_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v187_cpl_val36_balanced66_r1_20260901/correct/worker5_render4_panel_slot1_r6_interim216_attempt1/rollout/records_nav3r_zplusm_mtu3d_2404701.jsonl",
+  "source_record_file_sha256": "6487474accd1c3934ca08e174b664177053052d5b021710c0dd8d8867e68d544",
+  "identity_sha256": "2b7e9052526984d87bdff03179b53be9ee474e45f956a66825501420cf227c87",
+  "selection_rule": "complete row at predeclared ordinal in lexicographically sorted producer files; no outcome filter",
+  "record_offset": 21,
+  "source_runner_sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+  "source_worker_sha256": "37f3f5e34e78120fe7dbe6067f48cb74dc07b6d761e78220afdbcda01860815c",
+  "scene": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.glb",
+  "navmesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.navmesh",
+  "navmesh_sha256": "092541e82d8938bffe2e56811360129fc525740b12e1cbca8bdf9bfd09fadbf3",
+  "frames": 103,
+  "displacement_max_abs_error_m": 0.0,
+  "collision_mismatches": 0,
+  "replayed_final_dtg_m": 0.08168787509202957,
+  "source_final_dtg_m": 0.08168787509202957,
+  "rgb_unannotated_mae_median": 1.964846866096866,
+  "rgb_unannotated_mae_max": 2.568105413105413,
+  "rgb_frame_count": 103,
+  "posthoc_replay_not_original_runtime_capture": true,
+  "replay_original_follower_calls": true,
+  "capture_seconds": 20.5042517259717,
+  "per_step": [
+    {
+      "step": 0,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.831889245014245,
+      "position": [
+        -3.214629888534546,
+        4.529640197753906,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.21111495792865753,
+          0.0,
+          0.9774612188339233,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.839640140533447
+        ],
+        [
+          -0.9774612188339233,
+          0.0,
+          -0.21111495792865753,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.09999942779541016,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 1,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.2446456552706553,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.6715615391731262,
+          0.0,
+          0.7409487962722778,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.7409487962722778,
+          0.0,
+          -0.6715615391731262,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 2,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.0821118233618234,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.9520637392997742,
+          0.0,
+          0.3058997094631195,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.3058997094631195,
+          0.0,
+          -0.9520637392997742,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 3,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.1383974358974358,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.9774612188339233,
+          0.0,
+          -0.21111494302749634,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          0.21111494302749634,
+          0.0,
+          -0.9774612188339233,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 4,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.6297738603988603,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.7409487962722778,
+          0.0,
+          -0.6715615391731262,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715615391731262,
+          0.0,
+          -0.7409487962722778,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 5,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.0715242165242165,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.30589964985847473,
+          0.0,
+          -0.9520637392997742,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520637392997742,
+          0.0,
+          -0.30589964985847473,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 6,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.4494925213675214,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          0.2111150324344635,
+          0.0,
+          -0.9774612188339233,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774612188339233,
+          0.0,
+          0.2111150324344635,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 7,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.9530217236467236,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          0.6715615391731262,
+          0.0,
+          -0.7409487962722778,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409487962722778,
+          0.0,
+          0.6715615391731262,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 8,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.8122667378917379,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          0.9520637392997742,
+          0.0,
+          -0.30589964985847473,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589964985847473,
+          0.0,
+          0.9520637392997742,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 9,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.8018999287749289,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          0.9774612188339233,
+          0.0,
+          0.2111150026321411,
+          -3.214629888534546
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.2111150026321411,
+          -0.0,
+          0.9774612188339233,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 10,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.0328739316239317,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          0.7409487366676331,
+          0.0,
+          0.671561598777771,
+          -3.214629888534546
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.671561598777771,
+          -0.0,
+          0.7409487366676331,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 11,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.128516737891738,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          0.30589956045150757,
+          0.0,
+          0.952063798904419,
+          -3.214629888534546
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.952063798904419,
+          -0.0,
+          0.30589956045150757,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": null,
+      "follower_count": null,
+      "follower_error": null,
+      "source_follower_count": null,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 12,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.7017717236467236,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.21111510694026947,
+          0.0,
+          0.9774612188339233,
+          -3.214629888534546
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.9774612188339233,
+          -0.0,
+          -0.21111510694026947,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 50,
+      "follower_error": null,
+      "source_follower_count": 50,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 13,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.2461538461538462,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.671561598777771,
+          0.0,
+          0.7409487366676331,
+          -3.214629888534546
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.7409487366676331,
+          -0.0,
+          -0.671561598777771,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 49,
+      "follower_error": null,
+      "source_follower_count": 49,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 14,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.0830413105413106,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.952063798904419,
+          0.0,
+          0.30589959025382996,
+          -3.214629888534546
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.30589959025382996,
+          -0.0,
+          -0.952063798904419,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 48,
+      "follower_error": null,
+      "source_follower_count": 48,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 15,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.138082264957265,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.9774612188339233,
+          -0.0,
+          -0.21111510694026947,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.21111510694026947,
+          0.0,
+          -0.9774612188339233,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 47,
+      "follower_error": null,
+      "source_follower_count": 47,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 16,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.6247293447293447,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.7409486770629883,
+          -0.0,
+          -0.6715616583824158,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715616583824158,
+          0.0,
+          -0.7409486770629883,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 46,
+      "follower_error": null,
+      "source_follower_count": 46,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 17,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.0465491452991453,
+      "position": [
+        -3.214629888534546,
+        4.629639625549316,
+        -3.9471399784088135
+      ],
+      "sensor_pose": [
+        [
+          -0.3058995008468628,
+          -0.0,
+          -0.952063798904419,
+          -3.214629888534546
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.952063798904419,
+          0.0,
+          -0.3058995008468628,
+          -3.9471399784088135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 45,
+      "follower_error": null,
+      "source_follower_count": 45,
+      "displacement_m": 0.24999994039535522,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 18,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.0456784188034187,
+      "position": [
+        -2.976613998413086,
+        4.629639625549316,
+        -3.8706650733947754
+      ],
+      "sensor_pose": [
+        [
+          -0.3058995008468628,
+          -0.0,
+          -0.952063798904419,
+          -2.976613998413086
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.952063798904419,
+          0.0,
+          -0.3058995008468628,
+          -3.8706650733947754
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 44,
+      "follower_error": null,
+      "source_follower_count": 44,
+      "displacement_m": 0.24999994039535522,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 19,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.8542556980056981,
+      "position": [
+        -2.738598108291626,
+        4.629639625549316,
+        -3.7941901683807373
+      ],
+      "sensor_pose": [
+        [
+          -0.3058995008468628,
+          -0.0,
+          -0.952063798904419,
+          -2.738598108291626
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.952063798904419,
+          0.0,
+          -0.3058995008468628,
+          -3.7941901683807373
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 43,
+      "follower_error": null,
+      "source_follower_count": 43,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 20,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.7551032763532763,
+      "position": [
+        -2.738598108291626,
+        4.629639625549316,
+        -3.7941901683807373
+      ],
+      "sensor_pose": [
+        [
+          -0.7409486174583435,
+          -0.0,
+          -0.6715617179870605,
+          -2.738598108291626
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715617179870605,
+          0.0,
+          -0.7409486174583435,
+          -3.7941901683807373
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 42,
+      "follower_error": null,
+      "source_follower_count": 42,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 21,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.2286289173789173,
+      "position": [
+        -2.738598108291626,
+        4.629639625549316,
+        -3.7941901683807373
+      ],
+      "sensor_pose": [
+        [
+          -0.9774611592292786,
+          -0.0,
+          -0.2111152708530426,
+          -2.738598108291626
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.2111152708530426,
+          0.0,
+          -0.9774611592292786,
+          -3.7941901683807373
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 41,
+      "follower_error": null,
+      "source_follower_count": 41,
+      "displacement_m": 0.25000011920928955,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 22,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.129522792022792,
+      "position": [
+        -2.685819387435913,
+        4.629639625549316,
+        -3.5498247146606445
+      ],
+      "sensor_pose": [
+        [
+          -0.9774611592292786,
+          -0.0,
+          -0.2111152708530426,
+          -2.685819387435913
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.2111152708530426,
+          0.0,
+          -0.9774611592292786,
+          -3.5498247146606445
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 40,
+      "follower_error": null,
+      "source_follower_count": 40,
+      "displacement_m": 0.24999989569187164,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 23,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.2154326923076924,
+      "position": [
+        -2.6330406665802,
+        4.629639625549316,
+        -3.305459499359131
+      ],
+      "sensor_pose": [
+        [
+          -0.9774611592292786,
+          -0.0,
+          -0.2111152708530426,
+          -2.6330406665802
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.2111152708530426,
+          0.0,
+          -0.9774611592292786,
+          -3.305459499359131
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 39,
+      "follower_error": null,
+      "source_follower_count": 39,
+      "displacement_m": 0.24999989569187164,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 24,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.131068376068376,
+      "position": [
+        -2.5802619457244873,
+        4.629639625549316,
+        -3.061094284057617
+      ],
+      "sensor_pose": [
+        [
+          -0.9774611592292786,
+          -0.0,
+          -0.2111152708530426,
+          -2.5802619457244873
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.2111152708530426,
+          0.0,
+          -0.9774611592292786,
+          -3.061094284057617
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 38,
+      "follower_error": null,
+      "source_follower_count": 38,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 25,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.0563336894586897,
+      "position": [
+        -2.5802619457244873,
+        4.629639625549316,
+        -3.061094284057617
+      ],
+      "sensor_pose": [
+        [
+          -0.9520638585090637,
+          0.0,
+          0.30589941143989563,
+          -2.5802619457244873
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.30589941143989563,
+          -0.0,
+          -0.9520638585090637,
+          -3.061094284057617
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 37,
+      "follower_error": null,
+      "source_follower_count": 37,
+      "displacement_m": 0.24999994039535522,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 26,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.9456997863247862,
+      "position": [
+        -2.6567368507385254,
+        4.629639625549316,
+        -2.8230783939361572
+      ],
+      "sensor_pose": [
+        [
+          -0.9520638585090637,
+          0.0,
+          0.30589941143989563,
+          -2.6567368507385254
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.30589941143989563,
+          -0.0,
+          -0.9520638585090637,
+          -2.8230783939361572
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 36,
+      "follower_error": null,
+      "source_follower_count": 36,
+      "displacement_m": 0.24999994039535522,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 27,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.965858262108262,
+      "position": [
+        -2.7332117557525635,
+        4.629639625549316,
+        -2.5850625038146973
+      ],
+      "sensor_pose": [
+        [
+          -0.9520638585090637,
+          0.0,
+          0.30589941143989563,
+          -2.7332117557525635
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.30589941143989563,
+          -0.0,
+          -0.9520638585090637,
+          -2.5850625038146973
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 35,
+      "follower_error": null,
+      "source_follower_count": 35,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 28,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.054011752136752,
+      "position": [
+        -2.7332117557525635,
+        4.629639625549316,
+        -2.5850625038146973
+      ],
+      "sensor_pose": [
+        [
+          -0.9774611592292786,
+          -0.0,
+          -0.2111152559518814,
+          -2.7332117557525635
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.2111152559518814,
+          0.0,
+          -0.9774611592292786,
+          -2.5850625038146973
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 34,
+      "follower_error": null,
+      "source_follower_count": 34,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 29,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.0959561965811964,
+      "position": [
+        -2.7332117557525635,
+        4.629639625549316,
+        -2.5850625038146973
+      ],
+      "sensor_pose": [
+        [
+          -0.7409485578536987,
+          -0.0,
+          -0.6715617775917053,
+          -2.7332117557525635
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715617775917053,
+          0.0,
+          -0.7409485578536987,
+          -2.5850625038146973
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 33,
+      "follower_error": null,
+      "source_follower_count": 33,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 30,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.9897435897435898,
+      "position": [
+        -2.565321207046509,
+        4.629639625549316,
+        -2.39982533454895
+      ],
+      "sensor_pose": [
+        [
+          -0.7409485578536987,
+          -0.0,
+          -0.6715617775917053,
+          -2.565321207046509
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715617775917053,
+          0.0,
+          -0.7409485578536987,
+          -2.39982533454895
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 32,
+      "follower_error": null,
+      "source_follower_count": 32,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 31,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.086582977207977,
+      "position": [
+        -2.397430658340454,
+        4.629639625549316,
+        -2.214588165283203
+      ],
+      "sensor_pose": [
+        [
+          -0.7409485578536987,
+          -0.0,
+          -0.6715617775917053,
+          -2.397430658340454
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715617775917053,
+          0.0,
+          -0.7409485578536987,
+          -2.214588165283203
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 31,
+      "follower_error": null,
+      "source_follower_count": 31,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 32,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.080758547008547,
+      "position": [
+        -2.2295401096343994,
+        4.629639625549316,
+        -2.029350996017456
+      ],
+      "sensor_pose": [
+        [
+          -0.7409485578536987,
+          -0.0,
+          -0.6715617775917053,
+          -2.2295401096343994
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715617775917053,
+          0.0,
+          -0.7409485578536987,
+          -2.029350996017456
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 30,
+      "follower_error": null,
+      "source_follower_count": 30,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 33,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.6974216524216523,
+      "position": [
+        -2.2295401096343994,
+        4.629639625549316,
+        -2.029350996017456
+      ],
+      "sensor_pose": [
+        [
+          -0.3058992624282837,
+          -0.0,
+          -0.9520638585090637,
+          -2.2295401096343994
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520638585090637,
+          0.0,
+          -0.3058992624282837,
+          -2.029350996017456
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 29,
+      "follower_error": null,
+      "source_follower_count": 29,
+      "displacement_m": 0.2500000596046448,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 34,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.7479754273504273,
+      "position": [
+        -1.99152410030365,
+        4.629639625549316,
+        -1.952876091003418
+      ],
+      "sensor_pose": [
+        [
+          -0.3058992624282837,
+          -0.0,
+          -0.9520638585090637,
+          -1.99152410030365
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520638585090637,
+          0.0,
+          -0.3058992624282837,
+          -1.952876091003418
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 28,
+      "follower_error": null,
+      "source_follower_count": 28,
+      "displacement_m": 0.2500000596046448,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 35,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.7315811965811967,
+      "position": [
+        -1.7535080909729004,
+        4.629639625549316,
+        -1.8764011859893799
+      ],
+      "sensor_pose": [
+        [
+          -0.3058992624282837,
+          -0.0,
+          -0.9520638585090637,
+          -1.7535080909729004
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520638585090637,
+          0.0,
+          -0.3058992624282837,
+          -1.8764011859893799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 27,
+      "follower_error": null,
+      "source_follower_count": 27,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 36,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.6889316239316239,
+      "position": [
+        -1.7535080909729004,
+        4.629639625549316,
+        -1.8764011859893799
+      ],
+      "sensor_pose": [
+        [
+          -0.7409484386444092,
+          -0.0,
+          -0.6715618968009949,
+          -1.7535080909729004
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715618968009949,
+          0.0,
+          -0.7409484386444092,
+          -1.8764011859893799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 26,
+      "follower_error": null,
+      "source_follower_count": 26,
+      "displacement_m": 0.25,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 37,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.5522596153846153,
+      "position": [
+        -1.5856176614761353,
+        4.629639625549316,
+        -1.6911640167236328
+      ],
+      "sensor_pose": [
+        [
+          -0.7409484386444092,
+          -0.0,
+          -0.6715618968009949,
+          -1.5856176614761353
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715618968009949,
+          0.0,
+          -0.7409484386444092,
+          -1.6911640167236328
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 25,
+      "follower_error": null,
+      "source_follower_count": 25,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 38,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.6024537037037037,
+      "position": [
+        -1.5856176614761353,
+        4.629639625549316,
+        -1.6911640167236328
+      ],
+      "sensor_pose": [
+        [
+          -0.3058992624282837,
+          -0.0,
+          -0.9520638585090637,
+          -1.5856176614761353
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520638585090637,
+          0.0,
+          -0.3058992624282837,
+          -1.6911640167236328
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 24,
+      "follower_error": null,
+      "source_follower_count": 24,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 39,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.1239868233618235,
+      "position": [
+        -1.5856176614761353,
+        4.629639625549316,
+        -1.6911640167236328
+      ],
+      "sensor_pose": [
+        [
+          0.2111155241727829,
+          -0.0,
+          -0.9774610996246338,
+          -1.5856176614761353
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.2111155241727829,
+          -1.6911640167236328
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 23,
+      "follower_error": null,
+      "source_follower_count": 23,
+      "displacement_m": 0.2500000298023224,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 40,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.0045334757834756,
+      "position": [
+        -1.341252326965332,
+        4.629639625549316,
+        -1.7439428567886353
+      ],
+      "sensor_pose": [
+        [
+          0.2111155241727829,
+          -0.0,
+          -0.9774610996246338,
+          -1.341252326965332
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.2111155241727829,
+          -1.7439428567886353
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 22,
+      "follower_error": null,
+      "source_follower_count": 22,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 41,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.301574074074074,
+      "position": [
+        -1.341252326965332,
+        4.629639625549316,
+        -1.7439428567886353
+      ],
+      "sensor_pose": [
+        [
+          0.6715619564056396,
+          -0.0,
+          -0.7409484386444092,
+          -1.341252326965332
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409484386444092,
+          0.0,
+          0.6715619564056396,
+          -1.7439428567886353
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 21,
+      "follower_error": null,
+      "source_follower_count": 21,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 42,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.8745868945868946,
+      "position": [
+        -1.341252326965332,
+        4.629639625549316,
+        -1.7439428567886353
+      ],
+      "sensor_pose": [
+        [
+          0.9520639181137085,
+          -0.0,
+          -0.30589917302131653,
+          -1.341252326965332
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589917302131653,
+          0.0,
+          0.9520639181137085,
+          -1.7439428567886353
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 20,
+      "follower_error": null,
+      "source_follower_count": 20,
+      "displacement_m": 0.2500000298023224,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 43,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.8508938746438746,
+      "position": [
+        -1.2647775411605835,
+        4.629639625549316,
+        -1.9819588661193848
+      ],
+      "sensor_pose": [
+        [
+          0.9520639181137085,
+          -0.0,
+          -0.30589917302131653,
+          -1.2647775411605835
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589917302131653,
+          0.0,
+          0.9520639181137085,
+          -1.9819588661193848
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 19,
+      "follower_error": null,
+      "source_follower_count": 19,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 44,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.3483440170940173,
+      "position": [
+        -1.2647775411605835,
+        4.629639625549316,
+        -1.9819588661193848
+      ],
+      "sensor_pose": [
+        [
+          0.6715619564056396,
+          -0.0,
+          -0.7409484386444092,
+          -1.2647775411605835
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409484386444092,
+          0.0,
+          0.6715619564056396,
+          -1.9819588661193848
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 18,
+      "follower_error": null,
+      "source_follower_count": 18,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 45,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.3403418803418803,
+      "position": [
+        -1.0795403718948364,
+        4.629639625549316,
+        -2.1498494148254395
+      ],
+      "sensor_pose": [
+        [
+          0.6715619564056396,
+          -0.0,
+          -0.7409484386444092,
+          -1.0795403718948364
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409484386444092,
+          0.0,
+          0.6715619564056396,
+          -2.1498494148254395
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 17,
+      "follower_error": null,
+      "source_follower_count": 17,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 46,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.9046242877492878,
+      "position": [
+        -1.0795403718948364,
+        4.629639625549316,
+        -2.1498494148254395
+      ],
+      "sensor_pose": [
+        [
+          0.9520639181137085,
+          -0.0,
+          -0.30589917302131653,
+          -1.0795403718948364
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589917302131653,
+          0.0,
+          0.9520639181137085,
+          -2.1498494148254395
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 16,
+      "follower_error": null,
+      "source_follower_count": 16,
+      "displacement_m": 0.24999991059303284,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 47,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.8965722934472935,
+      "position": [
+        -1.003065586090088,
+        4.629639625549316,
+        -2.3878653049468994
+      ],
+      "sensor_pose": [
+        [
+          0.9520639181137085,
+          -0.0,
+          -0.30589917302131653,
+          -1.003065586090088
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589917302131653,
+          0.0,
+          0.9520639181137085,
+          -2.3878653049468994
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 15,
+      "follower_error": null,
+      "source_follower_count": 15,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 48,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.247542735042735,
+      "position": [
+        -1.003065586090088,
+        4.629639625549316,
+        -2.3878653049468994
+      ],
+      "sensor_pose": [
+        [
+          0.6715619564056396,
+          -0.0,
+          -0.7409484386444092,
+          -1.003065586090088
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409484386444092,
+          0.0,
+          0.6715619564056396,
+          -2.3878653049468994
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 14,
+      "follower_error": null,
+      "source_follower_count": 14,
+      "displacement_m": 0.2500000298023224,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 49,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.281755698005698,
+      "position": [
+        -0.8178284764289856,
+        4.629639625549316,
+        -2.555755853652954
+      ],
+      "sensor_pose": [
+        [
+          0.6715619564056396,
+          -0.0,
+          -0.7409484386444092,
+          -0.8178284764289856
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409484386444092,
+          0.0,
+          0.6715619564056396,
+          -2.555755853652954
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 13,
+      "follower_error": null,
+      "source_follower_count": 13,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 50,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.8648824786324787,
+      "position": [
+        -0.8178284764289856,
+        4.629639625549316,
+        -2.555755853652954
+      ],
+      "sensor_pose": [
+        [
+          0.9520639181137085,
+          -0.0,
+          -0.30589917302131653,
+          -0.8178284764289856
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589917302131653,
+          0.0,
+          0.9520639181137085,
+          -2.555755853652954
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 12,
+      "follower_error": null,
+      "source_follower_count": 12,
+      "displacement_m": 0.24999991059303284,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 51,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.769246794871795,
+      "position": [
+        -0.7413536906242371,
+        4.629639625549316,
+        -2.793771743774414
+      ],
+      "sensor_pose": [
+        [
+          0.9520639181137085,
+          -0.0,
+          -0.30589917302131653,
+          -0.7413536906242371
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589917302131653,
+          0.0,
+          0.9520639181137085,
+          -2.793771743774414
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 11,
+      "follower_error": null,
+      "source_follower_count": 11,
+      "displacement_m": 0.24999991059303284,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 52,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.7787250712250713,
+      "position": [
+        -0.6648789048194885,
+        4.629639625549316,
+        -3.031787633895874
+      ],
+      "sensor_pose": [
+        [
+          0.9520639181137085,
+          -0.0,
+          -0.30589917302131653,
+          -0.6648789048194885
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.30589917302131653,
+          0.0,
+          0.9520639181137085,
+          -3.031787633895874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 9,
+      "follower_error": null,
+      "source_follower_count": 9,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 53,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.9137891737891737,
+      "position": [
+        -0.6648789048194885,
+        4.629639625549316,
+        -3.031787633895874
+      ],
+      "sensor_pose": [
+        [
+          0.6715619564056396,
+          -0.0,
+          -0.7409484386444092,
+          -0.6648789048194885
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409484386444092,
+          0.0,
+          0.6715619564056396,
+          -3.031787633895874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 8,
+      "follower_error": null,
+      "source_follower_count": 8,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 54,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.1792165242165242,
+      "position": [
+        -0.6648789048194885,
+        4.629639625549316,
+        -3.031787633895874
+      ],
+      "sensor_pose": [
+        [
+          0.2111155241727829,
+          -0.0,
+          -0.9774610996246338,
+          -0.6648789048194885
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.2111155241727829,
+          -3.031787633895874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 7,
+      "follower_error": null,
+      "source_follower_count": 7,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 55,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.2725641025641026,
+      "position": [
+        -0.6648789048194885,
+        4.629639625549316,
+        -3.031787633895874
+      ],
+      "sensor_pose": [
+        [
+          -0.30589917302131653,
+          -0.0,
+          -0.9520639181137085,
+          -0.6648789048194885
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589917302131653,
+          -3.031787633895874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 6,
+      "follower_error": null,
+      "source_follower_count": 6,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 56,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.830715811965812,
+      "position": [
+        -0.6648789048194885,
+        4.629639625549316,
+        -3.031787633895874
+      ],
+      "sensor_pose": [
+        [
+          -0.7409483790397644,
+          -0.0,
+          -0.6715619564056396,
+          -0.6648789048194885
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715619564056396,
+          0.0,
+          -0.7409483790397644,
+          -3.031787633895874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 5,
+      "follower_error": null,
+      "source_follower_count": 5,
+      "displacement_m": 0.2500000298023224,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 57,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.7685416666666667,
+      "position": [
+        -0.4969884157180786,
+        4.629639625549316,
+        -2.846550464630127
+      ],
+      "sensor_pose": [
+        [
+          -0.7409483790397644,
+          -0.0,
+          -0.6715619564056396,
+          -0.4969884157180786
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715619564056396,
+          0.0,
+          -0.7409483790397644,
+          -2.846550464630127
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 4,
+      "follower_error": null,
+      "source_follower_count": 4,
+      "displacement_m": 0.2500000298023224,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 58,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.7585986467236467,
+      "position": [
+        -0.3290979266166687,
+        4.629639625549316,
+        -2.66131329536438
+      ],
+      "sensor_pose": [
+        [
+          -0.7409483790397644,
+          -0.0,
+          -0.6715619564056396,
+          -0.3290979266166687
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715619564056396,
+          0.0,
+          -0.7409483790397644,
+          -2.66131329536438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 3,
+      "follower_error": null,
+      "source_follower_count": 3,
+      "displacement_m": 0.2500000596046448,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 59,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.6914280626780627,
+      "position": [
+        -0.1612074226140976,
+        4.629639625549316,
+        -2.476076126098633
+      ],
+      "sensor_pose": [
+        [
+          -0.7409483790397644,
+          -0.0,
+          -0.6715619564056396,
+          -0.1612074226140976
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715619564056396,
+          0.0,
+          -0.7409483790397644,
+          -2.476076126098633
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 23,
+      "follower_error": null,
+      "source_follower_count": 23,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 60,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.9947364672364671,
+      "position": [
+        -0.1612074226140976,
+        4.629639625549316,
+        -2.476076126098633
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          -0.1612074226140976
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.476076126098633
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 22,
+      "follower_error": null,
+      "source_follower_count": 22,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 61,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.2766381766381767,
+      "position": [
+        -0.1612074226140976,
+        4.629639625549316,
+        -2.476076126098633
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          -0.1612074226140976
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.476076126098633
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 21,
+      "follower_error": null,
+      "source_follower_count": 21,
+      "displacement_m": 0.25,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 62,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.3099056267806266,
+      "position": [
+        0.08315785229206085,
+        4.629639625549316,
+        -2.528855085372925
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          0.08315785229206085
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.528855085372925
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 20,
+      "follower_error": null,
+      "source_follower_count": 20,
+      "displacement_m": 0.25,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 63,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.3219248575498574,
+      "position": [
+        0.3275231122970581,
+        4.629639625549316,
+        -2.581634044647217
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          0.3275231122970581
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.581634044647217
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 19,
+      "follower_error": null,
+      "source_follower_count": 19,
+      "displacement_m": 0.25,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 64,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.462574786324786,
+      "position": [
+        0.5718883872032166,
+        4.629639625549316,
+        -2.634413003921509
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          0.5718883872032166
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.634413003921509
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 18,
+      "follower_error": null,
+      "source_follower_count": 18,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 65,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.8771029202279201,
+      "position": [
+        0.5718883872032166,
+        4.629639625549316,
+        -2.634413003921509
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          0.5718883872032166
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.634413003921509
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 17,
+      "follower_error": null,
+      "source_follower_count": 17,
+      "displacement_m": 0.2500000596046448,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 66,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.8449127492877493,
+      "position": [
+        0.8099043965339661,
+        4.629639625549316,
+        -2.5579380989074707
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          0.8099043965339661
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.5579380989074707
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 16,
+      "follower_error": null,
+      "source_follower_count": 16,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 67,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.335844017094017,
+      "position": [
+        0.8099043965339661,
+        4.629639625549316,
+        -2.5579380989074707
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          0.8099043965339661
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.5579380989074707
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 15,
+      "follower_error": null,
+      "source_follower_count": 15,
+      "displacement_m": 0.25,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 68,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.4172026353276355,
+      "position": [
+        1.0542696714401245,
+        4.629639625549316,
+        -2.6107170581817627
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          1.0542696714401245
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.6107170581817627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 14,
+      "follower_error": null,
+      "source_follower_count": 14,
+      "displacement_m": 0.2500000596046448,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 69,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.269951923076923,
+      "position": [
+        1.2986350059509277,
+        4.629639625549316,
+        -2.6634960174560547
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          1.2986350059509277
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.6634960174560547
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 13,
+      "follower_error": null,
+      "source_follower_count": 13,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 70,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.0868251424501425,
+      "position": [
+        1.2986350059509277,
+        4.629639625549316,
+        -2.6634960174560547
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          1.2986350059509277
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.6634960174560547
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 12,
+      "follower_error": null,
+      "source_follower_count": 12,
+      "displacement_m": 0.2499999850988388,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 71,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.9899519230769231,
+      "position": [
+        1.5366510152816772,
+        4.629639625549316,
+        -2.5870213508605957
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          1.5366510152816772
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.5870213508605957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 11,
+      "follower_error": null,
+      "source_follower_count": 11,
+      "displacement_m": 0.2499999850988388,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 72,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.196226851851852,
+      "position": [
+        1.7746670246124268,
+        4.629639625549316,
+        -2.5105466842651367
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          1.7746670246124268
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.5105466842651367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 10,
+      "follower_error": null,
+      "source_follower_count": 10,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 73,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.311339031339031,
+      "position": [
+        1.7746670246124268,
+        4.629639625549316,
+        -2.5105466842651367
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          1.7746670246124268
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.5105466842651367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 9,
+      "follower_error": null,
+      "source_follower_count": 9,
+      "displacement_m": 0.24999995529651642,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 74,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.4952653133903135,
+      "position": [
+        2.0190322399139404,
+        4.629639625549316,
+        -2.5633256435394287
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          2.0190322399139404
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.5633256435394287
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 8,
+      "follower_error": null,
+      "source_follower_count": 8,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 75,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.2833368945868946,
+      "position": [
+        2.0190322399139404,
+        4.629639625549316,
+        -2.5633256435394287
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          2.0190322399139404
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.5633256435394287
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 7,
+      "follower_error": null,
+      "source_follower_count": 7,
+      "displacement_m": 0.24999994039535522,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 76,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.1754362535612537,
+      "position": [
+        2.2570481300354004,
+        4.629639625549316,
+        -2.4868507385253906
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          2.2570481300354004
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.4868507385253906
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 6,
+      "follower_error": null,
+      "source_follower_count": 6,
+      "displacement_m": 0.24999986588954926,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 77,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.3316684472934472,
+      "position": [
+        2.4950640201568604,
+        4.629639625549316,
+        -2.4103760719299316
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          2.4950640201568604
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.4103760719299316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 5,
+      "follower_error": null,
+      "source_follower_count": 5,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 78,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.0333938746438744,
+      "position": [
+        2.4950640201568604,
+        4.629639625549316,
+        -2.4103760719299316
+      ],
+      "sensor_pose": [
+        [
+          -0.7409483194351196,
+          -0.0,
+          -0.6715620756149292,
+          2.4950640201568604
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715620756149292,
+          0.0,
+          -0.7409483194351196,
+          -2.4103760719299316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 4,
+      "follower_error": null,
+      "source_follower_count": 4,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 79,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.964846866096866,
+      "position": [
+        2.662954568862915,
+        4.629639625549316,
+        -2.2251389026641846
+      ],
+      "sensor_pose": [
+        [
+          -0.7409483194351196,
+          -0.0,
+          -0.6715620756149292,
+          2.662954568862915
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715620756149292,
+          0.0,
+          -0.7409483194351196,
+          -2.2251389026641846
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 3,
+      "follower_error": null,
+      "source_follower_count": 3,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 80,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.0056712962962964,
+      "position": [
+        2.8308451175689697,
+        4.629639625549316,
+        -2.0399017333984375
+      ],
+      "sensor_pose": [
+        [
+          -0.7409483194351196,
+          -0.0,
+          -0.6715620756149292,
+          2.8308451175689697
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715620756149292,
+          0.0,
+          -0.7409483194351196,
+          -2.0399017333984375
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 5,
+      "follower_error": null,
+      "source_follower_count": 5,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 81,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.4786431623931624,
+      "position": [
+        2.8308451175689697,
+        4.629639625549316,
+        -2.0399017333984375
+      ],
+      "sensor_pose": [
+        [
+          -0.9774610996246338,
+          -0.0,
+          -0.21111564338207245,
+          2.8308451175689697
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.21111564338207245,
+          0.0,
+          -0.9774610996246338,
+          -2.0399017333984375
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 4,
+      "follower_error": null,
+      "source_follower_count": 4,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 82,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.3297507122507122,
+      "position": [
+        2.8308451175689697,
+        4.629639625549316,
+        -2.0399017333984375
+      ],
+      "sensor_pose": [
+        [
+          -0.9520639777183533,
+          0.0,
+          0.3058990240097046,
+          2.8308451175689697
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.3058990240097046,
+          -0.0,
+          -0.9520639777183533,
+          -2.0399017333984375
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 3,
+      "follower_error": null,
+      "source_follower_count": 3,
+      "displacement_m": 0.2499999850988388,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 83,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.3061039886039887,
+      "position": [
+        2.7543704509735107,
+        4.629639625549316,
+        -1.801885724067688
+      ],
+      "sensor_pose": [
+        [
+          -0.9520639777183533,
+          0.0,
+          0.3058990240097046,
+          2.7543704509735107
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.3058990240097046,
+          -0.0,
+          -0.9520639777183533,
+          -1.801885724067688
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 2,
+      "follower_error": null,
+      "source_follower_count": 2,
+      "displacement_m": 0.2499999850988388,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 84,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.2774216524216524,
+      "position": [
+        2.6778957843780518,
+        4.629639625549316,
+        -1.5638697147369385
+      ],
+      "sensor_pose": [
+        [
+          -0.9520639777183533,
+          0.0,
+          0.3058990240097046,
+          2.6778957843780518
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0,
+          5.939639568328857
+        ],
+        [
+          -0.3058990240097046,
+          -0.0,
+          -0.9520639777183533,
+          -1.5638697147369385
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 17,
+      "follower_error": null,
+      "source_follower_count": 17,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 85,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.1709508547008547,
+      "position": [
+        2.6778957843780518,
+        4.629639625549316,
+        -1.5638697147369385
+      ],
+      "sensor_pose": [
+        [
+          -0.9774610996246338,
+          -0.0,
+          -0.21111567318439484,
+          2.6778957843780518
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.21111567318439484,
+          0.0,
+          -0.9774610996246338,
+          -1.5638697147369385
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 16,
+      "follower_error": null,
+      "source_follower_count": 16,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 86,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.460147792022792,
+      "position": [
+        2.6778957843780518,
+        4.629639625549316,
+        -1.5638697147369385
+      ],
+      "sensor_pose": [
+        [
+          -0.7409482598304749,
+          -0.0,
+          -0.6715620756149292,
+          2.6778957843780518
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.6715620756149292,
+          0.0,
+          -0.7409482598304749,
+          -1.5638697147369385
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 15,
+      "follower_error": null,
+      "source_follower_count": 15,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 87,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.91875,
+      "position": [
+        2.6778957843780518,
+        4.629639625549316,
+        -1.5638697147369385
+      ],
+      "sensor_pose": [
+        [
+          -0.3058990240097046,
+          -0.0,
+          -0.9520639777183533,
+          2.6778957843780518
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639777183533,
+          0.0,
+          -0.3058990240097046,
+          -1.5638697147369385
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 14,
+      "follower_error": null,
+      "source_follower_count": 14,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 88,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 2.110158475783476,
+      "position": [
+        2.6778957843780518,
+        4.629639625549316,
+        -1.5638697147369385
+      ],
+      "sensor_pose": [
+        [
+          0.21111568808555603,
+          -0.0,
+          -0.9774610996246338,
+          2.6778957843780518
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111568808555603,
+          -1.5638697147369385
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 13,
+      "follower_error": null,
+      "source_follower_count": 13,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 89,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.4225641025641025,
+      "position": [
+        2.6778957843780518,
+        4.629639625549316,
+        -1.5638697147369385
+      ],
+      "sensor_pose": [
+        [
+          0.6715620756149292,
+          -0.0,
+          -0.7409483194351196,
+          2.6778957843780518
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409483194351196,
+          0.0,
+          0.6715620756149292,
+          -1.5638697147369385
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 12,
+      "follower_error": null,
+      "source_follower_count": 12,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 90,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.568105413105413,
+      "position": [
+        2.863132953643799,
+        4.629639625549316,
+        -1.7317602634429932
+      ],
+      "sensor_pose": [
+        [
+          0.6715620756149292,
+          -0.0,
+          -0.7409483194351196,
+          2.863132953643799
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409483194351196,
+          0.0,
+          0.6715620756149292,
+          -1.7317602634429932
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 11,
+      "follower_error": null,
+      "source_follower_count": 11,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 91,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 2.4740349002849005,
+      "position": [
+        3.048370122909546,
+        4.629639625549316,
+        -1.8996508121490479
+      ],
+      "sensor_pose": [
+        [
+          0.6715620756149292,
+          -0.0,
+          -0.7409483194351196,
+          3.048370122909546
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409483194351196,
+          0.0,
+          0.6715620756149292,
+          -1.8996508121490479
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 10,
+      "follower_error": null,
+      "source_follower_count": 10,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 92,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.2192165242165243,
+      "position": [
+        3.048370122909546,
+        4.629639625549316,
+        -1.8996508121490479
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          3.048370122909546
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -1.8996508121490479
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 9,
+      "follower_error": null,
+      "source_follower_count": 9,
+      "displacement_m": 0.24999995529651642,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 93,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.0488230056980057,
+      "position": [
+        3.2927353382110596,
+        4.629639625549316,
+        -1.9524297714233398
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          3.2927353382110596
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -1.9524297714233398
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 8,
+      "follower_error": null,
+      "source_follower_count": 8,
+      "displacement_m": 0.24999995529651642,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 94,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 2.086344373219373,
+      "position": [
+        3.5371005535125732,
+        4.629639625549316,
+        -2.005208730697632
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          3.5371005535125732
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.005208730697632
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 7,
+      "follower_error": null,
+      "source_follower_count": 7,
+      "displacement_m": 0.24999995529651642,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 95,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.945562678062678,
+      "position": [
+        3.781465768814087,
+        4.629639625549316,
+        -2.057987689971924
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          3.781465768814087
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.057987689971924
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 6,
+      "follower_error": null,
+      "source_follower_count": 6,
+      "displacement_m": 0.2500001788139343,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 96,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.9355911680911682,
+      "position": [
+        4.02583122253418,
+        4.629639625549316,
+        -2.110766649246216
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          4.02583122253418
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.110766649246216
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 5,
+      "follower_error": null,
+      "source_follower_count": 5,
+      "displacement_m": 0.24999995529651642,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 97,
+      "action": "TURN_RIGHT",
+      "rgb_unannotated_mae": 1.7514138176638177,
+      "position": [
+        4.270196437835693,
+        4.629639625549316,
+        -2.163545608520508
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          4.270196437835693
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.163545608520508
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 4,
+      "follower_error": null,
+      "source_follower_count": 4,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 98,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.7872934472934472,
+      "position": [
+        4.270196437835693,
+        4.629639625549316,
+        -2.163545608520508
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          4.270196437835693
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.163545608520508
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 3,
+      "follower_error": null,
+      "source_follower_count": 3,
+      "displacement_m": 0.25000008940696716,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 99,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.762056623931624,
+      "position": [
+        4.508212566375732,
+        4.629639625549316,
+        -2.087070941925049
+      ],
+      "sensor_pose": [
+        [
+          -0.30589908361434937,
+          -0.0,
+          -0.9520639181137085,
+          4.508212566375732
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9520639181137085,
+          0.0,
+          -0.30589908361434937,
+          -2.087070941925049
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 2,
+      "follower_error": null,
+      "source_follower_count": 2,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 100,
+      "action": "MOVE_FORWARD",
+      "rgb_unannotated_mae": 1.5877261396011395,
+      "position": [
+        4.508212566375732,
+        4.629639625549316,
+        -2.087070941925049
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          4.508212566375732
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.087070941925049
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 1,
+      "follower_error": null,
+      "source_follower_count": 1,
+      "displacement_m": 0.24999995529651642,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 101,
+      "action": "TURN_LEFT",
+      "rgb_unannotated_mae": 1.488311965811966,
+      "position": [
+        4.752577781677246,
+        4.629639625549316,
+        -2.139849901199341
+      ],
+      "sensor_pose": [
+        [
+          0.21111561357975006,
+          -0.0,
+          -0.9774610996246338,
+          4.752577781677246
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.9774610996246338,
+          0.0,
+          0.21111561357975006,
+          -2.139849901199341
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 0,
+      "follower_error": null,
+      "source_follower_count": 0,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    },
+    {
+      "step": 102,
+      "action": "STOP",
+      "rgb_unannotated_mae": 1.7160381054131053,
+      "position": [
+        4.752577781677246,
+        4.629639625549316,
+        -2.139849901199341
+      ],
+      "sensor_pose": [
+        [
+          0.6715620160102844,
+          -0.0,
+          -0.7409483194351196,
+          4.752577781677246
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          5.939639568328857
+        ],
+        [
+          0.7409483194351196,
+          0.0,
+          0.6715620160102844,
+          -2.139849901199341
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dtg_abs_error_m": 0.0,
+      "follower_count": 0,
+      "follower_error": null,
+      "source_follower_count": 0,
+      "displacement_m": 0.0,
+      "displacement_abs_error_m": 0.0,
+      "collision_matches": true
+    }
+  ],
+  "trajectory_audit_passed": true
+}

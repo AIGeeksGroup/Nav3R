@@ -1,0 +1,451 @@
+{
+  "schema": "nav3r-objectnav-v191-full386-analysis/v1",
+  "status": "passed",
+  "gates": {
+    "all_fresh320_chain_and_video_audits_passed": true,
+    "fresh320_correct_above_baseline_sr025_and_spl025": true,
+    "fresh320_correct_above_raw_rgbd_sr025_and_spl025": true
+  },
+  "scope": {
+    "primary_identity_fresh_episode_count": 320,
+    "reused_frozen_episode_count": 66,
+    "combined_full_episode_count": 386,
+    "scene_count": 14,
+    "same_scenes_as_v187": true
+  },
+  "primary_fresh320": {
+    "summaries": {
+      "baseline": {
+        "success_010m": 0.2,
+        "spl_010m": 0.04474566571700687,
+        "success_025m": 0.41875,
+        "spl_025m": 0.09035621751225567,
+        "soft_spl": 0.1455170135568258,
+        "final_dtg_m": 3.1136442008486482,
+        "collision_per_action_rate": 0.00457284910871358
+      },
+      "correct": {
+        "success_010m": 0.225,
+        "spl_010m": 0.05222596961562661,
+        "success_025m": 0.525,
+        "spl_025m": 0.12380402558904187,
+        "soft_spl": 0.1643595567450502,
+        "final_dtg_m": 2.7692399268620647,
+        "collision_per_action_rate": 0.005239647067093683
+      },
+      "raw_rgbd": {
+        "success_010m": 0.19375,
+        "spl_010m": 0.045736762101134344,
+        "success_025m": 0.4125,
+        "spl_025m": 0.08950314005700126,
+        "soft_spl": 0.14679033849377843,
+        "final_dtg_m": 3.128371033386793,
+        "collision_per_action_rate": 0.004631595695092644
+      }
+    },
+    "comparisons": {
+      "correct_vs_baseline": {
+        "benefit_point_estimate": {
+          "success_010m": 0.024999999999999994,
+          "spl_010m": 0.007480303898619742,
+          "success_025m": 0.10625000000000001,
+          "spl_025m": 0.0334478080767862,
+          "soft_spl": 0.018842543188224398,
+          "final_dtg_m": 0.3444042739865836,
+          "collision_per_action_rate": -0.0006667979583801029
+        },
+        "scene_cluster_bootstrap_ci95": {
+          "success_010m": [
+            -0.04189857761286332,
+            0.08578378143595534
+          ],
+          "spl_010m": [
+            -0.005821444598936938,
+            0.02026130174192441
+          ],
+          "success_025m": [
+            0.05100334448160534,
+            0.16515368689281734
+          ],
+          "spl_025m": [
+            0.01774658042683356,
+            0.053213923496433516
+          ],
+          "soft_spl": [
+            0.007283729084340319,
+            0.0324843651290625
+          ],
+          "final_dtg_m": [
+            0.07534398647206157,
+            0.6084719513911162
+          ],
+          "collision_per_action_rate": [
+            -0.0012095358393106612,
+            -0.0001605545931931921
+          ]
+        },
+        "episode_direction": {
+          "success_010m": {
+            "positive": 36,
+            "negative": 28,
+            "ties": 256
+          },
+          "spl_010m": {
+            "positive": 49,
+            "negative": 35,
+            "ties": 236
+          },
+          "success_025m": {
+            "positive": 54,
+            "negative": 20,
+            "ties": 246
+          },
+          "spl_025m": {
+            "positive": 98,
+            "negative": 46,
+            "ties": 176
+          },
+          "soft_spl": {
+            "positive": 122,
+            "negative": 80,
+            "ties": 118
+          },
+          "final_dtg_m": {
+            "positive": 130,
+            "negative": 94,
+            "ties": 96
+          },
+          "collision_per_action_rate": {
+            "positive": 63,
+            "negative": 91,
+            "ties": 166
+          }
+        }
+      },
+      "correct_vs_raw_rgbd": {
+        "benefit_point_estimate": {
+          "success_010m": 0.03125,
+          "spl_010m": 0.006489207514492265,
+          "success_025m": 0.11250000000000004,
+          "spl_025m": 0.03430088553204061,
+          "soft_spl": 0.01756921825127178,
+          "final_dtg_m": 0.35913110652472824,
+          "collision_per_action_rate": -0.0006080513720010394
+        },
+        "scene_cluster_bootstrap_ci95": {
+          "success_010m": [
+            -0.03741651723018182,
+            0.09272249489640794
+          ],
+          "spl_010m": [
+            -0.006486556367263971,
+            0.017756726337968754
+          ],
+          "success_025m": [
+            0.056733483907397,
+            0.172262520088607
+          ],
+          "spl_025m": [
+            0.019044949948458442,
+            0.05229647109567912
+          ],
+          "soft_spl": [
+            0.006513023889855699,
+            0.029924802604205165
+          ],
+          "final_dtg_m": [
+            0.07694250563547009,
+            0.6323464605806979
+          ],
+          "collision_per_action_rate": [
+            -0.0011561581515952192,
+            -9.27161518354274e-05
+          ]
+        },
+        "episode_direction": {
+          "success_010m": {
+            "positive": 37,
+            "negative": 27,
+            "ties": 256
+          },
+          "spl_010m": {
+            "positive": 49,
+            "negative": 35,
+            "ties": 236
+          },
+          "success_025m": {
+            "positive": 56,
+            "negative": 20,
+            "ties": 244
+          },
+          "spl_025m": {
+            "positive": 99,
+            "negative": 47,
+            "ties": 174
+          },
+          "soft_spl": {
+            "positive": 123,
+            "negative": 81,
+            "ties": 116
+          },
+          "final_dtg_m": {
+            "positive": 137,
+            "negative": 91,
+            "ties": 92
+          },
+          "collision_per_action_rate": {
+            "positive": 69,
+            "negative": 89,
+            "ties": 162
+          }
+        }
+      }
+    }
+  },
+  "combined_full386": {
+    "summaries": {
+      "baseline": {
+        "success_010m": 0.18911917098445596,
+        "spl_010m": 0.041875100182060844,
+        "success_025m": 0.41450777202072536,
+        "spl_025m": 0.09077726164290074,
+        "soft_spl": 0.14779767597717008,
+        "final_dtg_m": 3.0544667084329795,
+        "collision_per_action_rate": 0.004517288845489272
+      },
+      "correct": {
+        "success_010m": 0.22020725388601037,
+        "spl_010m": 0.05012305564921744,
+        "success_025m": 0.538860103626943,
+        "spl_025m": 0.12961738914386572,
+        "soft_spl": 0.1672030033473607,
+        "final_dtg_m": 2.7025784709939606,
+        "collision_per_action_rate": 0.005141080598359503
+      },
+      "raw_rgbd": {
+        "success_010m": 0.19170984455958548,
+        "spl_010m": 0.04384319790556647,
+        "success_025m": 0.41450777202072536,
+        "spl_025m": 0.09105438736007522,
+        "soft_spl": 0.1489928268483762,
+        "final_dtg_m": 3.06332582685556,
+        "collision_per_action_rate": 0.004555959907827112
+      }
+    },
+    "comparisons": {
+      "correct_vs_baseline": {
+        "benefit_point_estimate": {
+          "success_010m": 0.031088082901554404,
+          "spl_010m": 0.0082479554671566,
+          "success_025m": 0.12435233160621767,
+          "spl_025m": 0.03884012750096498,
+          "soft_spl": 0.019405327370190628,
+          "final_dtg_m": 0.35188823743901887,
+          "collision_per_action_rate": -0.0006237917528702308
+        },
+        "scene_cluster_bootstrap_ci95": {
+          "success_010m": [
+            -0.02730536659108088,
+            0.08901680330251759
+          ],
+          "spl_010m": [
+            -0.00334828592549283,
+            0.019468925763255155
+          ],
+          "success_025m": [
+            0.07025117739403453,
+            0.1765000872143729
+          ],
+          "spl_025m": [
+            0.02362973037845331,
+            0.0552936611006344
+          ],
+          "soft_spl": [
+            0.010202686295597585,
+            0.028635822047262588
+          ],
+          "final_dtg_m": [
+            0.0730303231726632,
+            0.6378352964915117
+          ],
+          "collision_per_action_rate": [
+            -0.0010038346840486937,
+            -0.0002256693636363807
+          ]
+        },
+        "episode_direction": {
+          "success_010m": {
+            "positive": 45,
+            "negative": 33,
+            "ties": 308
+          },
+          "spl_010m": {
+            "positive": 58,
+            "negative": 43,
+            "ties": 285
+          },
+          "success_025m": {
+            "positive": 71,
+            "negative": 23,
+            "ties": 292
+          },
+          "spl_025m": {
+            "positive": 124,
+            "negative": 56,
+            "ties": 206
+          },
+          "soft_spl": {
+            "positive": 148,
+            "negative": 102,
+            "ties": 136
+          },
+          "final_dtg_m": {
+            "positive": 156,
+            "negative": 119,
+            "ties": 111
+          },
+          "collision_per_action_rate": {
+            "positive": 77,
+            "negative": 112,
+            "ties": 197
+          }
+        }
+      },
+      "correct_vs_raw_rgbd": {
+        "benefit_point_estimate": {
+          "success_010m": 0.02849740932642489,
+          "spl_010m": 0.006279857743650974,
+          "success_025m": 0.12435233160621767,
+          "spl_025m": 0.038563001783790504,
+          "soft_spl": 0.018210176498984515,
+          "final_dtg_m": 0.36074735586159923,
+          "collision_per_action_rate": -0.0005851206905323906
+        },
+        "scene_cluster_bootstrap_ci95": {
+          "success_010m": [
+            -0.027494331065759634,
+            0.08239577882435024
+          ],
+          "spl_010m": [
+            -0.0046489478013863935,
+            0.016042725035218527
+          ],
+          "success_025m": [
+            0.07218442932728648,
+            0.17620937263794403
+          ],
+          "spl_025m": [
+            0.023818509058461317,
+            0.05417916914689301
+          ],
+          "soft_spl": [
+            0.00960670228059059,
+            0.02718788924519948
+          ],
+          "final_dtg_m": [
+            0.09556225202969802,
+            0.6219014368571716
+          ],
+          "collision_per_action_rate": [
+            -0.0009413355944044355,
+            -0.00020092701249020697
+          ]
+        },
+        "episode_direction": {
+          "success_010m": {
+            "positive": 45,
+            "negative": 34,
+            "ties": 307
+          },
+          "spl_010m": {
+            "positive": 58,
+            "negative": 45,
+            "ties": 283
+          },
+          "success_025m": {
+            "positive": 71,
+            "negative": 23,
+            "ties": 292
+          },
+          "spl_025m": {
+            "positive": 124,
+            "negative": 58,
+            "ties": 204
+          },
+          "soft_spl": {
+            "positive": 149,
+            "negative": 104,
+            "ties": 133
+          },
+          "final_dtg_m": {
+            "positive": 164,
+            "negative": 116,
+            "ties": 106
+          },
+          "collision_per_action_rate": {
+            "positive": 84,
+            "negative": 110,
+            "ties": 192
+          }
+        }
+      }
+    },
+    "interpretation": "descriptive union of immutable prior66 and identity-fresh320"
+  },
+  "fresh320_audits": {
+    "baseline": {
+      "chain": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824/baseline_chain_audit.json",
+        "sha256": "92a4a821a7b1c3ca645a8afb81f96ba16707c2cf74819bb5d0548dbba9342378",
+        "status": "passed",
+        "episode_count": 320,
+        "passed": true
+      },
+      "video": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824/baseline_video_audit.json",
+        "sha256": "a5489038f4ee2d6ca96f56e12c2186fa100d1f518811d72001dec929da7a2b5c",
+        "status": "passed",
+        "video_count": 320,
+        "passed": true
+      }
+    },
+    "correct": {
+      "chain": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824/correct_chain_audit.json",
+        "sha256": "504b93ba912b7bd8cea611010feca170d5ff7fa54bcc55f9879523fdcc9ed682",
+        "status": "passed",
+        "episode_count": 320,
+        "passed": true
+      },
+      "video": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824/correct_video_audit.json",
+        "sha256": "735ee8c612631b2127ec2ac5f7aa0299570fec8a949bb6ba3b9b3901a43ae0c9",
+        "status": "passed",
+        "video_count": 320,
+        "passed": true
+      }
+    },
+    "raw_rgbd": {
+      "chain": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824/raw_rgbd_chain_audit.json",
+        "sha256": "7818fbdaf469fa6429b5fed46c9128092de163b6f4138213a7d5c2ad443fbf40",
+        "status": "passed",
+        "episode_count": 320,
+        "passed": true
+      },
+      "video": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824/raw_rgbd_video_audit.json",
+        "sha256": "2dca87a52bc7139a9165a23ec751dfd9c8891986549c3a624551af12e0f3114f",
+        "status": "passed",
+        "video_count": 320,
+        "passed": true
+      }
+    }
+  },
+  "input_sha256": {
+    "fresh_selection": "113b9f4d29a5da002295b65bfad5900643a8a27d63a9691bce6481d20c6dd057",
+    "full_selection": "fa896cfd5df88c32dacc3ccffb1414f087f1622b74867c51e68780a266692005",
+    "prior_selection": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+    "preregistration": "5a72c087f9c3f3122089b5f516fef4197fa176b3973e30142d1bfd044e659f61"
+  }
+}

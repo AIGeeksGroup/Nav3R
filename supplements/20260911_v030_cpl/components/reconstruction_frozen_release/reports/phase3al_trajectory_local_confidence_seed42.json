@@ -1,0 +1,182 @@
+{
+  "accepted": false,
+  "artifacts": {
+    "candidate_clean": {
+      "path": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/val_phase3_phase3al_trajectory_local_confidence_seed42_n100_step100_input_both/HM3D/metrics.json",
+      "sha256": "debd53d49ba809c2e4d68a022d129c6ff3a633f22c63d164414fb54ea8ca6fae"
+    },
+    "candidate_noisy": {
+      "path": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3al_seed42_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+      "sha256": "023cc10af9afe3a5904b2d93b832325771b3924d27e14094f083745c21585938"
+    },
+    "candidate_weights": {
+      "path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3al_trajectory_local_confidence_seed42_n100_step100/model.safetensors",
+      "sha256": "d336749eba609429c778a4a46920800bd7b6a8e4d1303849a33c6069cb8d3cc7"
+    },
+    "global_report": {
+      "path": "/root/userdata/Nav3R/reports/phase3ah_step400_input_camera_multiseed.json",
+      "sha256": "995a37e8fa0a165c30c2a4c947e1b2e0ddd84fa3f6e3dc78ba67a1e08076037d"
+    },
+    "parent_weights": {
+      "path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+      "sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1"
+    },
+    "policy": {
+      "path": "/root/userdata/Nav3R/reports/phase3al_trajectory_local_confidence_policy.json",
+      "sha256": "6ef78d6efa2e23fdb36a57018c2030bbbcc66209a4ea15a25195fd3b99d8f633"
+    }
+  },
+  "camera_policy": "input_both",
+  "clean": {
+    "absolute_reliability": true,
+    "candidate": {
+      "depth_global_log_scale_error": 0.7583308418591818,
+      "depth_scale_consistency": 0.06197596900165081,
+      "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+      "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+      "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+      "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+      "geometry_trajectory_rpe_translation": 0.0009342389748780988,
+      "local_gate_confidence_error_correlation": -0.0508227925747633,
+      "local_gate_count": 3619.5,
+      "local_gate_high_confidence_error": 0.6673107842604319,
+      "local_gate_high_minus_low_error": -0.1609729528427124,
+      "metric_acc": 0.42701877615412026,
+      "metric_comp": 0.8439575089347505,
+      "metric_nc": 0.6669598353137024,
+      "raw_acc": 0.5176136027747329,
+      "raw_comp": 0.7642948154516563,
+      "raw_nc": 0.6425705758481577
+    },
+    "candidate_over_parent_ratios": {
+      "depth_global_log_scale_error": 1.0000736927331642,
+      "depth_scale_consistency": 1.000339608810696,
+      "geometry_trajectory_ate_sim3": 1.0,
+      "geometry_trajectory_global_log_scale_error": 1.0,
+      "geometry_trajectory_log_scale_drift": 1.0,
+      "geometry_trajectory_rpe_rotation_deg": 1.0,
+      "geometry_trajectory_rpe_translation": 1.0,
+      "metric_acc": 1.0000091877905555,
+      "metric_comp": 1.0000619189427717,
+      "metric_nc": 1.0001220278430385,
+      "raw_acc": 1.000034694648652,
+      "raw_comp": 1.0000427203929967,
+      "raw_nc": 1.0020619074800283
+    },
+    "depth_average_ratio": 1.00020665077193,
+    "geometry_match": true,
+    "parent": {
+      "depth_global_log_scale_error": 0.7582749625047048,
+      "depth_scale_consistency": 0.0619549285620451,
+      "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+      "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+      "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+      "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+      "geometry_trajectory_rpe_translation": 0.0009342389748780988,
+      "local_gate_confidence_error_correlation": -0.05196445994079113,
+      "local_gate_count": 3619.5,
+      "local_gate_high_confidence_error": 0.6670999129613241,
+      "local_gate_high_minus_low_error": -0.16328047215938568,
+      "metric_acc": 0.42701485283108837,
+      "metric_comp": 0.8439052552135481,
+      "metric_nc": 0.6668784575739558,
+      "raw_acc": 0.5175956449756867,
+      "raw_comp": 0.7642621658715778,
+      "raw_nc": 0.6412483810147872
+    },
+    "passed_gate": false
+  },
+  "completed_noise_seeds": [
+    20260721
+  ],
+  "decision": "The predeclared policy requires all three fixed noise-seed pairs to pass. The first completed pair failed, so acceptance became impossible and the remaining two evaluations were terminated.",
+  "early_stopped": true,
+  "evaluated_checkpoint": 100,
+  "failed_acceptance_record": {
+    "candidate_absolute_reliability": false,
+    "candidate_metrics": {
+      "depth_global_log_scale_error": 0.7548363208770752,
+      "depth_scale_consistency": 0.06285511640210946,
+      "geometry_trajectory_ate_sim3": 0.3936772843614577,
+      "geometry_trajectory_global_log_scale_error": 0.07230216319051881,
+      "geometry_trajectory_log_scale_drift": 3.2328922984500728,
+      "geometry_trajectory_rpe_rotation_deg": 8.30347752571106,
+      "geometry_trajectory_rpe_translation": 0.32818257063627243,
+      "local_gate_confidence_error_correlation": 0.11225296199942629,
+      "local_gate_count": 3787.3333333333335,
+      "local_gate_high_confidence_error": 0.8456745346387228,
+      "local_gate_high_minus_low_error": 0.10817010203997295,
+      "metric_acc": 0.555753598849872,
+      "metric_comp": 1.1088099174703419,
+      "metric_nc": 0.6186975379694912,
+      "raw_acc": 0.6211214195654824,
+      "raw_comp": 0.9718320667106544,
+      "raw_nc": 0.6231470436102691
+    },
+    "candidate_over_parent_ratios": {
+      "depth_global_log_scale_error": 1.0000679660161496,
+      "depth_scale_consistency": 1.0004348103134448,
+      "geometry_trajectory_ate_sim3": 1.0,
+      "geometry_trajectory_global_log_scale_error": 1.0,
+      "geometry_trajectory_log_scale_drift": 1.0,
+      "geometry_trajectory_rpe_rotation_deg": 1.0,
+      "geometry_trajectory_rpe_translation": 1.0,
+      "metric_acc": 1.000012490917011,
+      "metric_comp": 1.0000282827850628,
+      "metric_nc": 1.000030997900071,
+      "raw_acc": 0.9999666217912385,
+      "raw_comp": 1.000015662328726,
+      "raw_nc": 0.9998874515192417
+    },
+    "candidate_path": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3al_seed42_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+    "correlation_improvement": -0.00039760752891501716,
+    "depth_average_ratio": 1.0002513881647972,
+    "gap_improvement": 0.0028195877869923863,
+    "geometry_guardrails": false,
+    "geometry_match": true,
+    "material_reliability": false,
+    "noise_seed": 20260721,
+    "parent_metrics": {
+      "depth_global_log_scale_error": 0.7547850211461385,
+      "depth_scale_consistency": 0.06282779822746913,
+      "geometry_trajectory_ate_sim3": 0.3936772843614577,
+      "geometry_trajectory_global_log_scale_error": 0.07230216319051881,
+      "geometry_trajectory_log_scale_drift": 3.2328922984500728,
+      "geometry_trajectory_rpe_rotation_deg": 8.30347752571106,
+      "geometry_trajectory_rpe_translation": 0.32818257063627243,
+      "local_gate_confidence_error_correlation": 0.11185535447051127,
+      "local_gate_count": 3787.3333333333335,
+      "local_gate_high_confidence_error": 0.8473108311494192,
+      "local_gate_high_minus_low_error": 0.11098968982696533,
+      "metric_acc": 0.5557466570644994,
+      "metric_comp": 1.1087785581247,
+      "metric_nc": 0.6186783602395044,
+      "raw_acc": 0.6211421521779084,
+      "raw_comp": 0.971816845795754,
+      "raw_nc": 0.6232171857577086
+    },
+    "parent_path": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+    "passed_pair_gate": false,
+    "raw_accuracy_improvement_fraction": 3.33782087614809e-05,
+    "raw_completeness_improvement_fraction": -1.5662328725962738e-05,
+    "reliability_gate": false
+  },
+  "navigation_used": false,
+  "official_test_set_used": false,
+  "pose_residual_sampling": "trajectory",
+  "pose_residual_scale": 0.1,
+  "required_noise_seeds": [
+    20260721,
+    20260722,
+    20260723
+  ],
+  "skipped_after_irreversible_failure": [
+    20260722,
+    20260723
+  ],
+  "status": "complete_no_candidate_early_rejection",
+  "training_completed": true,
+  "training_horizon": 100,
+  "training_pose_residual_sampling": "trajectory",
+  "training_seed": 42
+}

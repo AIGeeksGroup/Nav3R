@@ -1,0 +1,65 @@
+{
+  "scene": "a8BtkwhxdRV",
+  "archive": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_geometry_path_16unseen/scans_train/a8BtkwhxdRV",
+  "mesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb",
+  "unique_frames": 8,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 0,
+      "source_frame_name": "00000.jpg",
+      "valid_depth_fraction": 0.6932161458333334,
+      "black_fraction": 0.30678385416666665
+    },
+    {
+      "index": 1,
+      "archive_index": 1,
+      "source_frame_name": "00013.jpg",
+      "valid_depth_fraction": 0.6942057291666667,
+      "black_fraction": 0.3057942708333333
+    },
+    {
+      "index": 2,
+      "archive_index": 2,
+      "source_frame_name": "00014.jpg",
+      "valid_depth_fraction": 0.6961501736111111,
+      "black_fraction": 0.3038498263888889
+    },
+    {
+      "index": 3,
+      "archive_index": 3,
+      "source_frame_name": "00015.jpg",
+      "valid_depth_fraction": 0.6962413194444445,
+      "black_fraction": 0.30377604166666666
+    },
+    {
+      "index": 4,
+      "archive_index": 4,
+      "source_frame_name": "00016.jpg",
+      "valid_depth_fraction": 0.7088368055555555,
+      "black_fraction": 0.29118055555555555
+    },
+    {
+      "index": 5,
+      "archive_index": 5,
+      "source_frame_name": "00017.jpg",
+      "valid_depth_fraction": 0.7220789930555556,
+      "black_fraction": 0.27793836805555555
+    },
+    {
+      "index": 6,
+      "archive_index": 6,
+      "source_frame_name": "00018.jpg",
+      "valid_depth_fraction": 0.7346831597222222,
+      "black_fraction": 0.2653342013888889
+    },
+    {
+      "index": 7,
+      "archive_index": 7,
+      "source_frame_name": "00019.jpg",
+      "valid_depth_fraction": 0.7433723958333334,
+      "black_fraction": 0.2566796875
+    }
+  ],
+  "not_a_navigation_rollout": true
+}

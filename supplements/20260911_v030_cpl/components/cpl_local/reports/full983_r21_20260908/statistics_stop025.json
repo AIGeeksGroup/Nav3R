@@ -1,0 +1,51 @@
+{
+  "schema": "nav3r-cpl983-stop-required025/v1",
+  "created_at": "2026-09-08T09:24:46.590202+00:00",
+  "scope": "Same frozen full983/36 scenes; user-requested secondary analysis, no retuning or navigation reruns.",
+  "definition": "stop_called AND final_dtg_m <= 0.25",
+  "source_manifest_sha256": "f442c5723d040db5bbd16ca1180e4fdbbc85801ff70f8113346c4fa3a80dd2c3",
+  "code_sha256": "7f55759062e03009aa15bd3c2fcf70c7070344aac431809d1790e4ca1b7940e0",
+  "summaries": {
+    "baseline": {
+      "n": 983,
+      "success_count": 399,
+      "sr_stop025": 0.4059003051881994,
+      "spl_stop025": 0.08718972771251289,
+      "stop_count": 905,
+      "endpoint025_count": 405,
+      "within025_without_stop_count": 6,
+      "exact025_boundary_count": 0
+    },
+    "correct": {
+      "n": 983,
+      "success_count": 493,
+      "sr_stop025": 0.5015259409969481,
+      "spl_stop025": 0.1185616559787445,
+      "stop_count": 909,
+      "endpoint025_count": 499,
+      "within025_without_stop_count": 6,
+      "exact025_boundary_count": 0
+    }
+  },
+  "comparison": {
+    "sr_delta": 0.09562563580874874,
+    "sr_episode_weighted_scene_cluster_ci95": [
+      0.05989847715736041,
+      0.13052415210688592
+    ],
+    "spl_delta": 0.03137192826623148,
+    "spl_episode_weighted_scene_cluster_ci95": [
+      0.021482937192589476,
+      0.04118878497855571
+    ],
+    "rescue": 177,
+    "harm": 83,
+    "ties": 723
+  },
+  "bootstrap": {
+    "unit": "scene, preserving all paired episodes",
+    "scenes": 36,
+    "samples": 100000,
+    "seed": 2026082421
+  }
+}

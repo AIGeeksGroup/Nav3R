@@ -1,0 +1,51 @@
+CC-STream3R
+Geometric hints enrich a causal reconstruction stream
+Camera token
+Register token
+Causal decoder
+Decoder
+Image 1
+ViT
+Encoder
+Hint 1
+Self attn.
+Cache init.
+Global XYZ / confidence
+Local depth / confidence
+Image 2
+ViT
+Encoder
+Hint 2
+Self attn.
+Causal attn.
+Global XYZ / confidence
+Local depth / confidence
+Image 3
+ViT
+Encoder
+Hint 3
+Self attn.
+Causal attn.
+Global XYZ / confidence
+Local depth / confidence
+Memory cache
+Memory cache
+. . .
+Streaming RGB
+Two views
+More views
+Incremental 3D reconstruction
+Prediction heads
+CC conditioning
+D: depth   M: validity
+C: confidence
+PatchEmbed + LayerNorm
+[D, M, C] to hint tokens
+Validity / confidence scaling
+Global gate: tanh(g)
+Gated hints: added after the RGB encoder
+MVSplat hints (reconstruction) / sensor depth (ObjectNav)
+Confidence (log):
+low
+high
+Real five-view outputs; two/five panels accumulate subsets of one offline run.

@@ -1,0 +1,211 @@
+{
+  "ok": false,
+  "svg": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\nav3r_teaser_v11\\round_02\\nav3r_livingroom_teaser.svg",
+  "stats": {
+    "texts": 31,
+    "shapes": 128,
+    "canvas": [
+      0.0,
+      0.0,
+      1520.0,
+      840.0
+    ],
+    "min_text_px": 25.0,
+    "cleanliness": 0.969,
+    "bytes": 4986347
+  },
+  "errors": [
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "input-view-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "input-view-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "input-view-2"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "input-view-2"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "input-view-4"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "input-view-4"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "input-view-7"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "input-view-7"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "input-view-38"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "input-view-38"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "input-view-45"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "input-view-45"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "geometry-stage-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "geometry-stage-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "geometry-stage-7"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "geometry-stage-7"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "geometry-stage-45"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "geometry-stage-45"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "floating_text",
+      "detail": "'Nav3R' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "brand-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Streaming RGB-D reconstruction' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "subtitle-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Selected RGB-D observations' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-heading-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Cached history (schematic)' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "history-label-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 1' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-1-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 2' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-2-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 4' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-4-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 7' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-7-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 38' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-38-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 45' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-45-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'After 1 observation' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "stage-label-1-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Retained feature cache' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "cache-label-1-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'After 7 observations' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "stage-label-7-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Retained feature cache' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "cache-label-7-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'After 45 observations' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "stage-label-45-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Retained feature cache' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "cache-label-45-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Shared-scale geometry; bounded cache: first-frame anchor + u' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "cache-rule-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Known intrinsics; predicted depth preserved. Uncompressed; n' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "source-boundary-0"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='geometry-growth-0'> endpoint (482,495) docks on nothing (> 6.0 from any card edge)",
+      "id": "geometry-growth-0"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='geometry-growth-1'> endpoint (982,495) docks on nothing (> 6.0 from any card edge)",
+      "id": "geometry-growth-1"
+    }
+  ]
+}

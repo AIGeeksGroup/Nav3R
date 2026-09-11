@@ -1,0 +1,56 @@
+{
+  "selection_split": "HM3D scans_train held-out validation scenes",
+  "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+  "scene_count": 6,
+  "policy": {
+    "primary": "minimize raw_comp",
+    "constraint": "raw_acc <= baseline * (1 + accuracy_tolerance)",
+    "accuracy_tolerance": 0.005,
+    "tie_breakers": [
+      "maximize raw_nc",
+      "minimize raw_acc",
+      "name"
+    ]
+  },
+  "baseline": {
+    "name": "phase1_fixed",
+    "model_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed",
+    "mean": {
+      "raw_acc": 1.506100725960013,
+      "raw_comp": 1.27080513236115,
+      "raw_nc": 0.5581567175456991,
+      "acc": 1.4427692485450587,
+      "comp": 1.3870209429029494,
+      "nc": 0.5655647940345888
+    }
+  },
+  "candidates": [
+    {
+      "name": "continuous_replaces_mask",
+      "eligible": true,
+      "mean": {
+        "raw_acc": 1.5093774516851566,
+        "raw_comp": 1.2741426280192865,
+        "raw_nc": 0.5588189560686856,
+        "acc": 1.453301244739287,
+        "comp": 1.3918719175752532,
+        "nc": 0.5669828801774913
+      }
+    },
+    {
+      "name": "mask_plus_confidence_guarded",
+      "model_sha256": "c4b9dbedd85e568539a48f765be4de781cedaa8ae525f670527e045938040916",
+      "eligible": true,
+      "mean": {
+        "raw_acc": 1.5005550709149,
+        "raw_comp": 1.2701645267567472,
+        "raw_nc": 0.5581765263000503,
+        "acc": 1.4460001162041192,
+        "comp": 1.3869356232877514,
+        "nc": 0.5636293240507725
+      }
+    }
+  ],
+  "selected": "mask_plus_confidence_guarded",
+  "test_set_used_for_selection": false
+}

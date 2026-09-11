@@ -1,0 +1,44 @@
+{
+  "schema": "nav3r-r2r-summary/v1",
+  "policy_mode": "single1",
+  "split": "val_seen",
+  "target_episodes": 1,
+  "protocol": {
+    "official_source": "CorrectNav/eval_vln_r2r_6.py",
+    "forward_step_m": 0.25,
+    "turn_angle_deg": 30,
+    "success_distance_m": 3.0,
+    "prediction_horizon": 6,
+    "execution_chunk": 1,
+    "max_steps": 162,
+    "sensor_size": 384,
+    "rgb_hfov": 120.0,
+    "resume_safe_jsonl": true,
+    "single_gpu": true,
+    "video_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_smoke/correctnav_rgb_smoke_val_seen/videos",
+    "video_fps": 4
+  },
+  "paths": {
+    "CorrectNav source": "/opt/data/gaomingju/Nav3R0805/third_party/CorrectNav",
+    "CorrectNav model": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/correctnav-ckpt",
+    "CorrectNav SigLIP vision tower": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/siglip-so400m-patch14-384",
+    "R2R-CE episodes": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/datasets/vlnnav/r2r/val_seen/val_seen.json.gz",
+    "MP3D scene dataset config": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/data/habitat-data-0.2.5/scenes/mp3d/mp3d.scene_dataset_config.json",
+    "Habitat R2R config": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/dependencies/habitat-lab/habitat-lab/habitat/config/benchmark/nav/vln_r2r.yaml"
+  },
+  "metrics": {
+    "episodes_complete": 1,
+    "episodes_error": 0,
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.0,
+    "sdtw": 0.0,
+    "ne": 11.90771484375,
+    "os": 1.0,
+    "mean_collisions": 52.0,
+    "total_overrides": 1,
+    "total_steps": 162,
+    "total_inference_calls": 162,
+    "total_reconstruction_calls": 0
+  }
+}

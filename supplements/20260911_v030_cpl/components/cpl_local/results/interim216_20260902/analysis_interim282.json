@@ -1,0 +1,337 @@
+{
+  "schema": "nav3r-objectnav-cpl-interim282-analysis/v1",
+  "status": "passed",
+  "interpretation": "preregistered interim evidence; full983 remains the final confirmatory population",
+  "integrity_gates": {
+    "all_chain_and_video_audits_passed": true
+  },
+  "effect_checks_report_only": {
+    "interim216_correct_above_baseline_sr025_and_spl025": true,
+    "combined282_correct_above_baseline_sr025_and_spl025": true
+  },
+  "scope": {
+    "new_episode_count": 216,
+    "reused_preregistered_episode_count": 66,
+    "combined_episode_count": 282,
+    "scene_count": 36,
+    "paired_arms": [
+      "baseline",
+      "correct"
+    ]
+  },
+  "interim216": {
+    "summaries": {
+      "baseline": {
+        "success_010m": 0.10185185185185185,
+        "spl_010m": 0.01818990874043511,
+        "success_025m": 0.3611111111111111,
+        "spl_025m": 0.07101871920106863,
+        "soft_spl": 0.12865179611626534,
+        "final_dtg_m": 3.1338970547335014,
+        "collision_per_action_rate": 0.004656148581729897,
+        "path_length_m": 29.23807601384383,
+        "steps": 223.21296296296296
+      },
+      "correct": {
+        "success_010m": 0.1527777777777778,
+        "spl_010m": 0.03924757580784311,
+        "success_025m": 0.5,
+        "spl_025m": 0.11116804454622267,
+        "soft_spl": 0.14718735778786898,
+        "final_dtg_m": 2.6878831514224184,
+        "collision_per_action_rate": 0.005763267981235626,
+        "path_length_m": 28.53638968869496,
+        "steps": 220.38425925925927
+      }
+    },
+    "correct_vs_baseline": {
+      "benefit_point_estimate": {
+        "success_010m": 0.050925925925925944,
+        "spl_010m": 0.021057667067408,
+        "success_025m": 0.1388888888888889,
+        "spl_025m": 0.040149325345154044,
+        "soft_spl": 0.01853556167160364,
+        "final_dtg_m": 0.44601390331108304,
+        "collision_per_action_rate": -0.001107119399505729,
+        "path_length_m": 0.7016863251488701,
+        "steps": 2.8287037037036953
+      },
+      "scene_cluster_bootstrap_ci95": {
+        "success_010m": [
+          -7.709882115452476e-19,
+          0.10648148148148145
+        ],
+        "spl_010m": [
+          0.007138039579852206,
+          0.038332442724808166
+        ],
+        "success_025m": [
+          0.07407407407407407,
+          0.19907407407407407
+        ],
+        "spl_025m": [
+          0.024333001963178308,
+          0.05725886824212505
+        ],
+        "soft_spl": [
+          0.007480696532342364,
+          0.030331104460556355
+        ],
+        "final_dtg_m": [
+          0.0728111713470921,
+          0.817601154722851
+        ],
+        "collision_per_action_rate": [
+          -0.0025235945515975507,
+          0.00010652958334956904
+        ],
+        "path_length_m": [
+          -1.3724821276408705,
+          2.8146019187044993
+        ],
+        "steps": [
+          -11.745370370370372,
+          17.879745370370348
+        ]
+      },
+      "episode_direction": {
+        "success_010m": {
+          "positive": 23,
+          "negative": 12,
+          "ties": 181
+        },
+        "spl_010m": {
+          "positive": 27,
+          "negative": 15,
+          "ties": 174
+        },
+        "success_025m": {
+          "positive": 46,
+          "negative": 16,
+          "ties": 154
+        },
+        "spl_025m": {
+          "positive": 75,
+          "negative": 33,
+          "ties": 108
+        },
+        "soft_spl": {
+          "positive": 93,
+          "negative": 66,
+          "ties": 57
+        },
+        "final_dtg_m": {
+          "positive": 95,
+          "negative": 82,
+          "ties": 39
+        },
+        "collision_per_action_rate": {
+          "positive": 61,
+          "negative": 74,
+          "ties": 81
+        },
+        "path_length_m": {
+          "positive": 94,
+          "negative": 83,
+          "ties": 39
+        },
+        "steps": {
+          "positive": 87,
+          "negative": 83,
+          "ties": 46
+        }
+      }
+    }
+  },
+  "combined282": {
+    "summaries": {
+      "baseline": {
+        "success_010m": 0.12411347517730496,
+        "spl_010m": 0.02531326860594531,
+        "success_025m": 0.36879432624113473,
+        "spl_025m": 0.0789712006902063,
+        "soft_spl": 0.1312287402087276,
+        "final_dtg_m": 3.176523090158556,
+        "collision_per_action_rate": 0.004591566402694002,
+        "path_length_m": 29.121439709054002,
+        "steps": 221.70921985815602
+      },
+      "correct": {
+        "success_010m": 0.15602836879432624,
+        "spl_010m": 0.04163053518540022,
+        "success_025m": 0.4929078014184397,
+        "spl_025m": 0.11348436381606124,
+        "soft_spl": 0.15045063601744846,
+        "final_dtg_m": 2.8006889015091057,
+        "collision_per_action_rate": 0.005309201544774537,
+        "path_length_m": 27.201474087936177,
+        "steps": 210.01418439716312
+      }
+    },
+    "correct_vs_baseline": {
+      "benefit_point_estimate": {
+        "success_010m": 0.03191489361702128,
+        "spl_010m": 0.016317266579454908,
+        "success_025m": 0.12411347517730498,
+        "spl_025m": 0.03451316312585494,
+        "soft_spl": 0.019221895808720857,
+        "final_dtg_m": 0.3758341886494505,
+        "collision_per_action_rate": -0.0007176351420805343,
+        "path_length_m": 1.919965621117825,
+        "steps": 11.695035460992898
+      },
+      "scene_cluster_bootstrap_ci95": {
+        "success_010m": [
+          -0.01736111111111112,
+          0.08779761904761903
+        ],
+        "spl_010m": [
+          0.0033985662640579023,
+          0.031314713687613134
+        ],
+        "success_025m": [
+          0.07390873015873016,
+          0.17410714285714285
+        ],
+        "spl_025m": [
+          0.02144203231296263,
+          0.04863248775271922
+        ],
+        "soft_spl": [
+          0.009985333051651002,
+          0.028560360537358755
+        ],
+        "final_dtg_m": [
+          0.06902877205599893,
+          0.6677577916412295
+        ],
+        "collision_per_action_rate": [
+          -0.0018083097007308671,
+          0.00011244934676468554
+        ],
+        "path_length_m": [
+          0.07263659424708817,
+          3.7487386382138803
+        ],
+        "steps": [
+          -1.7232142857142858,
+          24.659238591269837
+        ]
+      },
+      "episode_direction": {
+        "success_010m": {
+          "positive": 29,
+          "negative": 20,
+          "ties": 233
+        },
+        "spl_010m": {
+          "positive": 36,
+          "negative": 24,
+          "ties": 222
+        },
+        "success_025m": {
+          "positive": 56,
+          "negative": 21,
+          "ties": 205
+        },
+        "spl_025m": {
+          "positive": 99,
+          "negative": 41,
+          "ties": 142
+        },
+        "soft_spl": {
+          "positive": 129,
+          "negative": 84,
+          "ties": 69
+        },
+        "final_dtg_m": {
+          "positive": 121,
+          "negative": 114,
+          "ties": 47
+        },
+        "collision_per_action_rate": {
+          "positive": 83,
+          "negative": 93,
+          "ties": 106
+        },
+        "path_length_m": {
+          "positive": 134,
+          "negative": 101,
+          "ties": 47
+        },
+        "steps": {
+          "positive": 126,
+          "negative": 101,
+          "ties": 55
+        }
+      }
+    }
+  },
+  "audits": {
+    "prior66": {
+      "baseline": {
+        "chain": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v187_cpl_val36_balanced66_r1_20260901/baseline_chain_audit.json",
+          "sha256": "65aadb4344d0d22904519062b0dc5b14252d4d7950b2c1867a3eabf13b4c5942",
+          "episode_count": 66,
+          "passed": true
+        },
+        "video": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v187_cpl_val36_balanced66_r1_20260901/baseline_video_audit.json",
+          "sha256": "33333b2786498860ceb8b527ddbee369406ce6dcf0d0c4a785bb9b2480cdde04",
+          "video_count": 66,
+          "passed": true
+        }
+      },
+      "correct": {
+        "chain": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v187_cpl_val36_balanced66_r1_20260901/correct_chain_audit.json",
+          "sha256": "313c7cec62389e209593ebd91b07097477b2cf40f474d00cd5bca4e87d59bc8c",
+          "episode_count": 66,
+          "passed": true
+        },
+        "video": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v187_cpl_val36_balanced66_r1_20260901/correct_video_audit.json",
+          "sha256": "b65f992c314c91f2ea26188ca10c440a98e5830b707bf3d31b05f610814f2c12",
+          "video_count": 66,
+          "passed": true
+        }
+      }
+    },
+    "interim216": {
+      "baseline": {
+        "chain": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_interim216_val36_r1_20260902/baseline_chain_audit.json",
+          "sha256": "6b52bcaf879dee39232184919cca7bc26445d98ae3690c6a1d524278e1ab62c9",
+          "episode_count": 216,
+          "passed": true
+        },
+        "video": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_interim216_val36_r1_20260902/baseline_video_audit.json",
+          "sha256": "a5aa039ed7d1c3e40f736f758d924a44c2e2910cff1821181654f7fe467236eb",
+          "video_count": 216,
+          "passed": true
+        }
+      },
+      "correct": {
+        "chain": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_interim216_val36_r1_20260902/correct_chain_audit.json",
+          "sha256": "7038f6f7a092210a26a389d2bd30349dff040c3da4a78c35413d392cb5f3ddd3",
+          "episode_count": 216,
+          "passed": true
+        },
+        "video": {
+          "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_interim216_val36_r1_20260902/correct_video_audit.json",
+          "sha256": "eb81773e5fe5d6ce88cf9df87df117e7fa88ce95d0273c6fd38f4f3840051a6b",
+          "video_count": 216,
+          "passed": true
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "interim_selection": "3bcf347a88a028ad34cb3bce42e9015b6e5baa3047afcf61557370fdcb53ca31",
+    "prior_selection": "7d0c5eae3ada3fd5a983a6cc202fedc66ec851e1e2e52b6cd1a810e4c5f11c44",
+    "amendment": "1040e050fe1142c80a44cca60022457074e2ec8decb055cc6e384aa934087f74"
+  }
+}

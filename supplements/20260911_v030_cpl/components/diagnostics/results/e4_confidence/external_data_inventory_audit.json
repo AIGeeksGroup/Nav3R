@@ -1,0 +1,377 @@
+{
+  "schema": "nav3r-icra2027-v011-e4-external-inventory-audit/v1",
+  "status": "passed",
+  "manifest": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/configs/nav3r_external_blind_v1.json",
+  "manifest_sha256": "7dec5cad207be8a42220f461e782b7fae8b5756cad7c4883488b6b12628d3046",
+  "expected_sequence_count": 27,
+  "observed_sequence_count": 27,
+  "failures": [],
+  "records": [
+    {
+      "dataset": "7scenes",
+      "sequence": "chess/seq-03",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "chess/seq-05",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "fire/seq-03",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "fire/seq-04",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "heads/seq-01",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "office/seq-02",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "office/seq-06",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "office/seq-07",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "office/seq-09",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "pumpkin/seq-01",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "pumpkin/seq-07",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "redkitchen/seq-03",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "redkitchen/seq-04",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "redkitchen/seq-06",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "redkitchen/seq-12",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "redkitchen/seq-14",
+      "frame_count": 1000,
+      "selected_indices": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "selected_required_file_count": 15,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "stairs/seq-01",
+      "frame_count": 500,
+      "selected_indices": [
+        0,
+        200,
+        400
+      ],
+      "selected_required_file_count": 9,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "7scenes",
+      "sequence": "stairs/seq-04",
+      "frame_count": 500,
+      "selected_indices": [
+        0,
+        200,
+        400
+      ],
+      "selected_required_file_count": 9,
+      "selected_missing_file_count": 0
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "breakfast_room",
+      "frame_count": 1167,
+      "selected_indices": [
+        0,
+        500,
+        1000
+      ],
+      "selected_required_file_count": 6,
+      "selected_missing_file_count": 0,
+      "pose_lines": 4668
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "complete_kitchen",
+      "frame_count": 1211,
+      "selected_indices": [
+        0,
+        500,
+        1000
+      ],
+      "selected_required_file_count": 6,
+      "selected_missing_file_count": 0,
+      "pose_lines": 4844
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "green_room",
+      "frame_count": 1442,
+      "selected_indices": [
+        0,
+        500,
+        1000
+      ],
+      "selected_required_file_count": 6,
+      "selected_missing_file_count": 0,
+      "pose_lines": 5768
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "grey_white_room",
+      "frame_count": 1493,
+      "selected_indices": [
+        0,
+        500,
+        1000
+      ],
+      "selected_required_file_count": 6,
+      "selected_missing_file_count": 0,
+      "pose_lines": 5972
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "kitchen",
+      "frame_count": 1517,
+      "selected_indices": [
+        0,
+        500,
+        1000,
+        1500
+      ],
+      "selected_required_file_count": 8,
+      "selected_missing_file_count": 0,
+      "pose_lines": 6068
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "morning_apartment",
+      "frame_count": 920,
+      "selected_indices": [
+        0,
+        460
+      ],
+      "selected_required_file_count": 4,
+      "selected_missing_file_count": 0,
+      "pose_lines": 3680
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "staircase",
+      "frame_count": 1149,
+      "selected_indices": [
+        0,
+        500,
+        1000
+      ],
+      "selected_required_file_count": 6,
+      "selected_missing_file_count": 0,
+      "pose_lines": 4596
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "thin_geometry",
+      "frame_count": 395,
+      "selected_indices": [
+        0,
+        197,
+        394
+      ],
+      "selected_required_file_count": 6,
+      "selected_missing_file_count": 0,
+      "pose_lines": 1580
+    },
+    {
+      "dataset": "NRGBD",
+      "sequence": "whiteroom",
+      "frame_count": 1676,
+      "selected_indices": [
+        0,
+        500,
+        1000,
+        1500
+      ],
+      "selected_required_file_count": 8,
+      "selected_missing_file_count": 0,
+      "pose_lines": 6704
+    }
+  ]
+}

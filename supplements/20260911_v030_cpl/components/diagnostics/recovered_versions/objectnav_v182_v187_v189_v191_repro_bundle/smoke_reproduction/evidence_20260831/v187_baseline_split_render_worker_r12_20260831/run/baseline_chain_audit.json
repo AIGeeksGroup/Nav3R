@@ -1,0 +1,40 @@
+{
+  "schema": "nav3r-objectnav-v26-ggf-chain-audit/v2",
+  "status": "passed",
+  "episode_count": 1,
+  "selection_indices": [
+    0
+  ],
+  "selection_sha256": "e05e36befc492b6cd872fc933b2ef2acdd448062aee9c3231038a7abc0ac5ccf",
+  "identity_set_exact": true,
+  "official_goal_coordinates_passed_to_policy": false,
+  "official_goal_coordinates_passed_to_low_level_controller": false,
+  "low_level_controller": "Habitat GreedyGeodesicFollower",
+  "expected_policy": "mtu3d_baseline",
+  "expected_control_mode": "none",
+  "expected_adapter_kind": null,
+  "expected_adapter_sha256": null,
+  "expected_zplusm_rejection_state_policy": "reset_before_rotation_after_rejection",
+  "habitat_010m_requires_stop": true,
+  "mtu3d_025m_requires_stop": false,
+  "minimum_zplusm_acceptance": 0.0,
+  "zplusm_accepted": 0,
+  "zplusm_valid_attempts": 0,
+  "zplusm_acceptance_combined": null,
+  "zplusm_acceptance_min": null,
+  "accepted_metric_depth_error_median_median_m": null,
+  "accepted_metric_depth_error_p90_median_m": null,
+  "records": [
+    {
+      "identity_sha256": "07bf910eb21f1a740ac3f05f125a56a0373ec554a281fcc5f4d24bae64539b6e",
+      "scene_id": "6s7QHgap2fW",
+      "episode_id": "4",
+      "zplusm_accepted": 0,
+      "zplusm_valid_attempts": 0,
+      "zplusm_acceptance_rate": null,
+      "success_010m": 1.0,
+      "success_025m": 1.0,
+      "video_bytes": 7020923
+    }
+  ]
+}

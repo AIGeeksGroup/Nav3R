@@ -1,0 +1,951 @@
+
+PAGE 1
+Nav3R: Streaming Scene Reconstruction for Embodied Understanding
+and Navigation
+Anonymous Authors
+View 1
+View 2
+View 4
+View 7
+View 38
+View 45
+After 1 observation
+1
+Retained feature cache
+After 7 observations
+1
+2
+3
+4
+6
+7
+Retained feature cache
+After 45 observations
+1
+41
+42
+43
+44
+45
+Retained feature cache
+Fig. 1. Nav3R accumulates geometry from streaming RGB–D. Selected inputs and point clouds after 1, 7, and 45 observations are shown at a
+shared reconstruction scale. Feature memory retains the first-frame anchor and up to five recent accepted views. This qualitative HM3D camera sweep
+uses predicted depths with known intrinsics, before navigation compression and without geometric completion; it is not a policy rollout or navigation
+benchmark.
+Abstract— Can causal reconstruction turn RGB–D into more
+useful navigation memory than direct depth accumulation?
+NA V3R exposes persistent geometry to a frozen query-memory
+ObjectNav policy. Overlap-aware view selection and frozen
+MVSplat supply depth, validity, and confidence hints to
+causal STream3R; ObjectNav bypasses both, using validity-
+masked sensor depth. Geometric checks precede map commit,
+candidate-local reads supply policy residuals, and a fixed
+arbiter can restore frozen logits. The six-channel front end
+reduces all six aggregate reconstruction errors on held-out
+HM3D and 27 external sequences. On 320 matched ObjectNav
+episodes, reconstructed memory raises STOP-aware SR@0.25 m
+from 41.56% to 51.88% and SPL from 0.0903 to 0.1233; direct
+depth accumulation through the same point path remains near
+baseline. The full 983-episode evaluation over all 36 validation
+scenes yields gains of 9.56 points and 0.0314. Thus learned,
+aligned, current-scene point clouds provide useful navigation
+memory in this setting.
+I. INTRODUCTION
+An ObjectNav agent may glimpse a chair through a
+doorway, turn away, then choose whether to return or enter
+another room. The RGB–D frame records surfaces that
+subsequently leave view. Query memory preserves object
+and frontier hypotheses; a metric map keeps surface layout
+accessible across viewpoints [1]–[3]. But the policy already
+observes RGB–D.
+Known intrinsics and pose already permit direct depth
+accumulation, as in our Raw RGB–D control. Causal learned
+reconstruction organizes the same measurements [4]–[6], but
+may amplify error: misregistered updates persist, geometry
+may be irrelevant to a candidate, and unreliable reads may
+harm a competent policy. We compare reconstruction with
+direct accumulation while controlling what persists, where it
+is read, and whether it influences decisions.
+For reconstruction training and evaluation, NA V3R
+uses overlapping views and sparse MVSplat priors [7]
+to condition causal STream3R [6] through a separate
+depth/validity/confidence tokenizer (Fig. 2). ObjectNav by-
+passes view selection and MVSplat, using validity-masked
+Habitat depth online. Figure 1 illustrates RGB–D streaming
+reconstruction.
+Transactional admission rejects inconsistent updates,
+candidate-indexed reads localize geometry, and reversible
+arbitration restores same-state frozen logits when a residual
+is rejected. This controls auxiliary memory without retraining
+the baseline policy.
+
+PAGE 2
+Our contributions are:
+• a streaming point-cloud pipeline combining overlap-
+aware view selection, frozen MVSplat priors, and a
+separate depth/validity/confidence hint path for causal
+STream3R;
+• a connection to frozen query-memory navigation
+through atomic updates, candidate-indexed reads, and
+exact same-state recovery; and
+• evidence across reconstruction, closed-loop navigation,
+and memory interventions that learned, metric, current-
+scene point clouds improve 0.25 m ObjectNav beyond
+the frozen policy and raw-depth accumulation.
+II. RELA TED WORK
+Classical 3D reconstruction. Structure-from-Motion and
+SLAM recover motion and sparse geometry through match-
+ing and optimization [8], [9]. Neural scene representations
+and 3D Gaussian Splatting render dense appearance effi-
+ciently but often optimize per scene [7], [10], unlike an agent
+updating while moving.
+Learning-based 3D reconstruction. DUSt3R regresses
+pairwise point maps [11], while VGGT jointly predicts cam-
+eras, depth, point maps, and tracks [12]. Most such models
+operate on bounded sets; we condition a causal sequence
+model with sparse-view priors.
+Streaming reconstruction for embodied scenes. Neu-
+ralRecon incrementally fuses monocular features into volu-
+metric geometry [13]. SLAM3R couples local reconstruc-
+tion with global registration [4]; CUT3R, Spann3R, and
+STream3R process streams with learned memory [5], [6],
+[14]. MVSplat supplies sparse-view geometry [7], Pow3R
+conditions on camera and scene priors [15], and TTT3R gates
+recurrent updates by alignment confidence [16]. In contrast,
+NA V3R separately tokenizes depth, validity, and confidence
+before a distinct navigation memory governs the resulting
+geometry.
+Reconstruction-guided memory for ObjectNav. Object-
+Nav combines semantic mapping, exploration, and learned
+control [1], [2], [17] in Habitat/HM3D [18], [19]. MTU3D
+ranks object and frontier queries in dynamic memory [3];
+SoftNav injects 3D entity tokens into a frozen vision-
+language model [20]; Nav-R1 targets long-horizon reason-
+ing [21]. Our focus is the interface between reconstructed ge-
+ometry and an existing policy: atomic admission, candidate-
+indexed reads, and same-state fallback, while preserving
+MTU3D’s generator and heads.
+III. STREAMING POINT-CLOUD RECONSTRUCTION
+A. Overview
+The reconstruction stage converts a calibrated image
+stream into the causal point cloud later queried by nav-
+igation. It first selects views with a useful baseline and
+sufficient overlap. Frozen MVSplat [7] then reconstructs a
+sparse geometric prior, whose projected depth, validity, and
+confidence condition NA V3R for causal propagation through
+the remaining observations [6] (Fig. 2).
+B. Dynamic View Selection
+We select calibrated pairs that trade viewpoint variation
+against overlap: adjacent views are redundant, while distant
+views may not match reliably. For a calibrated clip S =
+{It}T
+t=1, the candidate set contains every 1 ≤ i < j ≤ T .
+Let bij = ∥ti − tj∥2 denote the camera baseline and oij the
+smaller cross-view project-valid ratio. Among the K = 16
+largest-baseline candidates, we choose
+(i∗, j∗) = arg max
+(i,j)∈CK : oij ≥0.18
+bijoij, (1)
+and use the largest-baseline pair if none passes the overlap
+threshold. Selection runs once with access to the complete
+offline clip; only the subsequent STream3R propagation is
+causal, and ObjectNav does not run pair selection.
+C. Sparse-View Reconstruction
+Frozen MVSplat generates a 3D geometric prior from the
+selected pair. Its plane-sweep cost volume aggregates cross-
+view feature matches over depth hypotheses and decodes
+Gaussian means µk, opacities αk, covariances Σk, and colors
+ck. We retain the world-frame centers and weights satisfying
+Gij = {(µk, αk) | αk > 0.2}, (2)
+and deterministically subsample at most 120,000 points.
+Covariance and color are not passed to the streaming model.
+Nearest-visible projection instead converts the retained cen-
+ters into sparse axial depth Dh
+t , validity Mt, and clamped
+opacity Ct ∈ [0, 1]. These three maps provide geometric
+location, support, and relative confidence for the next stage.
+D. Enhanced Streaming Reconstruction
+NA V3R uses a separate tokenizer for Xt = [ Dh
+t , Mt, Ct],
+preserving STream3R’s pretrained RGB PatchEmbed while
+injecting geometric hints.
+Let F rgb
+t,p be the frozen RGB token at patch p and Ht,p =
+LN (Eh(Xt)p) the token produced by the hint PatchEmbed.
+Confidence is pooled only over valid pixels, and the fused
+token is
+¯ct,p =
+P
+j∈p Mt,jCt,j
+P
+j∈p Mt,j + ϵ ,
+Ft,p = F rgb
+t,p + tanh(g) (2¯ct,p) 1
+2
+4X
+j∈p
+Mt,j > 0
+3
+5 Ht,p. (3)
+Thus confidence controls both hint content and its patchwise
+contribution; C = 0.5 preserves the scale of the global gate.
+The two operating modes differ only in the source of Xt.
+Reconstruction training and benchmarking project the MVS-
+plat prior into continuous Dh
+t , Mt, Ct. During ObjectNav
+evaluation, MVSplat is not executed: valid Habitat depth
+supplies Dh
+t with Mt = Ct = 1, and invalid depth sets both
+support channels to zero. This online path expresses valid-
+ity, not learned sensor uncertainty. The hint PatchEmbed,
+normalization, and scalar gate contain 605,185 parameters.
+Phase3X trains this branch together with the camera and
+depth heads for 500 eight-view steps at 5 × 10−6, using a
+
+PAGE 3
+Nav3R
+Geometric hints enrich a causal reconstruction stream
+Camera token
+Register token
+Causal decoder
+Decoder
+Image 1
+ViT
+Encoder
+Hint 1
+Self attn.
+Cache init.
+Global XYZ / confidence
+Local depth / confidence
+Image 2
+ViT
+Encoder
+Hint 2
+Self attn.
+Causal attn.
+Global XYZ / confidence
+Local depth / confidence
+Image 3
+ViT
+Encoder
+Hint 3
+Self attn.
+Causal attn.
+Global XYZ / confidence
+Local depth / confidence
+Memory cache
+Memory cache
+. . .
+Streaming RGB
+Two views
+More views
+Incremental 3D reconstruction
+Prediction heads
+Nav3R conditioning
+D: depth   M: validity
+C: confidence
+PatchEmbed + LayerNorm
+[D, M, C] to hint tokens
+Validity / confidence scaling
+Global gate: tanh(g)
+Gated hints: added after the RGB encoder
+MVSplat hints (reconstruction) / sensor depth (ObjectNav)
+Confidence (log):
+low
+high
+Real five-view outputs; two/five panels accumulate subsets of one offline run.
+Fig. 2. Nav3R conditions causal reconstruction on geometric hints. A separate tokenizer adds gated depth/validity/confidence hints after RGB
+encoding. The causal decoder carries memory and predicts global point maps, local depth, and their confidence scores. Insets are matched real outputs
+from a five-view NA V3R run on HM3D training scene DoSbsoo4EAg, not held-out evaluation. Right-hand panels accumulate two and five global point
+maps with shared projection and display range; frustums use predicted intrinsics and poses. Confidence uses per-head, cross-view logarithmic scales, not
+calibrated probabilities. The patch grid is schematic. The offline MVSplat prior is fixed across the clip; accumulated subsets are not separately inferred
+online prefixes.
+0.3 camera-head multiplier, 10% warm-up, and relative-RMS
+anti-forgetting; RGB aggregation, the point-map head, and
+the zero-initialized local correction remain frozen. The frozen
+checkpoint uses seed 42 at step 400. Producing persistent
+geometry, however, does not establish when it should affect
+an already competent policy.
+IV . THE RECONSTRUCTION-TO-NA VIGA TION
+INTERFACE
+A. Overview
+Admission, candidate-local readout, and arbitration control
+persistent errors, irrelevant geometry, and harmful residuals
+(Fig. 3). The frozen policy produces candidate states ht,i
+and point-free Ground logits ℓ0
+t,i: Decision selects object or
+frontier, and Ground ranks candidates within that class. From
+(It, Dt), intrinsics Kt, and sensor pose Tt, NA V3R builds
+auxiliary cloud Mt for local readout.
+All arms retain sensor-based candidate generation: RGB–
+D updates MTU3D object memory; depth and collisions
+update occupancy and frontiers. Reconstructed points enter
+only the auxiliary cloud. Baseline omits it, Raw RGB–
+D directly accumulates depth, and PTv3-zero preserves
+reconstructed memory while clearing local PTv3 content.
+Admission protects this cloud/cache, not occupancy or object
+memory. Arbitration selects logits without undoing map or
+observation history. Candidate generation is therefore shared
+at a matched state; independent rollouts can produce different
+candidates.
+B. Transactional Reconstruction Memory
+We align each predicted window to metric sensor depth,
+transform it once into the Habitat world frame, and com-
+mit it transactionally. Let the current-frame NA V3R out-
+put be P cv
+t = {(pcv
+j , cj)}, with camera-frame point pcv
+j ,
+confidence cj, and predicted axial depth zj = ( pcv
+j )z on
+ray K −1
+t [uj, vj, 1]⊤. V alid matches use sensor depth in
+[0.05, 5.0]m and positive prediction and confidence. We first
+estimate the median depth ratio and then fit Dj = szj + b
+on the central 80% of ratios. The affine fit is retained only
+when it lowers the P90 residual, with s ∈ (0.05, 20) and b ∈
+(−2, 2)m. Using C = diag(1, −1, −1) to convert OpenCV
+coordinates to Habitat/OpenGL axes and the measured sensor
+camera-to-world transform Tt = [ Rt | tt], each point
+becomes
+bp w
+j = RtC
+ szj + b
+zj
+pcv
+j
+
++ tt. (4)
+
+PAGE 4
+(a) Admit persistent geometry
+(b) Read candidate-local evidence
+(c) Arbitrate at the same state
+Streaming point-map proposal
+Depth calibration
++ sensor pose
+Depth consistency + translation
+accept
+quality fail
+Accepted metric map
+Keep map/cache
+Reset stream
+Quality-pass rotation: advance stream;
+keep map/cache (no commit)
+Frozen PTv3 point features
+Candidate center
+3.0 m / 12
+1.5 m / 20
+0.5 m / 32
+Radius / capacity
+Query: candidate + goal
+Keys: + geometry, quality, semantics*
+Values: PTv3 content only
+Frozen policy: shared observation / state
+Layer 3 candidates
+Local read
+3D residual
+Frozen layer 4 + heads
+Point logits
+Fixed same-state arbiter
+Frozen logits
+Memory interface
+*Semantics: objects only
+Ground: point or frozen; Decision: always frozen
+Fig. 3. Accepted geometry becomes local evidence before it can affect action. (a) Metric calibration and depth-consistency checks precede atomic
+commit; a rejected proposal preserves the map/cache and resets the stream. (b) Candidate-centered shells expose frozen PTv3 content with 0.5/1.5/3.0m
+radii and 32/20/12 capacities. Geometry, quality, and object-only semantics guide keys; PTv3 supplies values. (c) A residual enters between frozen layers
+3 and 4. The arbiter selects point-informed or frozen Ground logits at the same state; Decision remains frozen. Spatial sketches are schematic.
+The filtered points define the world-frame proposal bPt, using
+sensor pose rather than a predicted trajectory or offline
+Sim(3). Let nm count valid depth matches, nv trusted PTv3-
+input voxels, and e50, e90 denote depth-residual quantiles.
+Geometric acceptance requires nm, nv ≥ 128, e50 ≤ 0.10m,
+and e90 ≤ 0.20m. The commit indicator at additionally re-
+quires initialization or at least 0.05m subsequent translation:
+Mt =
+(
+Merge (Mt−1, bPt), a t = 1,
+Mt−1, at = 0, at ∈ {0, 1}. (5)
+Accepted points enter a 3cm voxel map that keeps the
+highest-confidence representative, accumulates observation
+count and last-seen step, and is capped at 131,072 points.
+Candidate arrays are built before persistent references are
+replaced. Rejection or exception restores the arrays and cu-
+mulative step, preserves the accepted PTv3 cache, and resets
+the recurrent session, so a failed window cannot partially
+mutate the map. A target-free 12 × 30◦ scan initializes M0.
+A quality-passing rotation advances the recurrent session but
+not the map or cache, and a later translation commits only
+its new proposal. Rejection resets that session, although the
+failed observation may remain as the older view of the next
+pair. All policy, stream, cache, and map state resets between
+episodes.
+C. Candidate-Indexed 3D Readout
+Accepted geometry is encoded in the agent frame at
+cache creation, within 12m, after pruning below the update’s
+25th confidence percentile and 2cm highest-confidence
+voxelization. Inputs need at least 128 voxels. Frozen
+Sonata/PTv3 [22], [23] produces 1,088-D features. Before
+cache reuse, current candidates and segment centers are
+transformed into its stored frame.
+For an agent-frame metric candidate at xi, nearest-point
+selection forms shells [0, 0.5], (0.5, 1.5], and (1.5, 3.0]m with
+capacities 32, 20, and 12. Same-source semantics use the
+nearest segment within 1m or an expanded source box;
+unmatched points receive no semantic token. Let fj ∈ R1088
+denote PTv3 content, ρij ∈ R7 relative XYZ, normalized
+distance, and one-hot shell code, κj ∈ R3 confidence, log-
+count, and normalized age, and ej ∈ R768 the matched
+MTU3D segment feature. If gk ∈ R768 are the valid frozen
+goal tokens, then ¯g is their masked mean; ¯fj and ¯ej denote
+non-affine LayerNorm outputs. A goal-conditioned query
+attends within each shell:
+qi = WqLN (h(3)
+i + ¯g) + Wg ¯g,
+kij = LN (Wf ¯fj + Wrρij + Wcκj + 1obj
+i Ws¯ej),
+vij = Wv ¯fj, u s
+i =
+X
+j∈S s
+i
+softmaxj(q⊤
+i kij/8)vij. (6)
+Here Wq, Wg, Wf , Wr, Wc, Ws project to 64-D attention and
+Wv to 768-D content; 8 =
+√
+64. Semantics are masked for
+frontiers; empty shells contribute zero. Geometry, reliability,
+and semantics guide keys; only bias-free PTv3 projections
+supply values. A bias-free 2304 → 768 projection fuses the
+three concatenated shell contexts, followed by a 768 → 8 →
+768 residual path producing ∆hi.
+D. Reversible Policy Arbitration
+We write the candidate residual once between frozen
+MTU3D layers 3 and 4; a separate arbiter may reject it:
+eh(3)
+i = h(3)
+i + tanh(si)Qt1[local PTv3 ] ∆hi, (7)
+Here si is the output of an 82 → 32 → 1 GELU MLP . Its
+input concatenates normalized query and residual projections
+(768 → 16 each), a normalized quality projection ( 32 → 32),
+their 16-D query–residual product, and two log-norm scalars.
+The quality vector contains candidate and relative statistics,
+reconstruction quality, and availability. These projections and
+
+PAGE 5
+the MLP together have 28,321 trainable parameters. Define
+ℓ(n; c) = clip[log(1+ n)/ log(1+ c), 0, 1]. The fixed physical
+multiplier is
+Qt = 1
+6
+
+rt + e−e50/.10 + e−e90/.25 + ℓ(nv; 131072)
++ ℓ(np; 131072) + ℓ(ns; 65536)
+
+, (8)
+where rt is accepted proposals divided by attempted propos-
+als accumulated from episode start through t (zero before
+any attempt), and nv, np, ns are trusted voxels, cumulative
+points, and scale matches. Without quality features, Qt = 0.
+Decisions 0–3 follow the frozen policy while the map
+matures. Let c0
+t and cpoint
+t be the frozen and temporary point-
+informed Decision-head argmax, and let m0
+t be the frozen
+top-1 minus top-2 Ground-logit margin within the active
+class. Ties have zero margin, and an empty active class is
+rejected. For subsequent decisions, the acceptance rule is
+At = 1[t ≥ 4]1[local PTv3 ]
+· 1[cpoint
+t = c0
+t ]1[c0
+t = object ∨ m0
+t ≥ 0.025]. (9)
+The temporary point-informed Decision is used only by this
+guard. The published Decision tensor always comes from the
+frozen policy, while the Ground logits select between the two
+branches:
+ℓGround
+t = Atℓpoint
+t + (1 − At)ℓ0
+t , ℓ Decision
+t ≡ ℓ0,Decision
+t .
+(10)
+The value, shell-fusion, and residual projections are bias-
+free, so absent local PTv3 content yields ∆hi = 0 . Equa-
+tion (7) then leaves the layer-3 state unchanged, and the
+frozen downstream layers recover the same logits. Alterna-
+tively, At = 0 selects frozen logits directly in Eq. (10). Both
+statements hold at the current observation and policy state.
+E. Training and Frozen Components
+Training decisions come from a frozen earlier point-
+informed policy on official HM3D training episodes, with
+at most 96 decisions per scene, approximately equal episode
+quotas, and temporally spaced samples. An offline teacher
+labels all eligible object candidates within 1m geodesic
+distance of goal viewpoints as positive; otherwise the closest
+reachable frontier is the sole positive. Object eligibility
+requires a 1m Euclidean prefilter and at most 1m navmesh
+snap. States without a valid teacher are excluded. Labels are
+computed after action selection; teacher coordinates never
+enter policy inputs. Decision predicts the positive class;
+Ground minimizes the negative log probability mass of
+positives within that class.
+The 2.93M-parameter readout trains for 3,000 AdamW
+steps on 4,075 decisions at 10−4, using unit-weight Ground
+and Decision losses and a 0.5-weight ranking hinge (mar-
+gin 0.2) between the weakest positive and strongest global
+negative. Both stages also penalize decreases from baseline
+in the teacher-class best-positive Ground margin and the
+Decision class margin, with unit weight, when the baseline
+online action is correct. The readout then freezes while the
+28,321-parameter gate trains for 1,500 steps at 5 × 10−4.
+Gate training repeats the Ground and Decision losses when
+the baseline action is wrong but the frozen ungated source
+TABLE I
+DA TA ROLES IN THE EV ALUA TION.
+Resource Scale Role
+3R-HM3D fit/val/test 51/6/6 scenes Train/select/frozen test
+ObjectNav primary 320 episodes Main closed-loop comparison
+ObjectNav all-scene 983 ep./36 scenes Full paired comparison
+ObjectNav mechanism 66 ep./36 scenes Ten-condition controls
+External reconstruction 27 sequences Cross-dataset transfer
+TABLE II
+THE CONFIDENCE-CONDITIONED FRONT END LOWERS ALL SIX AGGREGA TE
+RECONSTRUCTION ERRORS. THE FROZEN SIX-CHANNEL MODEL IS COMPARED
+WITH ITS BINARY -HINT PRECURSOR. METRIC ROWS ARE METERS; RAW ROWS USE
+SCALE-NORMALIZED EV ALUA TOR UNITS. LOWER IS BETTER.
+Data Metric Binary Conf. Imp.
+HM3D (6)
+Raw Acc. 0.6485 0.6289 3.03%
+Raw Comp. 1.0345 1.0031 3.03%
+Metric Acc. 0.5029 0.4964 1.29%
+Metric Comp. 1.0682 1.0422 2.44%
+External (27) Raw Acc. 0.4831 0.4658 3.58%
+Raw Comp. 0.5215 0.4971 4.68%
+action is correct, and adds 0.01 meani |γi|, where γi =
+tanh(si)Qt1[local PTv3 ]. This penalizes gate coefficients.
+A rescue-minus-harm criterion on 1,758 decisions from 29
+scene-disjoint held-out training scenes selects seed 123 at
+step 500. Reconstruction, PTv3, MTU3D memory, layer 4,
+and both heads remain frozen; Qt and At are deterministic.
+V . EV ALUA TION
+A. Data and Evaluation Design
+Our 3R-HM3D streams use Habitat [18] to systemati-
+cally explore HM3D scenes [19], recording synchronized
+1920 × 1080 RGB, metric depth, intrinsics, and pose. The
+10,267 images span 63 disjoint scenes: 51 for fitting, six for
+selection, and six for frozen testing. Eighteen 7-Scenes and
+nine NRGBD sequences test transfer.
+Navigation uses the official HM3D ObjectNav-v2 valida-
+tion split. The audited primary panel covers 14 scenes; the
+mechanism panel balances six categories with one or two
+episodes per scene across all 36 scenes. Table I separates
+the panels; results are reported separately.
+B. Reconstruction
+The global point-head maps in Fig. 2 illustrate the ar-
+chitecture; reconstruction errors are computed from depth-
+unprojected geometry.
+Accuracy is the mean predicted-to-reference nearest-
+neighbor distance; completeness reverses the direction. Raw
+evaluation jointly uses valid points across each sequence:
+subtract each cloud’s median z, estimate its median radial
+spread about its coordinatewise median center, and rescale
+predictions by the reference-to-predicted spread ratio. Af-
+ter restoring the reference depth shift, distances use GT-
+valid points in central 224 × 224 crops, before ICP . Metric
+evaluation unprojects axial depth with supplied cameras
+
+PAGE 6
+TABLE III
+PAIRED POST-FREEZE OBJECTNA V RESULTS ON 320 IDENTITIES (960 TRAJECTORIES). NA V3R GAINS ARE CLEAREST A T 0.25M. STOPSR/SPL REQUIRE STOP; PROX
+DOES NOT. BOLD MARKS DESCRIPTIVE BEST V ALUES.
+Method StopSR@.10 ↑ StopSPL@.10 ↑ StopSR@.25 ↑ StopSPL@.25 ↑ Prox@.25 ↑ SoftSPL ↑ DTG (m) ↓
+Frozen MTU3D-based policy 20.00% .0447 41.56% .0903 41.88% .1455 3.1136
+Raw RGB-D → PTv3 19.38% .0457 40.63% .0894 41.25% .1468 3.1284
+NA V3R (points → PTv3) 22.50% .0522 51.88% .1233 52.50% .1644 2.7692
+and removes only the first-camera gauge, without ICP or
+Sim(3). The six-channel model adds continuous confidence
+and Phase3X fine-tuning to its five-channel Phase1 parent.
+Selection uses the six-scene validation split before held-out,
+external, or navigation evaluation. Table II reports equal-
+weight means, without per-sequence uncertainty.
+C. Closed-Loop ObjectNav
+Matched methods use the same Habitat sensor/action
+protocol, noise-free poses, target labels, 12-action target-free
+scan, and 500-action budget. The baseline is a frozen internal
+MTU3D reproduction. Raw RGB-D unprojects valid sensor
+depth with the measured pose and uses the same frozen
+PTv3 and adapter as reconstructed memory. This comparison
+tests representations under one downstream interface, not an
+interface-independent ranking.
+Raw RGB-D samples every second pixel at 0.5–5m,
+assigns unit confidence, retains the latest point per 3cm
+voxel, and deterministically caps the map at 131,072 points.
+It performs no learned depth calibration. Its quality snapshot
+retains point/voxel counts, but reconstruction acceptance and
+scale-match counts remain zero; missing residuals default to
+zero in Eq. (8). Thus identical adapter weights do not imply
+matched quality multipliers.
+The 320-episode primary panel compares three arms (960
+trajectories). Some identities had appeared during earlier de-
+velopment; all checkpoints, rules, and analyses were frozen
+before the present outcomes. V alidation episodes update no
+learned parameters or thresholds. Ten mechanism conditions
+share 66 identities across 36 scenes (Fig. 4). The full-
+split comparison evaluates baseline and NA V3R on all 983
+episodes across these 36 validation scenes, using the same
+seed-123 checkpoint. These scenes were also used during
+earlier development.
+Coordinate corruption independently deranges each co-
+ordinate axis after admission and voxel preprocessing, be-
+fore PTv3 encoding. Metric, grid, and agent-frame coordi-
+nates share axis permutations, preserving point count, axis
+marginals, and non-coordinate features. The deterministic
+episode/decision-based permutation destroys surfaces and
+feature–location associations without noise. Re-encoding can
+alter neighborhood support and gates; this tests geometric
+structure, not rigid alignment alone.
+After local extraction, PTv3-zero clears backbone features
+and semantic-zero clears semantic features, retaining validity
+masks. Semantic-shuffle cyclically exchanges valid seman-
+tic rows between candidates, repeating donor rows to fill
+recipient slots; fewer than two eligible candidates causes
+zeroing. Wrong-scene replicas transplant PTv3 content, rela-
+tive geometry, local quality, and semantics from three same-
+category training scenes. Donors are matched by decision
+index, candidate count, covered-candidate count, and token
+count, with fixed ties and no outcomes or goal coordinates.
+Recentered offsets and repeated rows preserve recipient
+point and semantic-valid counts. These substitutions leave
+admission, occupancy, and candidate generation unchanged
+at that state but can alter attention and arbitration; they do
+not replace the map.
+Let d0, dT be initial and terminal navmesh geodesic
+distances to the nearest official target viewpoint, and L
+the sum of 3D agent displacements over primitive actions,
+including the initial scan. StopSR@0.10m equals 1[STOP ∧
+dT < 0.10], analogously at 0.25m; Prox removes the STOP
+requirement. The full split and mechanism panel report post-
+hoc StopSR/SPL@0.25m requiring STOP and dT ≤ 0.25;
+neither has boundary cases. With η = d0/ max(d0, L), SPL
+is success times η, and SoftSPL is max (0, 1 − dT /d0)η.
+V alues and deltas are episode-weighted. We use 100,000
+fixed-seed scene bootstrap draws: the full and mechanism
+panels resample 36 scenes with all paired episodes, retain-
+ing episode weighting; the primary and diagnostic panels
+resample scene-mean differences with equal scene weights.
+Intervals are unadjusted for multiple comparisons. The policy
+selects waypoints; GreedyGeodesicFollower supplies primi-
+tive actions without the target coordinate.
+VI. RESULTS
+We first evaluate reconstruction quality, then test navi-
+gation utility under a shared frozen interface. Controlled
+memory interventions examine alternative explanations for
+the navigation gain.
+A. Does NAV3R Improve Point-Cloud Reconstruction?
+All six aggregate errors decrease (Table II). Improvements
+range from 1.29% to 3.03% on HM3D and from 3.58% to
+4.68% externally. Shared view selection and MVSplat priors
+isolate the complete front-end change, not an individual
+component.
+B. Do Reconstructed Point Clouds Improve Navigation?
+With the navigation interface fixed, reconstructed NA V3R
+memory improves primary-panel StopSR@0.25m by 10.31
+percentage points and StopSPL by 0.03306 (Table III).
+Uniform scene weighting gives gains of 10.28 points
+and 0.03352, with 95% intervals [+4.97, +15.97] and
+[+0.0174, +0.0529].
+
+PAGE 7
+Memory interventions
+66 episodes / 36 scenes
+(a) StopSR (%)
+0.25 m; higher
+30
+40
+50
+(b) StopSPL (%)
+0.25 m; higher
+8
+10
+12
+(c) SoftSPL (%)
+higher is better
+12
+14
+16
+(d) DTG (m)
+lower is better
+3
+3.5
+4
+Reference
+systems
+Frozen MTU3D baseline
+39.39
+10.50
+13.97
+3.316
+Raw RGB-D accumulation
+39.39
+10.23
+14.85
+3.539
+Correct reconstruction
+46.97
+12.11
+16.11
+3.170
+Geometry /
+content
+Coordinate corruption
+34.85
+9.11
+15.04
+3.270
+PTv3-zero
+36.36
+8.72
+13.37
+3.673
+Object
+semantics
+Semantic zero
+37.88
+9.50
+14.69
+3.332
+Semantic shuffle
+37.88
+9.95
+13.89
+3.753
+Current-scene
+evidence
+Wrong scene 1
+36.36
+9.27
+14.65
+3.881
+Wrong scene 2
+42.42
+10.15
+14.82
+3.307
+Wrong scene 3
+37.88
+9.76
+14.51
+3.735
+Three-replica mean
+38.89
+9.73
+14.66
+3.641
+Correct reconstruction
+Frozen baseline
+Three-replica mean
+Fig. 4. Memory interventions test geometry, object semantics, and scene-specific evidence. All ten conditions use the same 66 episodes across 36
+scenes. Rows group controls by purpose; blue diamonds mark correct reconstruction, gray squares and dashed lines the baseline, and open circles the
+three-replica mean, averaged within each episode. StopSR/StopSPL require STOP within 0.25m of a target viewpoint. V alues are episode-weighted; each
+metric has its own axis. These are point estimates; paired contrast uncertainty is discussed in the text.
+This gain persists on the full 983-episode validation split:
+StopSR@0.25m and StopSPL increase by 9.56 percentage
+points and 0.0314 (Table IV). Higher SoftSPL ( +0.0175) and
+lower final DTG ( −0.277 m) also indicate improved progress
+toward the goal. The controls below test whether the gain
+depends on geometric structure and current-scene content.
+At 0.25m, the primary StopSR and Prox gains are sim-
+ilar (10.31 and 10.63 points), and only one baseline and
+two NA V3R Prox successes omit STOP. Collision frequency
+changes from 0.46% to 0.52% on the primary panel and from
+0.4915% to 0.5289% on the full panel (mean per-episode
+collision/action ratio).
+Primary-panel Prox improves in every initial-DTG bin,
+including starts at least 10m from the goal. This descriptive
+check is separate from the balanced all-scene mechanism
+panel.
+C. Which Properties of Reconstructed Memory Matter?
+Correct reconstruction leads all four point estimates
+(Fig. 4), with StopSR/StopSPL@0.25m gains of 7.58/1.61
+percentage points over baseline and 7.58/1.87 over Raw
+RGB-D under the shared interface.
+TABLE IV
+FULL-SPLIT OBJECTNA V RESULTS ON 983 PAIRED EPISODES ACROSS 36 HM3D
+V ALIDA TION SCENES. DIFFERENCES ARE NA V3R MINUS BASELINE; 95%
+INTERV ALS USE PAIRED SCENE-CLUSTER BOOTSTRAP WITH EPISODE WEIGHTING
+AND NO MULTIPLICITY CORRECTION.
+Metric Base NA V3R ∆ 95% CI
+StopSR@.10 (%) 14.85 16.89 +2.03 [−0.41, 4.46]
+StopSPL@.10 .0320 .0403 +.0083 [.0016, .0149]
+StopSR@.25 (%) 40.59 50.15 +9.56 [5.99, 13.05]
+StopSPL@.25 .0872 .1186 +.0314 [.0215, .0412]
+SoftSPL .1414 .1589 +.0175 [.0110, .0238]
+DTG (m) ↓ 2.872 2.595 −0.277 [ −.481, −.067]
+Coordinate corruption gives a 12.12-point StopSR gap
+(95% CI [+4.35, +20.63]) and a 2.99-point StopSPL gap
+([+0.88, +5.28]). PTv3-zero yields gaps of 10.61 StopSR,
+3.39 StopSPL, and 2.75 SoftSPL points, with intervals
+[+1.49, +20.00], [+0.99, +6.28], and [+0.37, +5.55].
+Correct reconstruction exceeds the wrong-scene mean
+by 8.08 StopSR and 2.38 StopSPL points (intervals
+[−0.51, +16.41] and [+0.05, +4.78]). Semantic removal or
+shuffling lowers both 0.25m point estimates. The compar-
+isons do not uniformly exclude zero; under equal scene
+weighting, coordinate and wrong-scene StopSPL intervals
+include zero.
+Baseline contrasts span zero: [−4.48, +19.70] StopSR and
+[−1.43, +4.59] StopSPL points. These 66 episodes are a
+subset of the full 983. Pre-outcome audits show exact frozen-
+output recovery for all 661 Ground and 661 Decision vectors
+at matched states. PTv3-zero is a representation ablation, not
+a complete no-point baseline or a guarantee of independent-
+rollout equivalence.
+D. Interface Diagnostics
+Of 39,107 reconstruction proposals across 320 NA V3R
+runs, 35,603 are admitted. Accepted updates have 1.51cm
+median-of-median and 4.42cm median P90 depth error, ver-
+sus 14.48cm and 1.047m for rejected updates. On a separate
+66-identity, 14-scene panel, arbitration accepts 696/1,082
+decisions; without it, point-informed and frozen active-
+class argmax differ on 309/714 eligible decisions. Removing
+arbitration reduces episode-weighted StopSR@0.25m from
+60.61% to 42.42% and worsens DTG by 1.293m. The scene-
+weighted SR interval is [−30.00, +0.71] points; the DTG-
+degradation interval excludes zero.
+On another 66-identity panel, committing every observa-
+tion leaves all four SR/SPL metrics unchanged but increases
+writes from 6,796 to 12,578 ( +85.08%), including 5,786
+
+PAGE 8
+rotation-only commits. Actions match in 65/66 episodes; the
+remaining divergence does not change success. Translation
+gating thus avoids redundant writes in this panel.
+VII. DISCUSSION
+The experiments support 0.25m frozen ObjectNav gains
+from aligned current-scene NA V3R points under the
+candidate-local, reversible interface. They do not show that
+lower benchmark reconstruction error causes navigation
+gains: benchmarking uses MVSplat hints; ObjectNav uses
+sensor depth. Coordinate corruption provides the clearest
+interval-supported geometric contrast.
+Coordinate and wrong-scene contrasts implicate scene-
+specific geometry; semantic substitutions suggest object as-
+sociation matters. These interventions alter encoded con-
+tent or local support, without isolating temporal learning
+or establishing candidate indexing’s independent necessity.
+Same-state arbitration is no episode-level safety guarantee.
+Diagnostics establish a DTG benefit and fewer writes, not
+every component’s necessity.
+Navigation tests waypoint selection with one seed, sim-
+ulator pose, and a navmesh follower. A second bench-
+mark, peak memory, and energy are unmeasured. His-
+torical baseline/NA V3R times are 41.97/141.56s (episode
+P50), 241.63/715.54s (P95), 2.251/7.898s (decision P50),
+and 2.917/7.805s (P95), over 3,244/3,382 decisions. Miss-
+ing hardware metadata and mixed model, state, I/O, and
+trajectory costs preclude attributing geometry overhead or
+claiming real-time operation.
+VIII. CONCLUSION
+NA V3R makes persistent reconstruction available as
+candidate-local decision memory. Atomic admission limits
+what persists, local reads expose relevant geometry, and
+arbitration preserves a precise same-state fallback. Under
+the shared frozen interface, reconstructed memory improves
+0.25m ObjectNav over the baseline and direct depth ac-
+cumulation; the full 983-episode comparison supports the
+baseline gain. Geometry and scene-content interventions help
+explain this utility within the tested interface. These results
+concern waypoint selection with simulator pose. Establishing
+whether the same benefits survive sensor localization and
+independently trained interfaces remains an open question.
+REFERENCES
+[1] D. S. Chaplot, D. Gandhi, S. Gupta, A. Gupta, and R. Salakhutdinov,
+“Object goal navigation using goal-oriented semantic exploration,” in
+Adv. Neural Inf. Process. Syst. , 2020.
+[2] S. K. Ramakrishnan, D. S. Chaplot, Z. Al-Halah, J. Malik, and
+K. Grauman, “PONI: Potential functions for objectgoal navigation
+with interaction-free learning,” in Proc. IEEE/CVF Conf. Comput. Vis.
+Pattern Recognit. (CVPR) , 2022.
+[3] Z. Zhu, X. Wang, Y . Li, Z. Zhang, X. Ma, Y . Chen, B. Jia, W. Liang,
+Q. Y u, Z. Deng, S. Huang, and Q. Li, “Move to understand a 3d scene:
+Bridging visual grounding and exploration for efficient and versatile
+embodied navigation,” in Proc. IEEE/CVF Int. Conf. Comput. Vis.
+(ICCV) , 2025, pp. 8120–8132.
+[4] Y . Liu, S. Dong, S. Wang, Y . Yin, Y . Y ang, Q. Fan, and B. Chen,
+“SLAM3R: Real-time dense scene reconstruction from monocular
+RGB videos,” arXiv preprint arXiv:2412.09401 , 2024. [Online].
+Available: https://arxiv.org/abs/2412.09401
+[5] Q. Wang, Y . Zhang, A. Holynski, A. A. Efros, and A. Kanazawa,
+“Continuous 3D perception model with persistent state,” in Proc.
+IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR) , 2025, pp.
+10 510–10 522.
+[6] Y . Lan, Y . Luo, F. Hong, S. Zhou, H. Chen, Z. Lyu, S. Y ang,
+B. Dai, C. C. Loy, and X. Pan, “STream3R: Scalable sequential 3d
+reconstruction with causal transformer,” in Int. Conf. Learn. Represent.
+(ICLR), 2026.
+[7] Y . Chen, H. Xu, C. Zheng, B. Zhuang, M. Pollefeys, A. Geiger, T.-
+J. Cham, and J. Cai, “MVSplat: Efficient 3d gaussian splatting from
+sparse multi-view images,” in Eur . Conf. Comput. Vis. (ECCV) , 2024.
+[8] J. L. Schönberger and J.-M. Frahm, “Structure-from-motion revisited,”
+in Proceedings of the IEEE Conference on Computer Vision and
+Pattern Recognition , 2016, pp. 4104–4113.
+[9] R. Mur-Artal and J. D. Tardós, “ORB-SLAM2: An open-source
+SLAM system for monocular, stereo, and RGB-D cameras,” IEEE
+Transactions on Robotics , vol. 33, no. 5, pp. 1255–1262, 2017.
+[10] B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis, “3d gaussian
+splatting for real-time radiance field rendering,” ACM Transactions on
+Graphics, vol. 42, no. 4, pp. 1–14, 2023.
+[11] S. Wang, V . Leroy, Y . Cabon, B. Chidlovskii, and J. Revaud, “DUSt3R:
+Geometric 3d vision made easy,” in Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition , 2024, pp.
+20 697–20 709.
+[12] J. Wang, M. Chen, N. Karaev, A. V edaldi, C. Rupprecht, and
+D. Novotny, “VGGT: Visual geometry grounded transformer,” in
+Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition , 2025. [Online]. Available: https://arxiv.org/abs/
+2503.11651
+[13] J. Sun, Y . Xie, L. Chen, X. Zhou, and H. Bao, “Neuralrecon: Real-
+time coherent 3d reconstruction from monocular video,” in Proc.
+IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR) , 2021, pp.
+15 598–15 607.
+[14] H. Wang and L. Agapito, “3D reconstruction with spatial memory,”
+in Int. Conf. 3D Vis. (3DV) , 2025, pp. 78–89.
+[15] W. Jang, P . Weinzaepfel, V . Leroy, L. Agapito, and J. Revaud,
+“Pow3R: Empowering unconstrained 3d reconstruction with camera
+and scene priors,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern
+Recognit. (CVPR) , 2025, pp. 1071–1081.
+[16] X. Chen, Y . Chen, Y . Xiu, A. Geiger, and A. Chen, “TTT3R: 3d
+reconstruction as test-time training,” in Int. Conf. Learn. Represent.
+(ICLR), 2026. [Online]. Available: https://openreview.net/forum?id=
+aMs6FtNaY5
+[17] N. Y okoyama, S. Ha, D. Batra, J. Wang, and B. Bucher, “VLFM:
+Vision-language frontier maps for zero-shot semantic navigation,” in
+Proc. IEEE Int. Conf. Robot. Autom. (ICRA) , 2024, pp. 42–48.
+[18] M. Savva, A. Kadian, O. Maksymets, Y . Zhao, E. Wijmans, B. Jain,
+J. Straub, J. Liu, V . Koltun, J. Malik, D. Parikh, and D. Batra, “Habitat:
+A platform for embodied AI research,” in Proc. IEEE/CVF Int. Conf.
+Comput. Vis. (ICCV) , 2019.
+[19] S. K. Ramakrishnan, A. Gokaslan, E. Wijmans, O. Maksymets,
+A. Clegg, J. Turner, E. Undersander, W. Galuba, A. Westbury, A. X.
+Chang, M. Savva, Y . Zhao, and D. Batra, “Habitat-matterport 3D
+dataset (HM3D): 1000 large-scale 3D environments for embodied AI,”
+in Proc. Neural Inf. Process. Syst. Track on Datasets and Benchmarks ,
+2021.
+[20] Y . Wu, J. An, X. Liu, Y . Zhou, Y . Wu, X. Guan, S. Y u, Y . Wang, and
+G. Li, “SoftNav: Injecting 3d scene tokens into VLMs for embodied
+navigation,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS) ,
+2026.
+[21] Q. Liu, T. Huang, Z. Zhang, and H. Tang, “Nav-R1: Reasoning and
+navigation in embodied scenes,” arXiv preprint arXiv:2509.10884 ,
+2025.
+[22] X. Wu et al. , “Sonata: Self-supervised learning of reliable point
+representations,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern
+Recognit. (CVPR) , 2025, pp. 22 193–22 204.
+[23] ——, “Point transformer v3: Simpler, faster, stronger,” in Proc.
+IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR) , 2024.

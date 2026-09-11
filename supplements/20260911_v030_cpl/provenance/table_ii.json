@@ -1,0 +1,27 @@
+{
+  "hm3d6": {
+    "binary": {
+      "raw_acc": 0.648474486778079,
+      "raw_comp": 1.0344704441359667,
+      "metric_acc": 0.5028806686079522,
+      "metric_comp": 1.068200001257477
+    },
+    "confidence": {
+      "raw_acc": 0.6288577530843295,
+      "raw_comp": 1.0031242704671157,
+      "metric_acc": 0.4964038453263704,
+      "metric_comp": 1.042174058838908
+    }
+  },
+  "external27": {
+    "binary": {
+      "raw_acc": 0.48306758156552904,
+      "raw_comp": 0.5215255246003968
+    },
+    "confidence": {
+      "raw_acc": 0.46575103645679333,
+      "raw_comp": 0.49711101873319435
+    }
+  },
+  "level": "Recompute aggregate from per-sequence measurements, not network inference"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "nav3r-objectnav-v26-ggf-chain-audit/v2",
+  "status": "passed",
+  "episode_count": 1,
+  "selection_indices": [
+    34
+  ],
+  "selection_sha256": "e05e36befc492b6cd872fc933b2ef2acdd448062aee9c3231038a7abc0ac5ccf",
+  "identity_set_exact": true,
+  "official_goal_coordinates_passed_to_policy": false,
+  "official_goal_coordinates_passed_to_low_level_controller": false,
+  "low_level_controller": "Habitat GreedyGeodesicFollower",
+  "expected_policy": "nav3r_zplusm_mtu3d",
+  "expected_control_mode": "pre_ptv3_axis_scramble",
+  "expected_adapter_kind": "candidate_local_v182",
+  "expected_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "expected_zplusm_rejection_state_policy": "reset_before_rotation_after_rejection",
+  "habitat_010m_requires_stop": true,
+  "mtu3d_025m_requires_stop": false,
+  "minimum_zplusm_acceptance": 0.0,
+  "zplusm_accepted": 134,
+  "zplusm_valid_attempts": 145,
+  "zplusm_acceptance_combined": 0.9241379310344827,
+  "zplusm_acceptance_min": 0.9241379310344827,
+  "accepted_metric_depth_error_median_median_m": 0.013800561428070068,
+  "accepted_metric_depth_error_p90_median_m": 0.03894435241818428,
+  "records": [
+    {
+      "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+      "scene_id": "GLAQ4DNUx5U",
+      "episode_id": "4",
+      "zplusm_accepted": 134,
+      "zplusm_valid_attempts": 145,
+      "zplusm_acceptance_rate": 0.9241379310344827,
+      "success_010m": 0.0,
+      "success_025m": 0.0,
+      "video_bytes": 7461337
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "schema": "nav3r-v182-v187-v189-v191-authenticity-recovery/v1",
+  "generated_at_utc": "2026-08-30T19:03:47.270668+00:00",
+  "recovery_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831",
+  "identity_statement": {
+    "v182": "three independently trained adapters; seed123 was preselected for all online runs",
+    "v187": "66-episode baseline/correct plus independent 66-episode coordinate intervention",
+    "v189": "same v182 seed123 adapter and same v187 identities; seven added causal controls",
+    "v191": "same v182 seed123 adapter; 320 fresh episodes plus the prior 66 for a 386-episode aggregate"
+  },
+  "online_adapter_seed": 123,
+  "online_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "code": {
+    "v187_formal_runner": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v187_formal/code/scripts/run_mtu3d_objectnav_ab.py",
+      "exists": true,
+      "bytes": 162426,
+      "sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+      "expected_sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+      "passed": true
+    },
+    "v187_historical_source": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/historical_sources/v187/run_mtu3d_objectnav_ab.formal.py",
+      "exists": true,
+      "bytes": 162426,
+      "sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+      "expected_sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+      "passed": true
+    },
+    "v187_objectnav_online": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v187_formal/code/nav3r/navigation/objectnav_online.py",
+      "exists": true,
+      "bytes": 16307,
+      "sha256": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+      "expected_sha256": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+      "passed": true
+    },
+    "v187_worker": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v187_formal/code/scripts/mtu3d_objectnav_worker.py",
+      "exists": true,
+      "bytes": 264512,
+      "sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+      "expected_sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+      "passed": true
+    },
+    "v187_low_level_launcher": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v187_formal/code/scripts/run_objectnav_v26_eval_h100.sh",
+      "exists": true,
+      "bytes": 10642,
+      "sha256": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+      "expected_sha256": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+      "passed": true
+    },
+    "v189_formal_analyzer": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/historical_sources/v189/analyze_objectnav_v189_v187_full_ablation66.formal.py",
+      "exists": true,
+      "bytes": 15247,
+      "sha256": "cd29d8a26a2ebda87454ff02f0e5ce8e16c924073f11a056729627d6d983386d",
+      "expected_sha256": "cd29d8a26a2ebda87454ff02f0e5ce8e16c924073f11a056729627d6d983386d",
+      "passed": true
+    },
+    "v189_amended_analyzer": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v189/analyze_objectnav_v189_v187_full_ablation66.py",
+      "exists": true,
+      "bytes": 16086,
+      "sha256": "0b2b6f4d7b013930f6b2ec5071e4e3ad909c6dba4baf8ba4c57ab5251ba56a05",
+      "expected_sha256": "0b2b6f4d7b013930f6b2ec5071e4e3ad909c6dba4baf8ba4c57ab5251ba56a05",
+      "passed": true
+    },
+    "v191_selection_builder": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v191/build_v191_fresh320_selection.py",
+      "exists": true,
+      "bytes": 4045,
+      "sha256": "b8e9cf268197dcf4c9a5ceee68248fa787a0445ab884b09d1ccb82ecf4810ec4",
+      "expected_sha256": "b8e9cf268197dcf4c9a5ceee68248fa787a0445ab884b09d1ccb82ecf4810ec4",
+      "passed": true
+    },
+    "v191_analyzer": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v191/analyze_objectnav_v191_full386.py",
+      "exists": true,
+      "bytes": 10470,
+      "sha256": "48c3eb6e33b2f5a03e086c850a4caf0bdd8852e337476629c02027c3a22ff9fa",
+      "expected_sha256": "48c3eb6e33b2f5a03e086c850a4caf0bdd8852e337476629c02027c3a22ff9fa",
+      "passed": true
+    },
+    "v191_analyzer_test": {
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/code/v191/test_analyze_objectnav_v191_full386.py",
+      "exists": true,
+      "bytes": 1414,
+      "sha256": "d6fd11128baeacc29c6d555058ba847a39e440ad013d9e9168b609c14a0f8ae8",
+      "expected_sha256": "d6fd11128baeacc29c6d555058ba847a39e440ad013d9e9168b609c14a0f8ae8",
+      "passed": true
+    }
+  },
+  "weights": {
+    "v182_offline/final_seed42/best_adapter_v182.pt": {
+      "exists": true,
+      "bytes": 11867032,
+      "sha256": "b5c52fb5ac74665821a9cd9579c5ed0aeb739e0fa061f35a9b5a5a7e9ac28ccc",
+      "expected_sha256": "b5c52fb5ac74665821a9cd9579c5ed0aeb739e0fa061f35a9b5a5a7e9ac28ccc",
+      "passed": true
+    },
+    "v182_offline/final_seed123/best_adapter_v182.pt": {
+      "exists": true,
+      "bytes": 11867032,
+      "sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+      "expected_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+      "passed": true
+    },
+    "v182_offline/final_seed777/best_adapter_v182.pt": {
+      "exists": true,
+      "bytes": 11867032,
+      "sha256": "29e89bdd39c2b6f1bcccaf39c4cd0f14764d006e61fffe0a9aa88dd2be701474",
+      "expected_sha256": "29e89bdd39c2b6f1bcccaf39c4cd0f14764d006e61fffe0a9aa88dd2be701474",
+      "passed": true
+    },
+    "v182_offline/source_seed42/best_source_v182.pt": {
+      "exists": true,
+      "bytes": 11750158,
+      "sha256": "5660f14332e9cf566ab40c4301d30b0df4956b4f736fa752dc9140e91d98aa2b",
+      "expected_sha256": "5660f14332e9cf566ab40c4301d30b0df4956b4f736fa752dc9140e91d98aa2b",
+      "passed": true
+    },
+    "v182_offline/source_seed123/best_source_v182.pt": {
+      "exists": true,
+      "bytes": 11750158,
+      "sha256": "9a9dcf098d71701ba4baf543d29edd239ebe753f199735714906cded33f47baf",
+      "expected_sha256": "9a9dcf098d71701ba4baf543d29edd239ebe753f199735714906cded33f47baf",
+      "passed": true
+    },
+    "v182_offline/source_seed777/best_source_v182.pt": {
+      "exists": true,
+      "bytes": 11750158,
+      "sha256": "da1504698cf91d0794925745db1cb904f74672f003f24adc321fe76ed600a353",
+      "expected_sha256": "da1504698cf91d0794925745db1cb904f74672f003f24adc321fe76ed600a353",
+      "passed": true
+    },
+    "v182_offline/task_adapter_v132/best_objectnav_task_adapter.pt": {
+      "exists": true,
+      "bytes": 13048515,
+      "sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+      "expected_sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+      "passed": true
+    }
+  },
+  "v182_training_cache": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/large_assets/v182_training_cache",
+    "resolved_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v177_bounded_source_onpolicy_quality_fields_train600_r2_20260822",
+    "stats": {
+      "files": 6607,
+      "bytes": 125390599091,
+      "videos": 600,
+      "point_cache_files": 5877
+    },
+    "contract_files": {
+      "teacher_labels_complete600.jsonl": {
+        "exists": true,
+        "sha256": "e3b342d2ac8f91a94f35384758b9f85781f00e6c48987fcf64f11bf401cc31b6",
+        "expected_sha256": "e3b342d2ac8f91a94f35384758b9f85781f00e6c48987fcf64f11bf401cc31b6",
+        "passed": true
+      },
+      "collection_report.json": {
+        "exists": true,
+        "sha256": "80c32053013efbacbda249a5e14022eda916ebbaff924eee331b347a9fbd8d8f",
+        "expected_sha256": "80c32053013efbacbda249a5e14022eda916ebbaff924eee331b347a9fbd8d8f",
+        "passed": true
+      },
+      "cache_audit.json": {
+        "exists": true,
+        "sha256": "f3d1886db80bce2370d9f44a6990419943d09eb71354d82c24bf70d4dba7f3ec",
+        "expected_sha256": "f3d1886db80bce2370d9f44a6990419943d09eb71354d82c24bf70d4dba7f3ec",
+        "passed": true
+      }
+    }
+  },
+  "original_runs": {
+    "v187_main66": {
+      "files": 208,
+      "bytes": 1046271630,
+      "videos": 132,
+      "point_cache_files": 0,
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v187_main66",
+      "resolved_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v187_state_synced_confirmatory66_r1_20260823",
+      "expected_videos": 132,
+      "video_count_passed": true
+    },
+    "v187_coordinate66": {
+      "files": 106,
+      "bytes": 567701868,
+      "videos": 66,
+      "point_cache_files": 0,
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v187_coordinate66",
+      "resolved_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v187_state_synced_coordinate66_r1_20260823",
+      "expected_videos": 66,
+      "video_count_passed": true
+    },
+    "v189_ablation66": {
+      "files": 609,
+      "bytes": 3946905002,
+      "videos": 462,
+      "point_cache_files": 0,
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v189_ablation66",
+      "resolved_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v189_v187_full_ablation66_r1_20260824",
+      "expected_videos": 462,
+      "video_count_passed": true
+    },
+    "v191_fresh320_full386": {
+      "files": 1176,
+      "bytes": 8203924995,
+      "videos": 960,
+      "point_cache_files": 0,
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/original_runs/v191_fresh320_full386",
+      "resolved_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824",
+      "expected_videos": 960,
+      "video_count_passed": true
+    }
+  },
+  "hugging_face_full_audit": {
+    "schema": "nav3r-objectnav-v182-v187-v189-v191-hf-online-audit/v1",
+    "repo_id": "AIGeeksGroup/Nav3R",
+    "revision": "ad2226d69f940d834e1d33f5f6d028be040d5824",
+    "private": true,
+    "gated": false,
+    "prefix": "experiments/objectnav_v182_v187_v189_v191",
+    "counts": {
+      "all_files": 2266,
+      "all_videos": 1620,
+      "v187_videos": 198,
+      "v189_videos": 462,
+      "v191_videos": 960
+    },
+    "total_bytes": 13920164321,
+    "lfs_verified": 1716,
+    "git_blob_verified": 550,
+    "errors": [],
+    "passed": true
+  },
+  "historical_source_boundary": {
+    "v187": "formal source restored byte-exact to preregistered SHA; matching 2026-08-23 CPython 3.9 bytecode also preserved",
+    "v189": "formal preregistered analyzer restored byte-exact; amended analyzer retained separately because it fixes action/action_id input-schema compatibility without changing preregistered metrics or gates"
+  },
+  "errors": [],
+  "passed": true
+}

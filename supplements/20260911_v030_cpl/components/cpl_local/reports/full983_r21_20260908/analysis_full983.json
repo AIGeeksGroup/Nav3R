@@ -1,0 +1,315 @@
+{
+  "schema": "nav3r-objectnav-v191-cpl-full-val36-analysis/v2",
+  "status": "passed",
+  "integrity_gates": {
+    "all_fresh917_chain_and_video_audits_passed": true
+  },
+  "effect_checks_report_only": {
+    "fresh917_correct_above_baseline_sr025_and_spl025": true
+  },
+  "scope": {
+    "primary_identity_fresh_episode_count": 917,
+    "reused_frozen_episode_count": 66,
+    "combined_full_episode_count": 983,
+    "scene_count": 36,
+    "same_scenes_as_v187_cpl": true,
+    "full983_arms": [
+      "baseline",
+      "correct"
+    ],
+    "raw_rgbd_control_scope": "balanced66_all36_scenes_only"
+  },
+  "primary_fresh917": {
+    "summaries": {
+      "baseline": {
+        "success_010m": 0.1450381679389313,
+        "spl_010m": 0.03078525385106611,
+        "success_025m": 0.4133042529989095,
+        "spl_025m": 0.08636279563967333,
+        "soft_spl": 0.14155923097256268,
+        "final_dtg_m": 2.8397352638712303,
+        "collision_per_action_rate": 0.00495312445344576,
+        "path_length_m": 29.047567203661472,
+        "steps": 222.65430752453653
+      },
+      "correct": {
+        "success_010m": 0.16902944383860413,
+        "spl_010m": 0.039612561984589935,
+        "success_025m": 0.5103598691384951,
+        "spl_025m": 0.1189443673408241,
+        "soft_spl": 0.1587293395505577,
+        "final_dtg_m": 2.5532842881445883,
+        "collision_per_action_rate": 0.005393974798426519,
+        "path_length_m": 27.687784868359287,
+        "steps": 214.35441657579062
+      }
+    },
+    "comparisons": {
+      "correct_vs_baseline": {
+        "benefit_point_estimate": {
+          "success_010m": 0.023991275899672843,
+          "spl_010m": 0.008827308133523826,
+          "success_025m": 0.09705561613958558,
+          "spl_025m": 0.032581571701150766,
+          "soft_spl": 0.01717010857799503,
+          "final_dtg_m": 0.286450975726642,
+          "collision_per_action_rate": -0.0004408503449807588,
+          "path_length_m": 1.3597823353021852,
+          "steps": 8.299890948745912
+        },
+        "scene_cluster_bootstrap_ci95": {
+          "success_010m": [
+            -3.327793605571441e-05,
+            0.04843490819879702
+          ],
+          "spl_010m": [
+            0.002095491336649254,
+            0.015681367742783604
+          ],
+          "success_025m": [
+            0.06287037037037038,
+            0.13274322796545018
+          ],
+          "spl_025m": [
+            0.022460788204366488,
+            0.042866820870753615
+          ],
+          "soft_spl": [
+            0.01015544974140627,
+            0.023934356551505553
+          ],
+          "final_dtg_m": [
+            0.06140420568771339,
+            0.48480574862987863
+          ],
+          "collision_per_action_rate": [
+            -0.0008827729970699986,
+            -3.753764714642309e-05
+          ],
+          "path_length_m": [
+            0.5654925182964757,
+            2.1876322576532568
+          ],
+          "steps": [
+            2.7671426027676023,
+            14.08999019807353
+          ]
+        },
+        "episode_direction": {
+          "success_010m": {
+            "positive": 86,
+            "negative": 64,
+            "ties": 767
+          },
+          "spl_010m": {
+            "positive": 112,
+            "negative": 78,
+            "ties": 727
+          },
+          "success_025m": {
+            "positive": 166,
+            "negative": 77,
+            "ties": 674
+          },
+          "spl_025m": {
+            "positive": 294,
+            "negative": 165,
+            "ties": 458
+          },
+          "soft_spl": {
+            "positive": 372,
+            "negative": 279,
+            "ties": 266
+          },
+          "final_dtg_m": {
+            "positive": 407,
+            "negative": 310,
+            "ties": 200
+          },
+          "collision_per_action_rate": {
+            "positive": 251,
+            "negative": 270,
+            "ties": 396
+          },
+          "path_length_m": {
+            "positive": 392,
+            "negative": 326,
+            "ties": 199
+          },
+          "steps": {
+            "positive": 368,
+            "negative": 320,
+            "ties": 229
+          }
+        }
+      }
+    }
+  },
+  "combined_full983": {
+    "summaries": {
+      "baseline": {
+        "success_010m": 0.14852492370295015,
+        "spl_010m": 0.03198311214686696,
+        "success_025m": 0.41200406917599186,
+        "spl_025m": 0.08761395610253082,
+        "soft_spl": 0.14143187342786148,
+        "final_dtg_m": 2.871714124691958,
+        "collision_per_action_rate": 0.004914657940707846,
+        "path_length_m": 29.026897970214176,
+        "steps": 222.26042726347916
+      },
+      "correct": {
+        "success_010m": 0.1688708036622584,
+        "spl_010m": 0.04027167231704753,
+        "success_025m": 0.5076297049847406,
+        "spl_025m": 0.1190867526202247,
+        "soft_spl": 0.15889055385819142,
+        "final_dtg_m": 2.594682809508558,
+        "collision_per_action_rate": 0.005288508486100347,
+        "path_length_m": 27.36180492810311,
+        "steps": 211.78433367243133
+      }
+    },
+    "comparisons": {
+      "correct_vs_baseline": {
+        "benefit_point_estimate": {
+          "success_010m": 0.020345879959308255,
+          "spl_010m": 0.008288560170180571,
+          "success_025m": 0.09562563580874872,
+          "spl_025m": 0.03147279651769387,
+          "soft_spl": 0.017458680430329943,
+          "final_dtg_m": 0.27703131518339985,
+          "collision_per_action_rate": -0.00037385054539250135,
+          "path_length_m": 1.6650930421110672,
+          "steps": 10.476093591047828
+        },
+        "scene_cluster_bootstrap_ci95": {
+          "success_010m": [
+            -0.0035048190090460575,
+            0.04473827299914256
+          ],
+          "spl_010m": [
+            0.0018550426585402825,
+            0.01496253550209731
+          ],
+          "success_025m": [
+            0.06259018759018758,
+            0.13095216310796018
+          ],
+          "spl_025m": [
+            0.02182280260374581,
+            0.04132828424465774
+          ],
+          "soft_spl": [
+            0.011130277227619202,
+            0.02377481760774221
+          ],
+          "final_dtg_m": [
+            0.05928859252904286,
+            0.47376068698172846
+          ],
+          "collision_per_action_rate": [
+            -0.0007843734288992063,
+            9.477779939400608e-06
+          ],
+          "path_length_m": [
+            0.9065890364684623,
+            2.472662212086454
+          ],
+          "steps": [
+            5.112747015185119,
+            16.143304820403248
+          ]
+        },
+        "episode_direction": {
+          "success_010m": {
+            "positive": 92,
+            "negative": 72,
+            "ties": 819
+          },
+          "spl_010m": {
+            "positive": 121,
+            "negative": 87,
+            "ties": 775
+          },
+          "success_025m": {
+            "positive": 176,
+            "negative": 82,
+            "ties": 725
+          },
+          "spl_025m": {
+            "positive": 318,
+            "negative": 173,
+            "ties": 492
+          },
+          "soft_spl": {
+            "positive": 408,
+            "negative": 297,
+            "ties": 278
+          },
+          "final_dtg_m": {
+            "positive": 433,
+            "negative": 342,
+            "ties": 208
+          },
+          "collision_per_action_rate": {
+            "positive": 273,
+            "negative": 289,
+            "ties": 421
+          },
+          "path_length_m": {
+            "positive": 432,
+            "negative": 344,
+            "ties": 207
+          },
+          "steps": {
+            "positive": 407,
+            "negative": 338,
+            "ties": 238
+          }
+        }
+      }
+    },
+    "interpretation": "descriptive union of preregistered prior66 and identity-fresh917"
+  },
+  "fresh917_audits": {
+    "baseline": {
+      "chain": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_full983_final_r21_20260908/fresh917/baseline_chain_audit.json",
+        "sha256": "8a57e1e625d1c04a449a17effb69cea356071cb55508f964eb63334d592dbb45",
+        "status": "passed",
+        "episode_count": 917,
+        "passed": true
+      },
+      "video": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_full983_final_r21_20260908/fresh917/baseline_video_audit.json",
+        "sha256": "6545b22c7000af74ff6674ee379e54335337fd3dc4d793b6dde626002b9f4e90",
+        "status": "passed",
+        "video_count": 917,
+        "passed": true
+      }
+    },
+    "correct": {
+      "chain": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_full983_final_r21_20260908/fresh917/correct_chain_audit.json",
+        "sha256": "bb8e9b83b9565ba620935c31b2e5ae65bce31c75bce0b29f4cc43a7f8f3b24a2",
+        "status": "passed",
+        "episode_count": 917,
+        "passed": true
+      },
+      "video": {
+        "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_full983_final_r21_20260908/fresh917/correct_video_audit.json",
+        "sha256": "09d6e268c1101920f98bfd0c9febb9c15ff71f5bb8e754cc43bdfe00c0bb16ef",
+        "status": "passed",
+        "video_count": 917,
+        "passed": true
+      }
+    }
+  },
+  "input_sha256": {
+    "fresh_selection": "662ca6cdc938c7edaafb109153993bd02e55c0d236328640e8b4a1e1ba1b8eaf",
+    "full_selection": "50e503e6a8bc74d2d9d784a60bc2c6c05ece24fbcb7c881eaf277f1cba2b05ee",
+    "prior_selection": "7d0c5eae3ada3fd5a983a6cc202fedc66ec851e1e2e52b6cd1a810e4c5f11c44",
+    "preregistration": "3ae8267c60d0936b736b60d7fd8e31dd92469306fa44fff0a0d4148b52e3d228"
+  }
+}

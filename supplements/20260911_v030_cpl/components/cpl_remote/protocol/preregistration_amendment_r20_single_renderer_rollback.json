@@ -1,0 +1,17 @@
+{
+  "schema": "nav3r-objectnav-cpl-scheduling-amendment/r20",
+  "prepared_at": "2026-09-08T02:00:00+08:00",
+  "reason": "After r19 shared GPU7 rendering, both correct queues had three exit134 events. A historical report already documents this risk; VRAM headroom was not a sufficient preflight criterion.",
+  "causality_limit": "Timing and prior isolation evidence implicate concurrent rendering; no new native backtrace establishes the precise driver-level cause.",
+  "containment": "Only new shard7 subtree stopped at 2026-09-07T17:56:00Z; all logs retained. Original shard5 resume and renderer were not signalled.",
+  "execution": [
+    {"shard": 5, "condition": "correct", "indices": "439-526", "worker_gpu": 6, "renderer_gpu": 7, "action": "preserve original in-flight resume"},
+    {"shard": 5, "condition": "baseline", "indices": "439-526", "worker_gpu": 5, "renderer_gpu": 6, "action": "after prior correct completes"},
+    {"shard": 7, "condition": "correct", "indices": "614-700", "worker_gpu": 5, "renderer_gpu": 6, "maximum_additional_attempts": 16},
+    {"shard": 7, "condition": "baseline", "indices": "614-700", "worker_gpu": 5, "renderer_gpu": 6, "maximum_additional_attempts": 20}
+  ],
+  "attempt_accounting": "Shard7 correct used three aborted attempts plus one manually interrupted attempt; at most16 additional attempts retain the original20 overall limit.",
+  "guard": "One formal Habitat renderer at any time; no shared-renderer or four-context retries. Wait for source completion, then check absence of live formal renderers before each launch.",
+  "preserved": ["all identities and shard membership", "all complete outcomes including failures", "all interrupted logs", "correct-before-baseline within each shard", "model/reconstruction/navigation/video code", "weights/data/seeds/batches/thresholds", "identity-based resume only"],
+  "eta": "Remaining single-context work approximately8-12h, revised after r19 instability; no guaranteed parallel speedup."
+}

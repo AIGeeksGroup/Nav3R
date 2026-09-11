@@ -1,0 +1,14 @@
+# Dense teaser revision log
+
+All four numbered static snapshots are retained. Each was rendered from the PDF at 1520 px, 480 px and 2100 px. Geometry and source colors are unchanged throughout.
+
+1. **Dense baseline.** Replaced the 131,072-point bounded navigation-map source with accepted original prediction increments. 152,106 / 1,121,894 / 6,110,549 point observations at views 1 / 8 / 40. Every static source point projects inside its inset. The first stage appeared edge-on at yaw 270 degrees. Footer minimum type was 7.29 pt at 7-inch print width.
+2. **Camera comparison.** Evaluated 15 yaw/elevation combinations and rendered a full round at yaw 280, elevation 18. More of the first-view wall was visible, but the foreground door hid more of the bed in the final stage. Kept all points and outliers; no geometric cropping or filtering was used.
+3. **Compromise view and text hierarchy.** Chose yaw 275, elevation 18 for the paper. Enlarged header and provenance type; shortened the footer to avoid two long competing statements. Minimum type rose to 7.63 pt. The full and narrow previews retain the input-to-output hierarchy without label overlap.
+4. **Scientific distinction and print finishing.** Explicitly labelled the cache as a bounded feature cache, separate from uncompressed dense outputs. Increased native camera-wire strokes from 0.50 to 0.60 pt and added 10 canvas pixels of bottom breathing room. Final PDF typography and insets inspected at full, narrow and print-resolution renders. Dense point texture, holes and local prediction deformation remain visible.
+
+The movie retains a fixed world center and scale across reconstruction growth and the closed display-camera motion. A labelled replay separator distinguishes the opening final-state preview from chronological reconstruction. Playback is edited, not a throughput measurement. The input inset shows the same current source observation, including rejected updates labelled `Geometry retained`.
+
+The pure-vector scanner's 18 image/data-URI findings are retained: six real RGB photographs and three genuine point-cloud render insets are explicitly authorized. Its free-label and camera-line warnings are flowchart heuristics; the labels are grid-aligned and the camera lines are projected sensor glyphs, not disconnected flowchart edges. Native text overlap and canvas overflow checks are separate and must pass. The delivered SVG is a hybrid vector layout, not a claim of all-vector imagery.
+
+The isolated remote export left the checkpoint, code snapshots, input observations and old predictions unchanged. The original navigation merge ran unchanged and all 40 original navigation outputs were reproduced exactly. The new arrays are an output-only side channel. No original remote file, benchmark configuration, manuscript or Overleaf project was edited.

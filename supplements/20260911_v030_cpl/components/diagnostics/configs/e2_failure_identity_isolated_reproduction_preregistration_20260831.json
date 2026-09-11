@@ -1,0 +1,42 @@
+{
+  "schema": "nav3r-e2-failure-identity-isolated-reproduction-preregistration/v1",
+  "created_at": "2026-08-31T20:30:00+08:00",
+  "created_before_diagnostic_outcomes": true,
+  "purpose": "Distinguish a deterministic episode/input failure from accumulated process, resource, or recurrent-state failure after the incomplete E2 formal run.",
+  "formal_e2_result_directory": "results/e2_every_observation_formal_disjoint_pairs_r1",
+  "formal_e2_status": "failed_incomplete_48_of_66",
+  "failed_selection_index": 43,
+  "episode_identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+  "scene_id": "5cdEh9F2hJL",
+  "episode_id": "4",
+  "object_category": "tv_monitor",
+  "arms_in_fixed_order": [
+    "every_observation",
+    "defer_commit_until_translation"
+  ],
+  "maximum_steps_per_arm": 13,
+  "initial_scan_turns": 12,
+  "scope": "architecture_and_runtime_diagnostic_only",
+  "not_navigation_performance_evidence": true,
+  "fixed_model": "v182_seed123_plus_v183_active_class_safe",
+  "fixed_point_control": "none",
+  "fixed_selection_sha256": "e05e36befc492b6cd872fc933b2ef2acdd448062aee9c3231038a7abc0ac5ccf",
+  "fixed_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "fixed_task_adapter_sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+  "gpu_topology": {
+    "worker_physical_gpu": 2,
+    "habitat_renderer_physical_gpu": 7,
+    "reason": "GPU4-7 lacked enough free memory for the model worker at launch; GPU7 had sufficient space for one renderer. The two arms use the same pair sequentially."
+  },
+  "interpretation": {
+    "both_arms_reach_first_decision": "The failed identity is valid; formal E2 most likely failed because of accumulated process/resource/recurrent-state conditions rather than deterministic input incompatibility.",
+    "every_observation_fails_and_defer_passes": "The schedule changes first-decision cache viability and E2 has a method-level runtime defect.",
+    "both_arms_fail": "The isolated topology or episode input is not viable; investigate input and resource provenance before further experiments."
+  },
+  "prohibitions": [
+    "Do not treat the 13-step records as navigation metrics.",
+    "Do not relax the reconstruction quality gates.",
+    "Do not replace or delete the incomplete formal E2 evidence.",
+    "Do not select a conclusion after observing only one arm."
+  ]
+}

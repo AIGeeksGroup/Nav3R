@@ -1,0 +1,11 @@
+--- v030_zh_literal_review/root_zh_literal.tex (before)
++++ v030_zh_literal_review/root_zh_literal.tex
+@@ -192,7 +192,7 @@
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/navigation_interface.pdf}
+-\caption{\textbf{已接纳几何先成为局部证据，再影响动作。} (a) 度量标定与深度一致性检查先于原子提交；拒绝提议时保留地图/缓存并重置观测流。(b) 以候选项为中心的壳层提供冻结 PTv3 内容，半径为 0.5/1.5/3.0m，容量为 32/20/12。几何、质量与仅用于对象的语义引导键；PTv3 提供值。(c) 残差进入冻结第 3 层与第 4 层之间。仲裁器在相同状态下选择点云信息或冻结 Ground logits；Decision 保持冻结。空间图形为示意。}
++\caption{\textbf{已接纳几何通过局部读取和可回退仲裁接入冻结策略。} (a) Nav3R 对更新进行度量标定与接纳检查；拒绝时保留地图/缓存并重置观测流。(b) 以候选项为中心的互斥壳层提供局部 PTv3 内容。PTv3 同时提供键和值；几何、质量及仅用于物体候选的语义额外调节键。(c) 门控残差注入冻结的第 3 与第 4 层之间。两次解码共享冻结权重，$A_t$ 选择 Ground，Decision 始终来自基线。RGB 与几何来自经核验的 ObjectNav 回放；所示候选用于说明早期保护状态（$A_t=0$）下的局部支撑，并非执行航点。圆环表示三维壳层的水平截面；特征块表示机制，而非实测注意力。}
+ \label{fig:method_overview}
+ \end{figure*}
+ 

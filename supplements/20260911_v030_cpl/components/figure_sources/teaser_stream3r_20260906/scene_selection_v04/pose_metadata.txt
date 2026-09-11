@@ -1,0 +1,711 @@
+SCENE 5cdEh9F2hJL
+known_camera_calibration.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-calibration/v1",
+  "geometry_source": "zplusm_learned_depth_multiwindow_known_camera",
+  "reference_depth_used": false,
+  "point_level_registration_used": false,
+  "known_camera_intrinsics_used": true,
+  "known_camera_poses_used": true,
+  "uses_navigation_labels_or_metrics": false,
+  "window_count": 9,
+  "input_points": 258292,
+  "output_points": 119057,
+  "max_points": 131072
+}
+
+fixed_reference.json {
+  "schema": "nav3r-ptv3-fixed-reference/v1",
+  "scene_id": "5cdEh9F2hJL",
+  "coordinate_frame": "habitat_world_xyz_y_up_opengl_camera",
+  "selected_camera_index": 0,
+  "selected_camera_file": null,
+  "camera_pose_source": "canonical_verified_reference",
+  "reference_camera_c2w_opengl": [
+    [
+      0.43340086936950684,
+      0.0,
+      -0.9012012481689453,
+      0.8129874467849731
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1.0184026956558228
+    ],
+    [
+      0.9012012481689453,
+      0.0,
+      0.43340086936950684,
+      1.282238483428955
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "trusted_voxels": 85572,
+  "minimum_trusted_voxels": 128,
+  "meets_minimum_trusted_voxels": true,
+  "selection_rule": "fixed_canonical_verified_reference_then_frozen_preprocess_gate",
+  "preprocess_config": {
+    "grid_size_m": 0.02,
+    "max_points": 131072,
+    "min_points": 128,
+    "min_confidence": 1e-05,
+    "confidence_percentile": 25.0,
+    "max_range_m": 12.0
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "status": "valid",
+      "trusted_points_before_voxelization": 89293,
+      "trusted_voxels": 85572,
+      "confidence_threshold": 5.718318462371826
+    }
+  ],
+  "grid_trials": [
+    {
+      "grid_size_m": 0.02,
+      "best_camera_index": 0,
+      "best_trusted_voxels": 85572,
+      "meets_minimum_trusted_voxels": true,
+      "candidates": [
+        {
+          "index": 0,
+          "status": "valid",
+          "trusted_points_before_voxelization": 89293,
+          "trusted_voxels": 85572,
+          "confidence_threshold": 5.718318462371826
+        }
+      ]
+    }
+  ],
+  "quality_claim_allowed": false,
+  "canonical_reference_reused": true,
+  "canonical_reference_path": "/opt/data/gaomingju/Nav3R0805/runtime/ptv3/reconstructed_hm3d_known_camera_rgb_scale_support2_005_dropfloor_32768_5val/scans_train/5cdEh9F2hJL/fixed_reference.json",
+  "canonical_reference_sha256": "592358f1cf7568958e3659af782aeeabfa63bd3843f87ba9f1c31cf597d65226",
+  "canonical_reference_scene_id": "5cdEh9F2hJL"
+}
+
+sim3_alignment.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-identity-alignment/v1",
+  "scene_id": "5cdEh9F2hJL",
+  "source_frame": "habitat_world_xyz_y_up",
+  "target_frame": "habitat_world_xyz_y_up",
+  "scale": 1.0,
+  "rmse_m": 0.017525567714613312,
+  "sim3_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "training_alignment_allowed": true,
+  "quality_claim_allowed": false,
+  "window_camera_rmse_m": [
+    0.0038627208651022533,
+    0.01123092816170374,
+    0.014641727181780544,
+    0.010767449264098219,
+    0.01615956667258689,
+    0.01490186184092488,
+    0.017525567714613312,
+    0.007362815916735449,
+    0.0038627208651022533
+  ]
+}
+
+SCENE 6s7QHgap2fW
+known_camera_calibration.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-calibration/v1",
+  "geometry_source": "zplusm_learned_depth_multiwindow_known_camera",
+  "reference_depth_used": false,
+  "point_level_registration_used": false,
+  "known_camera_intrinsics_used": true,
+  "known_camera_poses_used": true,
+  "uses_navigation_labels_or_metrics": false,
+  "window_count": 5,
+  "input_points": 148335,
+  "output_points": 86056,
+  "max_points": 131072
+}
+
+fixed_reference.json {
+  "schema": "nav3r-ptv3-fixed-reference/v1",
+  "scene_id": "6s7QHgap2fW",
+  "coordinate_frame": "habitat_world_xyz_y_up_opengl_camera",
+  "selected_camera_index": 0,
+  "selected_camera_file": null,
+  "camera_pose_source": "canonical_verified_reference",
+  "reference_camera_c2w_opengl": [
+    [
+      -0.22586512565612793,
+      0.0,
+      -0.9741587042808533,
+      4.622922420501709
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      3.8994359970092773
+    ],
+    [
+      0.9741587042808533,
+      0.0,
+      -0.22586512565612793,
+      -0.8407645225524902
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "trusted_voxels": 60391,
+  "minimum_trusted_voxels": 128,
+  "meets_minimum_trusted_voxels": true,
+  "selection_rule": "fixed_canonical_verified_reference_then_frozen_preprocess_gate",
+  "preprocess_config": {
+    "grid_size_m": 0.02,
+    "max_points": 131072,
+    "min_points": 128,
+    "min_confidence": 1e-05,
+    "confidence_percentile": 25.0,
+    "max_range_m": 12.0
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "status": "valid",
+      "trusted_points_before_voxelization": 64542,
+      "trusted_voxels": 60391,
+      "confidence_threshold": 3.3838350772857666
+    }
+  ],
+  "grid_trials": [
+    {
+      "grid_size_m": 0.02,
+      "best_camera_index": 0,
+      "best_trusted_voxels": 60391,
+      "meets_minimum_trusted_voxels": true,
+      "candidates": [
+        {
+          "index": 0,
+          "status": "valid",
+          "trusted_points_before_voxelization": 64542,
+          "trusted_voxels": 60391,
+          "confidence_threshold": 3.3838350772857666
+        }
+      ]
+    }
+  ],
+  "quality_claim_allowed": false,
+  "canonical_reference_reused": true,
+  "canonical_reference_path": "/opt/data/gaomingju/Nav3R0805/runtime/ptv3/reconstructed_hm3d_known_camera_rgb_scale_support2_005_dropfloor_32768_5val/scans_train/6s7QHgap2fW/fixed_reference.json",
+  "canonical_reference_sha256": "28e45f1f81c5675ca630333ed707f16bab5e1ea0e2b9beb726cb30502b2a1644",
+  "canonical_reference_scene_id": "6s7QHgap2fW"
+}
+
+sim3_alignment.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-identity-alignment/v1",
+  "scene_id": "6s7QHgap2fW",
+  "source_frame": "habitat_world_xyz_y_up",
+  "target_frame": "habitat_world_xyz_y_up",
+  "scale": 1.0,
+  "rmse_m": 0.19401392589567937,
+  "sim3_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "training_alignment_allowed": true,
+  "quality_claim_allowed": false,
+  "window_camera_rmse_m": [
+    0.0056524311341856325,
+    0.008134979486391851,
+    0.012701864648128598,
+    0.08820504547136067,
+    0.19401392589567937
+  ]
+}
+
+SCENE cvZr5TUy5C5
+known_camera_calibration.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-calibration/v1",
+  "geometry_source": "zplusm_learned_depth_multiwindow_known_camera",
+  "reference_depth_used": false,
+  "point_level_registration_used": false,
+  "known_camera_intrinsics_used": true,
+  "known_camera_poses_used": true,
+  "uses_navigation_labels_or_metrics": false,
+  "window_count": 7,
+  "input_points": 190668,
+  "output_points": 116720,
+  "max_points": 131072
+}
+
+fixed_reference.json {
+  "schema": "nav3r-ptv3-fixed-reference/v1",
+  "scene_id": "cvZr5TUy5C5",
+  "coordinate_frame": "habitat_world_xyz_y_up_opengl_camera",
+  "selected_camera_index": 0,
+  "selected_camera_file": null,
+  "camera_pose_source": "canonical_verified_reference",
+  "reference_camera_c2w_opengl": [
+    [
+      0.9642900228500366,
+      0.0,
+      0.2648484706878662,
+      -2.133661985397339
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1.0721640586853027
+    ],
+    [
+      -0.2648484706878662,
+      0.0,
+      0.9642900228500366,
+      1.9743863344192505
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "trusted_voxels": 83068,
+  "minimum_trusted_voxels": 128,
+  "meets_minimum_trusted_voxels": true,
+  "selection_rule": "fixed_canonical_verified_reference_then_frozen_preprocess_gate",
+  "preprocess_config": {
+    "grid_size_m": 0.02,
+    "max_points": 131072,
+    "min_points": 128,
+    "min_confidence": 1e-05,
+    "confidence_percentile": 25.0,
+    "max_range_m": 12.0
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "status": "valid",
+      "trusted_points_before_voxelization": 87540,
+      "trusted_voxels": 83068,
+      "confidence_threshold": 2.2897794246673584
+    }
+  ],
+  "grid_trials": [
+    {
+      "grid_size_m": 0.02,
+      "best_camera_index": 0,
+      "best_trusted_voxels": 83068,
+      "meets_minimum_trusted_voxels": true,
+      "candidates": [
+        {
+          "index": 0,
+          "status": "valid",
+          "trusted_points_before_voxelization": 87540,
+          "trusted_voxels": 83068,
+          "confidence_threshold": 2.2897794246673584
+        }
+      ]
+    }
+  ],
+  "quality_claim_allowed": false,
+  "canonical_reference_reused": true,
+  "canonical_reference_path": "/opt/data/gaomingju/Nav3R0805/runtime/ptv3/reconstructed_hm3d_known_camera_rgb_scale_support2_005_dropfloor_32768_5val/scans_train/cvZr5TUy5C5/fixed_reference.json",
+  "canonical_reference_sha256": "9c9a081d468931486ef667eb50344edfe91908ded8da1fdd6a289814818afb96",
+  "canonical_reference_scene_id": "cvZr5TUy5C5"
+}
+
+sim3_alignment.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-identity-alignment/v1",
+  "scene_id": "cvZr5TUy5C5",
+  "source_frame": "habitat_world_xyz_y_up",
+  "target_frame": "habitat_world_xyz_y_up",
+  "scale": 1.0,
+  "rmse_m": 0.05366019385097142,
+  "sim3_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "training_alignment_allowed": true,
+  "quality_claim_allowed": false,
+  "window_camera_rmse_m": [
+    0.014798408159096287,
+    0.019209869189747306,
+    0.04488072218205837,
+    0.05366019385097142,
+    0.032867697440513446,
+    0.014798408159096287,
+    0.014380805070390329
+  ]
+}
+
+SCENE p53SfW6mjZe
+known_camera_calibration.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-calibration/v1",
+  "geometry_source": "zplusm_learned_depth_multiwindow_known_camera",
+  "reference_depth_used": false,
+  "point_level_registration_used": false,
+  "known_camera_intrinsics_used": true,
+  "known_camera_poses_used": true,
+  "uses_navigation_labels_or_metrics": false,
+  "window_count": 24,
+  "input_points": 651154,
+  "output_points": 100376,
+  "max_points": 131072
+}
+
+fixed_reference.json {
+  "schema": "nav3r-ptv3-fixed-reference/v1",
+  "scene_id": "p53SfW6mjZe",
+  "coordinate_frame": "habitat_world_xyz_y_up_opengl_camera",
+  "selected_camera_index": 0,
+  "selected_camera_file": null,
+  "camera_pose_source": "canonical_verified_reference",
+  "reference_camera_c2w_opengl": [
+    [
+      -0.08708906173706055,
+      0.0,
+      0.996200680732727,
+      -2.700216054916382
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1.7010302543640137
+    ],
+    [
+      -0.996200680732727,
+      0.0,
+      -0.08708906173706055,
+      -0.02094757743179798
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "trusted_voxels": 68344,
+  "minimum_trusted_voxels": 128,
+  "meets_minimum_trusted_voxels": true,
+  "selection_rule": "fixed_canonical_verified_reference_then_frozen_preprocess_gate",
+  "preprocess_config": {
+    "grid_size_m": 0.02,
+    "max_points": 131072,
+    "min_points": 128,
+    "min_confidence": 1e-05,
+    "confidence_percentile": 25.0,
+    "max_range_m": 12.0
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "status": "valid",
+      "trusted_points_before_voxelization": 68838,
+      "trusted_voxels": 68344,
+      "confidence_threshold": 2.3166441917419434
+    }
+  ],
+  "grid_trials": [
+    {
+      "grid_size_m": 0.02,
+      "best_camera_index": 0,
+      "best_trusted_voxels": 68344,
+      "meets_minimum_trusted_voxels": true,
+      "candidates": [
+        {
+          "index": 0,
+          "status": "valid",
+          "trusted_points_before_voxelization": 68838,
+          "trusted_voxels": 68344,
+          "confidence_threshold": 2.3166441917419434
+        }
+      ]
+    }
+  ],
+  "quality_claim_allowed": false,
+  "canonical_reference_reused": true,
+  "canonical_reference_path": "/opt/data/gaomingju/Nav3R0805/runtime/ptv3/reconstructed_hm3d_known_camera_rgb_scale_support2_005_dropfloor_32768_5val/scans_train/p53SfW6mjZe/fixed_reference.json",
+  "canonical_reference_sha256": "a75ce0e5bea869c7cfad423a4857c2265cba8eda3443f47c3af830ae6a761fd1",
+  "canonical_reference_scene_id": "p53SfW6mjZe"
+}
+
+sim3_alignment.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-identity-alignment/v1",
+  "scene_id": "p53SfW6mjZe",
+  "source_frame": "habitat_world_xyz_y_up",
+  "target_frame": "habitat_world_xyz_y_up",
+  "scale": 1.0,
+  "rmse_m": 0.03132167592682206,
+  "sim3_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "training_alignment_allowed": true,
+  "quality_claim_allowed": false,
+  "window_camera_rmse_m": [
+    0.019018171563778007,
+    0.008400965444700186,
+    0.01791806329024779,
+    0.012254653394515218,
+    0.014562440314315351,
+    0.010289775656638037,
+    0.019125625210427728,
+    0.011323126322914975,
+    0.016387146242828558,
+    0.005713815341165378,
+    0.006229195082262633,
+    0.004403793142175322,
+    0.005701026756194452,
+    0.005289711342094012,
+    0.009188552940760443,
+    0.006187658708980037,
+    0.008336635405181612,
+    0.016736645866338065,
+    0.027790725968123674,
+    0.031313515375291756,
+    0.025648568842456487,
+    0.02749176531757668,
+    0.0299844508939836,
+    0.03132167592682206
+  ]
+}
+
+SCENE wcojb4TFT35
+known_camera_calibration.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-calibration/v1",
+  "geometry_source": "zplusm_learned_depth_multiwindow_known_camera",
+  "reference_depth_used": false,
+  "point_level_registration_used": false,
+  "known_camera_intrinsics_used": true,
+  "known_camera_poses_used": true,
+  "uses_navigation_labels_or_metrics": false,
+  "window_count": 6,
+  "input_points": 165481,
+  "output_points": 121256,
+  "max_points": 131072
+}
+
+fixed_reference.json {
+  "schema": "nav3r-ptv3-fixed-reference/v1",
+  "scene_id": "wcojb4TFT35",
+  "coordinate_frame": "habitat_world_xyz_y_up_opengl_camera",
+  "selected_camera_index": 0,
+  "selected_camera_file": null,
+  "camera_pose_source": "canonical_verified_reference",
+  "reference_camera_c2w_opengl": [
+    [
+      0.050205886363983154,
+      0.0,
+      -0.9987388849258423,
+      -2.5903537273406982
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.6882811784744263
+    ],
+    [
+      0.9987388849258423,
+      0.0,
+      0.050205886363983154,
+      -14.897241592407227
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "trusted_voxels": 86816,
+  "minimum_trusted_voxels": 128,
+  "meets_minimum_trusted_voxels": true,
+  "selection_rule": "fixed_canonical_verified_reference_then_frozen_preprocess_gate",
+  "preprocess_config": {
+    "grid_size_m": 0.02,
+    "max_points": 131072,
+    "min_points": 128,
+    "min_confidence": 1e-05,
+    "confidence_percentile": 25.0,
+    "max_range_m": 12.0
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "status": "valid",
+      "trusted_points_before_voxelization": 90942,
+      "trusted_voxels": 86816,
+      "confidence_threshold": 3.8882155418395996
+    }
+  ],
+  "grid_trials": [
+    {
+      "grid_size_m": 0.02,
+      "best_camera_index": 0,
+      "best_trusted_voxels": 86816,
+      "meets_minimum_trusted_voxels": true,
+      "candidates": [
+        {
+          "index": 0,
+          "status": "valid",
+          "trusted_points_before_voxelization": 90942,
+          "trusted_voxels": 86816,
+          "confidence_threshold": 3.8882155418395996
+        }
+      ]
+    }
+  ],
+  "quality_claim_allowed": false,
+  "canonical_reference_reused": true,
+  "canonical_reference_path": "/opt/data/gaomingju/Nav3R0805/runtime/ptv3/reconstructed_hm3d_known_camera_rgb_scale_support2_005_dropfloor_32768_5val/scans_train/wcojb4TFT35/fixed_reference.json",
+  "canonical_reference_sha256": "a50b09d37c869b395ccce33247e3a835e512bacc158f7f4bc3e52917a6437d87",
+  "canonical_reference_scene_id": "wcojb4TFT35"
+}
+
+sim3_alignment.json {
+  "schema": "nav3r-zplusm-known-camera-multiwindow-identity-alignment/v1",
+  "scene_id": "wcojb4TFT35",
+  "source_frame": "habitat_world_xyz_y_up",
+  "target_frame": "habitat_world_xyz_y_up",
+  "scale": 1.0,
+  "rmse_m": 0.02789002622251314,
+  "sim3_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "training_alignment_allowed": true,
+  "quality_claim_allowed": false,
+  "window_camera_rmse_m": [
+    0.01090864730485036,
+    0.014933695901793479,
+    0.014958889306539151,
+    0.011857853244826883,
+    0.021464292421660328,
+    0.02789002622251314
+  ]
+}
+

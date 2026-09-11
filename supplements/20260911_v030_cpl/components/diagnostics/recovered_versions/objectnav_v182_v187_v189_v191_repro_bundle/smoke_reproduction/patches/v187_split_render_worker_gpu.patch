@@ -1,0 +1,21 @@
+--- a/scripts/run_objectnav_v26_eval_h100.sh
++++ b/scripts/run_objectnav_v26_eval_h100.sh
+@@ -186,7 +186,8 @@
+   exit 2
+ fi
+ mkdir -p "$out"
+-export CUDA_VISIBLE_DEVICES="$gpu"
++export CUDA_VISIBLE_DEVICES="${OBJECTNAV_V26_CUDA_VISIBLE_DEVICES:-$gpu}"
++habitat_gpu_index="${OBJECTNAV_V26_HABITAT_GPU_INDEX:-0}"
+ export PYTHONPATH="$code:$zplusm_source"
+ export MAGNUM_LOG=quiet
+ export HABITAT_SIM_LOG=quiet
+@@ -205,7 +206,7 @@
+   --episode-count "$selection_episode_count" \
+   --maximum-episodes-per-scene 100 --selection-seed 20260821 \
+   --selection-candidates-per-category 0 \
+-  --gpu-index 0 --maximum-navmesh-snap-m inf \
++  --gpu-index "$habitat_gpu_index" --maximum-navmesh-snap-m inf \
+   --maximum-navmesh-horizontal-snap-m 0.0001 \
+   --navmesh-alignment-audit-m 0.0001 \
+   --maximum-initial-scan-displacement-m 0.0001 \

@@ -1,0 +1,34 @@
+{
+  "schema": "nav3r-figure-qualitative-pair/v2",
+  "scene_id": "hm3d-DoSbsoo4EAg",
+  "dataset": "HM3D",
+  "split_note": "illustrative scene; no held-out claim",
+  "views": 5,
+  "shared_settings": {
+    "frame_selection": "the same deterministic at-most-eight-view sequence; five views were available; evaluator preprocessing RNG seed 20260010 selected the landscape branch for all five square inputs",
+    "mode": "causal",
+    "geometry_camera_policy": "input_both",
+    "coordinate_rule": "the evaluator's raw scale-and-shift-aligned point-cloud outputs in one common first-camera gauge; no point-level ICP, Sim(3), or per-panel fitting",
+    "projection_rule": "identical valid pixel identities, projection basis, limits, and RGB colors in the reference, baseline, and candidate panels"
+  },
+  "reference": {
+    "label": "HM3D RGB-D reference cloud",
+    "source": "simulator depth, RGB, intrinsics, and camera poses stored by the same evaluator",
+    "scope": "visible surfaces in the selected five views; not a complete scene mesh"
+  },
+  "baseline": {
+    "label": "Pure STream3R (RGB only)",
+    "source": "https://huggingface.co/yslan/STream3R",
+    "weights_sha256": "8607bf9b08bf259178607bc7bc57d1bc7b62b4259635df99c41492386b047f04",
+    "artifact": "pure_stream3r_DoSbsoo4EAg_input_both.npy",
+    "artifact_sha256": "2ea86ce1b00c208a99895573747393cbeac0a6f83d76c28f9be8d4d4851e9d3f"
+  },
+  "candidate": {
+    "label": "CC-STream3R (ours)",
+    "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+    "input_channels": "RGB + depth + validity + confidence",
+    "artifact": "cc_stream3r_DoSbsoo4EAg_input_both.npy",
+    "artifact_sha256": "e15fb7739d8b04c053166c0fbf0544e224a7626f4520a83bdd67c7ed34c61f2e"
+  },
+  "claim_scope": "qualitative geometry illustration only; quantitative reconstruction claims remain those in Table II, whose formal baseline is the stronger frozen five-channel binary-hint parent rather than the pure public STream3R checkpoint shown here"
+}

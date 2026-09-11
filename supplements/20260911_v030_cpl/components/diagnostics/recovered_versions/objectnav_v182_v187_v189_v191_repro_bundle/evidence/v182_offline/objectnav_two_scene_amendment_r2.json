@@ -1,0 +1,20 @@
+{
+  "schema": "nav3r-objectnav-v182-two-scene-preregistration-amendment/v2",
+  "created_after_failed_first_correct_decision_and_before_any_complete_correct_episode": true,
+  "reason": "The trained v182 quality gate requires candidate_is_object, but the online point-memory path did not bind it from frozen MTU3D real_obj_pad_masks. Unit fixtures had manually inserted the field and therefore did not expose the online contract gap.",
+  "failure_scope": "first correct-cloud decision before a complete episode outcome",
+  "repair": "Bind candidate_is_object from the same frozen MTU3D real_obj_pad_masks used by offline training in both point-memory creation and navigation forward; fail closed on topology mismatch.",
+  "unchanged": [
+    "selected seed and checkpoint",
+    "all learned parameters",
+    "dataset split and episode indices",
+    "initial scan and maximum episode steps",
+    "metrics and expansion gate",
+    "completed baseline outcomes"
+  ],
+  "module_sha256_before": "a8675d03c188057100aadcf19179c8641486c7d1c78ed87ee96d1a78b95a0a99",
+  "module_sha256_after": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+  "new_regression_test": "nav3r/tests/test_mtu3d_ptv3_layer34_quality_gate_v182.py::test_v182_online_local_memory_binds_frozen_mtu3d_candidate_topology",
+  "local_relevant_tests": "13 passed",
+  "performance_result_interpreted_from_failed_run": false
+}

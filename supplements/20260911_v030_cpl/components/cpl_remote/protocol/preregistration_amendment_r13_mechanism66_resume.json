@@ -1,0 +1,68 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/r13-mechanism66-resume",
+  "created_at": "2026-09-02T13:20:00+08:00",
+  "authorized_by_user": true,
+  "authorization": "先继续补做机制对照实验",
+  "parent_preregistration": "preregistration_v187_v189_v191_cpl.json",
+  "purpose": "Complete the all-36-scene balanced66 causal mechanism panel after the preregistered interim216 baseline-versus-correct result.",
+  "selection": {
+    "file": "v187_cpl_val36_balanced66.json",
+    "episode_count": 66,
+    "scene_count": 36,
+    "category_count_each": 11,
+    "selection_uses_navigation_metrics": false
+  },
+  "completed_and_reused_without_reexecution": [
+    "baseline",
+    "correct"
+  ],
+  "conditions_to_complete": [
+    "coordinate",
+    "ptv3_zero",
+    "wrong_scene_1",
+    "wrong_scene_2",
+    "wrong_scene_3",
+    "raw_rgbd",
+    "semantic_shuffle",
+    "semantic_zero"
+  ],
+  "priority_order": {
+    "primary_causal": [
+      "coordinate",
+      "ptv3_zero",
+      "wrong_scene_1"
+    ],
+    "secondary_replication_and_diagnostics": [
+      "wrong_scene_2",
+      "wrong_scene_3",
+      "raw_rgbd",
+      "semantic_shuffle",
+      "semantic_zero"
+    ]
+  },
+  "execution": {
+    "preferred_gpus": [4, 5, 6, 7],
+    "maximum_concurrent_habitat_contexts": 2,
+    "stable_role_pairs": [
+      {"worker_gpu": 4, "render_gpu": 5},
+      {"worker_gpu": 6, "render_gpu": 7}
+    ],
+    "alternate_roles_within_each_pair": true,
+    "resume_key": ["identity_sha256", "status=complete"],
+    "navigation_metrics_read_for_resume": false,
+    "overwrite_existing_complete_episode": false,
+    "estimated_primary_runtime_hours": [8, 11],
+    "estimated_full_runtime_hours": [20, 28],
+    "estimated_audit_runtime_hours": [1, 2]
+  },
+  "analysis": {
+    "paired_to_same_correct_episode": true,
+    "scene_cluster_bootstrap": true,
+    "success_thresholds_m": [0.1, 0.25],
+    "effect_thresholds_are_report_only": true,
+    "no_outcome_based_stopping_or_retry": true,
+    "primary_claim": "Correct reconstruction must outperform geometry-destroyed, point-branch-zero, and wrong-scene controls under the same episode protocol."
+  },
+  "external_data_download": false,
+  "models_or_datasets_copied_local": false
+}

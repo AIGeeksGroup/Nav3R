@@ -1,0 +1,32 @@
+{
+  "schema": "nav3r-l40s-automation/v1",
+  "stage": "nonformal_habitat_render_smoke_complete_blocked_on_official_data",
+  "environment": {
+    "habitat_sim": "0.3.3",
+    "habitat_lab": "0.3.1",
+    "python": "3.9",
+    "torch": "2.1.2+cu121",
+    "torchvision": "0.16.2+cu121",
+    "transformers": "4.40.0",
+    "zplusm_imports_verified": true
+  },
+  "integrity": {
+    "zplusm_manifest": "36/36",
+    "correctnav_manifest": "18/18"
+  },
+  "tests": {
+    "bridge_and_closed_loop": "16/16 passed",
+    "real_reconstruction_correctnav_smoke": "passed",
+    "habitat_egl_render_and_action_smoke": "passed (non-formal)"
+  },
+  "data": {
+    "r2r_ce_v1_3": "missing",
+    "authorized_mp3d": "missing"
+  },
+  "task_pids": {
+    "environment_setup": null,
+    "gpu_smoke": null,
+    "habitat_render_smoke": null,
+    "r2r_eval": null
+  }
+}

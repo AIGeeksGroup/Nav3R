@@ -1,0 +1,530 @@
+{
+  "faithful_kitchen_en": {
+    "status": "author_review",
+    "errors": [],
+    "native_structure_count": 155,
+    "live_text_count": 48,
+    "local_rasters": 17,
+    "all_embedded_bytes_match_declared_assets": true,
+    "all_fonts_embedded_with_unicode": true,
+    "fonts": [
+      {
+        "name": "/AAAAAA+TimesNewRomanPS-BoldMT",
+        "embedded": true,
+        "unicode": true
+      },
+      {
+        "name": "/AAAAAA+TimesNewRomanPSMT",
+        "embedded": true,
+        "unicode": true
+      },
+      {
+        "name": "/AAAAAA+TimesNewRomanPS-ItalicMT",
+        "embedded": true,
+        "unicode": true
+      }
+    ],
+    "font_minimum_pt": 6.844444444444445,
+    "pdf_word_height_pt": {
+      "min": 6.844441999999958,
+      "median": 6.844442000000015,
+      "max": 9.022219000000007
+    },
+    "strict_svg_suite_status": false,
+    "strict_suite_errors": 34,
+    "approved_exception": "Local raster image/data URI only; no whole-canvas raster; not a pure-vector pass.",
+    "suite_warnings": [
+      {
+        "code": "floating_text",
+        "detail": "'CC-STream3R' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-1"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Geometric hints enrich a causal reconstruction stream' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-2"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Camera token' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-4"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Register token' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-6"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Image 1' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-13"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'ViT' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-16"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Encoder' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-17"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Global XYZ / confidence' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-57"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Local depth / confidence' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-58"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Image 2' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-63"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'ViT' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-66"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Encoder' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-67"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Global XYZ / confidence' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-112"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Local depth / confidence' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-113"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Image 3' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-118"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'ViT' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-121"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Encoder' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-122"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Global XYZ / confidence' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-170"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Local depth / confidence' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-171"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'. . .' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-196"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Streaming RGB' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-197"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Incremental 3D reconstruction' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-204"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Prediction heads' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-205"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Architecture updated to CC-STream3R; scene insets retained f' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-220"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='rgb-to-vit-1'> endpoint (186,180) docks on nothing (> 6.0 from any card edge)",
+        "id": "rgb-to-vit-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='frozen-vit-1'> endpoint (186,124) docks on nothing (> 6.0 from any card edge)",
+        "id": "frozen-vit-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='path-18'> endpoint (259,180) docks on nothing (> 6.0 from any card edge)",
+        "id": "path-18"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='global-output-1'> endpoint (821,110) docks on nothing (> 6.0 from any card edge)",
+        "id": "global-output-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='local-output-1'> endpoint (822,226) docks on nothing (> 6.0 from any card edge)",
+        "id": "local-output-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='rgb-to-vit-2'> endpoint (186,410) docks on nothing (> 6.0 from any card edge)",
+        "id": "rgb-to-vit-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='frozen-vit-2'> endpoint (186,354) docks on nothing (> 6.0 from any card edge)",
+        "id": "frozen-vit-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='path-68'> endpoint (259,410) docks on nothing (> 6.0 from any card edge)",
+        "id": "path-68"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='global-output-2'> endpoint (828,340) docks on nothing (> 6.0 from any card edge)",
+        "id": "global-output-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='local-output-2'> endpoint (823,456) docks on nothing (> 6.0 from any card edge)",
+        "id": "local-output-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='rgb-to-vit-3'> endpoint (186,655) docks on nothing (> 6.0 from any card edge)",
+        "id": "rgb-to-vit-3"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='frozen-vit-3'> endpoint (186,599) docks on nothing (> 6.0 from any card edge)",
+        "id": "frozen-vit-3"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='path-123'> endpoint (259,655) docks on nothing (> 6.0 from any card edge)",
+        "id": "path-123"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='global-output-3'> endpoint (821,584) docks on nothing (> 6.0 from any card edge)",
+        "id": "global-output-3"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='local-output-3'> endpoint (823,702) docks on nothing (> 6.0 from any card edge)",
+        "id": "local-output-3"
+      }
+    ],
+    "warning_review": "Free-standing labels align to photo/encoder/footer anchors. The suite card-edge detector does not model photo bounds, trapezoid paths, or branch junctions. Rendered docking is additionally checked by the authoring scene graph and visual inspection.",
+    "svg_sha256": "6827e240af883eb3ecdac7c6cac00e5f5190e49a86f6e87938ff0fadcd3a9301",
+    "pdf_sha256": "72821bc765cef72babe6e59bb227f6a4d17ac49ff2cffcaae585da4aab79373d"
+  },
+  "faithful_kitchen_zh": {
+    "status": "author_review",
+    "errors": [],
+    "native_structure_count": 155,
+    "live_text_count": 48,
+    "local_rasters": 17,
+    "all_embedded_bytes_match_declared_assets": true,
+    "all_fonts_embedded_with_unicode": true,
+    "fonts": [
+      {
+        "name": "/AAAAAA+SimSun-0",
+        "embedded": true,
+        "unicode": true
+      }
+    ],
+    "font_minimum_pt": 6.844444444444445,
+    "pdf_word_height_pt": {
+      "min": 6.844441999999958,
+      "median": 6.844442000000015,
+      "max": 9.02221899999995
+    },
+    "strict_svg_suite_status": null,
+    "strict_suite_errors": null,
+    "approved_exception": "Local raster image/data URI only; no whole-canvas raster; not a pure-vector pass.",
+    "suite_warnings": [],
+    "warning_review": "Free-standing labels align to photo/encoder/footer anchors. The suite card-edge detector does not model photo bounds, trapezoid paths, or branch junctions. Rendered docking is additionally checked by the authoring scene graph and visual inspection.",
+    "svg_sha256": "05826f430bf5a22d3ac9a86b06612bd8c340dbb115c0f5465d6fa166bf33dd58",
+    "pdf_sha256": "0715cf2f097afdf9a9e98b9c9b77b4abc31696ec758a82c1c28c73fe42948954"
+  },
+  "current_cc_en": {
+    "status": "author_review",
+    "errors": [],
+    "native_structure_count": 155,
+    "live_text_count": 48,
+    "local_rasters": 11,
+    "all_embedded_bytes_match_declared_assets": true,
+    "all_fonts_embedded_with_unicode": true,
+    "fonts": [
+      {
+        "name": "/AAAAAA+TimesNewRomanPS-BoldMT",
+        "embedded": true,
+        "unicode": true
+      },
+      {
+        "name": "/AAAAAA+TimesNewRomanPSMT",
+        "embedded": true,
+        "unicode": true
+      },
+      {
+        "name": "/AAAAAA+TimesNewRomanPS-ItalicMT",
+        "embedded": true,
+        "unicode": true
+      }
+    ],
+    "font_minimum_pt": 6.844444444444445,
+    "pdf_word_height_pt": {
+      "min": 6.844441999999958,
+      "median": 6.844442000000015,
+      "max": 9.022219000000007
+    },
+    "strict_svg_suite_status": false,
+    "strict_suite_errors": 22,
+    "approved_exception": "Local raster image/data URI only; no whole-canvas raster; not a pure-vector pass.",
+    "suite_warnings": [
+      {
+        "code": "floating_text",
+        "detail": "'CC-STream3R' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-1"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Geometric hints enrich a causal reconstruction stream' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-2"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Camera token' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-4"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Register token' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-6"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Image 1' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-13"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'ViT' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-16"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Encoder' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-17"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Global point map' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-55"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Local axial depth' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-56"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Image 2' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-61"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'ViT' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-64"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Encoder' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-65"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Global point map' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-108"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Local axial depth' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-109"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Image 3' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-114"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'ViT' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-117"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Encoder' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-118"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Global point map' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-164"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Local axial depth' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-165"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'. . .' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-190"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Streaming RGB' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-191"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Incremental 3D reconstruction' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-198"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Prediction heads' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-199"
+      },
+      {
+        "code": "floating_text",
+        "detail": "'Real CC-STream3R archive: five-view training-scene illustrat' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+        "id": "text-214"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='rgb-to-vit-1'> endpoint (186,180) docks on nothing (> 6.0 from any card edge)",
+        "id": "rgb-to-vit-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='frozen-vit-1'> endpoint (186,124) docks on nothing (> 6.0 from any card edge)",
+        "id": "frozen-vit-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='path-18'> endpoint (259,180) docks on nothing (> 6.0 from any card edge)",
+        "id": "path-18"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='global-output-1'> endpoint (875,114) docks on nothing (> 6.0 from any card edge)",
+        "id": "global-output-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='local-output-1'> endpoint (902,226) docks on nothing (> 6.0 from any card edge)",
+        "id": "local-output-1"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='rgb-to-vit-2'> endpoint (186,410) docks on nothing (> 6.0 from any card edge)",
+        "id": "rgb-to-vit-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='frozen-vit-2'> endpoint (186,354) docks on nothing (> 6.0 from any card edge)",
+        "id": "frozen-vit-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='path-66'> endpoint (259,410) docks on nothing (> 6.0 from any card edge)",
+        "id": "path-66"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='global-output-2'> endpoint (875,344) docks on nothing (> 6.0 from any card edge)",
+        "id": "global-output-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='local-output-2'> endpoint (902,456) docks on nothing (> 6.0 from any card edge)",
+        "id": "local-output-2"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='rgb-to-vit-3'> endpoint (186,655) docks on nothing (> 6.0 from any card edge)",
+        "id": "rgb-to-vit-3"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='frozen-vit-3'> endpoint (186,599) docks on nothing (> 6.0 from any card edge)",
+        "id": "frozen-vit-3"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='path-119'> endpoint (259,655) docks on nothing (> 6.0 from any card edge)",
+        "id": "path-119"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='global-output-3'> endpoint (875,589) docks on nothing (> 6.0 from any card edge)",
+        "id": "global-output-3"
+      },
+      {
+        "code": "dangling_connector",
+        "detail": "<path id='local-output-3'> endpoint (902,702) docks on nothing (> 6.0 from any card edge)",
+        "id": "local-output-3"
+      }
+    ],
+    "warning_review": "Free-standing labels align to photo/encoder/footer anchors. The suite card-edge detector does not model photo bounds, trapezoid paths, or branch junctions. Rendered docking is additionally checked by the authoring scene graph and visual inspection.",
+    "svg_sha256": "836e6f4912beb045d1c294053743a9ee156d559e89ce2a94df23c19fa8897544",
+    "pdf_sha256": "9d0329bcecc0232cd552894f796e13109c7c73bd5461ff3638468a8f3c55087e"
+  },
+  "current_cc_zh": {
+    "status": "author_review",
+    "errors": [],
+    "native_structure_count": 155,
+    "live_text_count": 48,
+    "local_rasters": 11,
+    "all_embedded_bytes_match_declared_assets": true,
+    "all_fonts_embedded_with_unicode": true,
+    "fonts": [
+      {
+        "name": "/AAAAAA+SimSun-0",
+        "embedded": true,
+        "unicode": true
+      }
+    ],
+    "font_minimum_pt": 6.844444444444445,
+    "pdf_word_height_pt": {
+      "min": 6.844441999999958,
+      "median": 6.844442000000015,
+      "max": 9.02221899999995
+    },
+    "strict_svg_suite_status": null,
+    "strict_suite_errors": null,
+    "approved_exception": "Local raster image/data URI only; no whole-canvas raster; not a pure-vector pass.",
+    "suite_warnings": [],
+    "warning_review": "Free-standing labels align to photo/encoder/footer anchors. The suite card-edge detector does not model photo bounds, trapezoid paths, or branch junctions. Rendered docking is additionally checked by the authoring scene graph and visual inspection.",
+    "svg_sha256": "66119b390f59d64918ccd1e13ebe9fe4ab7335603635f28738bf783b2c8d7c9b",
+    "pdf_sha256": "438cb68bba47eb22f68b30d357188b1115e310880bb0d4ddac9c008e7d3fbc44"
+  }
+}

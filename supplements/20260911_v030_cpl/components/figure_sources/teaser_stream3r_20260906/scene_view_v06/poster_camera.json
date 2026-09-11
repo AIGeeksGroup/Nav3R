@@ -1,0 +1,64 @@
+{
+  "local": {
+    "index": 45,
+    "input_points": 8371948,
+    "points_inside_display_frustum": 3234107,
+    "display_eye": [
+      -2.210208737989908,
+      1.0730436289053098,
+      1.3181121417404182
+    ],
+    "display_R": [
+      [
+        0.9506949412821741,
+        -0.03960129111626765,
+        0.30758879427314656
+      ],
+      [
+        -0.00579673341401887,
+        0.9893713049942507,
+        0.14529562531507906
+      ],
+      [
+        -0.3100734211476538,
+        -0.1399148262190168,
+        0.9403607365803253
+      ]
+    ],
+    "hfov": 62,
+    "size": [
+      1276,
+      718
+    ],
+    "point_radius_m": 0.004,
+    "pixel_radius_floor": 0.7,
+    "pixel_radius_cap": 4,
+    "source_geometry_modified": false,
+    "source_decimated": false,
+    "source_colors_modified": false,
+    "section_y_m": null,
+    "projected_surface_coverage": 0.9992206669519127
+  },
+  "global_view": {
+    "index": 45,
+    "yaw": 30,
+    "elev": 10,
+    "mid": [
+      -3.11805082599614,
+      -1.8860015220241755,
+      1.9413673395972797
+    ],
+    "scale": 90.89505045269803,
+    "size": [
+      560,
+      484
+    ],
+    "input_points": 8371948,
+    "projected_in_view": 8371948,
+    "supersampling": 2,
+    "point_radius_m": 0.004,
+    "geometry_decimation": false,
+    "navigation_compression": false
+  },
+  "display_camera_drawn": true
+}

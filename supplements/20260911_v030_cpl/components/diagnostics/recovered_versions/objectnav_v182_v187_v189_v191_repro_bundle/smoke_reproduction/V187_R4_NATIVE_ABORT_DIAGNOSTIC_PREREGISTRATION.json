@@ -1,0 +1,29 @@
+{
+  "schema": "nav3r-v187-native-abort-diagnostic-preregistration/v1",
+  "created_before_diagnostic_outcome": true,
+  "date": "2026-08-31",
+  "purpose": "localize SIGABRT observed after a valid point-policy rollout began; not efficacy evidence",
+  "version": "v187",
+  "selection": "v187_identity_fresh66_selection.json",
+  "indices": [0],
+  "condition": "correct",
+  "gpu": 5,
+  "code_variant": "historical v187 code plus the predeclared reconstruction RNG binding patch",
+  "worker_sha256": "154db06f18fccb861bdece3652c2bf8eed4e2217a22785babda19a754ddb5cfb",
+  "adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "diagnostic_environment": {
+    "PYTHONFAULTHANDLER": "1",
+    "TORCH_SHOW_CPP_STACKTRACES": "1"
+  },
+  "unchanged": [
+    "episode identity",
+    "sensor configuration",
+    "ZPlusM/PTv3/MTU3D weights",
+    "v182 and task adapter weights",
+    "quality thresholds",
+    "navigation policy",
+    "maximum steps",
+    "success metrics"
+  ],
+  "pass_or_fail_use": "diagnostic only; a completed record is informative but does not rescue any failed formal smoke"
+}

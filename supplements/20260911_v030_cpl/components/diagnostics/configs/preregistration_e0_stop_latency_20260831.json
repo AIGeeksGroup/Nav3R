@@ -1,0 +1,70 @@
+{
+  "schema": "nav3r-icra2027-v011-e0-preregistration/v1",
+  "created_at": "2026-08-31T00:00:00+08:00",
+  "created_before_running_e0_on_raw_jsonl": true,
+  "experiment": "E0_STOP_aware_025_and_latency_reanalysis",
+  "new_navigation_episodes": 0,
+  "immutable_input": {
+    "remote_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824",
+    "arms": [
+      "baseline",
+      "correct",
+      "raw_rgbd"
+    ],
+    "episode_count_per_arm": 320,
+    "scene_count": 14,
+    "selection_file": "v191_fresh320_selection.json",
+    "selection_sha256": "113b9f4d29a5da002295b65bfad5900643a8a27d63a9691bce6481d20c6dd057"
+  },
+  "analysis_code": {
+    "file": "../code/analyze_stop_latency_e0.py",
+    "sha256": "33f38c862164796eff832ad4f312e63f5a371833d267289fbc98f57d4108636d"
+  },
+  "metric_definitions": {
+    "sr_010_stop_strict": "1[stop_called and final_dtg_m < 0.10]",
+    "prox_025_leq": "1[final_dtg_m <= 0.25], no STOP requirement",
+    "stop_sr_025_strict": "1[stop_called and final_dtg_m < 0.25]",
+    "stop_sr_025_mtu3d_leq": "1[stop_called and final_dtg_m <= 0.25]",
+    "spl": "success * initial_dtg_m / max(initial_dtg_m, path_length_m)",
+    "stop_called": "record.stop_called, cross-checked against final action_trace action",
+    "ever_entered_025": "minimum available evaluation_only_dtg_m in action_trace or final_dtg_m is <0.25"
+  },
+  "comparisons": [
+    "correct_vs_baseline",
+    "correct_vs_raw_rgbd"
+  ],
+  "statistics": {
+    "episode_weighted_point_estimate": true,
+    "scene_equal_weight_point_estimate": true,
+    "scene_cluster_bootstrap_samples": 100000,
+    "scene_cluster_bootstrap_ci": [
+      0.025,
+      0.975
+    ],
+    "bootstrap_seed_correct_vs_baseline": 2026083101,
+    "bootstrap_seed_correct_vs_raw_rgbd": 2026083111,
+    "rescue_harm_tie": true
+  },
+  "latency": {
+    "report": [
+      "episode runtime P50/P95",
+      "worker P50/P95",
+      "roundtrip P50/P95"
+    ],
+    "decision_buckets": [
+      "initial_post_scan_decision",
+      "reconstruction_or_commit_decision",
+      "ordinary_decision",
+      "all_decisions"
+    ],
+    "video_encoding_inclusion": "report from archived runner configuration; do not infer if unavailable"
+  },
+  "integrity_gates": {
+    "exactly_320_unique_identities_per_arm": true,
+    "all_identity_sets_equal_selection": true,
+    "archived_success_and_spl_fields_recompute_exactly": true,
+    "scene_count_exactly_14": true,
+    "no_trajectory_rerun_or_mutation": true
+  },
+  "result_acceptance": "report regardless of direction; status only reflects data/formula integrity gates"
+}

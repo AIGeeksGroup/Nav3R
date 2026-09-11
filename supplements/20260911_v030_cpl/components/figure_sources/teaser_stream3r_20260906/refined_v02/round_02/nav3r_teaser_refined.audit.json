@@ -1,0 +1,204 @@
+{
+  "errors": [],
+  "minimum_font_pt": 7.294736842105262,
+  "text_count": 13,
+  "raster_regions": [
+    {
+      "id": "observation-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_000.png",
+      "bbox": [
+        24.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-4",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_003.png",
+      "bbox": [
+        272.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-8",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_007.png",
+      "bbox": [
+        520.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-16",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_015.png",
+      "bbox": [
+        768.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-28",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_027.png",
+      "bbox": [
+        1016.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "observation-40",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_039.png",
+      "bbox": [
+        1264.0,
+        50.0,
+        232.0,
+        130.5
+      ]
+    },
+    {
+      "id": "cloud-stage-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\refined_v02\\round_02\\assets\\cloud_1.png",
+      "bbox": [
+        10.0,
+        224.0,
+        302.0,
+        355.0
+      ]
+    },
+    {
+      "id": "cloud-stage-8",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\refined_v02\\round_02\\assets\\cloud_8.png",
+      "bbox": [
+        320.0,
+        224.0,
+        448.0,
+        355.0
+      ]
+    },
+    {
+      "id": "cloud-stage-40",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\refined_v02\\round_02\\assets\\cloud_40.png",
+      "bbox": [
+        776.0,
+        224.0,
+        734.0,
+        355.0
+      ]
+    }
+  ],
+  "native_structure_count": 155,
+  "labels": [
+    {
+      "text": "RGB-D observations",
+      "x0": 20,
+      "y0": 6.0,
+      "x1": 241.533203125,
+      "y1": 31.5,
+      "size": 25
+    },
+    {
+      "text": "CC-STream3R  |  HM3D simulation",
+      "x0": 1166.37646484375,
+      "y0": 7.599999999999998,
+      "x1": 1500.0,
+      "y1": 31.06,
+      "size": 23
+    },
+    {
+      "text": "View 1",
+      "x0": 106.4658203125,
+      "y0": 201.6,
+      "x1": 173.5341796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 4",
+      "x0": 354.4658203125,
+      "y0": 201.6,
+      "x1": 421.5341796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 8",
+      "x0": 602.4658203125,
+      "y0": 201.6,
+      "x1": 669.5341796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 16",
+      "x0": 844.7158203125,
+      "y0": 201.6,
+      "x1": 923.2841796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 28",
+      "x0": 1092.7158203125,
+      "y0": 201.6,
+      "x1": 1171.2841796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "View 40",
+      "x0": 1340.7158203125,
+      "y0": 201.6,
+      "x1": 1419.2841796875,
+      "y1": 225.06,
+      "size": 23
+    },
+    {
+      "text": "After view 1",
+      "x0": 95.75341796875,
+      "y0": 585.0,
+      "x1": 226.24658203125,
+      "y1": 610.5,
+      "size": 25
+    },
+    {
+      "text": "After view 8",
+      "x0": 478.75341796875,
+      "y0": 585.0,
+      "x1": 609.24658203125,
+      "y1": 610.5,
+      "size": 25
+    },
+    {
+      "text": "After view 40",
+      "x0": 1071.50341796875,
+      "y0": 585.0,
+      "x1": 1214.49658203125,
+      "y1": 610.5,
+      "size": 25
+    },
+    {
+      "text": "Bounded context, persistent geometry",
+      "x0": 20,
+      "y0": 647.4,
+      "x1": 353.587890625,
+      "y1": 669.84,
+      "size": 22
+    },
+    {
+      "text": "RGB-D-calibrated predictions; simulator poses",
+      "x0": 1085.1474609375,
+      "y0": 647.4,
+      "x1": 1500.0,
+      "y1": 669.84,
+      "size": 22
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "e1_no_v183_formal_disjoint_pairs_r1": {
+    "summaries": {
+      "control": {
+        "sr_010_stop_strict": 0.19696969696969696,
+        "spl_010_stop_strict": 0.03992710914541543,
+        "prox_025_leq": 0.6060606060606061,
+        "prox_spl_025_leq": 0.15780339425816317,
+        "stop_sr_025_strict": 0.6060606060606061,
+        "stop_spl_025_strict": 0.15780339425816317,
+        "stop_sr_025_mtu3d_leq": 0.6060606060606061,
+        "stop_spl_025_mtu3d_leq": 0.15780339425816317,
+        "soft_spl": 0.18098941111613878,
+        "final_dtg_m": 2.379371412239517,
+        "stop_call_rate": 0.9393939393939394,
+        "episode_count": 66,
+        "scene_count": 14,
+        "stop_called_count": 62,
+        "ever_entered_025_without_stop_count": 1,
+        "final_prox_025_without_stop_count": 0
+      },
+      "treatment": {
+        "sr_010_stop_strict": 0.13636363636363635,
+        "spl_010_stop_strict": 0.02711053589560999,
+        "prox_025_leq": 0.42424242424242425,
+        "prox_spl_025_leq": 0.114536761415819,
+        "stop_sr_025_strict": 0.42424242424242425,
+        "stop_spl_025_strict": 0.114536761415819,
+        "stop_sr_025_mtu3d_leq": 0.42424242424242425,
+        "stop_spl_025_mtu3d_leq": 0.114536761415819,
+        "soft_spl": 0.14105285195815437,
+        "final_dtg_m": 3.672867297251342,
+        "stop_call_rate": 0.8333333333333334,
+        "episode_count": 66,
+        "scene_count": 14,
+        "stop_called_count": 55,
+        "ever_entered_025_without_stop_count": 4,
+        "final_prox_025_without_stop_count": 0
+      }
+    },
+    "raw_records": 132,
+    "mechanism_reference": {
+      "episode_count": 66,
+      "decision_count": 714,
+      "point_branch_active_decisions": 714,
+      "point_changed_decision_argmax": 309,
+      "v183_audit_present_decisions": 0,
+      "v183_accept_point_branch_decisions": 0,
+      "v183_reject_point_branch_decisions": 0,
+      "v183_point_class_change_decisions": 0,
+      "navigation_action_count": 14232,
+      "update_request_count": 14166,
+      "state_advance_request_count": 0,
+      "map_commit_count": 7766,
+      "rotation_only_commit_count": 0,
+      "point_branch_acceptance_rate_when_v183_present": null
+    }
+  },
+  "e2_every_observation_formal_disjoint_pairs_r2": {
+    "summaries": {
+      "control": {
+        "sr_010_stop_strict": 0.19696969696969696,
+        "spl_010_stop_strict": 0.03992710914541543,
+        "prox_025_leq": 0.6060606060606061,
+        "prox_spl_025_leq": 0.15780339425816317,
+        "stop_sr_025_strict": 0.6060606060606061,
+        "stop_spl_025_strict": 0.15780339425816317,
+        "stop_sr_025_mtu3d_leq": 0.6060606060606061,
+        "stop_spl_025_mtu3d_leq": 0.15780339425816317,
+        "soft_spl": 0.18098941111613878,
+        "final_dtg_m": 2.379371412239517,
+        "stop_call_rate": 0.9393939393939394,
+        "episode_count": 66,
+        "scene_count": 14,
+        "stop_called_count": 62,
+        "ever_entered_025_without_stop_count": 1,
+        "final_prox_025_without_stop_count": 0
+      },
+      "treatment": {
+        "sr_010_stop_strict": 0.19696969696969696,
+        "spl_010_stop_strict": 0.03992710914541543,
+        "prox_025_leq": 0.6060606060606061,
+        "prox_spl_025_leq": 0.15780339425816317,
+        "stop_sr_025_strict": 0.6060606060606061,
+        "stop_spl_025_strict": 0.15780339425816317,
+        "stop_sr_025_mtu3d_leq": 0.6060606060606061,
+        "stop_spl_025_mtu3d_leq": 0.15780339425816317,
+        "soft_spl": 0.18066604451242776,
+        "final_dtg_m": 2.404475335285745,
+        "stop_call_rate": 0.9393939393939394,
+        "episode_count": 66,
+        "scene_count": 14,
+        "stop_called_count": 62,
+        "ever_entered_025_without_stop_count": 1,
+        "final_prox_025_without_stop_count": 0
+      }
+    },
+    "raw_records": 132,
+    "mechanism_reference": {
+      "episode_count": 66,
+      "decision_count": 1085,
+      "point_branch_active_decisions": 1085,
+      "point_changed_decision_argmax": 0,
+      "v183_audit_present_decisions": 1085,
+      "v183_accept_point_branch_decisions": 704,
+      "v183_reject_point_branch_decisions": 381,
+      "v183_point_class_change_decisions": 200,
+      "navigation_action_count": 12644,
+      "update_request_count": 12578,
+      "state_advance_request_count": 0,
+      "map_commit_count": 12578,
+      "rotation_only_commit_count": 5786,
+      "point_branch_acceptance_rate_when_v183_present": 0.6488479262672812
+    }
+  }
+}

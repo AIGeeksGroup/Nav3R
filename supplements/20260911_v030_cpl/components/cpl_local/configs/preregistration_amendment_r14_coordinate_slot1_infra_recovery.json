@@ -1,0 +1,42 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/r14-coordinate-slot1-infra-recovery",
+  "created_at": "2026-09-03T02:42:00+08:00",
+  "parent": "preregistration_amendment_r13_mechanism66_resume.json",
+  "trigger": {
+    "condition": "coordinate",
+    "fixed_indices": "17-33",
+    "missing_after_failure": "18-33",
+    "failed_role_pair": {"worker_gpu": 5, "render_gpu": 4},
+    "exit_code": 134,
+    "attempts_exhausted": 8,
+    "completed_identity_count_preserved": 50,
+    "oom_detected": false,
+    "python_traceback_detected": false,
+    "navigation_metrics_read_or_used": false
+  },
+  "recovery": {
+    "type": "execution-only role remap and identity resume",
+    "worker_gpu": 5,
+    "render_gpu": 5,
+    "maximum_concurrent_habitat_contexts_total": 2,
+    "resume_key": ["identity_sha256", "status=complete"],
+    "fixed_identity_order": true,
+    "reuse_completed_episode": true,
+    "overwrite_completed_episode": false,
+    "continue_original_pair45_fixed_shards": true,
+    "wait_for_original_pair67_without_duplicate_execution": true
+  },
+  "unchanged": [
+    "selection",
+    "episode identities",
+    "condition definitions",
+    "model and checkpoints",
+    "policy",
+    "metrics",
+    "thresholds",
+    "random controls",
+    "analysis",
+    "video requirements"
+  ],
+  "outcome_based_retry_or_selection": false
+}

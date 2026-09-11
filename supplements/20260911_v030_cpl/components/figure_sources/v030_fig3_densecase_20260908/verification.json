@@ -1,0 +1,64 @@
+{
+  "paper_unchanged": true,
+  "protected_paper_files": {
+    "paper\\icra2027\\versions\\v030\\root.tex": "662b165575b7066dfde1d121b9993ad42b6d3965ec2a63a95acca5855b680a29",
+    "paper\\icra2027\\versions\\v030\\root.pdf": "32d0d002f261a2148d924686a09334ff7a2c1d542719be79816df5cd883fd4bd",
+    "paper\\icra2027\\versions\\v030\\figures\\navigation_interface.pdf": "7af56b9e9fdb4026c81424cc2f274740561694b59f2a47cbc2e722c1ce74830c",
+    "paper\\icra2027\\versions\\v030\\figures\\navigation_interface.svg": "0504c486cdc1d1736d6abd10183f391aa5ab47ff1b0a7fdac5c5f5ca132b611b",
+    "paper\\icra2027\\versions\\v030_zh_literal_review\\root_zh_literal.tex": "3ca14b9ef0171416658e3e7751d8d0efed6e6f6f051add6587956b1bfdf99c7c",
+    "paper\\icra2027\\versions\\v030_zh_literal_review\\root_zh_literal.pdf": "4c4bca7934e073a81971b5e4fcb2243ae93a81bc157a772f903bde374a2e6cc5",
+    "paper\\icra2027\\versions\\v030_zh_literal_review\\figures\\navigation_interface.pdf": "d0c7f4bfbbee2d6e78c31cc637a333f0ea3ac33f94a9e428c097238bd361bce3",
+    "paper\\icra2027\\versions\\v030_zh_literal_review\\figures\\navigation_interface.svg": "54475ed3aa4f996fe7e6cdee4329226f3902e207a8ce7d95969b9d990d95970a"
+  },
+  "case_identity_and_replay_hash_verified": true,
+  "recorded_object_candidate_verified": true,
+  "candidate_is_selected_action": false,
+  "raw_rgb_pixels_unchanged": true,
+  "all_source_points_rendered_in_global_map": true,
+  "all_points_inside_image_bounds": true,
+  "global_local_and_ring_projection_consistent": true,
+  "displayed_map_points": 114727,
+  "raw_cumulative_counts": [
+    5991,
+    38807,
+    82467
+  ],
+  "visual_review": "Both languages inspected at 1800 pixels and 700 pixels. Candidate label stays inside panel a; no text overlap, clipped geometry, or connector-label collision observed.",
+  "selection_scope": {
+    "archives_screened": 6,
+    "decision_states_screened": 49,
+    "object_candidate_state_pairs_screened": 3078,
+    "shortlisted_pairs_visually_compared": 22,
+    "finalist_views_compared": 48,
+    "chosen_shortlist_index": 12,
+    "additional_same_candidate_decision_states_compared": 6,
+    "additional_step_views_compared": 24,
+    "scope": "Six available audited qualitative success replays; not the entire evaluation set.",
+    "rationale": "Recognizable sofa, windows, coffee table and floor; strongest geometric support score; central candidate with more balanced visible neighborhood coverage than candidate 30 at step 97; cleaner room coverage than earlier or later states."
+  },
+  "scope": "Standalone bilingual figure only; manuscript integration awaits user approval.",
+  "languages": {
+    "en": {
+      "minimum_font_pt": 8.120000000000001,
+      "text_errors": [],
+      "embedded_subset_unicode_fonts": [
+        "/AAAAAA+TimesNewRomanPS-BoldMT",
+        "/AAAAAA+TimesNewRomanPSMT"
+      ],
+      "images": 4,
+      "pdf_sha256": "5037401c884b7a044ae7749c13e3bcff446776b9f6aec370f3d2817dbbaf1c03",
+      "svg_sha256": "bd31189226a0c816a214139f81430013bd0bf3bce4a41c6b2823be16a24a80d0"
+    },
+    "zh": {
+      "minimum_font_pt": 8.120000000000001,
+      "text_errors": [],
+      "embedded_subset_unicode_fonts": [
+        "/AAAAAA+SimSun-0",
+        "/AAAAAA+TimesNewRomanPSMT"
+      ],
+      "images": 4,
+      "pdf_sha256": "fc9e36ace023271a06e25b553ec11268371aae66cc4dc3373690ff57b0bfdbac",
+      "svg_sha256": "eab1dea07117a80e271b4955e786c7aa50fec55ff6c90abafef9916444aecf63"
+    }
+  }
+}

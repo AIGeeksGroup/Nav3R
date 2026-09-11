@@ -1,0 +1,65 @@
+{
+  "scene": "y9hTuugGdiq",
+  "archive": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_geometry_path_16unseen/scans_train/y9hTuugGdiq",
+  "mesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb",
+  "unique_frames": 8,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 0,
+      "source_frame_name": "00063.jpg",
+      "valid_depth_fraction": 0.0468359375,
+      "black_fraction": 0.9482855902777778
+    },
+    {
+      "index": 1,
+      "archive_index": 1,
+      "source_frame_name": "00064.jpg",
+      "valid_depth_fraction": 0.06115451388888889,
+      "black_fraction": 0.9337890625
+    },
+    {
+      "index": 2,
+      "archive_index": 2,
+      "source_frame_name": "00065.jpg",
+      "valid_depth_fraction": 0.07605902777777777,
+      "black_fraction": 0.9183940972222222
+    },
+    {
+      "index": 3,
+      "archive_index": 3,
+      "source_frame_name": "00066.jpg",
+      "valid_depth_fraction": 0.0915625,
+      "black_fraction": 0.9027604166666666
+    },
+    {
+      "index": 4,
+      "archive_index": 4,
+      "source_frame_name": "00067.jpg",
+      "valid_depth_fraction": 0.10546006944444444,
+      "black_fraction": 0.8882682291666667
+    },
+    {
+      "index": 5,
+      "archive_index": 5,
+      "source_frame_name": "00068.jpg",
+      "valid_depth_fraction": 0.122734375,
+      "black_fraction": 0.8698220486111111
+    },
+    {
+      "index": 6,
+      "archive_index": 6,
+      "source_frame_name": "00070.jpg",
+      "valid_depth_fraction": 0.3119748263888889,
+      "black_fraction": 0.6439930555555555
+    },
+    {
+      "index": 7,
+      "archive_index": 7,
+      "source_frame_name": "00079.jpg",
+      "valid_depth_fraction": 0.30999131944444447,
+      "black_fraction": 0.6580642361111111
+    }
+  ],
+  "not_a_navigation_rollout": true
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "nav3r-icra2027-v011-e1-e2-formal-device-scheduling-amendment/v1",
+  "created_before_recovered_smoke_outcomes": true,
+  "scheduling_changes_experimental_protocol": false,
+  "purpose": "run E1 and E2 formal panels concurrently without placing a model worker and Habitat renderer from the same job on one physical GPU",
+  "default_single_panel_mapping": {
+    "worker_gpus_by_shard": [4, 5, 6, 4],
+    "render_gpus_by_shard": [7, 7, 7, 7]
+  },
+  "planned_concurrent_mapping": {
+    "e1_worker_gpus_by_shard": [4, 5, 6, 4],
+    "e2_worker_gpus_by_shard": [5, 6, 4, 5],
+    "both_render_gpus_by_shard": [7, 7, 7, 7],
+    "total_worker_processes": 8,
+    "physical_gpu_role_separation": "GPU4/5/6 are CUDA model workers; GPU7 is Habitat rendering only"
+  },
+  "unchanged": [
+    "selection and shard identities",
+    "model and adapter weights",
+    "method and single-variable definitions",
+    "random seeds",
+    "episode/action budgets",
+    "metrics and thresholds",
+    "failure retention and statistical analysis"
+  ],
+  "resource_fallback": "if a resource OOM or renderer-capacity failure occurs, preserve logs and rerun the exact same shard sequentially on GPU4-7; do not change experimental parameters"
+}

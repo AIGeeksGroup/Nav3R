@@ -1,0 +1,197 @@
+{
+  "scene": "cvZr5TUy5C5",
+  "sequence": "cvZr5TUy5C5_clip12",
+  "rendered_views": 12,
+  "sensor_hfov_deg": 42,
+  "resolution_wh": [
+    640,
+    360
+  ],
+  "not_a_navigation_policy_rollout": true,
+  "not_a_benchmark": true,
+  "source_files_unchanged": true,
+  "input_poses_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/teaser_scene_selection_20260906_004/candidates/cvZr5TUy5C5/camera_poses.npz",
+  "pose_provenance": "Six verified existing camera positions; generated local yaw/pitch sweeps for qualitative scene coverage. No novel camera positions.",
+  "selection": "First 12 retained camera-sweep observations; selected for scene coherence and legible office-corner coverage. No points removed within any selected observation; no future observations used. Original full-sweep input-quality selection and all excluded views remain documented in the source sequence.",
+  "fixed_pose_observation_repeat_verified": true,
+  "attempted_views": 54,
+  "excluded_input_views": [
+    {
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": 0,
+      "valid_depth_fraction": 0.5109375,
+      "black_fraction": 0.00029947916666666664
+    },
+    {
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": 18,
+      "valid_depth_fraction": 0.5119704861111111,
+      "black_fraction": 0.00045138888888888887
+    },
+    {
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": -18,
+      "valid_depth_fraction": 0.511875,
+      "black_fraction": 0.0013194444444444445
+    },
+    {
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": 0,
+      "valid_depth_fraction": 0.45807291666666666,
+      "black_fraction": 0.0006857638888888889
+    },
+    {
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": 18,
+      "valid_depth_fraction": 0.45284288194444444,
+      "black_fraction": 0.0
+    },
+    {
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": -18,
+      "valid_depth_fraction": 0.4644184027777778,
+      "black_fraction": 0.0012065972222222222
+    },
+    {
+      "source_position_index": 4,
+      "source_frame_name": "00118.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": 18,
+      "valid_depth_fraction": 0.5614713541666667,
+      "black_fraction": 0.0003385416666666667
+    },
+    {
+      "source_position_index": 4,
+      "source_frame_name": "00118.jpg",
+      "yaw_offset_deg": 24,
+      "pitch_offset_deg": -18,
+      "valid_depth_fraction": 0.5561935763888889,
+      "black_fraction": 0.0
+    }
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": -24,
+      "pitch_offset_deg": 0,
+      "valid_depth_fraction": 0.9797612847222222,
+      "black_fraction": 0.0203515625
+    },
+    {
+      "index": 1,
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0002300347222222222
+    },
+    {
+      "index": 2,
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": 0,
+      "pitch_offset_deg": 18,
+      "valid_depth_fraction": 0.9995703125,
+      "black_fraction": 0.0004557291666666667
+    },
+    {
+      "index": 3,
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": -24,
+      "pitch_offset_deg": 18,
+      "valid_depth_fraction": 0.9763498263888889,
+      "black_fraction": 0.023663194444444445
+    },
+    {
+      "index": 4,
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": -24,
+      "pitch_offset_deg": -18,
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.00012152777777777777
+    },
+    {
+      "index": 5,
+      "source_position_index": 0,
+      "source_frame_name": "00096.jpg",
+      "yaw_offset_deg": 0,
+      "pitch_offset_deg": -18,
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0012934027777777779
+    },
+    {
+      "index": 6,
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "valid_depth_fraction": 0.9999956597222223,
+      "black_fraction": 0.0008072916666666667
+    },
+    {
+      "index": 7,
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": -24,
+      "pitch_offset_deg": 0,
+      "valid_depth_fraction": 0.9990060763888889,
+      "black_fraction": 0.0010199652777777778
+    },
+    {
+      "index": 8,
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": -24,
+      "pitch_offset_deg": 18,
+      "valid_depth_fraction": 0.9953211805555555,
+      "black_fraction": 0.004678819444444445
+    },
+    {
+      "index": 9,
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": 0,
+      "pitch_offset_deg": 18,
+      "valid_depth_fraction": 0.9874782986111111,
+      "black_fraction": 0.0006293402777777778
+    },
+    {
+      "index": 10,
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": 0,
+      "pitch_offset_deg": -18,
+      "valid_depth_fraction": 0.9950954861111111,
+      "black_fraction": 0.0023394097222222223
+    },
+    {
+      "index": 11,
+      "source_position_index": 1,
+      "source_frame_name": "00098.jpg",
+      "yaw_offset_deg": -24,
+      "pitch_offset_deg": -18,
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.00047743055555555554
+    }
+  ],
+  "source_full_sequence_observations": 46,
+  "source_full_sequence": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\data\\candidates\\cvZr5TUy5C5_scan2",
+  "prefix_views": 12
+}

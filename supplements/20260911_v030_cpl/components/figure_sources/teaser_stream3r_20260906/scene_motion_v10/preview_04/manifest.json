@@ -1,0 +1,938 @@
+[
+  {
+    "t": 0.0,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4191903,
+      "display_eye": [
+        -0.731881285026054,
+        1.0251221612179848,
+        -2.778612564478977
+      ],
+      "display_R": [
+        [
+          0.9974933055431446,
+          -0.003703339408635347,
+          0.07066392767059532
+        ],
+        [
+          8.673617379139891e-19,
+          0.9986295348402503,
+          0.05233595460813885
+        ],
+        [
+          -0.07076090302286057,
+          -0.052204764360828396,
+          0.9961262757208142
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9974562525650318
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 18.0,
+      "elev": 16.0,
+      "mid": [
+        0.43677932440577766,
+        -2.8438022147745263,
+        4.588918247647592
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        0.0,
+        0.0
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.08333333333333333,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4187285,
+      "display_eye": [
+        -0.7181066728551375,
+        1.0251535979102389,
+        -2.7796734336831292
+      ],
+      "display_R": [
+        [
+          0.9970186421909272,
+          -0.0037046214583687765,
+          0.07707206305536604
+        ],
+        [
+          -0.00033629847801939865,
+          0.9986286641274521,
+          0.05235148599948578
+        ],
+        [
+          -0.07716031380893812,
+          -0.05222132670538798,
+          0.9956501489027334
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9973307297351578
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 19.02278264691675,
+      "elev": 16.003065483322146,
+      "mid": [
+        0.5422253160225886,
+        -2.8415935015799283,
+        4.580476115393827
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        0.012784783086459361,
+        7.663708305366001e-05
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.16666666666666666,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4157732,
+      "display_eye": [
+        -0.6338873237283,
+        1.0266459466169613,
+        -2.789621965419072
+      ],
+      "display_R": [
+        [
+          0.9932028251154045,
+          -0.0037972148008368124,
+          0.11633455781725174
+        ],
+        [
+          -0.0024002828674046547,
+          0.9985870224945543,
+          0.05308669463826727
+        ],
+        [
+          -0.11637176128655795,
+          -0.05300509093678169,
+          0.9917903374755411
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9967396809318815
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 25.077448587740406,
+      "elev": 16.148588747485043,
+      "mid": [
+        1.162001129560414,
+        -2.8260015680718578,
+        4.4918137188941465
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        0.0884681073467551,
+        0.0037147186871260285
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.25,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4069263,
+      "display_eye": [
+        -0.44892472614418466,
+        1.0376843807278358,
+        -2.832138281170659
+      ],
+      "display_R": [
+        [
+          0.9790537825731732,
+          -0.005064885075938005,
+          0.2035387868892048
+        ],
+        [
+          -0.007006522367165761,
+          0.9982602809988257,
+          0.05854331750476696
+        ],
+        [
+          -0.20348120176930345,
+          -0.05874315551034936,
+          0.9773150168738876
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9942275870800988
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 37.37635332493842,
+      "elev": 17.2249785723467,
+      "mid": [
+        2.377802177739362,
+        -2.7805855246869977,
+        4.107612262470982
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        0.24220441656173022,
+        0.030624464308667464
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.3333333333333333,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 3884614,
+      "display_eye": [
+        -0.25971798160081655,
+        1.0713042838261064,
+        -2.9350900309853283
+      ],
+      "display_R": [
+        [
+          0.9541764050733946,
+          -0.011234825859715608,
+          0.2990337216588038
+        ],
+        [
+          -0.012092172728432537,
+          0.9970311842367356,
+          0.07604338904992719
+        ],
+        [
+          -0.299000279865954,
+          -0.07617477500718134,
+          0.9512077776662082
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9926113442076125
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 48.98847873688979,
+      "elev": 20.503353135652112,
+      "mid": [
+        3.4365263586440014,
+        -2.7442688650199036,
+        3.4463184145415084
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        0.3873559842111224,
+        0.11258382839130279
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.41666666666666663,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 3600642,
+      "display_eye": [
+        -0.35066161993685946,
+        1.1217536563096022,
+        -3.0629850781465833
+      ],
+      "display_R": [
+        [
+          0.9614485875592765,
+          -0.019249604059834852,
+          0.2743101642736041
+        ],
+        [
+          -0.010798670215563121,
+          0.9941343227799758,
+          0.1076119742053565
+        ],
+        [
+          -0.2747726372873536,
+          -0.1064255656049729,
+          0.9556011703549835
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9947064839636398
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 44.282196652691574,
+      "elev": 25.4228182215916,
+      "mid": [
+        3.020466091519494,
+        -3.0075780484715184,
+        3.4017072292786223
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        0.3285274581586447,
+        0.23557045553979
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.5,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 3538592,
+      "display_eye": [
+        -0.7550122093978534,
+        1.1481827906210154,
+        -3.1046816397201535
+      ],
+      "display_R": [
+        [
+          0.9974933055431447,
+          -0.009082782271567806,
+          0.0701755545957278
+        ],
+        [
+          4.349481123519327e-19,
+          0.9917277987966934,
+          0.12835876710947922
+        ],
+        [
+          -0.07076090302286059,
+          -0.1280370108994771,
+          0.9892418402207402
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9979215056627169
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 18.000000000000004,
+      "elev": 28.0,
+      "mid": [
+        0.436779324405778,
+        -3.435748065236066,
+        3.8973796470750104
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        4.898587196589413e-17,
+        0.3
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.5833333333333333,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 3814590,
+      "display_eye": [
+        -1.0552250913676198,
+        1.1217536563096022,
+        -3.0130042439912956
+      ],
+      "display_R": [
+        [
+          0.9982193678361948,
+          0.0013770715290951675,
+          -0.05963386077315064
+        ],
+        [
+          0.0051267920589569225,
+          0.9940534091526287,
+          0.10877286313791977
+        ],
+        [
+          0.059429030615449,
+          -0.10888490908312394,
+          0.9922763057203713
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9968469210887086
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": -8.282196652691553,
+      "elev": 25.42281822159161,
+      "mid": [
+        -2.2372123880407244,
+        -3.173631578703313,
+        3.751056014875229
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        -0.3285274581586444,
+        0.23557045553979017
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.6666666666666666,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4119380,
+      "display_eye": [
+        -1.0904457339930582,
+        1.0713042838261064,
+        -2.8761592636320388
+      ],
+      "display_R": [
+        [
+          0.9982281049188237,
+          -0.0011470297773847424,
+          -0.059492309358971554
+        ],
+        [
+          0.0057534951801785925,
+          0.9969900159700125,
+          0.07731626833549238
+        ],
+        [
+          0.05922455439583689,
+          -0.07752156073508834,
+          0.9952300536950291
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9971637297962819
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": -12.988478736889792,
+      "elev": 20.503353135652112,
+      "mid": [
+        -2.687649993885581,
+        -2.901804677902082,
+        3.867591925314775
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        -0.38735598421112244,
+        0.11258382839130286
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.75,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4239697,
+      "display_eye": [
+        -0.968358886944799,
+        1.0376843807278358,
+        -2.795290284221788
+      ],
+      "display_R": [
+        [
+          0.9997132345231631,
+          -0.0034371684031585053,
+          -0.023698831038753428
+        ],
+        [
+          0.004826060987567715,
+          0.9982581061713114,
+          0.058800192164743546
+        ],
+        [
+          0.02345544402861159,
+          -0.05889770230352641,
+          0.9979884281938272
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9979992752420953
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": -1.376353324938421,
+      "elev": 17.2249785723467,
+      "mid": [
+        -1.553722183778936,
+        -2.8664089580544485,
+        4.384435698532087
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        -0.24220441656173028,
+        0.0306244643086675
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.8333333333333333,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4224323,
+      "display_eye": [
+        -0.8236169651180891,
+        1.026645946616961,
+        -2.7761627866152256
+      ],
+      "display_R": [
+        [
+          0.9995382673618979,
+          -0.003725956093961564,
+          0.03015575119875251
+        ],
+        [
+          0.0021204351877163927,
+          0.9985870104925624,
+          0.05309883454598274
+        ],
+        [
+          -0.030310985364878643,
+          -0.053010373765073816,
+          0.9981338309262426
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9979373324543097
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 10.922551412259661,
+      "elev": 16.14858874748504,
+      "mid": [
+        -0.2950985520376147,
+        -2.8559371663961435,
+        4.595198891674273
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        -0.08846810734675423,
+        0.0037147186871259617
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 0.9166666666666666,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4196522,
+      "display_eye": [
+        -0.7455250542695027,
+        1.0251535979102389,
+        -2.777728408671408
+      ],
+      "display_R": [
+        [
+          0.9979196372366608,
+          -0.0037044093594971166,
+          0.06436361525542603
+        ],
+        [
+          0.00033048360857138465,
+          0.9986286641267113,
+          0.052351523044548265
+        ],
+        [
+          -0.06446928259284189,
+          -0.05222134176557197,
+          0.9965523784860318
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9975263816243309
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 16.97721735308313,
+      "elev": 16.003065483322146,
+      "mid": [
+        0.3311941543449867,
+        -2.8458923172315767,
+        4.5954648404985905
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        -0.012784783086460855,
+        7.663708305367667e-05
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  },
+  {
+    "t": 1.0,
+    "local": {
+      "index": 44,
+      "input_points": 8656043,
+      "points_inside_display_frustum": 4191903,
+      "display_eye": [
+        -0.7318812850260541,
+        1.0251221612179848,
+        -2.778612564478977
+      ],
+      "display_R": [
+        [
+          0.9974933055431446,
+          -0.0037033394086353473,
+          0.07066392767059526
+        ],
+        [
+          3.903127820612951e-18,
+          0.9986295348402503,
+          0.05233595460813885
+        ],
+        [
+          -0.07076090302286052,
+          -0.052204764360828396,
+          0.9961262757208142
+        ]
+      ],
+      "hfov": 68,
+      "size": [
+        1276,
+        718
+      ],
+      "point_radius_m": 0.004,
+      "pixel_radius_floor": 0.7,
+      "pixel_radius_cap": 4,
+      "source_geometry_modified": true,
+      "known_sensor_intrinsics_corrected": true,
+      "predicted_depth_preserved": true,
+      "source_decimated": false,
+      "source_colors_modified": false,
+      "section_y_m": null,
+      "projected_surface_coverage": 0.9974562525650318
+    },
+    "global_view": {
+      "index": 44,
+      "yaw": 17.999999999999993,
+      "elev": 16.0,
+      "mid": [
+        0.436779324405777,
+        -2.8438022147745268,
+        4.588918247647592
+      ],
+      "scale": 62.67910999711491,
+      "size": [
+        560,
+        484
+      ],
+      "input_points": 8656043,
+      "projected_in_view": 8656043,
+      "supersampling": 2,
+      "point_radius_m": 0.004,
+      "geometry_decimation": false,
+      "navigation_compression": false,
+      "display_pan_projected_m": [
+        -9.797174393178826e-17,
+        0.0
+      ],
+      "fixed_world_scale": true
+    },
+    "display_camera_drawn": true
+  }
+]

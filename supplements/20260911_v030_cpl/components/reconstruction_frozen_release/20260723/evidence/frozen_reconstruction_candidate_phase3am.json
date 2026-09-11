@@ -1,0 +1,212 @@
+{
+  "label": "phase3ah_seed42_step400_phase3am_raw_multiseed",
+  "status": "frozen_reconstruction_candidate",
+  "freeze_schema": "phase3am_raw_multiseed",
+  "frozen_at_utc": "2026-07-23T04:58:21.999817+00:00",
+  "sources": {
+    "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+    "clean_metrics": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed42_n500_step400_input_both/HM3D/metrics.json",
+    "clean_run_config": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed42_n500_step400_input_both/HM3D/run_config.json",
+    "global_multiseed_report": "reports/phase3ah_step400_input_camera_multiseed.json",
+    "real_pose_multiseed_report": "reports/phase3am_real_pose_raw_multiseed.json",
+    "residual_bank": "configs/pose_residuals/hm3d_train_estimator_residuals_v1.json",
+    "pose_calibration_scene_manifest": "configs/data_splits/hm3d_nav3r_v1_pose_calibration.txt",
+    "reconstruction_evaluator": "nav3r/eval/in_domain.py",
+    "consistency_metrics": "nav3r/consistency.py",
+    "empirical_pose_perturbation": "nav3r/bridge/empirical_pose.py",
+    "confidence_fusion": "nav3r/confidence.py",
+    "stream_aggregator": "stream3r/models/components/aggregator/streamaggregator.py",
+    "stream3r_model": "stream3r/models/stream3r.py",
+    "multiview_model": "stream3r/models/multiview_dust3r_module.py",
+    "phase3am_runner": "scripts/run_phase3am_real_pose_raw_multiseed.sh",
+    "phase3am_summary": "scripts/summarize_phase3am_real_pose_raw_multiseed.py",
+    "candidate_freezer": "scripts/freeze_phase3am_reconstruction_candidate.py",
+    "final_test_runner": "scripts/run_frozen_reconstruction_final_test.sh",
+    "final_test_summary": "scripts/summarize_final_reconstruction_test.py",
+    "validation_scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+    "test_scene_manifest": "configs/data_splits/hm3d_nav3r_v1_test.txt",
+    "pose_candidate_seed42_noise20260721_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+    "pose_candidate_seed42_noise20260721_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260721/HM3D/run_config.json",
+    "pose_candidate_seed42_noise20260722_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260722/HM3D/metrics.json",
+    "pose_candidate_seed42_noise20260722_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260722/HM3D/run_config.json",
+    "pose_candidate_seed42_noise20260723_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260723/HM3D/metrics.json",
+    "pose_candidate_seed42_noise20260723_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase3ah_seed42_trajectory_s0p1_noise20260723/HM3D/run_config.json",
+    "pose_candidate_seed123_noise20260721_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed123_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+    "pose_candidate_seed123_noise20260721_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed123_trajectory_s0p1_noise20260721/HM3D/run_config.json",
+    "pose_candidate_seed123_noise20260722_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed123_trajectory_s0p1_noise20260722/HM3D/metrics.json",
+    "pose_candidate_seed123_noise20260722_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed123_trajectory_s0p1_noise20260722/HM3D/run_config.json",
+    "pose_candidate_seed123_noise20260723_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed123_trajectory_s0p1_noise20260723/HM3D/metrics.json",
+    "pose_candidate_seed123_noise20260723_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed123_trajectory_s0p1_noise20260723/HM3D/run_config.json",
+    "pose_candidate_seed777_noise20260721_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed777_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+    "pose_candidate_seed777_noise20260721_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed777_trajectory_s0p1_noise20260721/HM3D/run_config.json",
+    "pose_candidate_seed777_noise20260722_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed777_trajectory_s0p1_noise20260722/HM3D/metrics.json",
+    "pose_candidate_seed777_noise20260722_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed777_trajectory_s0p1_noise20260722/HM3D/run_config.json",
+    "pose_candidate_seed777_noise20260723_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed777_trajectory_s0p1_noise20260723/HM3D/metrics.json",
+    "pose_candidate_seed777_noise20260723_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3am_phase3ah_seed777_trajectory_s0p1_noise20260723/HM3D/run_config.json",
+    "pose_parent_noise20260721_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase1_input_both_trajectory_s0p1_noise20260721/HM3D/metrics.json",
+    "pose_parent_noise20260721_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase1_input_both_trajectory_s0p1_noise20260721/HM3D/run_config.json",
+    "pose_parent_noise20260722_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase1_input_both_trajectory_s0p1_noise20260722/HM3D/metrics.json",
+    "pose_parent_noise20260722_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase1_input_both_trajectory_s0p1_noise20260722/HM3D/run_config.json",
+    "pose_parent_noise20260723_metrics": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase1_input_both_trajectory_s0p1_noise20260723/HM3D/metrics.json",
+    "pose_parent_noise20260723_config": "/root/userdata/Nav3R/experiments/recon_phase3_20260721/phase3ai_phase1_input_both_trajectory_s0p1_noise20260723/HM3D/run_config.json"
+  },
+  "sha256": {
+    "weights": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+    "clean_metrics": "029477b2366879ced53266e69a5da5402f38047cc926af1ed62937d5936a8102",
+    "clean_run_config": "8c4aa1724301edf2f3912649cf52af7b81c05edb0c200578ef2329989cded76c",
+    "global_multiseed_report": "995a37e8fa0a165c30c2a4c947e1b2e0ddd84fa3f6e3dc78ba67a1e08076037d",
+    "real_pose_multiseed_report": "f9ddb7c5770b839aa39cd9f46ba26d0ea983bfef44d020766e14a831da7a796b",
+    "residual_bank": "4877600efa26b0a8233295146b01ac7a4d21d8e6ba5e0333360c5e6a0ff723c4",
+    "pose_calibration_scene_manifest": "b4bf7cfeacc75a8179ad2235cb1b728e4dac051888b103aa0433989d47ad172a",
+    "reconstruction_evaluator": "d566d6f4d744d601c97cb42c9b84e366f5bcf6edb129fe34c840b66fe8549a6c",
+    "consistency_metrics": "5f5d499fcc46d8cb8fcd88a01310cae85df9d2d8a0da2a22ae0ff7ea452350aa",
+    "empirical_pose_perturbation": "6d6387689315dbc2befb9387c6da02681ab84fcff6d83543e00e3417630fcce7",
+    "confidence_fusion": "5d7cadf92685aef90090a5b86585e6de508ac6c40a34863d49ace4d8116ee420",
+    "stream_aggregator": "b81330a902320b7f08b630585987b18ab14ddfb018123efc4d796efd7b7aae9f",
+    "stream3r_model": "639dcc4b918ee3adf1f0b133aaca73b1f8a0951caef7128223303cb2be1410b0",
+    "multiview_model": "e1909dc059312640114561ccfeedf0265bdbd47bfb755265e0b81ddf739993d2",
+    "phase3am_runner": "5a09683c44a48ce5beb666349942517f8fd1809cbe2f0d9da86ba7bb834b460e",
+    "phase3am_summary": "1ffc06d1770626419a2fe279a10cd0990d9aa49271a7ccc3927529bf2a42f21f",
+    "candidate_freezer": "6ff786e118f254e5df2e4ed5ca80539625c9f4ea2f11951c5c548c36b2a811b8",
+    "final_test_runner": "77b5d6622c18ee0e751daca7847b8011efe54a2eb59d53a014ff5c71bc873024",
+    "final_test_summary": "2375b300f6a5e928e1f27893b2c8ce65b270a7f39213d500f36fa329ecfec1eb",
+    "validation_scene_manifest": "e28703311c5fffc7a90bba4512fbd2dca9db09843951ae2c476cb6f0b3067b10",
+    "test_scene_manifest": "2127b38638185a8e77c241490174c60cd0268ef131d22e0dcde8c217d6f3839d",
+    "pose_candidate_seed42_noise20260721_metrics": "24314ec061d1e407ba8a9cfeac3656a7c799649ddbc150e4324f4105d92f7b43",
+    "pose_candidate_seed42_noise20260721_config": "4c4c31165a2ad783ade2a069010bf64ca2dd549a0a2ac4972f3c7bc40272a01f",
+    "pose_candidate_seed42_noise20260722_metrics": "c7c125e2528e3717ebc462c9b920037d5abf66f713cbca0dfa8e37be6f95e6e1",
+    "pose_candidate_seed42_noise20260722_config": "083e896ac19768da977209dfff8df3d6f49067116f168f14fa86f0765f8904d0",
+    "pose_candidate_seed42_noise20260723_metrics": "65a657b147595242fd24fcec0c352aa453c199680b1ddcd2ad8249ed6cf3f7c2",
+    "pose_candidate_seed42_noise20260723_config": "cd3f2a218a1496605e08bd8e28bac5edd289d5b3deccef306200ac54a80ff73c",
+    "pose_candidate_seed123_noise20260721_metrics": "2d3c23cff06d762c620562e3472ba3f1e84e231ac71fefe8a842b31146463fd3",
+    "pose_candidate_seed123_noise20260721_config": "ea1c38ea5ae820a0eb56bd2636b3eb98560eeb6d6b01585a008e0677057b615a",
+    "pose_candidate_seed123_noise20260722_metrics": "fdbc91348b5e95e24e233329e718341bf13e5e38b111bdc84934875186b6cd4a",
+    "pose_candidate_seed123_noise20260722_config": "c866b69fc2c2ac6b099d5695e410812ddf682a2a3a79d7499b339b280dfd8f00",
+    "pose_candidate_seed123_noise20260723_metrics": "3b07897fa671a6534e0e77c077e3e7cac5282de501d7a25451ff12bd0a0757a4",
+    "pose_candidate_seed123_noise20260723_config": "1007595e4a557153cfbf54ad7d5877dce80bdf6a1c89c76e70b7dfedf41fa798",
+    "pose_candidate_seed777_noise20260721_metrics": "c77015822e2f1f861ecb6e59a08b473bb5c658d3e5b7e71742602f4f954bc0b0",
+    "pose_candidate_seed777_noise20260721_config": "ef0446184a13f316852f02bafb6756d5ba66177539ecdc6d26f94dafa59dc567",
+    "pose_candidate_seed777_noise20260722_metrics": "ddcca7245e8fb25005d77e191f5205b1858248727d7c3f016fd36c5ada7e86a8",
+    "pose_candidate_seed777_noise20260722_config": "ec7bf75686acfa08e9444034457d8886a15ad6271ddc815afe076de3d59167eb",
+    "pose_candidate_seed777_noise20260723_metrics": "6a8c39b5b8d987a40585e5d2b69d0abdbed29d541690fb4267e14818b26757aa",
+    "pose_candidate_seed777_noise20260723_config": "0ccdc04f63ed5c6aec4e4c16c22d5bf3a820f9b410fca4542ef0ca4e0f6ad323",
+    "pose_parent_noise20260721_metrics": "1cbb02f7eb6c8b4cc1687279517f18a3ef7c3959a81c9a1eda756afb44162f18",
+    "pose_parent_noise20260721_config": "60880fadb9dfc4317c39308c35cb4b96d5ad5eb9ef9b548d512742d6d8d90b5c",
+    "pose_parent_noise20260722_metrics": "80eb8958df0d80dc831871c0dc92bf5f61b736fe013fbe94f5ff6cfd40deaaf7",
+    "pose_parent_noise20260722_config": "5b51fe8af56eab674178fbd01dea7efce7c70ee6e96d8378118ab71e17eaca1a",
+    "pose_parent_noise20260723_metrics": "c929d88e6480126b7ee0f0413f6d009bde3e3a86c0a4ef48a430ac09249c5845",
+    "pose_parent_noise20260723_config": "166838a83637a40172e13e6c789d1edb4616fe3d605ce98ddb29c5f236ab8db3"
+  },
+  "clean_validation_mean": {
+    "metric_nc": 0.6668784575739558,
+    "depth_scale_consistency": 0.0619549285620451,
+    "local_gate_confidence_error_correlation": -0.05196445994079113,
+    "local_gate_high_minus_low_error": -0.16328047215938568,
+    "metric_acc": 0.42701485283108837,
+    "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+    "raw_nc": 0.6412483810147872,
+    "local_gate_count": 3619.5,
+    "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+    "local_gate_high_confidence_error": 0.6670999129613241,
+    "depth_global_log_scale_error": 0.7582749625047048,
+    "raw_comp": 0.7642621658715778,
+    "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+    "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+    "geometry_trajectory_rpe_translation": 0.0009342389748780988,
+    "raw_acc": 0.5175956449756867,
+    "metric_comp": 0.8439052552135481
+  },
+  "real_pose_verified_records": [
+    {
+      "training_seed": 42,
+      "noise_seed": 20260721,
+      "parent_metrics_sha256": "1cbb02f7eb6c8b4cc1687279517f18a3ef7c3959a81c9a1eda756afb44162f18",
+      "candidate_metrics_sha256": "24314ec061d1e407ba8a9cfeac3656a7c799649ddbc150e4324f4105d92f7b43",
+      "candidate_config_sha256": "4c4c31165a2ad783ade2a069010bf64ca2dd549a0a2ac4972f3c7bc40272a01f"
+    },
+    {
+      "training_seed": 42,
+      "noise_seed": 20260722,
+      "parent_metrics_sha256": "80eb8958df0d80dc831871c0dc92bf5f61b736fe013fbe94f5ff6cfd40deaaf7",
+      "candidate_metrics_sha256": "c7c125e2528e3717ebc462c9b920037d5abf66f713cbca0dfa8e37be6f95e6e1",
+      "candidate_config_sha256": "083e896ac19768da977209dfff8df3d6f49067116f168f14fa86f0765f8904d0"
+    },
+    {
+      "training_seed": 42,
+      "noise_seed": 20260723,
+      "parent_metrics_sha256": "c929d88e6480126b7ee0f0413f6d009bde3e3a86c0a4ef48a430ac09249c5845",
+      "candidate_metrics_sha256": "65a657b147595242fd24fcec0c352aa453c199680b1ddcd2ad8249ed6cf3f7c2",
+      "candidate_config_sha256": "cd3f2a218a1496605e08bd8e28bac5edd289d5b3deccef306200ac54a80ff73c"
+    },
+    {
+      "training_seed": 123,
+      "noise_seed": 20260721,
+      "parent_metrics_sha256": "1cbb02f7eb6c8b4cc1687279517f18a3ef7c3959a81c9a1eda756afb44162f18",
+      "candidate_metrics_sha256": "2d3c23cff06d762c620562e3472ba3f1e84e231ac71fefe8a842b31146463fd3",
+      "candidate_config_sha256": "ea1c38ea5ae820a0eb56bd2636b3eb98560eeb6d6b01585a008e0677057b615a"
+    },
+    {
+      "training_seed": 123,
+      "noise_seed": 20260722,
+      "parent_metrics_sha256": "80eb8958df0d80dc831871c0dc92bf5f61b736fe013fbe94f5ff6cfd40deaaf7",
+      "candidate_metrics_sha256": "fdbc91348b5e95e24e233329e718341bf13e5e38b111bdc84934875186b6cd4a",
+      "candidate_config_sha256": "c866b69fc2c2ac6b099d5695e410812ddf682a2a3a79d7499b339b280dfd8f00"
+    },
+    {
+      "training_seed": 123,
+      "noise_seed": 20260723,
+      "parent_metrics_sha256": "c929d88e6480126b7ee0f0413f6d009bde3e3a86c0a4ef48a430ac09249c5845",
+      "candidate_metrics_sha256": "3b07897fa671a6534e0e77c077e3e7cac5282de501d7a25451ff12bd0a0757a4",
+      "candidate_config_sha256": "1007595e4a557153cfbf54ad7d5877dce80bdf6a1c89c76e70b7dfedf41fa798"
+    },
+    {
+      "training_seed": 777,
+      "noise_seed": 20260721,
+      "parent_metrics_sha256": "1cbb02f7eb6c8b4cc1687279517f18a3ef7c3959a81c9a1eda756afb44162f18",
+      "candidate_metrics_sha256": "c77015822e2f1f861ecb6e59a08b473bb5c658d3e5b7e71742602f4f954bc0b0",
+      "candidate_config_sha256": "ef0446184a13f316852f02bafb6756d5ba66177539ecdc6d26f94dafa59dc567"
+    },
+    {
+      "training_seed": 777,
+      "noise_seed": 20260722,
+      "parent_metrics_sha256": "80eb8958df0d80dc831871c0dc92bf5f61b736fe013fbe94f5ff6cfd40deaaf7",
+      "candidate_metrics_sha256": "ddcca7245e8fb25005d77e191f5205b1858248727d7c3f016fd36c5ada7e86a8",
+      "candidate_config_sha256": "ec7bf75686acfa08e9444034457d8886a15ad6271ddc815afe076de3d59167eb"
+    },
+    {
+      "training_seed": 777,
+      "noise_seed": 20260723,
+      "parent_metrics_sha256": "c929d88e6480126b7ee0f0413f6d009bde3e3a86c0a4ef48a430ac09249c5845",
+      "candidate_metrics_sha256": "6a8c39b5b8d987a40585e5d2b69d0abdbed29d541690fb4267e14818b26757aa",
+      "candidate_config_sha256": "0ccdc04f63ed5c6aec4e4c16c22d5bf3a820f9b410fca4542ef0ca4e0f6ad323"
+    }
+  ],
+  "real_pose_per_training_seed_raw_improvements": {
+    "42": {
+      "raw_acc": 0.01272667815127504,
+      "raw_comp": 0.036936550352853925
+    },
+    "123": {
+      "raw_acc": 0.00882726787047361,
+      "raw_comp": 0.031909538659435355
+    },
+    "777": {
+      "raw_acc": 0.008580784396976515,
+      "raw_comp": 0.02332415207566385
+    }
+  },
+  "real_pose_overall_raw_improvements": {
+    "raw_acc": 0.010044910139575055,
+    "raw_comp": 0.030723413695984376
+  },
+  "gates": {
+    "metric_anchored_required": true,
+    "geometry_camera_policy": "input_both",
+    "pose_residual_sampling": "trajectory",
+    "multiseed_all_passed": true,
+    "real_pose_all_nine_pairs_passed": true,
+    "raw_accuracy_and_completeness_are_primary": true,
+    "local_gate_reliability_structural_limitation_recorded": true,
+    "official_test_set_used": false
+  }
+}

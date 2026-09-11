@@ -1,0 +1,69 @@
+{
+  "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\versions\\v016\\figure_source\\assets\\ccstream3r_comparison\\cc_stream3r_DoSbsoo4EAg_input_both.npy",
+  "sha256": "e15fb7739d8b04c053166c0fbf0544e224a7626f4520a83bdd67c7ed34c61f2e",
+  "weight_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+  "scene": "hm3d-DoSbsoo4EAg",
+  "split": "illustrative training scene; not held-out",
+  "point_field": "pts_all (evaluator raw scale/shift-aligned world point-head output)",
+  "geometry_camera_policy": "input_both",
+  "mask": "stored evaluator masks_all; no extra quality filtering",
+  "local_depth": "axial depth derived from metric_pts_all and geometry_camera_poses_c2w",
+  "confidence": "not archived; no confidence image fabricated",
+  "caveat": "Two/five-view panels are cumulative subsets of a saved five-view causal run. MVSplat prior was fixed from that clip, not recomputed for each prefix.",
+  "camera_frustums": "not drawn: intrinsics absent from saved artifact",
+  "render": "orthographic z-buffered point splats, observed RGB, white background; no mesh generation/inpainting/ICP",
+  "display": {
+    "1": {
+      "yaw": -40,
+      "elevation": 18,
+      "center": [
+        2.6237545908979443,
+        -0.6800693962085343
+      ],
+      "scale": 275.4805181939125,
+      "size": [
+        1000,
+        650
+      ]
+    },
+    "2": {
+      "yaw": -40,
+      "elevation": 18,
+      "center": [
+        2.6237545908979443,
+        -0.6800693962085343
+      ],
+      "scale": 275.4805181939125,
+      "size": [
+        1000,
+        650
+      ]
+    },
+    "3": {
+      "yaw": -40,
+      "elevation": 18,
+      "center": [
+        2.6237545908979443,
+        -0.6800693962085343
+      ],
+      "scale": 275.4805181939125,
+      "size": [
+        1000,
+        650
+      ]
+    },
+    "5": {
+      "yaw": -40,
+      "elevation": 18,
+      "center": [
+        2.6237545908979443,
+        -0.6800693962085343
+      ],
+      "scale": 275.4805181939125,
+      "size": [
+        1000,
+        650
+      ]
+    }
+  }
+}

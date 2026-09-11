@@ -1,0 +1,22 @@
+{
+  "schema": "nav3r-r2r-fis-rgbd-cache-result/v1",
+  "status": "complete",
+  "split": "train",
+  "index_jsonl": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/index/train.jsonl",
+  "index_sha256": "baddc6225b4e14e7fea367cf6490cd1a858c06b3f9aa85ce0a9932b5f40c4588",
+  "requested_episode_count": 1,
+  "materialized_episode_count": 1,
+  "already_complete_episode_count": 0,
+  "episodes": [
+    {
+      "episode_id": "4991",
+      "trajectory_id": "3279",
+      "scene_id": "mp3d/JeFG25nYj2p/JeFG25nYj2p.glb",
+      "sample_identity_sha256": "70eaae86dd0c2a8ad687e4baea6d536902db0fee009e51127a4dc3acf20bc60e",
+      "episode_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/materialized/train/JeFG25nYj2p/70eaae86dd0c2a8ad687e4baea6d536902db0fee009e51127a4dc3acf20bc60e",
+      "trajectory_manifest": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/fis_cache/materialized/train/JeFG25nYj2p/70eaae86dd0c2a8ad687e4baea6d536902db0fee009e51127a4dc3acf20bc60e/trajectory.json",
+      "state": "materialized",
+      "frame_count": 52
+    }
+  ]
+}

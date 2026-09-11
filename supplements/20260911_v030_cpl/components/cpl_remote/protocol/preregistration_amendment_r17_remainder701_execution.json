@@ -1,0 +1,63 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/r17-remainder701-execution",
+  "created_at": "2026-09-05T00:45:00+08:00",
+  "created_before_remainder701_outcomes": true,
+  "scope": "Complete the frozen full983 primary comparison using the preselected remainder701 identities",
+  "inputs": {
+    "prior_panel": "v187_cpl_val36_balanced66.json",
+    "completed_interim": "v191_cpl_interim216_val36.json",
+    "remainder": "v191_cpl_remainder701.json",
+    "full": "full_val36_all_valid.json",
+    "expected_union": "66 + 216 + 701 = 983 unique reachable HM3D val episodes"
+  },
+  "conditions": [
+    "baseline",
+    "correct"
+  ],
+  "new_trajectory_count": 1402,
+  "frozen_shards": [
+    "0-87",
+    "88-175",
+    "176-263",
+    "264-350",
+    "351-438",
+    "439-526",
+    "527-613",
+    "614-700"
+  ],
+  "queue_assignment": {
+    "pair67": [0, 2, 4, 6],
+    "pair45": [1, 3, 5, 7]
+  },
+  "execution": {
+    "maximum_habitat_contexts_per_worker_renderer_pair": 1,
+    "preferred_pairs": {
+      "pair67": {
+        "worker_gpu": 6,
+        "renderer_gpu": 7
+      },
+      "pair45": {
+        "worker_gpu": 4,
+        "renderer_gpu": 5
+      }
+    },
+    "pair67_starts_immediately": true,
+    "pair45_start_condition": "GPU4 and GPU5 both have sufficient safe memory and no incompatible Nav3R context",
+    "pair45_fallback": "If GPU4/5 remain unavailable, run its already frozen shards sequentially on GPU6/7 after pair67 completes",
+    "within_shard_order": "alternate baseline-correct and correct-baseline by fixed shard parity",
+    "resume_key": [
+      "identity_sha256",
+      "status=complete"
+    ],
+    "outcome_based_retry_or_selection": false
+  },
+  "unchanged": [
+    "frozen v182 seed123 fusion checkpoint",
+    "frozen v132 task adapter",
+    "MTU3D, PTv3 and ZPlusM weights",
+    "online reconstruction and defer_commit_until_translation schedule",
+    "initial scan, navigation policy and GreedyGeodesicFollower",
+    "episode identities, metrics, radii and scene-cluster bootstrap",
+    "all completed prior66, interim216 and mechanism66 records"
+  ]
+}

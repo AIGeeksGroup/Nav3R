@@ -1,0 +1,848 @@
+
+=== PAGE 1 ===
+arXiv:2409.09871v3  [cs.RO]  6 Jun 2025
+Marginalizing and Conditioning Gaussians onto Linear Approximations
+of Smooth Manifolds with Applications in Robotics
+Zi Cong Guo, James R. Forbes, and Timothy D. Barfoot
+Abstract— We present closed-form expressions for marginal-
+izing and conditioning Gaussians onto linear manifolds, and
+demonstrate how to apply these expressions to smooth nonlinear
+manifolds through linearization. Although marginalization and
+conditioning onto axis-aligned manifolds are well-established
+procedures, doing so onto non-axis-aligned manifolds is not as
+well understood. We demonstrate the utility of our expressions
+through three applications: 1) approximation of the projected
+normal distribution, where the quality of our linearized ap-
+proximation increases as problem nonlinearity decreases; 2)
+covariance extraction in Koopman SLAM, where our covari-
+ances are shown to be consistent on a real-world dataset; and
+3) covariance extraction in constrained GTSAM, where our
+covariances are shown to be consistent in simulation.
+I. I NTRODUCTION
+In robotics, there is an increasing trend towards inference
+on smooth manifolds. Examples include state estimation on
+Lie groups [1], in high-dimensional lifted spaces [2], [3],
+and on constraint manifolds [4]. Despite the increasing
+advancements of on-manifold estimators, covariance estima-
+tion often remains a challenge. For example, although both
+unconstrained [5] and constrained GTSAM [4] solve for the
+mean trajectory in SLAM scenarios, only the unconstrained
+version produces covariance estimates [6].
+This gap exists because the tools for probabilistic inference
+have not yet been fully adapted for on-manifold operations.
+In robotics, there are two prevalent inference operations:
+marginalization and conditioning. These operations are es-
+pecially well-established for Gaussian distributions [7], and
+are integral to the Bayesian-inference framework [8], [9].
+However, they are mainly designed for axis-aligned linear
+manifolds, and there is little work on generalizing these
+operations to arbitrary smooth manifolds.
+This paper begins to fill this gap by extending the concepts
+of marginalizing and conditioning to smooth manifolds. Our
+main contributions include
+1) closed-form expressions for marginalizing and condition-
+ing Gaussians onto non-axis-aligned linear manifolds,
+2) approximations for marginalizing and conditioning Gaus-
+sians onto smooth manifolds through linearization, and
+3) applications of our novel expressions, including approxi-
+mating the projected normal distribution [10], covariance
+extraction in Koopman SLAM [2], and covariance extrac-
+tion in constrained GTSAM [4].
+Zi Cong Guo and Timothy D. Barfoot are with the Univer-
+sity of Toronto Robotics Institute, Toronto, Ontario, Canada (email:
+zc.guo@mail.utoronto.ca; tim.barfoot@utoronto.ca).
+James R. Forbes is with the Department of Mechanical
+Engineering, McGill University, Montreal, Quebec, Canada (email:
+james.richard.forbes@mcgill.ca).
+Summary video: youtu.be/O84uAMSZ-JI?si=y5i9bqRyJRoaBkho
+Example code: github.com/qetuo1098/marg_cond_gaussian_example
+(a) One Constraint
+ (b) Two Constraints
+Fig. 1: Marginalizing and conditioning Gaussians onto manifolds
+defined by linear constraints using Table II . Intuitively, marginal-
+ization is a projection onto the manifold, and conditioning is a
+normalized intersection with the manifold. Although the covariance
+of the original Gaussian is rank 3, it collapses to the rank of the
+manifold after marginalization or conditioning. In (a), the resulting
+Gaussians have rank-2 covariances, lying on the constraint plane.
+In (b), the resulting Gaussians have rank-1 covariances, lying on
+the intersection of the two planes.
+This paper is structured as follows. We review related work in
+Section II, and discuss the established theory on marginaliz-
+ing and conditioning Gaussians onto axis-aligned manifolds
+in Section III. We present our expressions and derivations for
+these operations on general linear manifolds in Section IV,
+and present our approximation method for nonlinear mani-
+folds in Section V. We present three applications of our
+theoretical contributions in Section VI, and conclude in
+Section VII.
+II. R ELATED WORK
+There is limited work on covariance estimation in a general
+constrained setting. Bakr and Lee (2018) [11] project Gaus-
+sians onto linear constraint manifolds for sensor fusion, but
+the manifold is restricted to those passing through the origin.
+Bock et al. (2007) [12] focuses on constrained weighted least
+squares, and proves that the covariance is contained within
+the inverse Karush–Kuhn–Tucker (KKT) matrix. However,
+extracting this covariance is still challenging, especially for
+large systems. In addition, the interpretation of both of these
+constrained covariances are unclear; it is not obvious whether
+they are related to marginalization or conditioning. 1
+Meanwhile, there is interest in marginalizing and condi-
+tioning Gaussians onto specific manifolds, including two-
+dimensional circles [10] and n-dimensional spheres [13]. In
+robotics, Lie groups [14] are often a main focus [15], [16],
+[17]. To our knowledge, however, no methods have been
+1After presenting our results, it is evident that [11] and [12] are both
+conditioning. Also, [11] only handles manifolds of the form ST x = 0.
+
+=== PAGE 2 ===
+presented for arbitrary smooth manifolds. This paper begins
+to fill this gap by offering a potential approximation method.
+III. M ARGINALIZATION AND CONDITIONING GAUSSIANS
+ONTO AXIS -A LIGNED LINEAR MANIFOLDS
+Prior to presenting our results for general linear manifolds,
+we first review marginalization and conditioning onto axis-
+aligned manifolds. This section will be referenced while
+deriving our general results in Section IV, where the rationale
+for the term ‘axis-aligned manifold’ will also be apparent.
+Suppose we have a random variable, x ∈ Rn, associated
+with a probability distribution, p(x). Suppose x can be bro-
+ken down as xT =
+xT
+α xT
+β
+
+. The marginal distribution ofx
+over xβ is denoted as pmarg:β(x). Intuitively, marginalization
+summarizes x by summing up the distribution along xβ. This
+can be seen as a projection of p(x) onto the subspace xα.
+The conditional distribution of x over xβ = β is denoted as
+pcond:xβ =β(x). Conditioning is finding the distribution of x
+given that xβ = β is known. It can be visualized as taking
+the slice of p(x) where xβ = β, and then renormalizing the
+distribution along the slice. For more information, see [18].
+Finding marginal and conditional distributions on axis-
+aligned manifolds can be difficult for a general p(x). How-
+ever, in the common case that p(x) is Gaussian, the results
+can be written in closed form. It is known that marginaliz-
+ing or conditioning Gaussians onto axis-aligned manifolds
+results in Gaussians. Gaussians are typically characterized
+either in covariance form as p(x) ∼ N (µ, Σ), where µ is
+the mean and Σ is the covariance, or in information form as
+p(x) ∼ N −1(η, Λ), where η is the information vector and
+Λ is the information matrix. Given these representations, the
+closed-form expressions for Gaussians under marginalization
+and conditioning are presented in Table I, which is rewritten
+from [7] using our notation. For convenience, results are
+expressed in covariance form and in information form.
+After marginalizing or conditioning onto xβ = β, the
+resulting covariances are rank-deficient. In (I.1) and (I.6),
+rank(Σmarg) = rank( Σcond) = nα. Both inference op-
+erations effectively set xβ to a fixed value, and the xβ
+component is no longer associated with a distribution. De-
+spite this, the Gaussians retain their original dimension-
+alities: dim(Σmarg) = dim( Σcond) = n. This situation
+is analogous to projecting a vector onto a subspace; the
+orthogonal component becomes 0, but the projected vector’s
+dimensionality is not reduced. The conventional expressions
+for marginalization and conditioning [7] are written only for
+the xα subspace and have implicitly stripped off the padding
+associated with the xβ subspace. In (I.1) and (I.6), we leave
+in the padding. This turns out to be essential for deriving our
+results for general linear manifolds. 2
+For many applications, the inference results in Table I are
+sufficient. As a classic example, the Kalman filter expressions
+can be derived [9, §3] using Table I. However, as we will see
+in Section VI, there is a growing demand for marginalizing
+and conditioning Gaussians onto general manifolds.
+2Note that the information form results in Table I are still defined over
+only the xα subspace, since Σ−1
+marg and Σ−1
+cond do not exist.
+TABLE I: Expressions for Marginalization and Conditioning Gaus-
+sians onto Axis-Aligned Linear Manifolds , Reproduced from [7]
+Marginalization and Conditioning onto Axis-Aligned Manifolds
+p(x) ∼ N (µ, Σ) = N −1(η, Λ),
+η = Σ−1µ, Λ = Σ−1,
+Manifold: xβ = β,
+x =
+
+xα
+xβ
+
+, µ =
+
+µα
+µβ
+
+, η =
+
+ηα
+ηβ
+
+,
+Σ =
+Σαα Σαβ
+ΣT
+αβ Σββ
+
+, Λ =
+Λαα Λαβ
+ΛT
+αβ Λββ
+
+.
+Marginalization
+µmarg =
+
+µmarg,α
+β
+
+, Σmarg =
+
+Σmarg,αα 0
+0 0
+
+. (I.1)
+Covariance
+Form
+µmarg,α = µα, (I.2)
+Σmarg,αα = Σαα. (I.3)
+Information
+Form
+ηmarg,α = Σ−1
+marg,ααµmarg,α = ηα − ΛαβΛ−1
+ββ ηβ , (I.4)
+Λmarg,αα = Σ−1
+marg,αα = Λαα − ΛαβΛ−1
+ββ ΛT
+αβ . (I.5)
+Conditioning
+µcond =
+
+µcond,α
+β
+
+, Σcond =
+
+Σcond,αα 0
+0 0
+
+. (I.6)
+Covariance
+Form
+µcond,α = µα + ΣαβΣ−1
+ββ (β − µβ), (I.7)
+Σcond,αα = Σαα + ΣαβΣ−1
+ββ ΣT
+αβ . (I.8)
+Information
+Form
+ηcond,α = Σ−1
+cond,ααµcond,α = ηα − Λαβ β, (I.9)
+Λcond,αα = Σ−1
+cond,αα = Λαα. (I.10)
+IV. M ARGINALIZATION AND CONDITIONING GAUSSIANS
+ONTO GENERAL LINEAR MANIFOLDS
+A. General Manifolds
+Before confining to linear manifolds, we first clarify our
+definitions for marginalizing and conditioning onto smooth,
+potentially nonlinear manifolds, in preparation for Section V.
+Suppose we have a random variable, x ∈ Rn, an associated
+probability distribution, p(x), and a manifold, M : f (x) =
+0, where f (·) is differentiable. Suppose the manifold is m-
+dimensional. That is, f : Rn → Rn−m.
+For marginalization, suppose M has a projection method
+(i.e., a norm is defined), gM : Rn → Rn, where for any x ∈
+Rn, gM(x) = ˜x ∈ M, meaning that f (˜x) = 0. A common
+projection method is the closest on-manifold point measured
+via the Euclidean distance: gM(x) = argmin p∈M||p −x||2.
+Then, pmarg:M(x) is the result of projecting p(x) onto M
+with gM. For conditioning, we simply condition p(x) over
+the points on the manifold: pcond:M(x) = p(x|f (x) = 0).
+Instead of slicing and renormalizing p(x) over fixed values,
+we renormalize over the slice defined by the manifold. Note
+that for both marginalization and conditioning, the density is
+zero at all points off the manifold.
+B. Linear Manifolds
+Marginal and conditional distributions are difficult to com-
+pute for a general f (x). However, linear manifolds greatly
+simplify the situation. Suppose we havef (x) = STx−c = 0,
+where S ∈ Rn×m, m < n , c ∈ Rm. We assume that
+rank(S) = m, meaning that S has full column rank. Then,
+the marginal distribution of p(x) onto M is
+pmarg:M(x) =
+(R
+v∈span S p(x + v)dv, STx = c,
+0, otherwise, (1)
+
+=== PAGE 3 ===
+TABLE II: Expressions for Marginalization and Conditioning Gaus-
+sians onto General Linear Manifolds
+Marginalization and Conditioning onto Linear Manifolds
+p(x) ∼ N (µ, Σ), x ∈ Rn,
+Manifold: ST x = c, S ∈ Rn×m,
+N = null(ST ) ∈ Rn×(n−m), Π = N(NT N)−1NT ,
+x0 = S(ST S)−1c.
+Marginalization Conditioning
+µmarg = Πµ + x0, (II.1)
+Σmarg = ΠΣΠT . (II.2)
+µcond = x0 + ΣcondΣ−1(µ − x0), (II.3)
+Σcond = N(NT Σ−1N)−1NT . (II.4)
+where the d v in the integral denotes summing along v ∈
+span S, which are vectors orthogonal to the manifold. For
+conditioning, the distribution is similar to the case for general
+manifolds: pcond:M(x) = p(x|STx = c).
+C. Expressions for Gaussians
+Now, suppose that p(x) ∼ N (µ, Σ). We present one of
+our main contributions in Table II: the closed-form expres-
+sions for marginalizing and conditioning a Gaussian onto
+a general linear manifold. Here, null(ST ) denotes a matrix
+constructed by a nullspace basis of ST .
+Note that the formulation for Table I, as described in the
+previous Section III, can be written in the formulation for
+Table II with ST =
+0 1 
+and c = β. That is, Table I is
+a special case of Table II where the linear manifold is axis-
+aligned. One can verify that the expressions for axis-aligned
+manifolds can be derived given our general expressions.
+Similar to the axis-aligned case described in Section III, the
+resulting Gaussian after inferencing onto a linear manifold is
+degenerate. For marginalization, µmarg ∈ Rn, Σmarg ∈ Rn×n,
+but rank(Σmarg) = n−m, inheriting the rank of the manifold.
+See Fig. 1 for a visualization.
+Unlike in Table I, there are no clear information-form
+representations for marginal and conditional distributions
+on general linear manifolds; the resulting covariances are
+rank-deficient and thus not invertible. If desired, one can
+presumably write the information-form expressions within a
+subspace where the Gaussian is nondegenerate. However, the
+choice of subspace would then depend on the application. In
+any case, the covariance-form results in Table II turn out to
+be sufficient for our use cases described in Section VI.
+D. Proof for Gaussian Inference onto Linear Manifolds
+We now prove the correctness of the expressions in
+Table II. We proceed in three main steps: 1) transform
+the Gaussian into a frame where the linear manifold is
+axis-aligned; 2) apply Table I formulas to marginalize or
+condition the Gaussian in this new frame; and 3) transform
+the resulting Gaussian back into the original frame. 3
+3It is straightforward to show that conditioning commutes with frame
+transformations. That is, conditioning in the x-frame is equivalent to first
+converting the distribution to the z-frame, then conditioning in the z-frame,
+and then converting the conditioned distribution back into the x-frame. The
+case is similar for marginalization, with the added requirement that v ∈
+span S ⇒ H−1v ∈ span HT S, where H is the frame transformation.
+In other words, vectors orthogonal to the manifold in the x-frame are still
+orthogonal to the manifold in the z-frame. Our H satisfies this requirement.
+1) Transform the Gaussian into an axis-aligned frame
+We use the ‘ x-frame’ to denote the original frame, and
+the ‘z-frame’ to denote the new frame after our coordinate
+transformation. Let the transformation from the x-frame to
+the z-frame be z = H−1x, where z ∈ Rn, H ∈ Rn×n. We
+break down z as zT =
+zT
+α zT
+β
+
+, where zα ∈ Rn−m and
+zβ ∈ Rm. Let the transformation matrix be H =
+N S 
+.
+Note that since S has full column rank and N = null(ST ), H
+is guaranteed to be full rank. Then, we can see that H−1 =(NTN)−1NT
+(STS)−1ST
+
+, using the fact that STN = 0.
+Let the original Gaussian in the x-frame be px(x) ∼
+N (µx, Σx) = N −1(ηx, Λx), where the (·)x subscript clar-
+ifies the parameters’ frame. In the z-frame, the Gaussian
+becomes pz(z) ∼ N (µz, Σz) = N −1(ηz, Λz), where
+µz = H−1µx, Σz = H−1ΣxH−T , (2a)
+ηz = HT ηx, Λz = HTΛxH. (2b)
+The linear manifold, STx = c, in the z-frame becomes
+STHz = c ⇒
+
+0 S TS
+zα
+zβ
+
+= c ⇒ zβ = (STS)−1c.
+Thus, in this z-frame, the manifold is axis-aligned. We are
+now in position to apply the formulas in Table I.
+2) Marginalize or condition in the axis-aligned frame
+For brevity, we omit denoting the manifold by using
+pmarg,x(x) for pmarg:M,x(x) and pcond,x(x) for pcond:M,x(x)
+in the x-frame, and similarly in the z-frame. Using (I.1),
+the marginalized Gaussian in the z-frame is pmarg,z(z) ∼
+N (µmarg,z, Σmarg,z), where
+µmarg,z =
+ µmarg,z,α
+(STS)−1c
+
+, Σmarg,z =
+Σmarg,z,αα 0
+0 0
+
+, (3)
+where, from applying (I.2), (I.3), and (2a), we have
+µmarg,z,α = µz,α = (NTN)−1NT µx, (4a)
+Σmarg,z,αα = Σz,αα = (NTN)−1NTΣxN(NTN)−1. (4b)
+We now move on to conditioning, whose proof is simpler by
+working with pz(z) in information form. From (2b),
+ηz = HT ηx =
+
+NTΣ−1
+x µx
+STΣ−1
+x µx
+
+=
+
+ηz,α
+ηz,β
+
+, (5a)
+Λz =
+
+NTΣ−1
+x N N TΣ−1
+x S
+STΣ−1
+x N S TΣ−1
+x S
+
+=
+Λz,αα Λz,αβ
+ΛT
+z,αβ Λz,ββ
+
+. (5b)
+We now apply (I.9) and (I.10) in Table I to get
+ηcond,z,α = NTΣ−1
+x (µx − S(STS)−1c), (6a)
+Λcond,z,αα = NTΣ−1
+x N. (6b)
+Then, using (I.6), the conditioned Gaussian in the z-frame is
+pcond,z(z) ∼ N (µcond,z, Σcond,z), characterized by
+µcond,z =
+ µcond,z,α
+(STS)−1c
+
+, Σcond,z =
+Σcond,z,αα 0
+0 0
+
+, (7)
+where µcond,z,α = Σcond,z,ααηcond,z,α and Σcond,z,αα =
+Λ−1
+cond,z,αα.
+
+=== PAGE 4 ===
+3) Transform the Gaussian back into the original frame
+To get pmarg,x(x) ∼ N (µmarg,x, Σmarg,x), we simply apply
+the inverse transformation, x = Hz, onto pmarg,z(z). This
+yields µmarg,x = Hµmarg,z and Σmarg,x = HΣmarg,zHT
+from inverting the transformations in (2a). After simplifying,
+the marginalized mean becomes (II.1), and the marginalized
+covariance becomes (II.2). The procedure is similar for
+proving (II.3) and (II.4) for conditioning. We have proven
+the results in Table II, as desired.
+V. M ARGINALIZING AND CONDITIONING GAUSSIANS
+ONTO LINEARIZED MANIFOLDS
+Although we have generalized marginalization and con-
+ditioning to linear manifolds, many scenarios involve non-
+linear manifolds. Marginal and conditional distributions of
+Gaussians onto nonlinear manifolds are no longer Gaussian.
+Nevertheless, as we will see in Section VI, Gaussian approx-
+imations of these distributions can often be sufficient.
+We now describe our approximation through manifold
+linearization. Let the original Gaussian be p(x) ∼ N (µ, Σ)
+and the manifold be M : f (x) = 0, where f (·) is non-
+linear but differentiable. We approximate pmarg:M(x) and
+pcond:M(x) by operating on a tangent plane of M. We first
+find a linearization point by projecting µ onto the manifold:
+˜µ = gM(µ).4 We then construct a tangent plane at ˜µ,
+given by T ˜µM : STx = c, where S = ∂f
+∂xT |x= ˜µ and
+c = ST ˜µ. Since T ˜µM is linear, we can then apply our
+Table II formulas to marginalize or condition p(x) onto
+T ˜µM.5 The resulting distribution is still over T ˜µM rather
+than M. Thus, we construct a local chart around ˜µ based
+on a retraction method [19], and then map the distribution
+support from T ˜µM to M. See Section VI-A for an example.
+Interestingly, conditioning the Gaussian solutions of op-
+timization problems onto linearized constraints can be in-
+terpreted as Laplace’s approximation. Many unconstrained
+optimization problems aim to find the maximum a posteriori
+(MAP) point of a likelihood function, p(x). The setup is
+typically x∗ = argmin x[- log p(x)]. Optimizers find the
+optimum point, x∗, along with a local covariance, Σ =
+− ∂2 log p(x)
+∂x∂xT |x∗. This is really approximating p(x) with a
+Gaussian, q(x) ∼ N (x∗, Σ), which corresponds to Laplace’s
+approximation [20] of the (unconstrained) likelihood. Mean-
+while, constrained optimization problems are often set up as
+x∗
+cond = argmin x∈M[- log p(x)] = argmin x[- log pcond(x)],
+where pcond(x) = p(x|f (x) = 0) is the likelihood condi-
+tioned on the constraints. On-manifold optimizers find the
+constrained optimum point, x∗
+cond, and its local unconstrained
+covariance, Σ′ = − ∂2 log p(x)
+∂x∂xT |x∗
+cond. When we condition Σ′
+onto the linearized constraints, we are finding Σcond =
+− ∂2 log p(x|f (x)=0)
+∂x∂xT |x∗
+cond = − ∂2 log pcond(x)
+∂x∂xT |x∗
+cond. Thus, we
+are approximating pcond(x) with a Gaussian, qcond(x) ∼
+N (x∗
+cond, Σcond), corresponding to Laplace’s approximation
+of the conditioned likelihood.
+4Note that if µ is already on the manifold, projections should not shift
+the mean. That is, if f(µ) = 0, then ˜µ = gM(µ) = µ.
+5It can be shown that when the mean is already on a linear manifold,
+then neither marginalization nor conditioning would shift the mean. That is,
+in Table II, if ST µ = c, then µmarg = µcond = µ.
+Fig. 2: Approximating the projected normal distribution [10] . The
+analytical marginal (pink) is the approximation target. The left
+figures show Gaussians (dark blue) marginalized (light blue) onto
+the tangent plane (orange), and the right figures show the retractions
+(green) of these tangent marginals onto the unit circle. Each row
+corresponds to a different Gaussian covariance, as indicated by the
+different |Σ| values. The retracted marginals are generally close
+to the analytical marginals. DKL, the KL divergence between the
+analytical marginal and the retracted marginal, is especially small
+when |Σ| is low.
+VI. A PPLICATIONS
+A. Approximation of the Projected Normal Distribution
+In this section, we illustrate marginalizing a Gaussian onto
+a typical nonlinear manifold, and we compare our approx-
+imation with the true marginal. In robotics, we are often
+interested in modelling angular uncertainty [21], [22], [23].
+Angles and other directional data are modelled with di-
+rectional distributions, include von Mises distributions [24]
+and projected normal distributions [25]. The general pro-
+jected normal distribution [10] is the result of projecting
+(i.e., marginalizing) a Gaussian onto a unit circle. Given a
+Gaussian, p(x) ∼ N (µ, Σ), the analytical expression of the
+marginal density function, p(θ|µ, Σ), is presented in [10].
+We compare our linear approximation with the analytical
+marginal in Fig. 2 for three Gaussians with increasing
+noise. Following our procedure in Section V, we first set
+a linearization point by projecting µ onto the circle based
+on the minimum Euclidean distance. We then marginalize
+the Gaussian onto the tangent plane. To evaluate against the
+analytical marginal [10], we retract this marginal onto the
+circular manifold [26]. We then use the Kullback–Leibler
+(KL) divergence [27] between the retracted marginal and the
+
+=== PAGE 5 ===
+analytical marginal to evaluate our approximation quality.
+In Fig. 2, our approximation is close to the analytical
+marginal, especially for Gaussians with lower covariances.
+We see this visually and through inspecting the KL diver-
+gence values. This is expected since our approximation is
+exact for linear manifolds. Increasing either the curvature of
+the manifold or the noise level of the Gaussian increases the
+problem nonlinearity. However, for slightly nonlinear cases,
+our approximation is sufficient.
+Although the analytical expression for a circle’s marginal
+distribution is known, the main use case of our approxima-
+tion is when the analytical expressions are unknown. This
+scenario applies in the following two applications.
+B. Covariance Extraction in Koopman Estimation
+One application of Section V is covariance extraction in
+constrained Koopman estimation, including Koopman local-
+ization and SLAM. Koopman methods lift up the original
+system up into a high-dimensional space by adding nonlinear
+features of the original state [28]. The optimal solutions of
+Koopman objective functions are often approximated with
+high-dimensional Gaussians [29], [2]. Feature constraints are
+required [2] when the model subspace is not Koopman-
+invariant [30], [31], [32]. However, adding constraints to
+optimization problems complicates covariance extraction.
+We focus on covariance extraction in Reduced Constrained
+Koopman Linearization SLAM (RCKL-SLAM) [2]. RCKL-
+SLAM outputs covariance estimates of robot poses and
+landmark positions based on a formula equivalent to (II.4).
+In [2], this formula is derived specifically for the problem
+of constrained weighted least squares, where the covariance
+is shown to be a block within the inverse KKT matrix [12].
+In contrast, Section IV and Section V of this paper offers a
+much simpler interpretation of the covariance formula in [2]:
+it is conditioning the unconstrained Gaussian approximation
+onto the linearized constraints, corresponding to Laplace’s
+approximation. The method is applicable not only in the case
+of constrained weighted least squares, but in any case where
+the unconstrained solution is approximated as a Gaussian.
+RCKL-SLAM also shows that computing the covariance
+is efficient. That is, if Σ−1 and N (as defined in Table II)
+are sparse, Σcond can be computed efficiently. For RCKL-
+SLAM, the size of Σ−1 for the trajectory shown in Fig. 3
+easily reaches up to 50, 000×50, 000. Inverting Σ−1 directly
+would be too slow. Instead, we exploit the block-tridiagonal
+and block-diagonal structures within Σ−1 and N, resulting
+in a sparse solver that scales linearly with the number of
+timesteps. The covariance of our 200-second trajectory in
+Fig. 3 is computed in about 10 seconds. See [2] for details.
+We demonstrate the validity of RCKL-SLAM’s covari-
+ance estimation on an experimental dataset. In this setup,
+a wheeled robot drives around in an indoor 2D environment,
+where 17 cylindrical tubes are scattered around to act as
+landmarks. The robot measures its translational and rotational
+speed with a wheel odometer and a yaw-rate gyroscope.
+It measures ranges to landmarks with a laser rangefinder.
+Groundtruth positions of the robot are recorded with a Vicon
+motion-capture system.
+Fig. 3: Visualization of the RCKL-SLAM output, showing its mean
+states and mean landmark positions compared to the groundtruth.
+The green regions and the grey regions are, respectively, the 3σ
+covariances of the trajectory and of the landmarks. The trajectory
+and landmark estimates are generally within the estimated 3σ
+bounds, suggesting that the covariances are consistent.
+Fig. 4: Error plots for RCKL-SLAM. The blue lines represent the
+errors of the estimated trajectories, and the red envelopes represent
+the estimated 3σ bounds. The errors are generally within the 3σ
+bounds, suggesting that the covariance estimates are consistent.
+Since RCKL-SLAM is data-driven, we split our 20-minute
+dataset into training and testing. Training data is used to learn
+the models, and it consists of 5/6 of the trajectories and mea-
+surements from 14 landmarks. Testing data consists of the
+remaining 1/6 of the trajectories and measurements from the
+remaining 3 landmarks. We perform data augmentation [33]
+by adding translational and rotational transformations of the
+original training data into the training set.
+To evaluate the consistency of the covariance estimates,
+we use the normalized trajectory-level Mahalanobis dis-
+tance [34],
+dmaha =
+q
+eTΣ−1
+conde/N , (8)
+where e is the error of the estimated mean compared to the
+groundtruth, Σcond is the estimated covariance, and N is the
+system’s degrees of freedom.6 Then, dmaha = 1 signifies that
+the covariance is consistent, dmaha > 1 signifies overconfi-
+dence, and dmaha < 1 signifies underconfidence [34], [35].
+6While the optimization is performed in the Koopman lifted space, we
+ultimately care about the solution collapsed back down into the original
+space. Thus, when computing dmaha for RCKL-SLAM, we use e, Σcond,
+and N within the original space. In this space, Σ−1
+cond exists. See [2] for
+details.
+
+=== PAGE 6 ===
+The covariance estimates of RCKL-SLAM are fairly
+consistent. Quantitatively, dmaha = 1 .50, which is slightly
+overconfident. For comparison, classic model-based nonlin-
+ear batch SLAM optimized using Gauss-Newton [9, §8,9]
+yields dmaha = 1 .85 for this trajectory, meaning that classic
+SLAM is less consistent than RCKL-SLAM. Qualitatively,
+the RCKL-SLAM estimates are generally within the 3σ
+bounds in both Fig. 3 and Fig. 4. Notably, the trajectory
+covariances are larger when the robot is farther away from
+the landmarks. In Fig. 3, the trajectory on the left half has
+larger covariances than that on the right half. In Fig. 4, the
+two trips to the left half at around 20s and 130s led to larger
+covariances in y. This trend is expected, since when the
+landmarks are farther away, measurements are sparser and
+distances are less reliable for triangulating robot positions.
+C. Covariance Extraction in Constrained GTSAM
+On-manifold optimizers are prevalent in robotics but face
+challenges in covariance computation. This is the case for
+constrained GTSAM algorithms including Incremental Con-
+strained Smoothing (ICS) [36] and Incremental Constrained
+Optimization (InCOpt) [4]. The original unconstrained GT-
+SAM [5] is used for incremental smoothing and mapping.
+Upon receiving new information, GTSAM modifies the af-
+fected factors in the factor graph, essentially updating the
+batch information matrix. Thus, the unconstrained covariance
+can be computed as a byproduct of solving for the mean [6].
+Meanwhile, constrained GTSAM is used in the presence of
+known hard constraints, but no longer offers the capability to
+compute covariances. This section restores this capability by
+conditioning the unconstrained covariance onto the linearized
+constraints. Similar to Section VI-B, we again apply (II.4),
+where Σ−1 is the unconstrained batch information matrix
+and N spans the nullspace of S, the linearized constraints.
+Both Σ−1 and S are already being maintained while comput-
+ing the state mean. Thus, Σcond can be solved as a byproduct.
+If desired, a sparse solver similar to the one used in RCKL-
+SLAM can be used to efficiently compute (II.4).
+We evaluate our covariance estimates of InCOpt using the
+“2D Planar Pushing” scenario described in [4]. A circular
+probe pushes a box across a plane. The box is constrained
+to be in permanent contact with the probe. Given noisy
+box odometry, noisy contact measurements, and a perfectly
+known trajectory of the probe, InCOpt estimates the mean
+trajectory of the box. Then, we use (II.4) to extract the
+trajectory covariance. See Fig. 5 for a visualization.
+To evaluate consistency, we use dmaha from (8). Note
+that dmaha cannot be computed in SE (2) space since Σcond
+is rank-deficient. Instead, we compute dmaha in T ˜µM,
+where Σ−1
+cond exists. We also need e, the error between the
+groundtruth and the mean, in T ˜µM. We first compute the
+error in M, then map this error from M to T ˜µM through
+an inverse retraction method. dmaha can then be computed. 7
+7In this case, M can be written as a kinematic chain [37] consisting of a
+revolute joint ( α) followed by a prismatic joint ( d), assuming that the box
+does not slide past a corner. We parametrize poses on M with x = h(α, d).
+Then, T ˜µM is parametrized with ∂h
+∂α | ˜α, ˜d and ∂h
+∂d | ˜α, ˜d. To find e, we first
+write the error on M in terms of (∆α, ∆d), then map this error onto T ˜µM.
+Fig. 5: Visualization of the InCOpt (constrained GTSAM) output.
+The arrows represent the box’s end poses. Throughout the trajectory,
+the box is constrained to be in contact with the circular probe.
+The 3σ bounds of the estimated covariance form a narrow (i.e.,
+eccentricity is close to 1) ellipse.
+Fig. 6: Mahalanobis distances ( dmaha) of 100 trials of InCOpt at
+different odometry noise levels. At lower noises levels, dmaha ≈ 1,
+signifying that the covariance estimates are consistent. As the noise
+level increases, dmaha > 1 more often, signifying that the covariance
+estimates are generally more overconfident.
+We measure dmaha for different levels of odometry noise,
+with 100 simulated trajectories at each noise level. In Fig. 6,
+we see that the covariance estimates are fairly consistent at
+lower noise levels, but become overconfident at higher noise
+levels. This is expected; larger noise is more amplified by the
+nonlinearity of the estimation problem, and thus decreases
+the quality of our linear approximation. Nevertheless, our
+approximation is sufficiently consistent at lower noise levels.
+VII. C ONCLUSION
+This paper extends the application of marginalization and
+conditioning from axis-aligned manifolds to general smooth
+manifolds. We have presented the closed-form expressions
+of these inference operations for Gaussians on general linear
+manifolds. For nonlinear manifolds, we have suggested an
+approximation method using tangent planes at the projected
+mean. We have presented three applications of our the-
+oretical contributions: approximating the projected normal
+distribution, covariance extraction in Koopman SLAM, and
+covariance extraction in constrained GTSAM.
+For future work, more accurate techniques could be de-
+veloped for marginalizing and conditioning onto nonlinear
+manifolds, possibly with sigma points [38], [39]. Covariance
+extraction in applications with constrained settings has re-
+ceived limited attention to date, and perhaps this paper could
+stimulate further exploration.
+ACKNOWLEDGMENT
+This work was supported by the Natural Sciences and
+Engineering Research Council (NSERC) of Canada.
+
+=== PAGE 7 ===
+REFERENCES
+[1] G. Bourmaud, R. Mégret, M. Arnaudon, and A. Giremus,
+“Continuous-discrete extended Kalman filter on matrix Lie groups
+using concentrated Gaussian distributions,” Journal of Mathematical
+Imaging and Vision, vol. 51, pp. 209–228, 2014.
+[2] Z. C. Guo, F. Dümbgen, J. R. Forbes, and T. D. Barfoot, “Data-driven
+batch localization and SLAM using Koopman linearization,” IEEE T-
+RO, vol. 40, pp. 3964–3983, 2024.
+[3] S. Teng, H. Zhang, D. Jin, A. Jasour, M. Ghaffari, and L. Carlone,
+“GMKF: Generalized moment Kalman filter for polynomial systems
+with arbitrary noise,” arXiv, 2024.
+[4] M. Qadri, P. Sodhi, J. G. Mangelson, F. Dellaert, and M. Kaess,
+“InCOpt: Incremental constrained optimization using the Bayes tree,”
+in 2022 IEEE/RSJ IROS , 2022, pp. 6381–6388.
+[5] M. Kaess, H. Johannsson, R. Roberts, V . Ila, J. Leonard, and
+F. Dellaert, “iSAM2: Incremental smoothing and mapping with fluid
+relinearization and incremental variable reordering,” in IEEE ICRA ,
+2011, pp. 3281–3288.
+[6] F. Dellaert and GTSAM Contributors, “borglab/gtsam,” May 2022,
+Georgia Tech Borg Lab. [Online]. Available: https://github.com/
+borglab/gtsam
+[7] R. M. Eustice, H. Singh, and J. J. Leonard, “Exactly sparse delayed-
+state filters for view-based SLAM,” IEEE T-RO, vol. 22, no. 6, pp.
+1100–1114, 2006.
+[8] S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. Cambridge,
+MA, USA: The MIT Press, 2005.
+[9] T. D. Barfoot, State Estimation for Robotics . Cambridge, U.K.:
+Cambridge Univ. Press, 2017.
+[10] F. Wang and A. E. Gelfand, “Directional data analysis under the gen-
+eral projected normal distribution,” Statistical Methodology , vol. 10,
+no. 1, pp. 113–127, 2013.
+[11] M. Abu Bakr and S. Lee, “A framework of covariance projection on
+constraint manifold for data fusion †,” Sensors, vol. 18, no. 5, 2018.
+[12] H. G. Bock, E. Kostina, and O. Kostyukova, “Covariance matrices for
+parameter estimates of constrained parameter estimation problems,”
+SIAM J. Matrix Anal. Appl. , vol. 29, no. 2, p. 626–642, mar 2007.
+[13] D. Hernandez-Stumpfhauser, F. Breidt, and M. Woerd, “The general
+projected normal distribution of arbitrary dimension: Modeling and
+Bayesian inference,” Bayesian Analysis, vol. 12, 01 2016.
+[14] J. Solà, J. Deray, and D. Atchuthan, “A micro Lie theory for state
+estimation in robotics,” arXiv, vol. abs/1812.01537, pp. 1–17, 2018.
+[15] Y . Ge, P. van Goor, and R. Mahony, “A geometric perspective on
+fusing Gaussian distributions on Lie groups,” IEEE L-CSS, vol. 8, pp.
+844–849, 2024.
+[16] S. Bonnable, P. Martin, and E. Salaün, “Invariant extended Kalman
+filter: theory and application to a velocity-aided attitude estimation
+problem,” in Proceedings of the 48h IEEE CDC held jointly with 2009
+28th Chinese Control Conference , 2009, pp. 1297–1304.
+[17] P. van Goor, T. Hamel, and R. Mahony, “Equivariant filter (EqF),”
+IEEE TAC, vol. 68, no. 6, pp. 3501–3512, 2023.
+[18] J. Pitman, Probability, ser. Springer Texts in Statistics. Springer New
+York, 2012.
+[19] N. Boumal, An Introduction to Optimization on Smooth Manifolds .
+Cambridge University Press, 2023. [Online]. Available: https:
+//www.nicolasboumal.net/book
+[20] W. Penny, J. Mattout, and N. Trujillo-Barreto, “Chapter 35 - Bayesian
+model selection and averaging,” in Statistical Parametric Mapping .
+London: Academic Press, 2007, pp. 454–467.
+[21] R. Senanayake and F. Ramos, “Directional grid maps: Modeling mul-
+timodal angular uncertainty in dynamic environments,” in IEEE/RSJ
+IROS, 2018.
+[22] R. Senanayake, M. Toyungyernsub, M. Wang, M. J. Kochenderfer, and
+M. Schwager, “Directional primitives for uncertainty-aware motion
+estimation in urban environments,” in IEEE ITSC. IEEE Press, 2020,
+p. 1–6.
+[23] K. Li, F. Pfaff, and U. D. Hanebeck, “Circular discrete reapproxima-
+tion,” in 2022 25th FUSION , 2022, pp. 1–8.
+[24] K. Mardia and P. Jupp, Directional Statistics , ser. Wiley Series in
+Probability and Statistics. Wiley, 2009.
+[25] G. Watson, Statistics on Spheres, ser. Canadian Mathematical Society
+Series of Monographs and Advanced Texts. Wiley, 1983.
+[26] A. Müller and M. Bischoff, “A consistent finite element formulation of
+the geometrically non-linear reissner-mindlin shell model,” Archives of
+Computational Methods in Engineering, vol. 29, no. 5, pp. 3387–3434,
+Aug 2022.
+[27] C. M. Bishop, Pattern Recognition and Machine Learning (Informa-
+tion Science and Statistics) , 1st ed. Springer, 2007.
+[28] B. O. Koopman, “Hamiltonian systems and transformation in Hilbert
+space,” PNAS, vol. 17, no. 5, pp. 315–318, 1931.
+[29] Z. C. Guo, V . Korotkine, J. R. Forbes, and T. D. Barfoot, “Koopman
+linearization for data-driven batch state estimation of control-affine
+systems,” IEEE RA-L, vol. 7, no. 2, pp. 866–873, 2022.
+[30] N. Takeishi, Y . Kawahara, and T. Yairi, “Learning Koopman invariant
+subspaces for dynamic mode decomposition,” Proc. of NIPS , vol. 30,
+12 2017.
+[31] G. Mamakoukas, I. Abraham, and T. D. Murphey, “Learning stable
+models for prediction and control,” IEEE T-RO, vol. 39, no. 3, pp.
+2255–2275, 2023.
+[32] P. Bevanda, M. Beier, A. Lederer, S. G. Sosnowski, E. Hüllermeier,
+and S. Hirche, “Koopman kernel regression,” in NIPS, 2023.
+[33] I. J. Goodfellow, Y . Bengio, and A. Courville, Deep Learning. Cam-
+bridge, MA, USA: MIT Press, 2016.
+[34] V . Kotu and B. Deshpande, “Chapter 13 - Anomaly detection,” in Data
+Science, 2nd ed., V . Kotu and B. Deshpande, Eds. Morgan Kaufmann,
+2019, pp. 447–465.
+[35] Y . Bar-Shalom, X. Li, and T. Kirubarajan, Estimation with Applica-
+tions to Tracking and Navigation: Theory Algorithms and Software .
+Wiley, 2004.
+[36] P. Sodhi, S. Choudhury, J. G. Mangelson, and M. Kaess, “ICS:
+Incremental constrained smoothing for state estimation,” in IEEE
+ICRA, 2020, pp. 279–285.
+[37] J. Craig, Introduction to Robotics: Mechanics and Control , 4th ed.
+Pearson, 2018.
+[38] H. M. T. Menegaz, J. Y . Ishihara, G. A. Borges, and A. N. Vargas,
+“A systematization of the unscented Kalman filter theory,” IEEE TAC,
+vol. 60, no. 10, pp. 2583–2598, 2015.
+[39] J. Uhlmann, Dynamic Map Building and Localization: New Theoreti-
+cal Foundations. University of Oxford, 1995.

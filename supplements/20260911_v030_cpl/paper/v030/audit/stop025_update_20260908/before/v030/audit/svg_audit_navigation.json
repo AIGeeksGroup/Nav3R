@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "svg": "D:\\Desktop\\Nav3R\\paper\\icra2027\\versions\\v030\\figures\\navigation_interface.svg",
+  "stats": {
+    "texts": 34,
+    "shapes": 316,
+    "canvas": [
+      0.0,
+      0.0,
+      1500.0,
+      595.0
+    ],
+    "min_text_px": 24.0,
+    "cleanliness": 0.997,
+    "bytes": 45870
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "floating_text",
+      "detail": "'Streaming point-map proposal' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-12"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'accept' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-116"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'quality fail' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-118"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Accepted metric map' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-215"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Quality-pass rotation: advance stream;' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-219"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'keep map/cache (no commit)' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-220"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Candidate center' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-297"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'3.0 m / 12' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-300"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'1.5 m / 20' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-303"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'0.5 m / 32' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-306"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Radius / capacity' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-307"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Local read' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-329"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Point logits' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-342"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Frozen logits' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "text-346"
+    }
+  ]
+}

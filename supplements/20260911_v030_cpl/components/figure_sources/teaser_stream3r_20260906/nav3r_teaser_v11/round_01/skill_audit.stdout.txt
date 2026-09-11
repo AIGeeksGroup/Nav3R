@@ -1,0 +1,50 @@
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  forbidden_element: <image> — a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)
+ERROR  data_uri: <image> href=data:… — an inlined blob is not an editable object
+ERROR  container_hug: '1' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '1' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '2' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '3' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '4' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '6' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '7' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '1' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '41' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '42' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '43' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '44' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+ERROR  container_hug: '45' clears its card by 2.6 (need 8.8) — 'just barely inside' is not a pass
+warn   floating_text: 'Nav3R' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'Streaming RGB-D reconstruction' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'Selected RGB-D observations' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'View 1' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'View 2' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'View 4' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'View 7' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'View 38' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'View 45' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'After 1 observation' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'Retained feature cache' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'After 7 observations' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'Retained feature cache' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'After 45 observations' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'Retained feature cache' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   floating_text: 'Fixed-scale geometry; bounded cache = first-frame anchor + u' sits in no card — free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid
+warn   dangling_connector: <path id='geometry-growth-0'> endpoint (482,495) docks on nothing (> 6.0 from any card edge)
+warn   dangling_connector: <path id='geometry-growth-1'> endpoint (982,495) docks on nothing (> 6.0 from any card edge)
+FAIL  nav3r_livingroom_teaser.svg  31 errors, 18 warnings  [29 text, 128 shapes, min 25.0px, clean 0.969]

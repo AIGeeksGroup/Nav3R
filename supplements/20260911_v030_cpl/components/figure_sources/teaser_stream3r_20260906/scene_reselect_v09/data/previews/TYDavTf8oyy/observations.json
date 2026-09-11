@@ -1,0 +1,44 @@
+{
+  "scene": "TYDavTf8oyy",
+  "archive": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_multiwindow_131072_canonicalref_17train/scans_train/TYDavTf8oyy",
+  "mesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/train_v192/00582-TYDavTf8oyy/TYDavTf8oyy.basis.glb",
+  "unique_frames": 5,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 0,
+      "source_frame_name": "00000.jpg",
+      "valid_depth_fraction": 0.17168402777777778,
+      "black_fraction": 0.0002560763888888889
+    },
+    {
+      "index": 1,
+      "archive_index": 1,
+      "source_frame_name": "00001.jpg",
+      "valid_depth_fraction": 0.3245659722222222,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "archive_index": 2,
+      "source_frame_name": "00002.jpg",
+      "valid_depth_fraction": 0.29139756944444445,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "archive_index": 3,
+      "source_frame_name": "00003.jpg",
+      "valid_depth_fraction": 0.4503949652777778,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "archive_index": 4,
+      "source_frame_name": "00004.jpg",
+      "valid_depth_fraction": 0.2969140625,
+      "black_fraction": 0.027855902777777778
+    }
+  ],
+  "not_a_navigation_rollout": true
+}

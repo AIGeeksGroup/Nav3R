@@ -1,0 +1,190 @@
+{
+  "status": "verified_authorized_hybrid_nav3r_revision",
+  "final_visual_review": "Inspected full-size, 480-pixel and 2100-pixel PDF renders, plus rebranded encoded opening, turning and replay frames. External geometry progression is now the static figure's main visual. Anchor links and cache IDs are consistent with the verified deployed source rule. Font and image bounds are acceptable. Existing reconstruction holes and texture artifacts are preserved.",
+  "residual_audit_scope": "18 raw SVG errors are the explicitly authorized 9 raster insets plus their data URIs. The 18 free-label warnings refer to headers, aligned figure labels and footer text, not overlapping text. Two connector warnings refer to progression arrows between unboxed raster panels. No non-hybrid SVG errors or native text overlaps remain. This is an authorized hybrid scientific figure, not a pure-vector result.",
+  "source_files_unchanged": true,
+  "source_hash_count": 192,
+  "remote_access": false,
+  "manuscripts_changed": false,
+  "source_code_sha256": "d673f162c03678796fe6e17fe447b75900efc4bff28cbb9f263da355c037fb08",
+  "cache_rule": "first accepted frame anchor + up to five recent accepted views",
+  "cache_ids_are_derived_schematic": true,
+  "source_points": 8656043,
+  "source_observations": 45,
+  "accepted_updates": 44,
+  "identical_source_insets": true,
+  "raster_insets": 9,
+  "raster": [
+    {
+      "id": "input-view-1",
+      "sha256": "d0e7186e23a15dc1fd513a39afda03d6df462d8cb80cbbff3cac1cb93fd0865f"
+    },
+    {
+      "id": "input-view-2",
+      "sha256": "5418710ed00829dfc50a5bb7c05722cd463df7163f8b1e12dc92350cb55f0258"
+    },
+    {
+      "id": "input-view-4",
+      "sha256": "7d5f94fa1f4fdd3db53c1b776aa03d3b929be81afe2fee0e4c60ada24b555108"
+    },
+    {
+      "id": "input-view-7",
+      "sha256": "d7a1b2c7a6ee4e457c529414bfcf20409bee3f89ecad0bd4ca0e77165c34956a"
+    },
+    {
+      "id": "input-view-38",
+      "sha256": "8ee99b729687737791698c596e5f88452d48d3a2e1b3bd56c166586eda266f94"
+    },
+    {
+      "id": "input-view-45",
+      "sha256": "eb7d1295ad8bf46ba97fd98f0b8635ee787a536758dba8642c53057c5a849364"
+    },
+    {
+      "id": "geometry-stage-1",
+      "sha256": "f751b397d8b8f414c21e7f914d0927efc20d2a804feabd8cec8f105e4873985f"
+    },
+    {
+      "id": "geometry-stage-7",
+      "sha256": "82cf9c24ec9ab03a70080a593e1852e5c833ce52a4f54fee3d47fe741538f3c9"
+    },
+    {
+      "id": "geometry-stage-45",
+      "sha256": "760ea89a18af645f4ba2d2d835cbebd8fbc609e48013fc754dabfad6ab61ff54"
+    }
+  ],
+  "authorized_hybrid": true,
+  "pure_vector": false,
+  "final_non_hybrid_svg_errors": 0,
+  "rounds": [
+    {
+      "round": 1,
+      "errors": {
+        "forbidden_element": 9,
+        "data_uri": 9,
+        "container_hug": 13
+      },
+      "warnings": {
+        "floating_text": 16,
+        "dangling_connector": 2
+      },
+      "minimum_font_pt": 8.289473684210526
+    },
+    {
+      "round": 2,
+      "errors": {
+        "forbidden_element": 9,
+        "data_uri": 9
+      },
+      "warnings": {
+        "floating_text": 18,
+        "dangling_connector": 2
+      },
+      "minimum_font_pt": 8.289473684210526
+    },
+    {
+      "round": 3,
+      "errors": {
+        "forbidden_element": 9,
+        "data_uri": 9
+      },
+      "warnings": {
+        "floating_text": 18,
+        "dangling_connector": 2
+      },
+      "minimum_font_pt": 8.289473684210526
+    },
+    {
+      "round": 4,
+      "errors": {
+        "forbidden_element": 9,
+        "data_uri": 9
+      },
+      "warnings": {
+        "floating_text": 18,
+        "dangling_connector": 2
+      },
+      "minimum_font_pt": 8.289473684210526
+    }
+  ],
+  "pdf_pages": 1,
+  "pdf_width_pt": 504,
+  "minimum_text_pt": 8.289474999999982,
+  "fonts": [
+    "/AAAAAA+TimesNewRomanPS-BoldMT",
+    "/AAAAAA+TimesNewRomanPSMT"
+  ],
+  "fresh_build_identical_text_and_three_renders": true,
+  "mp4_frames": 769,
+  "mp4_fps": 30,
+  "mp4_seconds": 25.633333333333333,
+  "gif_frames": 385,
+  "gif_seconds": 25.67,
+  "loop_mean_abs_rgb": 0.660118795010288,
+  "rebrand_non_header_frame_comparisons": [
+    {
+      "frame": 0,
+      "non_header_mean_abs_rgb": 0.1674781177662037
+    },
+    {
+      "frame": 45,
+      "non_header_mean_abs_rgb": 0.004181495949074074
+    },
+    {
+      "frame": 174,
+      "non_header_mean_abs_rgb": 0.31878255208333334
+    },
+    {
+      "frame": 429,
+      "non_header_mean_abs_rgb": 0.19652452256944444
+    },
+    {
+      "frame": 552,
+      "non_header_mean_abs_rgb": 0.5909094690393518
+    },
+    {
+      "frame": 636,
+      "non_header_mean_abs_rgb": 0.6194788049768518
+    },
+    {
+      "frame": 744,
+      "non_header_mean_abs_rgb": 0.5965178313078704
+    },
+    {
+      "frame": 768,
+      "non_header_mean_abs_rgb": 0.14470612702546296
+    }
+  ],
+  "video_layout_and_motion_unchanged": true,
+  "visual_brand": "Nav3R",
+  "figure_has_no_interior_panel": true,
+  "files": {
+    "motion_poster.png": {
+      "bytes": 1988481,
+      "sha256": "e3f8c38a8889cffc94aa6d5eee3c9babccbd0163e38a6790352730f937a339f8"
+    },
+    "motion_turn.png": {
+      "bytes": 2083837,
+      "sha256": "42b03369dfef732fb153d9215d841fb3eef27d56e0f2b56e4285825219e17b8a"
+    },
+    "nav3r_livingroom_motion.gif": {
+      "bytes": 45353570,
+      "sha256": "96b317900dcde82e407c3b0326905b565e0f7959ac7f84797fd5382ad2332f58"
+    },
+    "nav3r_livingroom_motion.mp4": {
+      "bytes": 13740603,
+      "sha256": "a9b8396d0fa40038e8f7576d666bffe3545f82afad2528a88b33afa79ddecfe5"
+    },
+    "nav3r_livingroom_teaser.pdf": {
+      "bytes": 5574853,
+      "sha256": "3c0f44c4024dfd31233b42b71a830b033d445c4f6995669c8de0731fd2205ec3"
+    },
+    "nav3r_livingroom_teaser.png": {
+      "bytes": 695982,
+      "sha256": "8af5fcbcfdec856498c2fc93a6f5e644271337a14ecca6e702b6dd848cf7b0fb"
+    },
+    "nav3r_livingroom_teaser.svg": {
+      "bytes": 4987676,
+      "sha256": "7158aed156f574165a9fb3f343c67ea253ab22e1f1ca9f320c62e081490bcccb"
+    }
+  }
+}

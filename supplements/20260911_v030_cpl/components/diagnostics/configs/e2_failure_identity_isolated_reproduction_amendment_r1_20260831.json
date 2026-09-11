@@ -1,0 +1,28 @@
+{
+  "schema": "nav3r-e2-failure-identity-isolated-reproduction-amendment/v1",
+  "created_at": "2026-08-31T20:44:00+08:00",
+  "created_before_r2_outcomes": true,
+  "r1_status": "infrastructure_rejected_before_model_initialization",
+  "r1_error": "strict MTU3D/ObjectNav alignment requires 500 maximum steps",
+  "r1_interpretation": "No ZPlusM, PTv3, MTU3D, Habitat trajectory, or treatment outcome was produced in either arm.",
+  "change": "Use an independent diagnostic staging with one explicit fail-closed short-run flag.",
+  "allowed_short_run": {
+    "task": "objectnav",
+    "split": "val",
+    "policy": "nav3r_zplusm_mtu3d",
+    "candidate_local_control_mode": "none",
+    "selection_index": "43",
+    "maximum_steps": 13,
+    "initial_scan_turns": 12
+  },
+  "unchanged": [
+    "formal v187/E1/E2 source trees and hashes",
+    "episode identity and observations",
+    "ZPlusM and Stream3R implementation",
+    "PTv3 and v182/v183 implementation",
+    "model and task-adapter weights",
+    "reconstruction quality gates",
+    "the two preregistered schedules and their order"
+  ],
+  "scope": "diagnostic_only_not_navigation_performance_evidence"
+}

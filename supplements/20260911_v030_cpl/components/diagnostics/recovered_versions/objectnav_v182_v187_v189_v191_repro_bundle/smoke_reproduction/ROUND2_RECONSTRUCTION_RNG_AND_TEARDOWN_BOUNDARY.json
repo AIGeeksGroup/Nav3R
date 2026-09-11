@@ -1,0 +1,43 @@
+{
+  "schema": "nav3r-v182-v191-small-reproduction-round2-boundary/v1",
+  "date": "2026-08-31",
+  "status": "diagnosed_before_any_round3_outcome",
+  "scope": ["v187", "v189", "v191"],
+  "historical_results_invalidated": false,
+  "findings": {
+    "historical_code_authentic": true,
+    "frozen_weights_and_inputs_hash_verified": true,
+    "mtu3d_decision_seed_position": "after ensure_decision_point_cache",
+    "zplusm_stream3r_reconstruction_seeded_before_quality_gate": false,
+    "scan_update_seeded": false,
+    "baseline_records_completed_before_native_teardown_abort": true
+  },
+  "observations": {
+    "v182_offline_two_step_smoke": "passed",
+    "v187_round2_baseline": "two requested records and videos completed; process later aborted during native teardown",
+    "v187_round2_correct": "fresh run rejected the first reconstructed point update before a record could complete",
+    "v189_round2_coordinate": "fresh run rejected reconstruction before a record could complete",
+    "v191_round2": "still_running_when_this_boundary_was_written"
+  },
+  "interpretation": "The historical formal outputs remain real measured outputs, but the pre-decision reconstruction path was not process-restart deterministic. Exact small-run reproduction therefore needs an explicit, outcome-independent reconstruction RNG binding.",
+  "round3_principle": {
+    "patch": "patches/0001-seed-online-reconstruction-before-quality-gate.patch",
+    "seed_identity": "sha256(episode_identity|request_type|scan_or_decision_index|reconstruction) first 32 bits",
+    "changed": ["RNG binding time for reconstruction and quality-gate inputs"],
+    "unchanged": [
+      "selection",
+      "split",
+      "model architecture",
+      "MTU3D weights",
+      "PTv3 weights",
+      "v182 adapter weights",
+      "task adapter weights",
+      "ZPlusM/Stream3R/FastSAM weights",
+      "quality thresholds",
+      "navigation policy",
+      "success metrics"
+    ],
+    "outcome_based_selection": false
+  },
+  "native_teardown_policy": "A non-zero native teardown is never silently ignored. A trajectory may be classified complete only if every predeclared identity has a status=complete record, a nonempty video, and passes the unchanged chain and video audits before teardown. Otherwise it fails."
+}

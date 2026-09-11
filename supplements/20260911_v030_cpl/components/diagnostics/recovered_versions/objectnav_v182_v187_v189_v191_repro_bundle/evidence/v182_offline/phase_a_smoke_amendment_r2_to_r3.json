@@ -1,0 +1,23 @@
+{
+  "schema": "nav3r-v182-smoke-audit-amendment/v1",
+  "date": "2026-08-23",
+  "failed_run": "objectnav_v182_layer34_source_smoke_r2_seed777_20260823",
+  "optimizer_steps": 2,
+  "model_chain_audit_passed": true,
+  "sole_failed_check": "v182_quality_gate_frozen_unchanged_or_absent",
+  "cause": "the audit selected every parameter name containing .quality_, which accidentally included the trainable v77 source-confidence projection fusion.quality_key.weight; the independent v182 quality gate itself was excluded from trainable_names and remained public-zero",
+  "classification": "audit_selector_false_positive_not_parameter_leak_or_efficacy_failure",
+  "fix": "select only the five preregistered V182_GATE_PARAMETER_FRAGMENTS when hashing the frozen reliability gate",
+  "unchanged": [
+    "architecture",
+    "trainable_parameter_boundary",
+    "data_and_scene_split",
+    "losses_and_weights",
+    "learning_rates",
+    "seed",
+    "checkpoint_selection",
+    "causal_thresholds"
+  ],
+  "revised_trainer_sha256": "25d8521744a40bb61f77f1053e2f9ac8ce9c7920425ce76824c0f355071293f9",
+  "rerun_directory": "objectnav_v182_layer34_source_smoke_r3_seed777_20260823"
+}

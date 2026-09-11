@@ -1,0 +1,42 @@
+{
+  "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/ddppo/gibson-4plus-resnet50.pth",
+  "bytes": 49853716,
+  "payload_type": "dict",
+  "top_level_keys": [
+    "model_args",
+    "state_dict"
+  ],
+  "state_entry_count": 179,
+  "state_key_head": [
+    "actor_critic.net.prev_action_embedding.weight",
+    "actor_critic.net.tgt_embeding.weight",
+    "actor_critic.net.tgt_embeding.bias",
+    "actor_critic.net.visual_encoder.backbone.conv1.0.weight",
+    "actor_critic.net.visual_encoder.backbone.conv1.1.weight",
+    "actor_critic.net.visual_encoder.backbone.conv1.1.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.0.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.1.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.1.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.3.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.4.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.4.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.6.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.7.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.convs.7.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.downsample.0.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.downsample.1.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.0.downsample.1.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.0.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.1.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.1.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.3.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.4.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.4.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.6.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.7.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.1.convs.7.bias",
+    "actor_critic.net.visual_encoder.backbone.layer1.2.convs.0.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.2.convs.1.weight",
+    "actor_critic.net.visual_encoder.backbone.layer1.2.convs.1.bias"
+  ]
+}

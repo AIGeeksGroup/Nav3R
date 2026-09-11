@@ -1,0 +1,20 @@
+{
+  "scene": "cvZr5TUy5C5_clip12",
+  "observations": 12,
+  "accepted": 12,
+  "predicted_point_observations": 2422832,
+  "reference_observed_surface_samples": 29053,
+  "reference_pixel_stride": 8,
+  "reference_voxel_m": 0.02,
+  "reference_range_m": [
+    0.5,
+    5
+  ],
+  "observed_surface_recall_5cm": 0.7716931125873404,
+  "observed_surface_recall_10cm": 0.9433449213506351,
+  "median_reference_to_prediction_m": 0.019840403395102114,
+  "p90_reference_to_prediction_m": 0.0805884061920133,
+  "prediction_decimation": false,
+  "reference_is_not_display_geometry": true,
+  "limitation": "Qualitative selection diagnostic restricted to observed depth surfaces, not full scene-mesh completeness or benchmark evaluation."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "nav3r-v182-smoke-implementation-amendment/v1",
+  "date": "2026-08-23",
+  "failed_run": "objectnav_v182_layer34_source_smoke_r1_seed777_20260823",
+  "failure_stage": "optimizer_group_preflight_before_any_optimizer_step",
+  "optimizer_steps_before_failure": 0,
+  "cause": "the legacy generic trainer required a nonempty trainable gate group, while preregistered v182 phase A intentionally freezes the quality gate and trains only the candidate-local source",
+  "classification": "implementation_boundary_error_not_data_or_efficacy_failure",
+  "fix": "allow an empty gate optimizer group only for objectnav_v182_source; keep the nonempty trainable source group mandatory",
+  "unchanged": [
+    "architecture",
+    "data_and_scene_split",
+    "losses_and_weights",
+    "learning_rates",
+    "seed",
+    "checkpoint_selection",
+    "causal_thresholds"
+  ],
+  "revised_trainer_sha256": "2892989b6b50f1cf7b86ffea68b3d839c61ac05722df53b0b605a565fed03f00",
+  "source_launcher_sha256": "64f2f2abc8e355231d4db07b30bcfc39a38eeba218665c78bac11242cdbb37d5",
+  "rerun_directory": "objectnav_v182_layer34_source_smoke_r2_seed777_20260823"
+}

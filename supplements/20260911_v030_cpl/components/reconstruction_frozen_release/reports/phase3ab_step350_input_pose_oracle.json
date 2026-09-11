@@ -1,0 +1,40 @@
+{
+  "decision": "Do not pursue pose fusion; redesign depth/geometry supervision.",
+  "diagnostic": "supplied_pose_geometry_oracle",
+  "model_depth_metric_max_absolute_difference": 0.0,
+  "official_test_set_used": false,
+  "pose_is_dominant_geometry_blocker": false,
+  "predicted_pose_metrics": {
+    "metric_acc": 0.5281383988487532,
+    "metric_comp": 2.3945597417374436,
+    "metric_nc": 0.5763452288516124,
+    "raw_acc": 1.4829053697042867,
+    "raw_comp": 1.269769606967856,
+    "raw_nc": 0.5525747701988847
+  },
+  "relative_improvement": {
+    "metric_acc": 0.1887426023206475,
+    "metric_comp": 0.6423837728857481,
+    "metric_nc": 0.15999752580774962,
+    "raw_acc": -0.8552460826195478,
+    "raw_comp": -1.6008158317840242,
+    "raw_nc": -0.1134801545226428
+  },
+  "scene_ids": [
+    "hm3d-66seV3BWPoX",
+    "hm3d-7MXmsvcQjpJ",
+    "hm3d-GLAQ4DNUx5U",
+    "hm3d-Nfvxx8J5NCo",
+    "hm3d-XB4GS9ShBRE",
+    "hm3d-y9hTuugGdiq"
+  ],
+  "status": "complete",
+  "supplied_pose_metrics": {
+    "metric_acc": 0.4284561830645795,
+    "metric_comp": 0.8563334204398217,
+    "metric_nc": 0.6685590394789717,
+    "raw_acc": 2.75115437803937,
+    "raw_comp": 3.302436896520178,
+    "raw_nc": 0.4898684998914014
+  }
+}

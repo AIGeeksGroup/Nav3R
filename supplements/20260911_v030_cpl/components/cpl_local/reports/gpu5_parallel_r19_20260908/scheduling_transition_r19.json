@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-09-07T17:21:42.029839+00:00",
+  "old_parent": {
+    "pid": 2530294,
+    "state": "S",
+    "ppid": 1,
+    "start_ticks": "770629423",
+    "cmd": "bash /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/scripts/run_cpl_remainder701_pair45_fallback67_r18.sh "
+  },
+  "preserved_child": {
+    "pid": 1684660,
+    "state": "S",
+    "ppid": 2530294,
+    "start_ticks": "776969954",
+    "cmd": "bash /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/scripts/run_cpl_condition_resume.sh /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/selections/v191_cpl_remainder701.json /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_cpl_remainder701_val36_r1_20260905 correct 6 7 439-526 remainder701_pair45_shard5_r18fallback67 20 "
+  },
+  "free_memory_mib": {
+    "0": 4323,
+    "1": 81079,
+    "2": 81079,
+    "3": 81079,
+    "4": 1776,
+    "5": 81079,
+    "6": 70361,
+    "7": 80431
+  },
+  "input_sha256": {
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/selections/v191_cpl_remainder701.json": "badabd11bc27f05408803139cb18f51c9da2742009209dd4bb988f819369834d",
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/scripts/run_cpl_condition_resume.sh": "903497743ce301418ea0b3552b21b2f9ddda449cce22ab1a5241b5e6d0caf3af",
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/scripts/run_cpl_condition_shard.sh": "1946545bfd89528bfccb373fc4dfce41bbd2665a58b9d728f671cbefbe8aaff7",
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/code/scripts/run_objectnav_v26_eval_h100.sh": "4b64c090d47c6e8db6c208a8629adbab2061b9c84ecf0272c12827c61a460b48",
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/code/scripts/run_mtu3d_objectnav_ab.py": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/code/scripts/mtu3d_objectnav_worker.py": "37f3f5e34e78120fe7dbe6067f48cb74dc07b6d761e78220afdbcda01860815c",
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/scripts/run_cpl_remainder701_parallel_r19.py": "a3c33406def64fb0869fe2bfc5878b07bbfb9637dbd247123d2b4381277e8a26",
+    "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/protocol/preregistration_amendment_r19_gpu5_parallel_shard7.json": "c477d46b3029e1ca7592bf0a4b1e226c83a64b081a94fecb2b471db4930fcdbc"
+  },
+  "untouched_shard7_verified_before_launch": true,
+  "state": "launched",
+  "transition_at": "2026-09-07T17:21:42.131288+00:00",
+  "new_controllers": {
+    "remaining5": 3029464,
+    "shard7": 3029474
+  },
+  "launched_at": "2026-09-07T17:21:42.139856+00:00"
+}

@@ -1,0 +1,396 @@
+{
+  "ok": false,
+  "svg": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_selection_v04\\office_teaser\\round_01\\zplusm_office_teaser.svg",
+  "stats": {
+    "texts": 14,
+    "shapes": 155,
+    "canvas": [
+      0.0,
+      0.0,
+      1520.0,
+      746.0
+    ],
+    "min_text_px": 23.0,
+    "cleanliness": 0.723,
+    "bytes": 6365462
+  },
+  "errors": [
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-5"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-5"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-12"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-12"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-24"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-24"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-35"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-35"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-46"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-46"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "cloud-stage-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "cloud-stage-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "cloud-stage-12"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "cloud-stage-12"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "cloud-stage-46"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "cloud-stage-46"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "floating_text",
+      "detail": "'RGB-D observations' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-stream-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'ZPlusM dense reconstruction  |  HM3D office' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "identity-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 1' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "view-label-1-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 5' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "view-label-5-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 12' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "view-label-12-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 24' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "view-label-24-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 35' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "view-label-35-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 46' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "view-label-46-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'After view 1' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "stage-label-0-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'After view 12' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "stage-label-1-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'After view 46' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "stage-label-2-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Bounded feature cache: anchor + recent views' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "memory-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Dense outputs, before navigation compression' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "provenance-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'RGB-D calibration; simulator camera sweep' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "metric-boundary-0"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-0-1'> endpoint (24,491) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-0-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-0-2'> endpoint (24,491) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-0-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-0-3'> endpoint (24,491) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-0-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-0-4'> endpoint (24,491) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-0-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-1-2'> endpoint (36,489) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-1-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-2-3'> endpoint (45,494) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-2-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-3-4'> endpoint (45,485) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-3-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-0-0-4-1'> endpoint (36,481) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-0-0-4-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='input-output-0'> endpoint (140,227) docks on nothing (> 6.0 from any card edge)",
+      "id": "input-output-0"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-0-1'> endpoint (412,512) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-0-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-0-2'> endpoint (412,512) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-0-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-0-3'> endpoint (412,512) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-0-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-0-4'> endpoint (412,512) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-0-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-1-2'> endpoint (424,510) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-1-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-2-3'> endpoint (433,514) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-2-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-3-4'> endpoint (433,506) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-3-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-0-4-1'> endpoint (424,501) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-0-4-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-0-1'> endpoint (423,506) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-0-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-0-2'> endpoint (423,506) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-0-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-0-3'> endpoint (423,506) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-0-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-0-4'> endpoint (423,506) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-0-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-1-2'> endpoint (428,509) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-1-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-2-3'> endpoint (440,512) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-2-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-3-4'> endpoint (442,504) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-3-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-1-11-4-1'> endpoint (430,500) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-1-11-4-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='input-output-1'> endpoint (636,227) docks on nothing (> 6.0 from any card edge)",
+      "id": "input-output-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-0-1'> endpoint (1114,522) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-0-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-0-2'> endpoint (1114,522) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-0-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-0-3'> endpoint (1114,522) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-0-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-0-4'> endpoint (1114,522) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-0-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-1-2'> endpoint (1126,520) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-1-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-2-3'> endpoint (1136,524) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-2-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-3-4'> endpoint (1136,516) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-3-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-0-4-1'> endpoint (1126,512) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-0-4-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-0-1'> endpoint (1126,494) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-0-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-0-2'> endpoint (1126,494) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-0-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-0-3'> endpoint (1126,494) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-0-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-0-4'> endpoint (1126,494) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-0-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-1-2'> endpoint (1121,498) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-1-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-2-3'> endpoint (1136,498) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-2-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-3-4'> endpoint (1137,489) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-3-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='camera-2-45-4-1'> endpoint (1121,489) docks on nothing (> 6.0 from any card edge)",
+      "id": "camera-2-45-4-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='input-output-2'> endpoint (1380,227) docks on nothing (> 6.0 from any card edge)",
+      "id": "input-output-2"
+    }
+  ]
+}

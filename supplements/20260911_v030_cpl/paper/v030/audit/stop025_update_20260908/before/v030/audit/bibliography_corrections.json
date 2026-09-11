@@ -1,0 +1,44 @@
+{
+  "applied_bilingually": [
+    "v030",
+    "v030_zh_literal_review"
+  ],
+  "corrections": [
+    {
+      "key": "ramakrishnan2021hm3d",
+      "changes": [
+        "correct full title",
+        "restore fourth author Oleksandr Maksymets",
+        "accurate abbreviated proceedings name"
+      ],
+      "source": "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/34173cb38f07f89ddbebc2ac9128303f-Abstract-round2.html"
+    },
+    {
+      "key": "wang2025cut3r",
+      "changes": [
+        "remove non-title CUT3R prefix"
+      ],
+      "source": "https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025_paper.html"
+    },
+    {
+      "key": "wang2025spann3r",
+      "changes": [
+        "remove non-title Spann3R prefix"
+      ],
+      "source": "https://3dvconf.github.io/2025/accepted-papers/"
+    }
+  ],
+  "checked_and_unchanged": [
+    "MTU3D",
+    "STream3R",
+    "SLAM3R",
+    "SoftNav",
+    "Nav-R1",
+    "TTT3R",
+    "PONI",
+    "MVSplat",
+    "Sonata",
+    "PTv3"
+  ],
+  "no_new_citations_added": true
+}

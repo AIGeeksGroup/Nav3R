@@ -1,0 +1,39 @@
+{
+  "schema": "nav3r-objectnav-v191-fresh320-diagnostics-preregistration/v1",
+  "created_at": "2026-08-24T11:32:00+08:00",
+  "created_before_fresh320_completion": true,
+  "partial_performance_metrics_read_or_used": false,
+  "role": "post-hoc failure/stability explanation only; never model, threshold, episode, or claim selection",
+  "required_complete_identity_sets": {
+    "baseline": 320,
+    "correct": 320,
+    "raw_rgbd": 320
+  },
+  "fixed_strata": {
+    "object_category": true,
+    "initial_dtg_m": [
+      [0.0, 3.0],
+      [3.0, 5.0],
+      [5.0, 10.0],
+      [10.0, null]
+    ],
+    "success025_transition": [
+      "rescue",
+      "harm",
+      "both_success",
+      "both_fail"
+    ]
+  },
+  "fixed_mechanism_diagnostics": [
+    "correct ZPlusM update acceptance by success transition",
+    "baseline-to-correct first primitive-action divergence",
+    "correct-minus-baseline and correct-minus-raw metrics in every fixed stratum"
+  ],
+  "metrics": [
+    "success_025m",
+    "spl_025m",
+    "soft_spl",
+    "final_dtg_m"
+  ],
+  "script_sha256": "7ae0c0defe78120f99194950da80bccde6645e28178974b3eebf2c5e92b3fe56"
+}

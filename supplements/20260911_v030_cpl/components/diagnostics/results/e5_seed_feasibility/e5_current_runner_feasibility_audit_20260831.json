@@ -1,0 +1,38 @@
+{
+  "schema": "nav3r-icra2027-v011-e5-current-runner-feasibility-audit/v1",
+  "date": "2026-08-31",
+  "status": "not_eligible_under_immutable_runner",
+  "gpu_run_performed": false,
+  "training_performed": false,
+  "immutable_worker_sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+  "aggregate": {
+    "sha256": "1228abe3ad57f7c2b3572aab3224bf0235d763c0aefeb8e67f0e360c85df3620",
+    "passed": true,
+    "selected_seed": 123,
+    "selected_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b"
+  },
+  "candidate_seeds": {
+    "42": {
+      "path": "runtime/ptv3/objectnav_v182_layer34_gate_formal_r3_seed42_20260823",
+      "adapter_sha256": "b5c52fb5ac74665821a9cd9579c5ed0aeb739e0fa061f35a9b5a5a7e9ac28ccc",
+      "training_report_sha256": "ed66dce65bc97939c1be0c3b58b0229bf6c9e0064d827971df5f86afee02e4ce",
+      "training_report_status": "phase1_ready",
+      "directly_loadable_by_immutable_runner": false
+    },
+    "777": {
+      "path": "runtime/ptv3/objectnav_v182_layer34_gate_formal_r2_seed777_20260823",
+      "adapter_sha256": "29e89bdd39c2b6f1bcccaf39c4cd0f14764d006e61fffe0a9aa88dd2be701474",
+      "training_report_sha256": "2038b0b94745b48baedcdf212ea18ee6873d04c6959603f0fafb298f0af1b857",
+      "training_report_status": "phase1_ready",
+      "directly_loadable_by_immutable_runner": false
+    }
+  },
+  "blocking_validation": {
+    "file": "publication/v179_release_worktree/eval/objectnav_v182_v187_v189_v191/code_snapshot/scripts/mtu3d_objectnav_worker.py",
+    "function": "validate_v182_training_report",
+    "requirement": "the report seed and adapter SHA must equal predeclared_online_seed_selection.selected_seed and selected_adapter_sha256",
+    "observed_effect": "the immutable runtime admits seed123 only and fail-closes on seed42 or seed777"
+  },
+  "decision": "Do not run E5 with an edited admission rule under the current paper supplement. Such a run would no longer satisfy the plan's condition that the current runner directly load the checkpoints and would require a separate preregistered protocol amendment.",
+  "claim_boundary": "This audit does not evaluate seed42 or seed777 online performance."
+}

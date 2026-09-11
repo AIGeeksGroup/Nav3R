@@ -1,0 +1,108 @@
+{
+  "status": "passed_for_authorized_hybrid_outputs",
+  "paper_modified": false,
+  "overleaf_modified": false,
+  "scene": "5cdEh9F2hJL",
+  "observations": 40,
+  "accepted_updates": 34,
+  "rejected_updates": [
+    4,
+    9,
+    22,
+    23,
+    24,
+    32
+  ],
+  "rejected_geometry_arrays_exactly_retained": true,
+  "original_remote_sources_unchanged": true,
+  "current_local_publication_code_snapshots_verified": {
+    "worker_snapshot.py": "37f3f5e34e78120fe7dbe6067f48cb74dc07b6d761e78220afdbcda01860815c",
+    "zplusm_geometry_snapshot.py": "c843bf3a9f9ed4272dc03effecf9c5aebc180187820cec121a1f0f96d6840378",
+    "stream_session_snapshot.py": "d673f162c03678796fe6e17fe447b75900efc4bff28cbb9f263da355c037fb08"
+  },
+  "model_weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+  "pdf_pages": 1,
+  "pdf_width_pt": 504,
+  "minimum_font_pt": 7.294738,
+  "embedded_subset_unicode_fonts": [
+    "/AAAAAA+TimesNewRomanPS-BoldMT",
+    "/AAAAAA+TimesNewRomanPSMT"
+  ],
+  "pdf_and_svg_real_image_insets": 9,
+  "embedded_inset_integrity": [
+    {
+      "id": "observation-1",
+      "source_sha256": "91d9226c6fc235f3be16c030aa1096e2d7714a1812e424269d666dd8716166ef"
+    },
+    {
+      "id": "observation-4",
+      "source_sha256": "be5a0c2544199a25e89d55f224c4329671dcec662f41c8c3a3ba591b26f2a55c"
+    },
+    {
+      "id": "observation-8",
+      "source_sha256": "7280dac90faa90f9907886ff45ef9cceaec936ce944c599aa6016bddd909d893"
+    },
+    {
+      "id": "observation-20",
+      "source_sha256": "d17c22a11924ddd297cde116b1fe5c9e663a80045ff435eab0903e4953bc5863"
+    },
+    {
+      "id": "observation-31",
+      "source_sha256": "cdc6c7403f580058c0d56c28a0f962d811d9bf4e451fa36ae9a68d22cec277b6"
+    },
+    {
+      "id": "observation-40",
+      "source_sha256": "7747a01cc8bf1f401133da1964009a3f6893fec30a85c015020335b085b64f7b"
+    },
+    {
+      "id": "cloud-stage-1",
+      "source_sha256": "8d837e28a3c01293b4b85fbfcb87c2687cd8eb5d75250973780f7ba96daa30f8"
+    },
+    {
+      "id": "cloud-stage-8",
+      "source_sha256": "2b0746e62e693c86b980d1730ee1e59675a9df1b40f2ff160f53e0ce51d2370a"
+    },
+    {
+      "id": "cloud-stage-40",
+      "source_sha256": "5006abacabaf9d0c801c4599060b2c936f34ceab851779d1dab38239350788be"
+    }
+  ],
+  "layout_text_overlap_and_overflow_errors": 0,
+  "rounds": 4,
+  "round_3_4_pdf_renders_pixel_identical": true,
+  "raw_pure_svg_audit_passed": false,
+  "raw_pure_svg_errors": {
+    "forbidden_element": 9,
+    "data_uri": 9
+  },
+  "raw_pure_svg_warnings": {
+    "floating_text": 15,
+    "dangling_connector": 59
+  },
+  "pure_svg_scope_exception": "Nine explicitly authorized real-image insets. Generic card/connector warnings retained for standalone labels and camera wireframes; not presented as a clean pure-vector pass.",
+  "gif_frames_after_hold_compression": 90,
+  "gif_duration_ms": 20700,
+  "mp4_full_decode_ok": true,
+  "files": {
+    "nav3r_teaser.gif": {
+      "bytes": 4001416,
+      "sha256": "55fb4da77ca10c5936c96bf75bc030bcf2966e0c3ba197387e101c24f80a9d5d"
+    },
+    "nav3r_teaser.mp4": {
+      "bytes": 2758817,
+      "sha256": "70026eeecbd21d17dd21af5275255d8a84ba0c9734811d7a3e628d6788463b4f"
+    },
+    "nav3r_teaser.pdf": {
+      "bytes": 2205466,
+      "sha256": "670f505056c685da2047860f0940bc4ab035c4413b7b328fea33269d81114d97"
+    },
+    "nav3r_teaser.png": {
+      "bytes": 449337,
+      "sha256": "39efd641661e9bafe5f00e182bfa812c7b3c42ed37140287d632a3ebc54de0c0"
+    },
+    "nav3r_teaser.svg": {
+      "bytes": 2163044,
+      "sha256": "081498ba692ad1a00796f4726c432cb593585abe3bf42f13d40ecd3679f1ea2c"
+    }
+  }
+}

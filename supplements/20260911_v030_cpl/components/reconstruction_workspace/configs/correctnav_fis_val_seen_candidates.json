@@ -1,0 +1,66 @@
+{
+  "schema": "nav3r-correctnav-fis-preregistered-val-seen-candidates/v1",
+  "selection_split": "val_seen",
+  "val_unseen_loaded": false,
+  "seeds": [42, 123, 777],
+  "training_horizons": {
+    "selection_rationale": "fixed before training; full 516503-step epochs are infeasible for a 7B VLA, so bounded horizons use deterministic episode-block sampling/cycling without reading val_unseen",
+    "projector_warmup_optimizer_steps": 2048,
+    "lora_sft_optimizer_steps": 4096,
+    "flywheel_sft_optimizer_steps": 2048,
+    "gradient_accumulation": 8,
+    "checkpoint_eval_every_optimizer_steps": 512
+  },
+  "fixed_protocol": {
+    "evaluation_seed": 42,
+    "prediction_horizon": 4,
+    "execution_chunk": 1,
+    "max_history_frames": 8,
+    "max_reconstruction_frames": 8,
+    "max_steps": 162,
+    "success_distance_m": 3.0,
+    "sensor_size": 384,
+    "rgb_hfov_deg": 120.0,
+    "memory_tokens": 16,
+    "video_fps": 4
+  },
+  "gate_candidates": [
+    {"name": "gate_margin_015", "safety_margin_m": 0.15},
+    {"name": "gate_margin_020", "safety_margin_m": 0.20},
+    {"name": "gate_margin_025", "safety_margin_m": 0.25}
+  ],
+  "scheduler_candidates": [
+    {
+      "name": "slow4_conf045_age8",
+      "slow_interval": 4,
+      "confidence_threshold": 0.45,
+      "max_point_age": 8
+    },
+    {
+      "name": "slow4_conf055_age8",
+      "slow_interval": 4,
+      "confidence_threshold": 0.55,
+      "max_point_age": 8
+    },
+    {
+      "name": "slow6_conf045_age8",
+      "slow_interval": 6,
+      "confidence_threshold": 0.45,
+      "max_point_age": 8
+    }
+  ],
+  "gate_selection_rule": "lexicographic G1 SR, SPL, negative collision-per-step, negative NE, nDTW",
+  "scheduler_selection_rule": "lexicographic three-seed arithmetic-mean G3 SR, SPL, negative NE, nDTW, negative collision-per-step",
+  "flywheel": {
+    "maximum_rounds": 1,
+    "correction_repeat": 8,
+    "stop_if_round1_not_selected_on_val_seen": true,
+    "train_only": true
+  },
+  "formal_acceptance": {
+    "mean_g3_sr_minus_g0_min": 0.01,
+    "mean_g3_spl_minus_g0_min": 0.0,
+    "positive_seed_count_min": 2,
+    "mean_g3_ne_not_worse": true
+  }
+}

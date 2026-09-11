@@ -1,0 +1,31 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/v1",
+  "amendment_id": "r6_same_state_ptv3_zero_gate",
+  "created_at": "2026-09-01T21:12:00+08:00",
+  "scope": "Smoke-test infrastructure/causal audit only; no efficacy metric, model, weight, data selection, seed, success radius, or formal comparison is changed.",
+  "trigger": {
+    "original_independent_replay_audit_preserved": "smoke_audit.json",
+    "same_device_replay_audit_preserved": "smoke_audit_same_device.json",
+    "same_device_result": "One of two independently replayed episodes diverged at primitive action 36, despite every one of 13 PTv3-zero decisions reporting exact zero Ground and Decision residuals.",
+    "mechanistic_diagnosis": "The separately launched baseline and PTv3-zero processes produced 1e-6--1e-4 GPU-level differences in native MTU3D/FastSAM outputs and candidate locations before the first action divergence; accumulated candidate topology then differed. Independent closed-loop replay is therefore not a valid bitwise identity oracle.",
+    "diagnostic_artifact": "same_device_zero_replay_diagnosis.json"
+  },
+  "replacement_hard_gate": {
+    "unit": "Each PTv3-zero decision in the same process, on the same candidate snapshot and state",
+    "requirements": [
+      "nav3r_ground_max_abs_delta == 0.0 for every decision",
+      "nav3r_decision_max_abs_delta == 0.0 for every decision",
+      "nav3r_ground_argmax_equal == true for every decision",
+      "nav3r_decision_argmax_equal == true for every decision",
+      "v183 active-class frozen-baseline decision contract passes every decision",
+      "goal coordinates, teacher labels, and navigation outcomes are never used"
+    ],
+    "independent_replay_action_and_metric_identity": "Retained as a diagnostic, not used as the hard causal identity gate."
+  },
+  "anti_result_tuning": {
+    "efficacy_metrics_read_to_define_amendment": false,
+    "completed_smoke_outputs_deleted_or_overwritten": false,
+    "formal_experiment_started_before_amendment": false,
+    "threshold_relaxed": false
+  }
+}

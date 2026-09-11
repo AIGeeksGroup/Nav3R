@@ -1,0 +1,15 @@
+{
+  "schema": "nav3r-icra2027-v011-e0-independent-rerun-verification/v1",
+  "status": "passed",
+  "analysis_script_sha256": "33f38c862164796eff832ad4f312e63f5a371833d267289fbc98f57d4108636d",
+  "selection_sha256": "113b9f4d29a5da002295b65bfad5900643a8a27d63a9691bce6481d20c6dd057",
+  "original_result_sha256": "49ccb264890979898873911ebfb2bd018f61b4bbd04ec77b6be07e65529c30c0",
+  "rerun_result_sha256": "28409a52ca6bf42ebcd51000d1eb1b7511f13ea0c37e95534b80d75aac3c93fb",
+  "summary_csv_sha256_original_and_rerun": "2cf6ef65a6ff9718a0b9224121aab32fa03b07fa86f05234164d5a0ba57296c5",
+  "semantic_diff": {
+    "only_difference": "input_provenance.selection.path",
+    "selection_content_identical": true,
+    "all_metrics_bootstrap_intervals_gates_and_raw_record_hashes_identical": true
+  },
+  "remote_result": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_supplement_20260831/e0_stop_latency_rerun_after_recovery_20260831/e0_stop_latency_analysis.json"
+}

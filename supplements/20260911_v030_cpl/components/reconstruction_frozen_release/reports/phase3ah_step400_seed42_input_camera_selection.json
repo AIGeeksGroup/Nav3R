@@ -1,0 +1,77 @@
+{
+  "baseline_provenance": {
+    "metrics_path": "experiments/recon_phase3_20260721/val_phase1_fixed_binary_scale_metrics/HM3D/metrics.json",
+    "metrics_sha256": "76aa8a5ae471ccb9fab6527a2e92ca960850f3ef5b8376c6845bc70b89b78483",
+    "run_config_path": "experiments/recon_phase3_20260721/val_phase1_fixed_binary_scale_metrics/HM3D/run_config.json",
+    "run_config_sha256": "56db1fdd9be4edc45a41ffb228b1337b966904e7dfed542371da5414cba82d80",
+    "weights_path": "/root/userdata/Nav3R/experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+    "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed"
+  },
+  "camera_policy": "input_both",
+  "candidate_provenance": {
+    "metrics_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed42_n500_step400_input_both/HM3D/metrics.json",
+    "metrics_sha256": "029477b2366879ced53266e69a5da5402f38047cc926af1ed62937d5936a8102",
+    "run_config_path": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed42_n500_step400_input_both/HM3D/run_config.json",
+    "run_config_sha256": "8c4aa1724301edf2f3912649cf52af7b81c05edb0c200578ef2329989cded76c",
+    "weights_path": "/root/userdata/Nav3R/experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+    "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1"
+  },
+  "checkpoint": "step400",
+  "eligible": true,
+  "material_raw_gain_at_least_0_5_percent": true,
+  "official_test_set_used": false,
+  "same_policy_phase1_incremental_gate": {
+    "passed": true,
+    "relative_improvement": {
+      "metric_acc": 0.0178803482130438,
+      "metric_comp": 0.05123698790731605,
+      "metric_nc": 0.007441774912443167,
+      "raw_acc": 0.03705822237086127,
+      "raw_comp": 0.051534402962469354,
+      "raw_nc": -0.0028629979319633185
+    }
+  },
+  "same_policy_phase1_provenance": {
+    "metrics_path": "experiments/recon_phase3_20260721/val_phase3ae_phase1_input_both/HM3D/metrics.json",
+    "metrics_sha256": "781876e1d1e8916047c949e32152a15e837b157d8ee7538c4c8ad92354af7a10",
+    "run_config_path": "experiments/recon_phase3_20260721/val_phase3ae_phase1_input_both/HM3D/run_config.json",
+    "run_config_sha256": "b8400cfe0bf5b3f60cf1c86e380a8e71dec063be857d44ce15a8763ce98b4872",
+    "weights_path": "/root/userdata/Nav3R/experiments/train_mvsplat_20260721/n050_f020_q099_g005_lr1e5_s100_v8/model.safetensors",
+    "weights_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed"
+  },
+  "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+  "scene_manifest_sha256": "e28703311c5fffc7a90bba4512fbd2dca9db09843951ae2c476cb6f0b3067b10",
+  "status": "complete",
+  "system_gate": {
+    "depth_average_ratio": 0.9328338425445055,
+    "depth_ratios": {
+      "depth_global_log_scale_error": 0.9357682720625573,
+      "depth_scale_consistency": 0.9298994130264536
+    },
+    "geometry_pose_gate": true,
+    "geometry_pose_limits": {
+      "geometry_trajectory_ate_sim3": 0.003,
+      "geometry_trajectory_global_log_scale_error": 0.003,
+      "geometry_trajectory_log_scale_drift": 0.003,
+      "geometry_trajectory_rpe_rotation_deg": 0.02,
+      "geometry_trajectory_rpe_translation": 0.003
+    },
+    "geometry_trajectory": {
+      "geometry_trajectory_ate_sim3": 0.0007270167622763698,
+      "geometry_trajectory_global_log_scale_error": 0.0005602224406781412,
+      "geometry_trajectory_log_scale_drift": 0.000617807061644271,
+      "geometry_trajectory_rpe_rotation_deg": 0.0031347064456592,
+      "geometry_trajectory_rpe_translation": 0.0009342389748780988
+    },
+    "passed": true,
+    "precalibration_strict_geometry_gate": false,
+    "relative_improvement": {
+      "metric_acc": 0.2074683836358912,
+      "metric_comp": 0.6447441873185396,
+      "metric_nc": 0.1407065490353924,
+      "raw_acc": 0.656333978163537,
+      "raw_comp": 0.3986000320508761,
+      "raw_nc": 0.14886798072493862
+    }
+  }
+}

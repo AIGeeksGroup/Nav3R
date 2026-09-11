@@ -1,0 +1,78 @@
+{
+  "schema": "nav3r-icra2027-v011-e3-memory-profile-preregistration/v1",
+  "created_before_profile_outcomes": true,
+  "experiment": "e3_worker_memory_profile",
+  "purpose": "measure paired frozen-MTU3D versus v187-correct worker CUDA and process-memory overhead without tuning navigation behavior",
+  "selection": {
+    "file": "e3_memory_profile_selection12_20260831.json",
+    "file_sha256": "493340c7c3ce770e3e03f1b114e45df4eacc7449d3a8447407f2b8e0bbd74d11",
+    "internal_sha256": "31e49bec0d16749cf31963b9ddc6bca340268baa800c204f2e27fcfda41c05d9",
+    "source_v187_selection_file_sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+    "selection_rule": "first two identities per category in frozen v187 order; no navigation or memory outcomes read",
+    "episode_count": 12,
+    "category_count": 6,
+    "episodes_per_category": 2,
+    "paired_trajectory_count": 24,
+    "smoke_index": 0,
+    "formal_indices": "0-11"
+  },
+  "arms": {
+    "baseline": "frozen MTU3D plus the same frozen shared ObjectNav task adapter",
+    "correct": "immutable v187 correct: ZPlusM -> frozen PTv3 -> v182 seed123 layer3/layer4 quality-gated fusion -> v183 arbiter"
+  },
+  "immutable_artifacts": {
+    "v182_seed123_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+    "shared_task_adapter_sha256": "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+    "authentic_v187_runner_sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+    "split_device_launcher_sha256": "4b64c090d47c6e8db6c208a8629adbab2061b9c84ecf0272c12827c61a460b48",
+    "base_worker_sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79"
+  },
+  "instrumentation": {
+    "worker_file": "e3_mtu3d_objectnav_worker_memory_profile.py",
+    "worker_sha256": "cc8594dbc11b87da030090dceb96fadd0794b9ed4e84436624e164a9bfbe43d7",
+    "only_source_change": "39 inserted lines: reset CUDA peak counters at episode reset and append read-only CUDA/RSS telemetry to scan/decision responses",
+    "fields": [
+      "torch.cuda.memory_allocated",
+      "torch.cuda.memory_reserved",
+      "torch.cuda.max_memory_allocated",
+      "torch.cuda.max_memory_reserved",
+      "/proc/self/status VmRSS",
+      "/proc/self/status VmHWM"
+    ],
+    "scope": "persistent MTU3D/Nav3R worker only; Habitat renderer, ffmpeg, and parent runner are excluded",
+    "one_episode_per_worker_process": true
+  },
+  "unchanged_protocol": {
+    "maximum_episode_steps": 500,
+    "initial_scan_steps": 12,
+    "success_distance_m": 0.1,
+    "zplusm_schedule": "defer_commit_until_translation",
+    "point_control": "none",
+    "goal_coordinates_used": false,
+    "videos_saved": true,
+    "worker_and_habitat_physical_gpus_differ": true,
+    "preferred_gpus": [4, 5, 6, 7]
+  },
+  "primary_outputs": [
+    "per-arm and paired CUDA peak allocated/reserved MiB",
+    "per-arm and paired worker process RSS/peak RSS MiB",
+    "P50/P95 and absolute peak",
+    "cumulative point count and PTv3 trusted voxel count",
+    "worker/roundtrip/episode latency"
+  ],
+  "integrity_gates": [
+    "exact twelve identities in each arm",
+    "all telemetry fields present and finite",
+    "base worker differs from instrumented worker only by the declared 39 inserted lines",
+    "chain and video audits pass",
+    "smoke action behavior matches immutable v187 on the same identity before formal launch"
+  ],
+  "statistics": {
+    "descriptive_only_for_memory": true,
+    "percentiles": [50, 95],
+    "paired_differences_reported": true,
+    "navigation_outcomes_reported_but_not_used_for_selection_or_tuning": true
+  },
+  "interpretation": "quantifies overhead on H100; does not establish real-time operation and does not estimate consumer-GPU memory",
+  "failure_policy": "retain every selected failure; resource failures may be rerun only with identical protocol and sequential scheduling"
+}

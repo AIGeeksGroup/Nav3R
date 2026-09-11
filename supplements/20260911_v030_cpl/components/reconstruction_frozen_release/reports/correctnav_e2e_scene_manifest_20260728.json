@@ -1,0 +1,56 @@
+{
+  "schema": "nav3r-correctnav-scene/v1",
+  "producer": "Nav3R zplusm Phase3am",
+  "zplusm_weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+  "correctnav_code_commit": "f719e7fd77dd115572b9829ff4d43956b9c75467",
+  "instruction": "Walk forward through the room and stop before the obstacle.",
+  "action_space": [
+    "MOVE_FORWARD",
+    "TURN_LEFT",
+    "TURN_RIGHT",
+    "STOP"
+  ],
+  "rgb_history": {
+    "shape": [
+      4,
+      384,
+      384,
+      3
+    ],
+    "dtype": "uint8",
+    "source_view_indices": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "current_view_index": 3,
+  "geometry_precheck": {
+    "camera_convention": "OpenCV world_to_camera; +z is forward",
+    "roi_xyxy_pixels": [
+      155,
+      98,
+      363,
+      294
+    ],
+    "confidence_percentile": 50.0,
+    "confidence_threshold": 7.153692245483398,
+    "trusted_pixels": 35357,
+    "roi_pixels": 40768,
+    "trusted_fraction": 0.8672733516483516,
+    "geometry_reliable": true,
+    "near_depth_m": 0.666423499584198,
+    "median_depth_m": 0.8311203718185425,
+    "near_quantile": 0.1
+  },
+  "contract": {
+    "semantic_policy_input": "RGB observation history plus language instruction",
+    "reconstruction_role": "first-action geometry confidence and clearance gate",
+    "execution_policy": "one approved action per closed-loop iteration",
+    "point_cloud_fed_directly_to_correctnav": false
+  },
+  "files": {
+    "tensor_package": "correctnav_scene_input.npz"
+  }
+}

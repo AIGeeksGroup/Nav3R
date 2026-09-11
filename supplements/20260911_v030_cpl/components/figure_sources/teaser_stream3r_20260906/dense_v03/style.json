@@ -1,0 +1,20 @@
+{
+  "reference": "https://nirvanalan.github.io/projects/stream3r/",
+  "composition": "Chronological real input filmstrip above three growing reconstructions, shared scale and orientation. Final scene is the largest. Bounded feature cache is separate from dense geometric output.",
+  "canvas": [1520, 746],
+  "paper_width_pt": 504,
+  "minimum_text_px": 23,
+  "paper_font": "Times New Roman",
+  "animation_font": "Arial",
+  "colors": ["#253744", "#667883", "#B77843", "#368F85", "#286A97"],
+  "static_camera_degrees": [275, 18],
+  "movie_camera_base_degrees": [270, 18],
+  "point_radius_m": 0.004,
+  "point_rasterization_floor_px": 0.75,
+  "supersampling": 2,
+  "point_data_decimation": false,
+  "confidence_filter_added": false,
+  "surface_completion": false,
+  "source": "Uncompressed accepted ZPlusM predictions; original metric calibration and simulator poses",
+  "exception": "User-approved real RGB and point-render raster insets inside a native editable vector layout. No PaperBanana or image-generation call. This is not a pure-vector point cloud."
+}

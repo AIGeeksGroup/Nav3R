@@ -1,0 +1,44 @@
+{
+  "schema": "nav3r-correctnav-model-assets-manifest/v1",
+  "status": "complete",
+  "created_at": "2026-08-10T18:40:55.057802+00:00",
+  "correctnav": {
+    "source": "https://disk.pku.edu.cn/link/AAFD453AC93DEE4A5F8C84C14CC73D0AC1",
+    "share_title": "correctnav-ckpt",
+    "checkpoint_root": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/correctnav-ckpt",
+    "file_count": 18,
+    "total_bytes": 16072623674,
+    "model_shards": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 4877668032,
+        "sha256": "2b1f802e17674b4fd638e962afe20460147c07059dfb8de2cc444388fe49707c"
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 4932751008,
+        "sha256": "898833feb7d39a33b47bdd121185824836540febfabba05b394fd1906fdae872"
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 4994571904,
+        "sha256": "bdc239c11e809ec805b3739c515ef422758916b8892aa2cf1568fdefa7529530"
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 1255812224,
+        "sha256": "f4d6c6738c86c0387e271d109c446eb83d57145b012586d49b6b10aefe9f5315"
+      }
+    ],
+    "config_sha256": "060b77fc237c74a52605980a8deb3e82cab4a15f7d8619c75238b7c6c77d28d3",
+    "index_sha256": "2c5e4f760960cb00a85de88caf55a798eed0685773cdd9d04a6d4438238c134c"
+  },
+  "ddppo_depth": {
+    "source": "https://dl.fbaipublicfiles.com/habitat/data/baselines/v1/ddppo/ddppo-models/gibson-4plus-resnet50.pth",
+    "training_data": "Gibson 4+ only",
+    "mp3d_validation_leakage": false,
+    "path": "/opt/data/gaomingju/Nav3R0805/runtime/correctnav/checkpoints/ddppo/gibson-4plus-resnet50.pth",
+    "bytes": 49853716,
+    "sha256": "f5b1fec8b7a169c5bb96a17d4afde94da3115d77958c944b0f595f7999458b4a"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "nav3r-objectnav-cpl-preregistration-amendment/v1",
+  "amendment_id": "r9-safe-cross4-execution",
+  "created_at_utc": "2026-09-01T15:23:00Z",
+  "scope": "execution infrastructure only",
+  "reason": "The original 12-slot launch placed six concurrent Habitat contexts on each renderer GPU and repeatedly exited with code 134 before producing any status=complete formal record. The failure was reproduced without consulting navigation metrics.",
+  "evidence": {
+    "formal_r2_main2_complete_record_count_before_stop": 0,
+    "single_slot_r3": {
+      "output": "runtime/objectnav_hm3d_v2/cpl_infra_single_r3_20260901",
+      "complete": 1,
+      "attempted": 1
+    },
+    "same_pair_concurrency4_r4": {
+      "output": "runtime/objectnav_hm3d_v2/cpl_infra_concurrency4_r4_20260901",
+      "complete": 0,
+      "attempted": 4,
+      "exit_codes": [75, 75, 75, 75],
+      "underlying_runner_signal_exit": 134
+    },
+    "two_slot_r5": {
+      "output": "runtime/objectnav_hm3d_v2/cpl_infra_concurrency2_r5_20260901",
+      "complete": 2,
+      "attempted": 2,
+      "exit_codes": [0, 0]
+    },
+    "cross_mapped_four_slot_r6": {
+      "output": "runtime/objectnav_hm3d_v2/cpl_infra_cross4_r6_20260901",
+      "complete": 4,
+      "attempted": 4,
+      "exit_codes": [0, 0, 0, 0],
+      "worker_to_renderer": ["4->5", "5->4", "6->7", "7->6"]
+    },
+    "navigation_metrics_read_or_used": false
+  },
+  "execution_change": {
+    "old_concurrency": 12,
+    "new_concurrency": 4,
+    "worker_to_renderer": ["4->5", "5->4", "6->7", "7->6"],
+    "maximum_habitat_contexts_per_gpu": 1,
+    "resume_rule": "Run only pre-registered episode identities lacking exactly one status=complete record. Existing failed attempts, logs and partial videos remain immutable.",
+    "new_attempt_namespace": "r3_cross4"
+  },
+  "unchanged": [
+    "HM3D val episode selections and all 36 scenes",
+    "balanced66 ten-condition mechanism panel",
+    "full983 baseline-versus-correct two-arm main comparison",
+    "MTU3D, PTv3, v182 and task-adapter weights",
+    "ZPlusM and Stream3R implementation",
+    "sensor, action, scan and navigation settings",
+    "condition definitions and counterfactual mappings",
+    "random seeds, thresholds and metric definitions",
+    "paired analysis and scene-cluster bootstrap"
+  ],
+  "prohibited": [
+    "selection or retry based on SR, SPL, SoftSPL or DTG",
+    "deleting or overwriting failed attempts",
+    "changing model or evaluation parameters to fill GPU memory"
+  ]
+}

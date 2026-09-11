@@ -1,0 +1,134 @@
+[
+  {
+    "fact_field": ".reconstruction_corpus.source",
+    "path": "D:/Desktop/Nav3R/github_release_20260729/Nav3R_重建模块优化实验报告_2026-07-21.md",
+    "exists": true,
+    "sha256": "c8b054c31a740a2e6f53c3e3da77a07aebf2bb0aa91feaafdece6c843fbea78c"
+  },
+  {
+    "fact_field": ".reconstruction_historical.source",
+    "path": "D:/Desktop/Nav3R/Nav3R_重建模块优化实验报告_2026-07-21.md",
+    "exists": true,
+    "sha256": "c8b054c31a740a2e6f53c3e3da77a07aebf2bb0aa91feaafdece6c843fbea78c"
+  },
+  {
+    "fact_field": ".reconstruction_formal_hm3d.binary_source",
+    "path": "D:/Desktop/Nav3R/experiments/recon_phase3_20260721/final_test/phase1_fixed_binary_input_both/HM3D/metrics.json",
+    "exists": true,
+    "sha256": "dc000c957bafdedb5206a3bc2c088fd8eb82276010b7ca53a0386f9d95bb9394"
+  },
+  {
+    "fact_field": ".reconstruction_formal_hm3d.confidence_source",
+    "path": "D:/Desktop/Nav3R/experiments/recon_phase3_20260721/final_test/candidate/HM3D/metrics.json",
+    "exists": true,
+    "sha256": "c06c024df26d0469eac88849201730ff4b6ff1e5549d59300e4654d0d6b4b7e4"
+  },
+  {
+    "fact_field": ".reconstruction_external.binary_sources[0]",
+    "path": "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/7scenes/metrics.json",
+    "exists": true,
+    "sha256": "eea46e3744ba866cb9ed92ec2525a83407d5708ef785cb1acd4d83d7f4a2f067"
+  },
+  {
+    "fact_field": ".reconstruction_external.binary_sources[1]",
+    "path": "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/same_policy_phase1/NRGBD/metrics.json",
+    "exists": true,
+    "sha256": "556a4d21ca8c7b22afa8f9c3373a8e215e3da572c3be5b58279c4c479525bd72"
+  },
+  {
+    "fact_field": ".reconstruction_external.confidence_sources[0]",
+    "path": "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/phase3am/7scenes/metrics.json",
+    "exists": true,
+    "sha256": "8a77b0302bf198f6128df5bb307521e70ecf06fa62f64d4eb08b9f87f7fc3cc9"
+  },
+  {
+    "fact_field": ".reconstruction_external.confidence_sources[1]",
+    "path": "D:/Desktop/Nav3R/experiments/external_blind_phase3aq/phase3am/NRGBD/metrics.json",
+    "exists": true,
+    "sha256": "3e7acc4b705703e53384bbdc477214eac1dbb27233079db62af57e34402c833e"
+  },
+  {
+    "fact_field": ".objectnav_primary_320.source",
+    "path": "D:/Desktop/Nav3R/reports/v191_v187_full386_20260824/analysis.json",
+    "exists": true,
+    "sha256": "1fec1fad9c1569b454b3a8eec26fcf96462ff0b2313b583f07a6cf2dd28e8d4a"
+  },
+  {
+    "fact_field": ".objectnav_stopaware_e0_320.source",
+    "path": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e0_stop_latency/e0_stop_latency_analysis.json",
+    "exists": true,
+    "sha256": "49ccb264890979898873911ebfb2bd018f61b4bbd04ec77b6be07e65529c30c0"
+  },
+  {
+    "fact_field": ".objectnav_mechanism_66_complete.report_source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/reports/CPL机制对照完整66结果_20260905.md",
+    "exists": true,
+    "sha256": "6b94c10ef3cfc30b0510b06cf112c91650d3e79d0e189ad77d955c456a65f7d8"
+  },
+  {
+    "fact_field": ".objectnav_mechanism_66_complete.analysis_source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/results/mechanism66_stop025_20260908/analysis_stop025.json",
+    "exists": true,
+    "sha256": "901f1d3fdb5ab9278a4f3e5885e982340db22a45619271325c6d042f44fc7c6b"
+  },
+  {
+    "fact_field": ".objectnav_mechanism_66_complete.historical_endpoint_analysis_source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/results/mechanism66_final_20260905/analysis_cpl66.json",
+    "exists": true,
+    "sha256": "dab1742f3701206f3c308571fb2fd9411433ec890310a7fca5869cd50493d650"
+  },
+  {
+    "fact_field": ".objectnav_mechanism_66_complete.scene_equal_sensitivity_source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/results/mechanism66_stop025_20260908/analysis_stop025.json",
+    "exists": true,
+    "sha256": "901f1d3fdb5ab9278a4f3e5885e982340db22a45619271325c6d042f44fc7c6b"
+  },
+  {
+    "fact_field": ".arbiter_removal_e1_66.source",
+    "path": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/analysis.json",
+    "exists": true,
+    "sha256": "ffe1640402614d9c82331f3d50be9eb3dc558e7c99cf3f6cf66324bc10d5dc59"
+  },
+  {
+    "fact_field": ".commit_schedule_e2_66.source",
+    "path": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r2/analysis.json",
+    "exists": true,
+    "sha256": "9d1b135d6fae5022caf1ee21c2676277c3bb589c329f21d91a4aca3ff7d17c78"
+  },
+  {
+    "fact_field": ".commit_schedule_e2_66.action_audit_source",
+    "path": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r2/action_divergence_audit.json",
+    "exists": true,
+    "sha256": "426fd6722024d66ce6b24f55b157fb03dfb0f0b7ebb422fb7bc0726b7d3f0e96"
+  },
+  {
+    "fact_field": ".archived_runtime_e3a.source",
+    "path": "D:/Desktop/Nav3R/paper/icra2027/versions/v011/new_experiments_20260831/results/e0_stop_latency/e0_stop_latency_analysis.json",
+    "exists": true,
+    "sha256": "49ccb264890979898873911ebfb2bd018f61b4bbd04ec77b6be07e65529c30c0"
+  },
+  {
+    "fact_field": ".objectnav_allscene_full983.report_source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/reports/full983_r21_20260908/全量983配对结果与完整性验收报告.md",
+    "exists": true,
+    "sha256": "f2c9001f8be8697ef8e6d52762ab53471a292095247cb41229c92ea0be8f9f84"
+  },
+  {
+    "fact_field": ".objectnav_allscene_full983.analysis_source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/reports/full983_r21_20260908/statistics_r22b.json",
+    "exists": true,
+    "sha256": "85eb82233bcaa6ea8a47b96e8861eddd2b4be80b2db688c5b7d6e32749670688"
+  },
+  {
+    "fact_field": ".objectnav_allscene_full983.stop025_analysis_source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/reports/full983_r21_20260908/statistics_stop025.json",
+    "exists": true,
+    "sha256": "a93b57ba1272a51063dce9a5e51c54bdf87129604daa3b870fd6cd8f8a2b5b48"
+  },
+  {
+    "fact_field": ".v030_metric_definition_audit.source",
+    "path": "D:/Desktop/Nav3R/publication/objectnav_v187_v189_v191_cpl_20260901/results/mechanism66_stop025_20260908/analysis_stop025.json",
+    "exists": true,
+    "sha256": "901f1d3fdb5ab9278a4f3e5885e982340db22a45619271325c6d042f44fc7c6b"
+  }
+]

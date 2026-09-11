@@ -1,0 +1,65 @@
+{
+  "scene": "q3zU7Yy5E5s",
+  "archive": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_geometry_path_16unseen/scans_train/q3zU7Yy5E5s",
+  "mesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.basis.glb",
+  "unique_frames": 8,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 0,
+      "source_frame_name": "00077.jpg",
+      "valid_depth_fraction": 0.5693619791666666,
+      "black_fraction": 0.0219140625
+    },
+    {
+      "index": 1,
+      "archive_index": 1,
+      "source_frame_name": "00080.jpg",
+      "valid_depth_fraction": 0.6209852430555556,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "archive_index": 2,
+      "source_frame_name": "00086.jpg",
+      "valid_depth_fraction": 0.5091710069444444,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "archive_index": 3,
+      "source_frame_name": "00091.jpg",
+      "valid_depth_fraction": 0.5672829861111112,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "archive_index": 4,
+      "source_frame_name": "00093.jpg",
+      "valid_depth_fraction": 0.5676692708333333,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "archive_index": 5,
+      "source_frame_name": "00096.jpg",
+      "valid_depth_fraction": 0.5112022569444444,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "archive_index": 6,
+      "source_frame_name": "00097.jpg",
+      "valid_depth_fraction": 0.5340668402777777,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "archive_index": 7,
+      "source_frame_name": "00098.jpg",
+      "valid_depth_fraction": 0.5670182291666667,
+      "black_fraction": 0.0
+    }
+  ],
+  "not_a_navigation_rollout": true
+}

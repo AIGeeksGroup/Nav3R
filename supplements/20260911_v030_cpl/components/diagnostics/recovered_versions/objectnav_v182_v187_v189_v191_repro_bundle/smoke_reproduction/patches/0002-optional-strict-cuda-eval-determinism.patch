@@ -1,0 +1,25 @@
+diff --git a/scripts/mtu3d_objectnav_worker.py b/scripts/mtu3d_objectnav_worker.py
+--- a/scripts/mtu3d_objectnav_worker.py
++++ b/scripts/mtu3d_objectnav_worker.py
+@@ -2599,6 +2599,21 @@
+ def main() -> None:
+     args = parse_args()
++    if os.environ.get("NAV3R_STRICT_ONLINE_DETERMINISM") == "1":
++        # CUBLAS_WORKSPACE_CONFIG must also be exported by the launcher before
++        # the worker process starts; setdefault protects direct invocations
++        # that have not initialized a CUDA context yet.
++        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
++        torch.backends.cudnn.benchmark = False
++        torch.backends.cudnn.deterministic = True
++        torch.backends.cuda.matmul.allow_tf32 = False
++        torch.backends.cudnn.allow_tf32 = False
++        torch.use_deterministic_algorithms(True, warn_only=False)
++        print(
++            "NAV3R_STRICT_ONLINE_DETERMINISM=1",
++            file=sys.stderr,
++            flush=True,
++        )
+     for name, value in (
+         ("candidate", args.v166_deployment_candidate_multiplier),
+         ("type", args.v166_deployment_type_multiplier),
+     ):

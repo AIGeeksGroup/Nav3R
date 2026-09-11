@@ -1,0 +1,135 @@
+{
+  "schema": "nav3r-objectnav-historical-decision-drift/v1",
+  "identity_sha256": "6450ac2dd91f69a3834d878c5b4c4854ef6aa1cbe1c467570eb89c1531ae12b6",
+  "decision_count": {
+    "historical": 6,
+    "reproduced": 6
+  },
+  "behavioral_decision_projection_exact": false,
+  "differing_behavioral_decisions": [
+    {
+      "decision_index": 4,
+      "historical": {
+        "step": 117,
+        "phase": "navigation",
+        "decision_reason": "frontier_reached",
+        "target_world": [
+          -1.839850902557373,
+          -0.6644177436828613,
+          -1.8591372966766357
+        ],
+        "is_object_target": true,
+        "raw_model_target_world": [
+          -1.839850902557373,
+          -0.6644177436828613,
+          -1.8591372966766357
+        ],
+        "raw_model_is_object_target": true,
+        "failed_object_recovery_requested": false,
+        "model_ranked_frontier_fallback": null,
+        "object_confirmation_count": 1,
+        "object_candidate_count": 111,
+        "frontier_candidate_count": 11,
+        "selected_object_index": 58,
+        "selected_frontier_index": null,
+        "ground_argmax": 58,
+        "decision_argmax": 1,
+        "candidate_local_control_mode": null,
+        "nav3r_adapter_kind": null,
+        "nav3r_point_branch_active": false
+      },
+      "reproduced": {
+        "step": 117,
+        "phase": "navigation",
+        "decision_reason": "frontier_reached",
+        "target_world": [
+          -1.839850902557373,
+          -0.6644178032875061,
+          -1.8591370582580566
+        ],
+        "is_object_target": true,
+        "raw_model_target_world": [
+          -1.839850902557373,
+          -0.6644178032875061,
+          -1.8591370582580566
+        ],
+        "raw_model_is_object_target": true,
+        "failed_object_recovery_requested": false,
+        "model_ranked_frontier_fallback": null,
+        "object_confirmation_count": 1,
+        "object_candidate_count": 111,
+        "frontier_candidate_count": 11,
+        "selected_object_index": 58,
+        "selected_frontier_index": null,
+        "ground_argmax": 58,
+        "decision_argmax": 1,
+        "candidate_local_control_mode": null,
+        "nav3r_adapter_kind": null,
+        "nav3r_point_branch_active": false
+      }
+    },
+    {
+      "decision_index": 5,
+      "historical": {
+        "step": 152,
+        "phase": "navigation",
+        "decision_reason": "object_waypoint_validation",
+        "target_world": [
+          -1.839850902557373,
+          -0.6644177436828613,
+          -1.8591372966766357
+        ],
+        "is_object_target": true,
+        "raw_model_target_world": [
+          -1.839850902557373,
+          -0.6644177436828613,
+          -1.8591372966766357
+        ],
+        "raw_model_is_object_target": true,
+        "failed_object_recovery_requested": false,
+        "model_ranked_frontier_fallback": null,
+        "object_confirmation_count": 2,
+        "object_candidate_count": 121,
+        "frontier_candidate_count": 11,
+        "selected_object_index": 58,
+        "selected_frontier_index": null,
+        "ground_argmax": 58,
+        "decision_argmax": 1,
+        "candidate_local_control_mode": null,
+        "nav3r_adapter_kind": null,
+        "nav3r_point_branch_active": false
+      },
+      "reproduced": {
+        "step": 152,
+        "phase": "navigation",
+        "decision_reason": "object_waypoint_validation",
+        "target_world": [
+          -1.839850902557373,
+          -0.6644178032875061,
+          -1.8591370582580566
+        ],
+        "is_object_target": true,
+        "raw_model_target_world": [
+          -1.839850902557373,
+          -0.6644178032875061,
+          -1.8591370582580566
+        ],
+        "raw_model_is_object_target": true,
+        "failed_object_recovery_requested": false,
+        "model_ranked_frontier_fallback": null,
+        "object_confirmation_count": 2,
+        "object_candidate_count": 121,
+        "frontier_candidate_count": 11,
+        "selected_object_index": 58,
+        "selected_frontier_index": null,
+        "ground_argmax": 58,
+        "decision_argmax": 1,
+        "candidate_local_control_mode": null,
+        "nav3r_adapter_kind": null,
+        "nav3r_point_branch_active": false
+      }
+    }
+  ],
+  "maximum_absolute_ground_logit_difference": 0.000102996826171875,
+  "maximum_absolute_decision_logit_difference": 6.67572021484375e-06
+}

@@ -1,0 +1,305 @@
+{
+  "scene": "p53SfW6mjZe",
+  "all_unique_views": 126,
+  "rendered_views": 26,
+  "sensor_hfov_deg": 42,
+  "resolution_wh": [
+    640,
+    360
+  ],
+  "input_poses_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_multiwindow_131072_canonicalref_5val/scans_train/p53SfW6mjZe/zplusm_scene_input.npz",
+  "not_a_navigation_policy_rollout": true,
+  "not_a_benchmark": true,
+  "source_files_unchanged": true,
+  "selection": "Qualitative contiguous room segment; retain input views with valid depth >= 0.60 and black RGB <= 0.10; no model output or navigation score used",
+  "archive_index_range_inclusive": [
+    72,
+    109
+  ],
+  "excluded_input_views": [
+    {
+      "archive_index": 74,
+      "source_frame_name": "00242.jpg",
+      "valid_depth_fraction": 0.5893576388888889,
+      "black_fraction": 0.00015625
+    },
+    {
+      "archive_index": 75,
+      "source_frame_name": "00243.jpg",
+      "valid_depth_fraction": 0.5574782986111111,
+      "black_fraction": 0.0001953125
+    },
+    {
+      "archive_index": 76,
+      "source_frame_name": "00245.jpg",
+      "valid_depth_fraction": 0.46225694444444443,
+      "black_fraction": 0.006814236111111111
+    },
+    {
+      "archive_index": 77,
+      "source_frame_name": "00247.jpg",
+      "valid_depth_fraction": 0.4820920138888889,
+      "black_fraction": 0.00016927083333333334
+    },
+    {
+      "archive_index": 78,
+      "source_frame_name": "00249.jpg",
+      "valid_depth_fraction": 0.4382378472222222,
+      "black_fraction": 0.0021223958333333333
+    },
+    {
+      "archive_index": 79,
+      "source_frame_name": "00250.jpg",
+      "valid_depth_fraction": 0.4312152777777778,
+      "black_fraction": 0.00022569444444444443
+    },
+    {
+      "archive_index": 80,
+      "source_frame_name": "00251.jpg",
+      "valid_depth_fraction": 0.47922743055555556,
+      "black_fraction": 0.0002300347222222222
+    },
+    {
+      "archive_index": 81,
+      "source_frame_name": "00267.jpg",
+      "valid_depth_fraction": 0.5156684027777778,
+      "black_fraction": 0.0019965277777777776
+    },
+    {
+      "archive_index": 83,
+      "source_frame_name": "00271.jpg",
+      "valid_depth_fraction": 0.42713541666666666,
+      "black_fraction": 0.0036805555555555554
+    },
+    {
+      "archive_index": 84,
+      "source_frame_name": "00272.jpg",
+      "valid_depth_fraction": 0.5069270833333334,
+      "black_fraction": 0.0037803819444444443
+    },
+    {
+      "archive_index": 86,
+      "source_frame_name": "00275.jpg",
+      "valid_depth_fraction": 0.5107508680555556,
+      "black_fraction": 0.003828125
+    },
+    {
+      "archive_index": 91,
+      "source_frame_name": "00282.jpg",
+      "valid_depth_fraction": 0.5176692708333334,
+      "black_fraction": 7.378472222222222e-05
+    }
+  ],
+  "fixed_pose_observation_repeat_verified": true,
+  "path_length_m": 7.034934997558594,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 72,
+      "source_frame_name": "00240.jpg",
+      "valid_depth_fraction": 0.6235503472222222,
+      "black_fraction": 0.00012152777777777777,
+      "depth_median": 1.846184253692627
+    },
+    {
+      "index": 1,
+      "archive_index": 73,
+      "source_frame_name": "00241.jpg",
+      "valid_depth_fraction": 0.6161371527777778,
+      "black_fraction": 0.00015190972222222222,
+      "depth_median": 1.755305290222168
+    },
+    {
+      "index": 2,
+      "archive_index": 82,
+      "source_frame_name": "00269.jpg",
+      "valid_depth_fraction": 0.6383506944444445,
+      "black_fraction": 0.00028211805555555553,
+      "depth_median": 1.6956443786621094
+    },
+    {
+      "index": 3,
+      "archive_index": 85,
+      "source_frame_name": "00273.jpg",
+      "valid_depth_fraction": 0.6465147569444445,
+      "black_fraction": 0.00028211805555555553,
+      "depth_median": 3.9780402183532715
+    },
+    {
+      "index": 4,
+      "archive_index": 87,
+      "source_frame_name": "00277.jpg",
+      "valid_depth_fraction": 0.6454991319444444,
+      "black_fraction": 0.0002951388888888889,
+      "depth_median": 3.815383195877075
+    },
+    {
+      "index": 5,
+      "archive_index": 88,
+      "source_frame_name": "00278.jpg",
+      "valid_depth_fraction": 0.6802994791666667,
+      "black_fraction": 0.0003385416666666667,
+      "depth_median": 3.702554225921631
+    },
+    {
+      "index": 6,
+      "archive_index": 89,
+      "source_frame_name": "00279.jpg",
+      "valid_depth_fraction": 0.6686892361111111,
+      "black_fraction": 0.00022569444444444443,
+      "depth_median": 3.5274765491485596
+    },
+    {
+      "index": 7,
+      "archive_index": 90,
+      "source_frame_name": "00281.jpg",
+      "valid_depth_fraction": 0.6802517361111111,
+      "black_fraction": 7.378472222222222e-05,
+      "depth_median": 3.3149023056030273
+    },
+    {
+      "index": 8,
+      "archive_index": 92,
+      "source_frame_name": "00283.jpg",
+      "valid_depth_fraction": 0.7496788194444445,
+      "black_fraction": 4.340277777777778e-06,
+      "depth_median": 3.247811794281006
+    },
+    {
+      "index": 9,
+      "archive_index": 93,
+      "source_frame_name": "00284.jpg",
+      "valid_depth_fraction": 0.8525651041666666,
+      "black_fraction": 8.680555555555556e-06,
+      "depth_median": 3.444765329360962
+    },
+    {
+      "index": 10,
+      "archive_index": 94,
+      "source_frame_name": "00304.jpg",
+      "valid_depth_fraction": 0.9694227430555555,
+      "black_fraction": 0.0,
+      "depth_median": 3.2095084190368652
+    },
+    {
+      "index": 11,
+      "archive_index": 95,
+      "source_frame_name": "00305.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 3.0069692134857178
+    },
+    {
+      "index": 12,
+      "archive_index": 96,
+      "source_frame_name": "00307.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 4.340277777777778e-06,
+      "depth_median": 2.7287397384643555
+    },
+    {
+      "index": 13,
+      "archive_index": 97,
+      "source_frame_name": "00308.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 4.340277777777778e-06,
+      "depth_median": 2.5381438732147217
+    },
+    {
+      "index": 14,
+      "archive_index": 98,
+      "source_frame_name": "00309.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 2.34543776512146
+    },
+    {
+      "index": 15,
+      "archive_index": 99,
+      "source_frame_name": "00310.jpg",
+      "valid_depth_fraction": 0.9539496527777778,
+      "black_fraction": 0.0,
+      "depth_median": 2.1536526679992676
+    },
+    {
+      "index": 16,
+      "archive_index": 100,
+      "source_frame_name": "00311.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 1.954768180847168
+    },
+    {
+      "index": 17,
+      "archive_index": 101,
+      "source_frame_name": "00313.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 1.3414610624313354
+    },
+    {
+      "index": 18,
+      "archive_index": 102,
+      "source_frame_name": "00317.jpg",
+      "valid_depth_fraction": 0.9999696180555555,
+      "black_fraction": 6.944444444444444e-05,
+      "depth_median": 1.2298963069915771
+    },
+    {
+      "index": 19,
+      "archive_index": 103,
+      "source_frame_name": "00318.jpg",
+      "valid_depth_fraction": 0.9999565972222222,
+      "black_fraction": 9.548611111111112e-05,
+      "depth_median": 1.0830023288726807
+    },
+    {
+      "index": 20,
+      "archive_index": 104,
+      "source_frame_name": "00319.jpg",
+      "valid_depth_fraction": 0.9999739583333334,
+      "black_fraction": 2.604166666666667e-05,
+      "depth_median": 0.938747227191925
+    },
+    {
+      "index": 21,
+      "archive_index": 105,
+      "source_frame_name": "00332.jpg",
+      "valid_depth_fraction": 0.9585546875,
+      "black_fraction": 0.0,
+      "depth_median": 0.7486194372177124
+    },
+    {
+      "index": 22,
+      "archive_index": 106,
+      "source_frame_name": "00334.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 1.04962956905365
+    },
+    {
+      "index": 23,
+      "archive_index": 107,
+      "source_frame_name": "00337.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 1.3264955282211304
+    },
+    {
+      "index": 24,
+      "archive_index": 108,
+      "source_frame_name": "00339.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 1.3844897747039795
+    },
+    {
+      "index": 25,
+      "archive_index": 109,
+      "source_frame_name": "00340.jpg",
+      "valid_depth_fraction": 1.0,
+      "black_fraction": 0.0,
+      "depth_median": 1.2284510135650635
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "summaries": {
+    "baseline": {
+      "sr_010_stop_strict": 0.2,
+      "spl_010_stop_strict": 0.04474566571700687,
+      "prox_025_leq": 0.41875,
+      "prox_spl_025_leq": 0.09035621751225567,
+      "stop_sr_025_strict": 0.415625,
+      "stop_spl_025_strict": 0.09025830518622856,
+      "stop_sr_025_mtu3d_leq": 0.415625,
+      "stop_spl_025_mtu3d_leq": 0.09025830518622856,
+      "soft_spl": 0.1455170135568258,
+      "final_dtg_m": 3.1136442008486482,
+      "stop_call_rate": 0.9,
+      "episode_count": 320,
+      "scene_count": 14,
+      "stop_called_count": 288,
+      "ever_entered_025_without_stop_count": 8,
+      "final_prox_025_without_stop_count": 1
+    },
+    "correct": {
+      "sr_010_stop_strict": 0.225,
+      "spl_010_stop_strict": 0.05222596961562661,
+      "prox_025_leq": 0.525,
+      "prox_spl_025_leq": 0.12380402558904187,
+      "stop_sr_025_strict": 0.51875,
+      "stop_spl_025_strict": 0.12331921727466776,
+      "stop_sr_025_mtu3d_leq": 0.51875,
+      "stop_spl_025_mtu3d_leq": 0.12331921727466776,
+      "soft_spl": 0.1643595567450502,
+      "final_dtg_m": 2.7692399268620647,
+      "stop_call_rate": 0.9,
+      "episode_count": 320,
+      "scene_count": 14,
+      "stop_called_count": 288,
+      "ever_entered_025_without_stop_count": 8,
+      "final_prox_025_without_stop_count": 2
+    },
+    "raw_rgbd": {
+      "sr_010_stop_strict": 0.19375,
+      "spl_010_stop_strict": 0.045736762101134344,
+      "prox_025_leq": 0.4125,
+      "prox_spl_025_leq": 0.08950314005700126,
+      "stop_sr_025_strict": 0.40625,
+      "stop_spl_025_strict": 0.08935068654955232,
+      "stop_sr_025_mtu3d_leq": 0.40625,
+      "stop_spl_025_mtu3d_leq": 0.08935068654955232,
+      "soft_spl": 0.14679033849377843,
+      "final_dtg_m": 3.128371033386793,
+      "stop_call_rate": 0.896875,
+      "episode_count": 320,
+      "scene_count": 14,
+      "stop_called_count": 287,
+      "ever_entered_025_without_stop_count": 10,
+      "final_prox_025_without_stop_count": 2
+    }
+  },
+  "comparisons": {
+    "baseline": {
+      "episode_weighted_benefit": {
+        "sr_010_stop_strict": 0.024999999999999994,
+        "spl_010_stop_strict": 0.007480303898619742,
+        "prox_025_leq": 0.10625000000000001,
+        "prox_spl_025_leq": 0.0334478080767862,
+        "stop_sr_025_strict": 0.10312500000000002,
+        "stop_spl_025_strict": 0.0330609120884392,
+        "stop_sr_025_mtu3d_leq": 0.10312500000000002,
+        "stop_spl_025_mtu3d_leq": 0.0330609120884392,
+        "soft_spl": 0.018842543188224398,
+        "final_dtg_m": 0.3444042739865836,
+        "stop_call_rate": 0.0
+      },
+      "scene_equal_weight": {
+        "sr_010_stop_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.024991054494160087,
+          "ci95": [
+            -0.04229517894114167,
+            0.08578378143595534
+          ],
+          "bootstrap_samples": 100000
+        },
+        "spl_010_stop_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.007723776735192525,
+          "ci95": [
+            -0.00587162829941371,
+            0.02026823388076059
+          ],
+          "bootstrap_samples": 100000
+        },
+        "prox_025_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.10586876891224718,
+          "ci95": [
+            0.049689440993788817,
+            0.16515368689281734
+          ],
+          "bootstrap_samples": 100000
+        },
+        "prox_spl_025_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.0338975085630129,
+          "ci95": [
+            0.017669322808876647,
+            0.053169409041090444
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_sr_025_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.10276317885013539,
+          "ci95": [
+            0.049689440993788817,
+            0.15969899665551837
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_spl_025_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.03352296933514525,
+          "ci95": [
+            0.017393385816095862,
+            0.0528547841905289
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_sr_025_mtu3d_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.10276317885013539,
+          "ci95": [
+            0.04921165790731009,
+            0.16025641025641021
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_spl_025_mtu3d_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.03352296933514525,
+          "ci95": [
+            0.017389954069672524,
+            0.05287031329206716
+          ],
+          "bootstrap_samples": 100000
+        },
+        "soft_spl": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.019375701258080035,
+          "ci95": [
+            0.007213401894806022,
+            0.032573900648148336
+          ],
+          "bootstrap_samples": 100000
+        },
+        "final_dtg_m": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.3427859034612694,
+          "ci95": [
+            0.07704225850997828,
+            0.6085049151770715
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_call_rate": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": -7.601094557616237e-05,
+          "ci95": [
+            -0.02859097424314816,
+            0.030903878729965688
+          ],
+          "bootstrap_samples": 100000
+        }
+      },
+      "episode_direction": {
+        "sr_010_stop_strict": {
+          "rescue_or_better": 36,
+          "harm_or_worse": 28,
+          "ties": 256
+        },
+        "spl_010_stop_strict": {
+          "rescue_or_better": 49,
+          "harm_or_worse": 35,
+          "ties": 236
+        },
+        "prox_025_leq": {
+          "rescue_or_better": 54,
+          "harm_or_worse": 20,
+          "ties": 246
+        },
+        "prox_spl_025_leq": {
+          "rescue_or_better": 98,
+          "harm_or_worse": 46,
+          "ties": 176
+        },
+        "stop_sr_025_strict": {
+          "rescue_or_better": 54,
+          "harm_or_worse": 21,
+          "ties": 245
+        },
+        "stop_spl_025_strict": {
+          "rescue_or_better": 97,
+          "harm_or_worse": 46,
+          "ties": 177
+        },
+        "stop_sr_025_mtu3d_leq": {
+          "rescue_or_better": 54,
+          "harm_or_worse": 21,
+          "ties": 245
+        },
+        "stop_spl_025_mtu3d_leq": {
+          "rescue_or_better": 97,
+          "harm_or_worse": 46,
+          "ties": 177
+        },
+        "soft_spl": {
+          "rescue_or_better": 122,
+          "harm_or_worse": 80,
+          "ties": 118
+        },
+        "final_dtg_m": {
+          "rescue_or_better": 130,
+          "harm_or_worse": 94,
+          "ties": 96
+        },
+        "stop_call_rate": {
+          "rescue_or_better": 16,
+          "harm_or_worse": 16,
+          "ties": 288
+        }
+      }
+    },
+    "raw_rgbd": {
+      "episode_weighted_benefit": {
+        "sr_010_stop_strict": 0.03125,
+        "spl_010_stop_strict": 0.006489207514492265,
+        "prox_025_leq": 0.11250000000000004,
+        "prox_spl_025_leq": 0.03430088553204061,
+        "stop_sr_025_strict": 0.11250000000000004,
+        "stop_spl_025_strict": 0.03396853072511544,
+        "stop_sr_025_mtu3d_leq": 0.11250000000000004,
+        "stop_spl_025_mtu3d_leq": 0.03396853072511544,
+        "soft_spl": 0.01756921825127178,
+        "final_dtg_m": 0.35913110652472824,
+        "stop_call_rate": 0.0031250000000000444
+      },
+      "scene_equal_weight": {
+        "sr_010_stop_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.0309064641362778,
+          "ci95": [
+            -0.03684359119141727,
+            0.09284194066802762
+          ],
+          "bootstrap_samples": 100000
+        },
+        "spl_010_stop_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.006509119853265239,
+          "ci95": [
+            -0.00661378005761137,
+            0.017648336578846582
+          ],
+          "bootstrap_samples": 100000
+        },
+        "prox_025_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.11222111222111222,
+          "ci95": [
+            0.05632411067193675,
+            0.17184265010351968
+          ],
+          "bootstrap_samples": 100000
+        },
+        "prox_spl_025_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.034725830626675516,
+          "ci95": [
+            0.01901139960025776,
+            0.0523527090622157
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_sr_025_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.11222111222111221,
+          "ci95": [
+            0.05914737436476566,
+            0.1684004401395706
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_spl_025_strict": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.03440549381512772,
+          "ci95": [
+            0.018867729240007503,
+            0.05185379699159457
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_sr_025_mtu3d_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.11222111222111221,
+          "ci95": [
+            0.05928491798057016,
+            0.16867914694001654
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_spl_025_mtu3d_leq": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.03440549381512772,
+          "ci95": [
+            0.018916946318567024,
+            0.051904275750314026
+          ],
+          "bootstrap_samples": 100000
+        },
+        "soft_spl": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.017994459343951698,
+          "ci95": [
+            0.00649962202094494,
+            0.029912978834038075
+          ],
+          "bootstrap_samples": 100000
+        },
+        "final_dtg_m": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.3565114617836422,
+          "ci95": [
+            0.07590761067615778,
+            0.6326591241017971
+          ],
+          "bootstrap_samples": 100000
+        },
+        "stop_call_rate": {
+          "scene_count": 14,
+          "equal_scene_weight_point_estimate": 0.003029579116535639,
+          "ci95": [
+            -0.025203057811753464,
+            0.03229460756634651
+          ],
+          "bootstrap_samples": 100000
+        }
+      },
+      "episode_direction": {
+        "sr_010_stop_strict": {
+          "rescue_or_better": 37,
+          "harm_or_worse": 27,
+          "ties": 256
+        },
+        "spl_010_stop_strict": {
+          "rescue_or_better": 49,
+          "harm_or_worse": 35,
+          "ties": 236
+        },
+        "prox_025_leq": {
+          "rescue_or_better": 56,
+          "harm_or_worse": 20,
+          "ties": 244
+        },
+        "prox_spl_025_leq": {
+          "rescue_or_better": 99,
+          "harm_or_worse": 47,
+          "ties": 174
+        },
+        "stop_sr_025_strict": {
+          "rescue_or_better": 57,
+          "harm_or_worse": 21,
+          "ties": 242
+        },
+        "stop_spl_025_strict": {
+          "rescue_or_better": 98,
+          "harm_or_worse": 47,
+          "ties": 175
+        },
+        "stop_sr_025_mtu3d_leq": {
+          "rescue_or_better": 57,
+          "harm_or_worse": 21,
+          "ties": 242
+        },
+        "stop_spl_025_mtu3d_leq": {
+          "rescue_or_better": 98,
+          "harm_or_worse": 47,
+          "ties": 175
+        },
+        "soft_spl": {
+          "rescue_or_better": 123,
+          "harm_or_worse": 81,
+          "ties": 116
+        },
+        "final_dtg_m": {
+          "rescue_or_better": 137,
+          "harm_or_worse": 91,
+          "ties": 92
+        },
+        "stop_call_rate": {
+          "rescue_or_better": 17,
+          "harm_or_worse": 16,
+          "ties": 287
+        }
+      }
+    }
+  },
+  "latency": {
+    "baseline": {
+      "episode_runtime": {
+        "count": 320,
+        "p50_seconds": 41.97257783031091,
+        "p95_seconds": 141.5557853725273,
+        "mean_seconds": 61.90965474991244
+      },
+      "decision_latency": {
+        "all_decisions": {
+          "worker_seconds": {
+            "count": 3244,
+            "p50_seconds": 1.8587304595857859,
+            "p95_seconds": 7.31051431451924,
+            "mean_seconds": 2.9324456958772567
+          },
+          "roundtrip_seconds": {
+            "count": 3244,
+            "p50_seconds": 2.2510389909148216,
+            "p95_seconds": 7.8982940225861915,
+            "mean_seconds": 3.3054859754661012
+          }
+        },
+        "initial_post_scan_decision": {
+          "worker_seconds": {
+            "count": 320,
+            "p50_seconds": 1.83546979771927,
+            "p95_seconds": 4.0484856935217985,
+            "mean_seconds": 2.0765101727854924
+          },
+          "roundtrip_seconds": {
+            "count": 320,
+            "p50_seconds": 2.4090738254599273,
+            "p95_seconds": 4.574970162753017,
+            "mean_seconds": 2.635618934931699
+          }
+        },
+        "ordinary_decision": {
+          "worker_seconds": {
+            "count": 2924,
+            "p50_seconds": 1.8621356380172074,
+            "p95_seconds": 8.114373024646184,
+            "mean_seconds": 3.026118530141745
+          },
+          "roundtrip_seconds": {
+            "count": 2924,
+            "p50_seconds": 2.222483671735972,
+            "p95_seconds": 8.410606244765221,
+            "mean_seconds": 3.378795637904887
+          }
+        }
+      },
+      "classification_rule": {
+        "initial_post_scan_decision": "first decision_trace row per episode",
+        "reconstruction_or_commit_decision": "non-first decision with a true ZPlusM update/state/commit field",
+        "ordinary_decision": "remaining non-first decisions"
+      }
+    },
+    "correct": {
+      "episode_runtime": {
+        "count": 320,
+        "p50_seconds": 241.62854145281017,
+        "p95_seconds": 715.5417544018943,
+        "mean_seconds": 323.3918736587395
+      },
+      "decision_latency": {
+        "all_decisions": {
+          "worker_seconds": {
+            "count": 3382,
+            "p50_seconds": 2.5366984619759023,
+            "p95_seconds": 7.360121251130473,
+            "mean_seconds": 3.807166891073393
+          },
+          "roundtrip_seconds": {
+            "count": 3382,
+            "p50_seconds": 2.917375400196761,
+            "p95_seconds": 7.805107418773668,
+            "mean_seconds": 4.177069410375782
+          }
+        },
+        "initial_post_scan_decision": {
+          "worker_seconds": {
+            "count": 320,
+            "p50_seconds": 2.3747213878668845,
+            "p95_seconds": 3.3664971018675716,
+            "mean_seconds": 2.4510001168149755
+          },
+          "roundtrip_seconds": {
+            "count": 320,
+            "p50_seconds": 2.91712001664564,
+            "p95_seconds": 3.906436248309911,
+            "mean_seconds": 2.9896584214729955
+          }
+        },
+        "reconstruction_or_commit_decision": {
+          "worker_seconds": {
+            "count": 3062,
+            "p50_seconds": 2.5579656953923404,
+            "p95_seconds": 9.523094525886641,
+            "mean_seconds": 3.948895619931229
+          },
+          "roundtrip_seconds": {
+            "count": 3062,
+            "p50_seconds": 2.917375400196761,
+            "p95_seconds": 9.893309209030061,
+            "mean_seconds": 4.301162002292467
+          }
+        }
+      },
+      "classification_rule": {
+        "initial_post_scan_decision": "first decision_trace row per episode",
+        "reconstruction_or_commit_decision": "non-first decision with a true ZPlusM update/state/commit field",
+        "ordinary_decision": "remaining non-first decisions"
+      }
+    },
+    "raw_rgbd": {
+      "episode_runtime": {
+        "count": 320,
+        "p50_seconds": 217.07281079981476,
+        "p95_seconds": 626.1071331012529,
+        "mean_seconds": 284.1227827012102
+      },
+      "decision_latency": {
+        "all_decisions": {
+          "worker_seconds": {
+            "count": 3255,
+            "p50_seconds": 2.61453640460968,
+            "p95_seconds": 9.29962774477897,
+            "mean_seconds": 3.9184008559177754
+          },
+          "roundtrip_seconds": {
+            "count": 3255,
+            "p50_seconds": 2.996934976428747,
+            "p95_seconds": 9.67805304760111,
+            "mean_seconds": 4.286412772482773
+          }
+        },
+        "initial_post_scan_decision": {
+          "worker_seconds": {
+            "count": 320,
+            "p50_seconds": 2.329353409819305,
+            "p95_seconds": 4.433925607893616,
+            "mean_seconds": 2.5468305030924965
+          },
+          "roundtrip_seconds": {
+            "count": 320,
+            "p50_seconds": 2.8635473661124706,
+            "p95_seconds": 4.984411226306111,
+            "mean_seconds": 3.0847426352644107
+          }
+        },
+        "reconstruction_or_commit_decision": {
+          "worker_seconds": {
+            "count": 2935,
+            "p50_seconds": 2.650528410449624,
+            "p95_seconds": 10.396243469696447,
+            "mean_seconds": 4.067941746174705
+          },
+          "roundtrip_seconds": {
+            "count": 2935,
+            "p50_seconds": 3.013772578909993,
+            "p95_seconds": 10.744581542909089,
+            "mean_seconds": 4.417429618789375
+          }
+        }
+      },
+      "classification_rule": {
+        "initial_post_scan_decision": "first decision_trace row per episode",
+        "reconstruction_or_commit_decision": "non-first decision with a true ZPlusM update/state/commit field",
+        "ordinary_decision": "remaining non-first decisions"
+      }
+    }
+  },
+  "raw_source_count": 960
+}

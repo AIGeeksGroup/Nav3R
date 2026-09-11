@@ -1,0 +1,193 @@
+{
+  "schema": "nav3r-objectnav-historical-reproduction-comparison/v1",
+  "identity_sha256": "6450ac2dd91f69a3834d878c5b4c4854ef6aa1cbe1c467570eb89c1531ae12b6",
+  "historical_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v191_v187_fresh320_full386_r1_20260824/baseline/gpu7_60_61_62_63_64_65_66_67_68_69_70_71_72_73_74_75_76_77_78_79/rollout/records_mtu3d_baseline_2601917.jsonl",
+  "reproduced_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v191_baseline_historical_worker_gpu7_r15_20260831/run/baseline/gpu7_60/rollout/records_mtu3d_baseline_2109662.jsonl",
+  "excluded_as_nondeterministic": [
+    "runtime_seconds",
+    "worker_seconds",
+    "roundtrip_seconds",
+    "process_ids",
+    "output_paths",
+    "encoded_video_bytes"
+  ],
+  "gates": {
+    "core_fields_exact": true,
+    "action_count_exact": true,
+    "action_fields_exact": true,
+    "decision_count_exact": true,
+    "decision_discrete_semantics_exact": true,
+    "decision_target_vectors_within_1e-5_m": true,
+    "initial_scan_acceptance_sequence_exact": true
+  },
+  "core_fields": {
+    "scene_id": {
+      "equal": true,
+      "historical": "yr17PDCnDDW",
+      "reproduced": "yr17PDCnDDW"
+    },
+    "episode_id": {
+      "equal": true,
+      "historical": "2",
+      "reproduced": "2"
+    },
+    "episode_index": {
+      "equal": true,
+      "historical": 16,
+      "reproduced": 16
+    },
+    "object_category": {
+      "equal": true,
+      "historical": "sofa",
+      "reproduced": "sofa"
+    },
+    "identity_sha256": {
+      "equal": true,
+      "historical": "6450ac2dd91f69a3834d878c5b4c4854ef6aa1cbe1c467570eb89c1531ae12b6",
+      "reproduced": "6450ac2dd91f69a3834d878c5b4c4854ef6aa1cbe1c467570eb89c1531ae12b6"
+    },
+    "policy": {
+      "equal": true,
+      "historical": "mtu3d_baseline",
+      "reproduced": "mtu3d_baseline"
+    },
+    "candidate_local_control_mode": {
+      "equal": true,
+      "historical": "none",
+      "reproduced": "none"
+    },
+    "initial_dtg_m": {
+      "equal": true,
+      "historical": 9.524295806884766,
+      "reproduced": 9.524295806884766
+    },
+    "final_dtg_m": {
+      "equal": true,
+      "historical": 0.7610578536987305,
+      "reproduced": 0.7610578536987305
+    },
+    "path_length_m": {
+      "equal": true,
+      "historical": 22.472374469041824,
+      "reproduced": 22.472374469041824
+    },
+    "stop_called": {
+      "equal": true,
+      "historical": true,
+      "reproduced": true
+    },
+    "success": {
+      "equal": true,
+      "historical": 0.0,
+      "reproduced": 0.0
+    },
+    "success_010m": {
+      "equal": true,
+      "historical": 0.0,
+      "reproduced": 0.0
+    },
+    "success_025m": {
+      "equal": true,
+      "historical": 0.0,
+      "reproduced": 0.0
+    },
+    "spl": {
+      "equal": true,
+      "historical": 0.0,
+      "reproduced": 0.0
+    },
+    "spl_010m": {
+      "equal": true,
+      "historical": 0.0,
+      "reproduced": 0.0
+    },
+    "spl_025m": {
+      "equal": true,
+      "historical": 0.0,
+      "reproduced": 0.0
+    },
+    "soft_spl": {
+      "equal": true,
+      "historical": 0.3899560309151293,
+      "reproduced": 0.3899560309151293
+    },
+    "initial_scan_successful_point_updates": {
+      "equal": true,
+      "historical": 0,
+      "reproduced": 0
+    },
+    "initial_scan_rejected_point_updates": {
+      "equal": true,
+      "historical": 0,
+      "reproduced": 0
+    },
+    "navigation_successful_point_updates": {
+      "equal": true,
+      "historical": 0,
+      "reproduced": 0
+    },
+    "navigation_rejected_point_updates": {
+      "equal": true,
+      "historical": 0,
+      "reproduced": 0
+    },
+    "point_adapter_checkpoint_sha256": {
+      "equal": true,
+      "historical": null,
+      "reproduced": null
+    }
+  },
+  "action_count": {
+    "historical": 153,
+    "reproduced": 153
+  },
+  "action_field_exactness": {
+    "step": true,
+    "phase": true,
+    "action": true,
+    "collision": true,
+    "displacement_m": true,
+    "horizontal_displacement_m": true,
+    "vertical_displacement_m": true,
+    "point_cloud_update_requested": true
+  },
+  "decision_count": {
+    "historical": 6,
+    "reproduced": 6
+  },
+  "decision_payload_exact_after_dropping_timings": false,
+  "decision_discrete_semantics_exact": true,
+  "decision_target_tolerance_m": 1e-05,
+  "decision_target_vectors_within_tolerance": true,
+  "initial_scan_acceptance_sequence": {
+    "historical": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "reproduced": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "passed": true
+}

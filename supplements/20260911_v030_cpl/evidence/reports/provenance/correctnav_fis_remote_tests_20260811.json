@@ -1,0 +1,19 @@
+{
+  "schema": "nav3r-correctnav-fis-remote-tests/v1",
+  "status": "complete",
+  "passed": 14,
+  "failed": 0,
+  "duration_seconds": 8.84,
+  "python": "/home/ubuntu/miniconda3/envs/nav3r-habitat/bin/python",
+  "prechecks": [
+    "CorrectNav/SigLIP meta-parameter audit passed in model smoke"
+  ],
+  "test_scope": [
+    "projector-memory-scheduler-collator",
+    "cache-index-split-integrity",
+    "training-wrapper-freeze-gradient",
+    "geometry-gate-ablation-summary",
+    "R2R-video-metrics"
+  ],
+  "updated_at": "2026-08-10T19:49:56.861Z"
+}

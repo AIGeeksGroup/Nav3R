@@ -1,0 +1,32 @@
+{
+  "status": "verified_vector_preservation_and_final_render_review",
+  "visual_review": "Inspected the final 1520 x 726 render: top title row and two bottom notes removed, whitespace trimmed, all central labels/images/arrows/cache groups retained without clipping.",
+  "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\nav3r_teaser_v11\\deliverables\\nav3r_livingroom_teaser.pdf",
+  "source_sha256": "3c0f44c4024dfd31233b42b71a830b033d445c4f6995669c8de0731fd2205ec3",
+  "source_unchanged": true,
+  "removed_texts": [
+    "Nav3R",
+    "Streaming RGB-D reconstruction",
+    "Shared-scale geometry; bounded cache: first-frame anchor + up to five recent views",
+    "Known intrinsics; predicted depth preserved. Uncompressed; no geometric completion."
+  ],
+  "remaining_text_show_count": 27,
+  "preserved_image_and_form_objects": 9,
+  "image_and_form_hashes_unchanged": true,
+  "central_diagram_max_pixel_difference": 0,
+  "embedded_fonts": [
+    "/AAAAAA+TimesNewRomanPS-BoldMT",
+    "/AAAAAA+TimesNewRomanPSMT"
+  ],
+  "removed_blank_margins_px": {
+    "top": 48,
+    "bottom": 66
+  },
+  "output_page_points": [
+    504,
+    240.72631578947366
+  ],
+  "vector_text_preserved": true,
+  "output": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\nav3r_teaser_clean_v13\\output\\pdf\\nav3r_livingroom_teaser.pdf",
+  "output_sha256": "d52997c278399f6adf42ab52846516bc1af10fd23c9f20160d5bbeed0bb4c397"
+}

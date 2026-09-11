@@ -1,0 +1,23 @@
+# Proposed Figure 3 caption / 图3拟用图注
+
+**Admitted geometry reaches a frozen policy through local readout and reversible arbitration.** (a) Nav3R calibrates and admits updates into metric memory. (b) A candidate x_i anchors three disjoint distance shells. PTv3 content supplies both keys and values; geometry, quality, and object-only semantics additionally condition keys. The shell contexts fuse into a residual Δh_i. (c) The coefficient γ_i scales this residual before layer 4. Both decoder evaluations share frozen weights. A_t selects the Ground output, while Decision comes from the baseline. Locks denote weights kept fixed during interface training. RGB and geometry depict an audited ObjectNav replay (scene mL8ThkuaVTM, goal: chair): observations 35/42, map 42, and object candidate 24 at action step 43. That state has A_t=0 under the early guard; the candidate illustrates local readout, not the executed waypoint. Rings show horizontal sections of 3D shells; feature blocks and arrows depict the mechanism rather than measured attention or an execution trace.
+
+**已接纳几何通过局部读取和可回退仲裁接入冻结策略。** (a) Nav3R 对更新进行度量标定与接纳检查，再写入度量记忆。(b) 候选项 x_i 为三个互斥距离壳层提供中心。PTv3 内容同时进入键和值；几何、质量及仅用于物体候选的语义进一步调节键。三个壳层上下文融合为残差 Δh_i。(c) 系数 γ_i 缩放残差，并在第4层之前注入。两次解码使用相同的冻结权重，A_t 选择 Ground 输出，Decision 始终来自基线。锁标记表示接口训练期间保持固定的权重。真实RGB与几何来自已核验的 ObjectNav 回放（场景 mL8ThkuaVTM，目标：椅子）：观测步35/42、地图步42，以及动作步43的物体候选项24。该状态处于早期保护，A_t=0；所示候选用于解释局部读取，并非执行航点。圆环表示三维壳层的水平截面，特征块与箭头表示方法机制，并非实测注意力或执行轨迹。
+
+## Source and interpretation notes — not part of the proposed caption
+
+- The original measured assets are unchanged from the preceding dense-case candidate. Full source archive: `../v030_fig3_densecase_20260908/source/case_04_chair_mL8ThkuaVTM/`.
+- Scene `mL8ThkuaVTM`, episode `0`, goal `chair`; identity `7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a`.
+- RGB files: `observations/0035.npz`, `observations/0042.npz`. All portrait-frame RGB pixels are retained.
+- Map: `clouds/0042.npz`, 114,727 accepted reconstructed XYZ/RGB points, reused at action step43. The reconstruction uses the original learned front end and metric calibration; it is not the simulator mesh.
+- Candidate #24 comes directly from `decision_trace[step=43].details.candidate_locs_habitat_world_xyz[24]`, with a true real-object mask. Its world coordinates are `(6.157554626464844, 1.0400168895721436, -2.2768661975860596)` metres. It is not the chosen execution waypoint.
+- The local image renders all 82,467 raw reconstructed points within 3m. Cumulative support within 0.5/1.5/3.0m is 5,991/38,807/82,467. These counts describe raw geometric support, not PTv3 tokens or attention weights.
+- The actual method uses disjoint shells `[0,0.5]`, `(0.5,1.5]`, `(1.5,3.0]`m, with 32/20/12 token capacities. Their horizontal boundary sections are projected using the same yaw45°/pitch30° camera as the point cloud. The dashed blue leader denotes correspondence between the global and local views, not an inference operation.
+- The PTv3 feature input is the selected encoded content after the paper's confidence filtering, voxelization, frozen encoding and local selection. The raw point-cloud inset supplies geometric context; it does not claim to display an exact saved encoder token sample.
+- Q, K, V, the three contexts u_i^s, and the residual are schematic mathematical objects. PTv3 contributes to both Key and Value projections. Geometry, quality, and object semantics contribute to Key; semantics are masked for frontiers. No attention values were synthesized.
+- The diagram's γ_i abbreviates `tanh(s_i) Q_t 1[local PTv3]` from the paper's residual-write equation. It denotes multiplication by the gate coefficient, not a claim that the gate coefficient depends only on Δh_i. Gate inputs and the physical multiplier remain defined in the text.
+- Both L4/head blocks use shared frozen parameters. The published Decision comes only from the baseline. The temporary point-informed Decision participates in the guard test A_t defined in the paper; it is not published as the final Decision output.
+- The recorded decision index is2: `early_forced_frontier=true`, `accept_point_branch=false`, `decision_logits_exact_frozen_baseline=true`. The colored diagram shows available computational paths and does not depict an accepted point-informed action at this state.
+- Historical raw depth/cloud hashes were not saved. The available audit verifies trajectory, recorded depth statistics, and reconstruction telemetry; it does not establish bitwise identity to an unavailable historical cloud. The downloaded audit matches its previously archived hash.
+
+Both captions are proposals. The current manuscript captions have not been replaced.

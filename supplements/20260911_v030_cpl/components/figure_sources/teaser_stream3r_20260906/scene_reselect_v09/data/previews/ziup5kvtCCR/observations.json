@@ -1,0 +1,65 @@
+{
+  "scene": "ziup5kvtCCR",
+  "archive": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/reconstructed_hm3d_geometry_path_16unseen/scans_train/ziup5kvtCCR",
+  "mesh": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb",
+  "unique_frames": 8,
+  "rows": [
+    {
+      "index": 0,
+      "archive_index": 0,
+      "source_frame_name": "00020.jpg",
+      "valid_depth_fraction": 0.5268489583333333,
+      "black_fraction": 0.4731944444444444
+    },
+    {
+      "index": 1,
+      "archive_index": 1,
+      "source_frame_name": "00022.jpg",
+      "valid_depth_fraction": 0.456796875,
+      "black_fraction": 0.5432725694444445
+    },
+    {
+      "index": 2,
+      "archive_index": 2,
+      "source_frame_name": "00024.jpg",
+      "valid_depth_fraction": 0.40098958333333334,
+      "black_fraction": 0.5990842013888888
+    },
+    {
+      "index": 3,
+      "archive_index": 3,
+      "source_frame_name": "00026.jpg",
+      "valid_depth_fraction": 0.3541579861111111,
+      "black_fraction": 0.6458854166666667
+    },
+    {
+      "index": 4,
+      "archive_index": 4,
+      "source_frame_name": "00027.jpg",
+      "valid_depth_fraction": 0.3888107638888889,
+      "black_fraction": 0.6112326388888889
+    },
+    {
+      "index": 5,
+      "archive_index": 5,
+      "source_frame_name": "00029.jpg",
+      "valid_depth_fraction": 0.5012109375,
+      "black_fraction": 0.4988454861111111
+    },
+    {
+      "index": 6,
+      "archive_index": 6,
+      "source_frame_name": "00031.jpg",
+      "valid_depth_fraction": 0.5061284722222222,
+      "black_fraction": 0.4939279513888889
+    },
+    {
+      "index": 7,
+      "archive_index": 7,
+      "source_frame_name": "00032.jpg",
+      "valid_depth_fraction": 0.5510677083333333,
+      "black_fraction": 0.44893663194444444
+    }
+  ],
+  "not_a_navigation_rollout": true
+}

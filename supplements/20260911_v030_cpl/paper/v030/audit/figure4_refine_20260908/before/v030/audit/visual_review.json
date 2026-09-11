@@ -1,0 +1,105 @@
+{
+  "version": "v030",
+  "date": "2026-09-08",
+  "languages": {
+    "v030": {
+      "pages": [
+        {
+          "page": 1,
+          "reviewed": true,
+          "render_sha256": "aae37026f87e2dcb61b86658b461a3908c235a308e52878356537449f58c2b1c"
+        },
+        {
+          "page": 2,
+          "reviewed": true,
+          "render_sha256": "9f31826ca4e953b67790b876ba4b3f1dc53310b1697d753d3054a936203b5d5d"
+        },
+        {
+          "page": 3,
+          "reviewed": true,
+          "render_sha256": "6d854553e3927742ac2b7192f50f770fcf239370816e585f3eedbc526b39ec0e"
+        },
+        {
+          "page": 4,
+          "reviewed": true,
+          "render_sha256": "05c4f3b318a040ae99a3fb8bb21453c997245ea4afe842d7f59008d22928213c"
+        },
+        {
+          "page": 5,
+          "reviewed": true,
+          "render_sha256": "21480bfd0501a275ee0fc7f4a06414e8828920f6bffaad848167f2b9cd657636"
+        },
+        {
+          "page": 6,
+          "reviewed": true,
+          "render_sha256": "d7aa4228ebc3d2ae83b845747fb63bf43fc3a7f40216d8e6bba087d21cd7a0f4"
+        },
+        {
+          "page": 7,
+          "reviewed": true,
+          "render_sha256": "70ad0fd31cc4c63affb0882715c3115575ff7929b9a55863b08082f1c90039aa"
+        },
+        {
+          "page": 8,
+          "reviewed": true,
+          "render_sha256": "ef8a089251e1175de616b06c354f14e096eb42fb6c4abbc3d5e77a5e5e4de847"
+        }
+      ],
+      "final_pdf_sha256": "b842769ebe11ec70ab3d02dc280e124c87cc0deaad20e1d7875644a2db2c0f2b",
+      "actual_font_metric_errors": 0,
+      "min_design_font_pt": 8.064,
+      "all_pages_visually_passed": true,
+      "native_figure_3_4": true
+    },
+    "v030_zh_literal_review": {
+      "pages": [
+        {
+          "page": 1,
+          "reviewed": true,
+          "render_sha256": "ab1c006bcb534b47e416700459a904915951fd3c75a1a18e4c78d11ada1598fa"
+        },
+        {
+          "page": 2,
+          "reviewed": true,
+          "render_sha256": "81afe1d959f9069bcdf29d5714f4091d657c8824adbc5f24342617c95478f9d5"
+        },
+        {
+          "page": 3,
+          "reviewed": true,
+          "render_sha256": "93aca0c68e7bc090bc16a30d7a4df270d615a727cb39dc8a5a75b82847108fb4"
+        },
+        {
+          "page": 4,
+          "reviewed": true,
+          "render_sha256": "379ecaf06296915b0d9c03a47ca176e521b72ea812e2d4733d868bcced1416e4"
+        },
+        {
+          "page": 5,
+          "reviewed": true,
+          "render_sha256": "523b46b82ca6df02f9ed25e21b299e9e295ee5a239b32b4e8b4727a06be4c58b"
+        },
+        {
+          "page": 6,
+          "reviewed": true,
+          "render_sha256": "f14457c41259cbd37bff6f6f382f02e71b73fb38c66378a0dbef83b0a7dae58a"
+        },
+        {
+          "page": 7,
+          "reviewed": true,
+          "render_sha256": "0676478d5d413e04220c63849ddb37bcf7f0cd29ddfb1407e677a1fa71989500"
+        }
+      ],
+      "final_pdf_sha256": "33c9176e945c4fc84cc8debe8190f699123c0509700054deee1c7aa9c806168c",
+      "actual_font_metric_errors": 0,
+      "min_design_font_pt": 8.064,
+      "all_pages_visually_passed": true,
+      "native_figure_3_4": true
+    }
+  },
+  "review_method": "Manual inspection of every final manuscript page, figure-detail inspection, actual Times New Roman/SimSun text metrics, and native-PDF/font checks.",
+  "scope": "No visible text overlap, cropped figures, collisions, unresolved references or broken glyphs found in final pages. Small diagram sketches are explicitly schematic.",
+  "revision": "STOP-required mechanism66 overwrite, 2026-09-08",
+  "svg_heuristic_warnings": {
+    "disposition": "Original v030 heuristic audits are historical. For this numeric/label update, current actual-font text metrics and final page renders were checked; no new claim of zero heuristic warnings."
+  }
+}

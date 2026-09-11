@@ -1,0 +1,103 @@
+{
+  "confirmed_endpoint_definition": "final_dtg_m <= 0.25, without a STOP requirement",
+  "evidence": {
+    "baseline": {
+      "source_block_start_line": 1,
+      "requires_stop_false_source_line": 84,
+      "status": "passed",
+      "expected_policy": "mtu3d_baseline",
+      "expected_control_mode": "none",
+      "mtu3d_025m_requires_stop": false
+    },
+    "correct": {
+      "source_block_start_line": 2418,
+      "requires_stop_false_source_line": 2501,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "none",
+      "mtu3d_025m_requires_stop": false
+    },
+    "coordinate": {
+      "source_block_start_line": 4835,
+      "requires_stop_false_source_line": 4918,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "pre_ptv3_axis_scramble",
+      "mtu3d_025m_requires_stop": false
+    },
+    "raw_rgbd": {
+      "source_block_start_line": 7252,
+      "requires_stop_false_source_line": 7335,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "raw_rgbd_ptv3",
+      "mtu3d_025m_requires_stop": false
+    },
+    "ptv3_zero": {
+      "source_block_start_line": 9669,
+      "requires_stop_false_source_line": 9752,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "ptv3_backbone_zero",
+      "mtu3d_025m_requires_stop": false
+    },
+    "semantic_zero": {
+      "source_block_start_line": 12086,
+      "requires_stop_false_source_line": 12169,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "semantic_zero",
+      "mtu3d_025m_requires_stop": false
+    },
+    "semantic_shuffle": {
+      "source_block_start_line": 14503,
+      "requires_stop_false_source_line": 14586,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "semantic_shuffle",
+      "mtu3d_025m_requires_stop": false
+    },
+    "wrong_scene_1": {
+      "source_block_start_line": 16920,
+      "requires_stop_false_source_line": 17003,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "wrong_scene_1",
+      "mtu3d_025m_requires_stop": false
+    },
+    "wrong_scene_2": {
+      "source_block_start_line": 19337,
+      "requires_stop_false_source_line": 19420,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "wrong_scene_2",
+      "mtu3d_025m_requires_stop": false
+    },
+    "wrong_scene_3": {
+      "source_block_start_line": 21754,
+      "requires_stop_false_source_line": 21837,
+      "status": "passed",
+      "expected_policy": "nav3r_zplusm_mtu3d",
+      "expected_control_mode": "wrong_scene_3",
+      "mtu3d_025m_requires_stop": false
+    }
+  },
+  "chain_audit_implementation_evidence_lines": [
+    61,
+    64,
+    66,
+    67,
+    68,
+    70,
+    384,
+    385,
+    388,
+    390,
+    391,
+    395
+  ],
+  "stop_called_available_in_extracted_records": false,
+  "final_dtg_available_in_extracted_records": false,
+  "spl_available_in_extracted_records": false,
+  "all_proximity_successes_also_stopped": "Not established by these archived projections"
+}

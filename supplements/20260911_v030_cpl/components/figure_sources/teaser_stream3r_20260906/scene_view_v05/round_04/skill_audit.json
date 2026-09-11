@@ -1,0 +1,296 @@
+{
+  "ok": false,
+  "svg": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\scene_view_v05\\round_04\\zplusm_interior_teaser.svg",
+  "stats": {
+    "texts": 20,
+    "shapes": 39,
+    "canvas": [
+      0.0,
+      0.0,
+      1520.0,
+      858.0
+    ],
+    "min_text_px": 24.0,
+    "cleanliness": 0.718,
+    "bytes": 6345800
+  },
+  "errors": [
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-2"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-2"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-6"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-6"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-12"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-12"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-18"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-18"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-24"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-24"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-35"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-35"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "observation-46"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "observation-46"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "geometry-stage-1"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "geometry-stage-1"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "geometry-stage-12"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "geometry-stage-12"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "geometry-stage-46"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "geometry-stage-46"
+    },
+    {
+      "code": "forbidden_element",
+      "detail": "<image> \u2014 a native figure must be real vector objects, not an embedded/foreign payload (a traced or pasted raster is the defect this blocks)",
+      "id": "rendered-interior"
+    },
+    {
+      "code": "data_uri",
+      "detail": "<image> href=data:\u2026 \u2014 an inlined blob is not an editable object",
+      "id": "rendered-interior"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "floating_text",
+      "detail": "'ZPlusM' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "title-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Streaming indoor reconstruction' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "subtitle-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'RGB-D observations' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "inputs-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 1' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-1-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 2' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-2-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 6' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-6-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 12' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-12-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 18' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-18-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 24' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-24-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 35' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-35-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'View 46' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "input-label-46-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'(a) Accumulating geometry' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "geometry-title-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'(b) Interior view at the marked camera' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "interior-title-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'1 view' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "geometry-label-1-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'12 views' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "geometry-label-12-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Viewpoint' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "viewpoint-label-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'46 views' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "geometry-label-46-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Shared scale; bounded feature cache' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "cache-note-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'Uncompressed point predictions' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "dense-note-0"
+    },
+    {
+      "code": "floating_text",
+      "detail": "'HM3D simulator sweep; no geometric completion' sits in no card \u2014 free-floating labels are the 'drifting element' defect; anchor it to a container or the alignment grid",
+      "id": "provenance-0"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='growth-arrow-0'> endpoint (218,495) docks on nothing (> 6.0 from any card edge)",
+      "id": "growth-arrow-0"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='growth-arrow-1'> endpoint (555,498) docks on nothing (> 6.0 from any card edge)",
+      "id": "growth-arrow-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-0-1'> endpoint (348,700) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-0-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-0-2'> endpoint (348,700) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-0-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-0-3'> endpoint (348,700) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-0-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-0-4'> endpoint (348,700) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-0-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-1-2'> endpoint (344,703) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-1-2"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-2-3'> endpoint (356,703) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-2-3"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-3-4'> endpoint (357,696) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-3-4"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='display-camera-4-1'> endpoint (344,695) docks on nothing (> 6.0 from any card edge)",
+      "id": "display-camera-4-1"
+    },
+    {
+      "code": "dangling_connector",
+      "detail": "<path id='viewpoint-leader'> endpoint (348,700) docks on nothing (> 6.0 from any card edge)",
+      "id": "viewpoint-leader"
+    }
+  ]
+}

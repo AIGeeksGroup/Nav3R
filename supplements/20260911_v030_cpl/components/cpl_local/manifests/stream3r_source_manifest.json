@@ -1,0 +1,20 @@
+{
+  "schema": "nav3r-external-source-manifest/v1",
+  "component": "Stream3R",
+  "source_remote_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/code/stream3r",
+  "local_delivery_path": "external",
+  "transport_archive_sha256": "250dbc713e0646050c75c2a2dc72b74c5d00351252312f7b51348299c0e3ee71",
+  "file_count_excluding_python_cache": 411,
+  "total_bytes_excluding_python_cache": 6237420,
+  "excluded": ["*.pyc", "contents below __pycache__"],
+  "weights_or_experiment_data_included": false,
+  "required_runtime_files_verified": [
+    "models/stream3r.py",
+    "models/multiview_dust3r_module.py",
+    "stream3r/stream_session.py",
+    "dust3r/model.py",
+    "croco/models/blocks.py",
+    "LICENSE",
+    "README.md"
+  ]
+}

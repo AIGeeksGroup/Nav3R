@@ -1,0 +1,63 @@
+{
+  "schema": "nav3r-v182-v191-small-real-reproduction-summary/v1",
+  "version": "v189",
+  "purpose": "real_habitat_execution_and_provenance_smoke_not_efficacy_evidence",
+  "expected_episodes_per_condition": 1,
+  "expected_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "conditions": {
+    "ptv3_zero": {
+      "record_files": [
+        "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v189_ptv3_zero_short_historical_gpu5_r18_20260831/ptv3_zero/gpu5_8/rollout/records_nav3r_zplusm_mtu3d_2209191.jsonl"
+      ],
+      "episode_count": 1,
+      "unique_identity_count": 1,
+      "identity_sha256": [
+        "6464f30fcaf247ae69b3fc0737c83ca6afe72fcff38318895513d697da8460ea"
+      ],
+      "policies": [
+        "nav3r_zplusm_mtu3d"
+      ],
+      "point_control_modes": [
+        "None"
+      ],
+      "point_adapter_checkpoint_sha256": [
+        "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b"
+      ],
+      "video_count": 1,
+      "video_files": [
+        "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v189_ptv3_zero_short_historical_gpu5_r18_20260831/ptv3_zero/gpu5_8/rollout/videos/nav3r_zplusm_mtu3d_3_6464f30fca_2209191.mp4"
+      ],
+      "chain_audit_status": "passed",
+      "video_audit_status": "passed",
+      "metrics": {
+        "success_010m": 0.0,
+        "spl_010m": 0.0,
+        "success_025m": 0.0,
+        "spl_025m": 0.0,
+        "soft_spl": 0.0,
+        "final_dtg_m": 10.193464279174805,
+        "path_length_m": 19.50000388920307,
+        "steps": 135.0
+      },
+      "episodes": [
+        {
+          "scene_id": "GLAQ4DNUx5U",
+          "episode_id": "3",
+          "episode_index": 9,
+          "object_category": "tv_monitor",
+          "identity_sha256": "6464f30fcaf247ae69b3fc0737c83ca6afe72fcff38318895513d697da8460ea",
+          "success_010m": 0.0,
+          "spl_010m": 0.0,
+          "success_025m": 0.0,
+          "spl_025m": 0.0,
+          "soft_spl": 0.0,
+          "final_dtg_m": 10.193464279174805,
+          "path_length_m": 19.50000388920307,
+          "steps": 135
+        }
+      ]
+    }
+  },
+  "passed": true,
+  "failures": []
+}

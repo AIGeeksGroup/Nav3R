@@ -1,0 +1,48 @@
+{
+  "schema": "nav3r-objectnav-v187-v189-v191-cpl-preregistration-amendment/v3",
+  "created_at": "2026-09-01T18:15:00+08:00",
+  "created_before_formal_outcomes": true,
+  "scope": "infrastructure reliability and deterministic episode-level resume",
+  "trigger": {
+    "smoke_root": "runtime/objectnav_hm3d_v2/v187_v189_v191_cpl_smoke2_r3_20260901",
+    "observation": "five concurrent Habitat/EGL processes per worker/render GPU pair caused exit 134 in baseline and point conditions without Python traceback or CUDA OOM",
+    "scientific_result_interpretable": false,
+    "formal_metrics_observed": false
+  },
+  "changes": [
+    "smoke r4 limits concurrency to one active worker and one active renderer per physical GPU in four cyclic GPU4-7 pipelines",
+    "each episode is persisted immediately by the unchanged historical runner",
+    "after infrastructure failure, retries contain only pre-registered identities lacking a status=complete record",
+    "each retry writes a new immutable attempt directory and log",
+    "final audits reject unknown identities, duplicate complete identities, missing identities, missing videos, or control/weight mismatches"
+  ],
+  "retry_decision_fields": {
+    "selection": ["episodes[].identity_sha256"],
+    "record": ["identity_sha256", "status"],
+    "navigation_metrics_read_or_used": false
+  },
+  "unchanged": [
+    "all model weights and frozen state",
+    "all 66/917/983 selections and identity hashes",
+    "condition definitions and counterfactual controls",
+    "random seeds, sensors, action space, scan actions, step budget and stopping rules",
+    "SR/SPL/SoftSPL/DTG/collision metrics and statistical analysis",
+    "episode execution itself"
+  ],
+  "scientific_rationale": "Infrastructure retries are missing-data recovery, not outcome-based reruns. A complete identity is never retried, and failed attempts remain archived."
+  ,
+  "code_sha256": {
+    "missing_identity_resolver": "69664c20529c4721c1867a7e336c213adfa4d5707eb6f774699bc935beeb5baf",
+    "resume_wrapper": "94d58b51087652cd8009569e7113cd67c1dde41b33f1f4408128020e95ad251f",
+    "condition_wrapper": "1946545bfd89528bfccb373fc4dfce41bbd2665a58b9d728f671cbe8aaff7",
+    "smoke_controller": "8b5b13fc8ec8d6159b23ef6d299a35204020c1364030165d58967a4b5760c00c",
+    "formal_controller": "6e615317a964d3002734a217d43b055c153768aeb500fe93c458ebe3e0b32000",
+    "finalizer": "17bede04736475afd4cd8597ed00ca4dd7f4ee15af1ca11eab82e2f38dbf7d27"
+  },
+  "qa": {
+    "local_resume_unit_tests": "4 passed",
+    "remote_bash_syntax": "passed",
+    "remote_python_compile": "passed",
+    "completed_identity_noop_probe": "passed"
+  }
+}

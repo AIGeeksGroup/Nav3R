@@ -1,0 +1,41 @@
+{
+  "schema": "nav3r-objectnav-v183-v184-v187-meta-preregistration/v1",
+  "created_at": "2026-08-23T22:36:00+08:00",
+  "created_before_v187_results_were_inspected": true,
+  "purpose": "Prospectively fix a three-panel descriptive meta-analysis before inspecting v187 final or intermediate navigation metrics.",
+  "panels": [
+    {
+      "name": "v183",
+      "role": "historical_first_identity_fresh_development_panel",
+      "episode_count": 66
+    },
+    {
+      "name": "v184",
+      "role": "historical_second_identity_fresh_confirmatory_panel",
+      "episode_count": 66
+    },
+    {
+      "name": "v187",
+      "role": "third_identity_fresh_state_synchronized_confirmation",
+      "episode_count": 66
+    }
+  ],
+  "required_identity_count": 198,
+  "required_identity_sets_disjoint": true,
+  "comparison": "correct_zplusm_point_cloud_vs_frozen_mtu3d_baseline",
+  "metrics": [
+    "success_0p10",
+    "success_0p25",
+    "spl_0p10",
+    "spl_0p25",
+    "soft_spl",
+    "final_dtg"
+  ],
+  "inference": {
+    "method": "panel_stratified_scene_cluster_bootstrap",
+    "bootstrap_samples": 100000,
+    "seed": 2026082304,
+    "confidence_interval": 0.95
+  },
+  "interpretation_limit": "Descriptive cross-panel evidence only. Historical v183/v184 panels and the v187 panel retain their individual protocol and gate status; this analysis does not rescue a failed v187 gate."
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "nav3r-icra2027-v011-e2-runtime-failure-audit/v1",
+  "formal_e2": {
+    "status": "failed_incomplete",
+    "root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_every_observation_formal_disjoint_pairs_r1",
+    "selection_sha256": "54e2a4cb43ecb2698bc10dbe35075b9a2a57ebf6f258a2428aa7b7e7997db20b",
+    "selection_episode_count": 66,
+    "complete_record_count": 48,
+    "record_file_count": 4,
+    "video_count": 50,
+    "videos_without_complete_record": [
+      "treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_4_02e111f1dc_673382.mp4",
+      "treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_3_d2910772d7_673380.mp4"
+    ],
+    "missing_selection_indices": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "first_missing_selection_index": 43,
+    "first_missing_episode": {
+      "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+      "scene_id": "5cdEh9F2hJL",
+      "episode_index": 4,
+      "episode_id": "4",
+      "object_category": "tv_monitor",
+      "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/5cdEh9F2hJL.json.gz",
+      "source_selection_index": 301
+    },
+    "duplicate_complete_identities": [],
+    "unexpected_complete_identities": [],
+    "gates": {
+      "selection_is_66_unique": true,
+      "records_are_unique_and_expected": true,
+      "all_66_records_complete": false,
+      "completed_marker_present": false,
+      "quality_gate_failure_observed": true
+    },
+    "observed_worker_error": "RuntimeError: worker error: {'type': 'error', 'error_type': 'RuntimeError', 'error': 'ZPlusM/PTv3 has no quality-gated point cache before a navigation decision: no accepted reconstruction', 'goal_coordinates_used': False}",
+    "performance_interpretation_allowed": false,
+    "reason_performance_interpretation_forbidden": "The preregistered 66-episode panel is incomplete; missing rows are not missing at random and cannot be replaced or ignored."
+  },
+  "isolated_reproduction": {
+    "status": "passed",
+    "root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_failure_identity_isolated_reproduction_r2",
+    "scope": "runtime_diagnostic_only_not_navigation_performance",
+    "arms": {
+      "every_observation": {
+        "status": "complete",
+        "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+        "identity_matches": true,
+        "scene_id": "5cdEh9F2hJL",
+        "episode_id": "4",
+        "object_category": "tv_monitor",
+        "schedule": "every_observation",
+        "steps": 13,
+        "decision_count": 1,
+        "initial_scan_geometry_update_requests": 11,
+        "initial_scan_successful_point_updates": 11,
+        "initial_scan_successful_generic_point_updates": 11,
+        "initial_scan_rejected_point_updates": 0,
+        "initial_scan_skipped_point_updates": 0,
+        "first_navigation_action": "TURN_LEFT",
+        "reached_first_navigation_action": true,
+        "trusted_voxel_sequence": [
+          11586,
+          20280,
+          28252,
+          38488,
+          48439,
+          51767,
+          56229,
+          64157,
+          70882,
+          81901,
+          82221
+        ],
+        "runtime_seconds": 34.09156372770667,
+        "goal_coordinates_used": false,
+        "record_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_failure_identity_isolated_reproduction_r2/every_observation/run/records_nav3r_zplusm_mtu3d_743085.jsonl",
+        "record_file_sha256": "0cf1b41449afe300efa9ef2be1a116cd19c30daac238701f61fe8df1b779fa2a"
+      },
+      "defer_commit_until_translation": {
+        "status": "complete",
+        "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+        "identity_matches": true,
+        "scene_id": "5cdEh9F2hJL",
+        "episode_id": "4",
+        "object_category": "tv_monitor",
+        "schedule": "defer_commit_until_translation",
+        "steps": 13,
+        "decision_count": 1,
+        "initial_scan_geometry_update_requests": 11,
+        "initial_scan_successful_point_updates": 11,
+        "initial_scan_successful_generic_point_updates": 11,
+        "initial_scan_rejected_point_updates": 0,
+        "initial_scan_skipped_point_updates": 0,
+        "first_navigation_action": "TURN_RIGHT",
+        "reached_first_navigation_action": true,
+        "trusted_voxel_sequence": [
+          10906,
+          19287,
+          27186,
+          37513,
+          47635,
+          51078,
+          55313,
+          63549,
+          70358,
+          82209,
+          82687
+        ],
+        "runtime_seconds": 23.306347960606217,
+        "goal_coordinates_used": false,
+        "record_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e2_failure_identity_isolated_reproduction_r2/defer_commit_until_translation/run/records_nav3r_zplusm_mtu3d_768310.jsonl",
+        "record_file_sha256": "ab742f234eb99206084e34e6546fc445bc3c0d7d86ef530e90b21d24ff279e2e"
+      }
+    },
+    "gates": {
+      "both_arms_complete": true,
+      "both_arms_exact_identity": true,
+      "both_arms_reach_first_navigation_action": true,
+      "both_arms_11_of_11_initial_updates": true,
+      "goal_coordinates_never_used": true,
+      "diagnostic_completed_marker_present": true
+    }
+  },
+  "causal_interpretation": {
+    "excluded": [
+      "deterministic invalidity of the frozen HM3D episode identity",
+      "deterministic inability of every_observation to produce an accepted initial cache on this identity",
+      "a persistent broken ZPlusM/PTv3 signal path in the isolated diagnostic"
+    ],
+    "not_yet_distinguished": [
+      "long-lived process or CUDA/provider-state accumulation",
+      "transient resource pressure or allocation fragmentation during the formal run",
+      "a nondeterministic reconstruction-quality outlier"
+    ],
+    "required_next_step": "Repeat the unchanged 66-episode E2 protocol in a clean GPU window; do not reuse the 48 partial records as efficacy evidence."
+  }
+}

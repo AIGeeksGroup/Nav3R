@@ -1,0 +1,40 @@
+{
+  "schema": "nav3r-objectnav-v187-v189-v191-cpl-preregistration-amendment/v8",
+  "created_at": "2026-09-01T21:36:00+08:00",
+  "created_before_fresh917_outcomes": true,
+  "scope": "User-requested experiment-scope reduction before any fresh917 trajectory began",
+  "observed_state_at_change": {
+    "fresh917_record_files": 0,
+    "fresh917_completed_episodes": 0,
+    "active_work": "balanced66 mechanism panel only",
+    "navigation_metrics_read_to_make_change": false
+  },
+  "change": {
+    "full983_primary_arms": ["baseline", "correct_zplusm_ptv3_v182"],
+    "removed_from_fresh917": ["raw_rgbd"],
+    "balanced66_mechanism_arms_unchanged": [
+      "baseline", "correct", "coordinate", "raw_rgbd", "ptv3_zero",
+      "semantic_zero", "semantic_shuffle", "wrong_scene_1",
+      "wrong_scene_2", "wrong_scene_3"
+    ],
+    "balanced66_episode_count": 66,
+    "balanced66_unique_scene_count": 36,
+    "coverage_requirement": "Every HM3D val scene appears at least once in the same paired 66 identities."
+  },
+  "rationale": "The full983 estimate is needed for the primary frozen MTU3D baseline versus ZPlusM/PTv3/v182 comparison. Raw RGB-D is a mechanism control, for which a paired, all-36-scene balanced66 panel is sufficient and substantially more efficient.",
+  "interruption_and_resume": {
+    "original_controller_pid": 406645,
+    "original_process_group": 406644,
+    "completed_identities_preserved": true,
+    "partial_attempts_and_logs_preserved": true,
+    "resume_rule": "Only pre-registered identities without a status=complete record are executed under new immutable r2 shard/attempt names."
+  },
+  "unchanged": [
+    "all weights and frozen state",
+    "all 66/917/983 identity selections and scene coverage",
+    "baseline and correct implementations",
+    "all balanced66 control definitions",
+    "navigation protocol, sensors, action budget and metrics",
+    "scene-cluster bootstrap and report-only effect interpretation"
+  ]
+}

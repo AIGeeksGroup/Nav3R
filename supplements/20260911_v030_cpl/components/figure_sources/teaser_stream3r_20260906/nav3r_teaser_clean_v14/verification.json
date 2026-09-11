@@ -1,0 +1,27 @@
+{
+  "status": "verified_text_removal_and_final_render_review",
+  "visual_review": "Final 1520 x 696 render inspected: no top heading or residual letters; temporal arrows intact; all views, cloud stages, cache blocks and retained-feature labels preserved without clipping.",
+  "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\nav3r_teaser_clean_v13\\output\\pdf\\nav3r_livingroom_teaser.pdf",
+  "source_sha256": "d52997c278399f6adf42ab52846516bc1af10fd23c9f20160d5bbeed0bb4c397",
+  "source_unchanged": true,
+  "additionally_removed": [
+    "Selected RGB-D observations",
+    "Anchor reuse (schematic)"
+  ],
+  "all_six_outer_texts_absent": true,
+  "remaining_text_show_count": 25,
+  "preserved_image_and_form_objects": 9,
+  "image_and_form_hashes_unchanged": true,
+  "protected_diagram_max_pixel_difference": 0,
+  "embedded_fonts": [
+    "/AAAAAA+TimesNewRomanPS-BoldMT",
+    "/AAAAAA+TimesNewRomanPSMT"
+  ],
+  "extra_top_margin_trim_px": 30,
+  "output_page_points": [
+    504,
+    230.77894757894737
+  ],
+  "output": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\nav3r_teaser_clean_v14\\output\\pdf\\nav3r_livingroom_teaser.pdf",
+  "output_sha256": "c657131db96ba9b3bf0cd3ceff645e8fb69b0bfb78e8a6fb16d781a92862dae1"
+}

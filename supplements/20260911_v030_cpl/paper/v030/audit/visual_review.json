@@ -1,0 +1,106 @@
+{
+  "version": "v030",
+  "date": "2026-09-08",
+  "languages": {
+    "v030": {
+      "pages": [
+        {
+          "page": 1,
+          "reviewed": true,
+          "render_sha256": "aae37026f87e2dcb61b86658b461a3908c235a308e52878356537449f58c2b1c"
+        },
+        {
+          "page": 2,
+          "reviewed": true,
+          "render_sha256": "9f31826ca4e953b67790b876ba4b3f1dc53310b1697d753d3054a936203b5d5d"
+        },
+        {
+          "page": 3,
+          "reviewed": true,
+          "render_sha256": "6d854553e3927742ac2b7192f50f770fcf239370816e585f3eedbc526b39ec0e"
+        },
+        {
+          "page": 4,
+          "reviewed": true,
+          "render_sha256": "05c4f3b318a040ae99a3fb8bb21453c997245ea4afe842d7f59008d22928213c"
+        },
+        {
+          "page": 5,
+          "reviewed": true,
+          "render_sha256": "21480bfd0501a275ee0fc7f4a06414e8828920f6bffaad848167f2b9cd657636"
+        },
+        {
+          "page": 6,
+          "reviewed": true,
+          "render_sha256": "d7aa4228ebc3d2ae83b845747fb63bf43fc3a7f40216d8e6bba087d21cd7a0f4"
+        },
+        {
+          "page": 7,
+          "reviewed": true,
+          "render_sha256": "535b3bfac56d94599a7a7bbada87726db7b47d6ba3c2b7c15e65c3e69650b62c"
+        },
+        {
+          "page": 8,
+          "reviewed": true,
+          "render_sha256": "ef8a089251e1175de616b06c354f14e096eb42fb6c4abbc3d5e77a5e5e4de847"
+        }
+      ],
+      "final_pdf_sha256": "32d0d002f261a2148d924686a09334ff7a2c1d542719be79816df5cd883fd4bd",
+      "actual_font_metric_errors": 0,
+      "min_design_font_pt": 8.064,
+      "all_pages_visually_passed": true,
+      "native_figure_3_4": true
+    },
+    "v030_zh_literal_review": {
+      "pages": [
+        {
+          "page": 1,
+          "reviewed": true,
+          "render_sha256": "ab1c006bcb534b47e416700459a904915951fd3c75a1a18e4c78d11ada1598fa"
+        },
+        {
+          "page": 2,
+          "reviewed": true,
+          "render_sha256": "81afe1d959f9069bcdf29d5714f4091d657c8824adbc5f24342617c95478f9d5"
+        },
+        {
+          "page": 3,
+          "reviewed": true,
+          "render_sha256": "93aca0c68e7bc090bc16a30d7a4df270d615a727cb39dc8a5a75b82847108fb4"
+        },
+        {
+          "page": 4,
+          "reviewed": true,
+          "render_sha256": "379ecaf06296915b0d9c03a47ca176e521b72ea812e2d4733d868bcced1416e4"
+        },
+        {
+          "page": 5,
+          "reviewed": true,
+          "render_sha256": "523b46b82ca6df02f9ed25e21b299e9e295ee5a239b32b4e8b4727a06be4c58b"
+        },
+        {
+          "page": 6,
+          "reviewed": true,
+          "render_sha256": "f01ba02d6016f69d345eb1be6b2ad4caa3dc08117a2852158be61515aa04c49b"
+        },
+        {
+          "page": 7,
+          "reviewed": true,
+          "render_sha256": "0676478d5d413e04220c63849ddb37bcf7f0cd29ddfb1407e677a1fa71989500"
+        }
+      ],
+      "final_pdf_sha256": "4c4bca7934e073a81971b5e4fcb2243ae93a81bc157a772f903bde374a2e6cc5",
+      "actual_font_metric_errors": 0,
+      "min_design_font_pt": 8.064,
+      "all_pages_visually_passed": true,
+      "native_figure_3_4": true
+    }
+  },
+  "review_method": "Manual inspection of every final manuscript page, figure-detail inspection, actual Times New Roman/SimSun text metrics, and native-PDF/font checks.",
+  "scope": "No visible text overlap, cropped figures, collisions, unresolved references or broken glyphs found in final pages. Small diagram sketches are explicitly schematic.",
+  "revision": "Figure 4 presentation refinement after STOP update, 2026-09-08",
+  "current_revision_validation": "Both changed figure pages and enlarged figures inspected; all other pages pixel-identical to the preserved release. See figure4_refine_20260908/verification.json.",
+  "svg_heuristic_warnings": {
+    "disposition": "Original v030 heuristic audits are historical. For this numeric/label update, current actual-font text metrics and final page renders were checked; no new claim of zero heuristic warnings."
+  }
+}

@@ -1,0 +1,1595 @@
+{
+  "schema": "nav3r-navigation-video-audit/v30",
+  "status": "passed",
+  "video_count": 66,
+  "encoded_resolution_exact": true,
+  "frame_count_equals_recorded_action_count": true,
+  "sampled_frames_nonblank": true,
+  "sampled_video_not_frozen": true,
+  "videos": [
+    {
+      "identity_sha256": "07bf910eb21f1a740ac3f05f125a56a0373ec554a281fcc5f4d24bae64539b6e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_07bf910eb2_777318.mp4",
+      "bytes": 4714700,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 179,
+      "action_count": 179,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        89,
+        178
+      ],
+      "sample_spatial_std": [
+        55.85580062866211,
+        65.71012878417969,
+        61.83180618286133
+      ],
+      "sample_temporal_mean_abs_delta": [
+        59.51392364501953,
+        54.89323425292969
+      ]
+    },
+    {
+      "identity_sha256": "f1cbf073bea88438376193a3ea11c99392dbc267de9d6d89b3fe05d719f89f58",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_2_f1cbf073be_777318.mp4",
+      "bytes": 6582985,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 226,
+      "action_count": 226,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        113,
+        225
+      ],
+      "sample_spatial_std": [
+        61.35693359375,
+        66.40557098388672,
+        61.52201461791992
+      ],
+      "sample_temporal_mean_abs_delta": [
+        45.140846252441406,
+        47.86524200439453
+      ]
+    },
+    {
+      "identity_sha256": "024b80225b608377f2bf71234792e046e395909f488a463e590cdc96f4b37890",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_5_024b80225b_777318.mp4",
+      "bytes": 17163683,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        49.164695739746094,
+        44.211551666259766,
+        28.33718490600586
+      ],
+      "sample_temporal_mean_abs_delta": [
+        39.23374557495117,
+        35.52274703979492
+      ]
+    },
+    {
+      "identity_sha256": "072c2ecf160bb68df16b607e9ded4a7c2cde28ab8297c230e4553fa8f63bd27f",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_0_072c2ecf16_777318.mp4",
+      "bytes": 2998861,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 102,
+      "action_count": 102,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        51,
+        101
+      ],
+      "sample_spatial_std": [
+        66.32001495361328,
+        75.69004821777344,
+        65.8349380493164
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.16605758666992,
+        33.72281265258789
+      ]
+    },
+    {
+      "identity_sha256": "e4a82579b333506c9462e5943cfd45a44a76c80c1fd9eb6a6660e234423ff7eb",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_5_e4a82579b3_777318.mp4",
+      "bytes": 6635025,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 190,
+      "action_count": 190,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        95,
+        189
+      ],
+      "sample_spatial_std": [
+        65.3834228515625,
+        65.3458251953125,
+        67.31709289550781
+      ],
+      "sample_temporal_mean_abs_delta": [
+        62.58564758300781,
+        69.66963195800781
+      ]
+    },
+    {
+      "identity_sha256": "26a18b5626b5b6d76858eef9edb6db5f5c6b54085d8d634f49be7f5ef54ba6ad",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_26a18b5626_777318.mp4",
+      "bytes": 3055533,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 122,
+      "action_count": 122,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        61,
+        121
+      ],
+      "sample_spatial_std": [
+        69.37417602539062,
+        63.63567352294922,
+        70.51937866210938
+      ],
+      "sample_temporal_mean_abs_delta": [
+        51.01750564575195,
+        39.476654052734375
+      ]
+    },
+    {
+      "identity_sha256": "0f1e8944d0e45e10acc18c1d4037cd43b2701c3d210b953cc2f4f7cdc67eff6a",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_0_0f1e8944d0_777318.mp4",
+      "bytes": 3163914,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 119,
+      "action_count": 119,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        59,
+        118
+      ],
+      "sample_spatial_std": [
+        69.89470672607422,
+        71.4022216796875,
+        76.00807189941406
+      ],
+      "sample_temporal_mean_abs_delta": [
+        38.4024772644043,
+        79.8995132446289
+      ]
+    },
+    {
+      "identity_sha256": "3bba9e0e67d4bd550e3664e35c1145b17abe6e5f0c7fce2ca7bd861bf7c94e10",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_3bba9e0e67_777318.mp4",
+      "bytes": 4575782,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 128,
+      "action_count": 128,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        64,
+        127
+      ],
+      "sample_spatial_std": [
+        65.5931396484375,
+        75.6989517211914,
+        62.707923889160156
+      ],
+      "sample_temporal_mean_abs_delta": [
+        48.74115753173828,
+        43.91862106323242
+      ]
+    },
+    {
+      "identity_sha256": "6464f30fcaf247ae69b3fc0737c83ca6afe72fcff38318895513d697da8460ea",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_3_6464f30fca_777318.mp4",
+      "bytes": 2692360,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 85,
+      "action_count": 85,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        42,
+        84
+      ],
+      "sample_spatial_std": [
+        60.42540740966797,
+        71.06255340576172,
+        32.031856536865234
+      ],
+      "sample_temporal_mean_abs_delta": [
+        48.037025451660156,
+        75.85001373291016
+      ]
+    },
+    {
+      "identity_sha256": "c72307a640b24f655bf7d6b38268874bb1d4eb652ff8951ed7c2494b4e2962e3",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_2_c72307a640_777318.mp4",
+      "bytes": 14340446,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 440,
+      "action_count": 440,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        220,
+        439
+      ],
+      "sample_spatial_std": [
+        71.38218688964844,
+        71.04573059082031,
+        39.442298889160156
+      ],
+      "sample_temporal_mean_abs_delta": [
+        45.43536376953125,
+        99.57232666015625
+      ]
+    },
+    {
+      "identity_sha256": "aa61c09ddc17e74e7aedaca199c224228cae4c065c3c4f8c08b1277eed976bcb",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_aa61c09ddc_777318.mp4",
+      "bytes": 4100953,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 109,
+      "action_count": 109,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        54,
+        108
+      ],
+      "sample_spatial_std": [
+        68.4591293334961,
+        67.37530517578125,
+        68.87352752685547
+      ],
+      "sample_temporal_mean_abs_delta": [
+        49.91185760498047,
+        36.80849075317383
+      ]
+    },
+    {
+      "identity_sha256": "b8d8e37d04fe6ea27611c113975cc3056d9eb2795bd7650899fac861d8a26941",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_b8d8e37d04_777318.mp4",
+      "bytes": 9013894,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 220,
+      "action_count": 220,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        110,
+        219
+      ],
+      "sample_spatial_std": [
+        73.55162048339844,
+        60.86774444580078,
+        65.49443054199219
+      ],
+      "sample_temporal_mean_abs_delta": [
+        76.85385131835938,
+        70.18974304199219
+      ]
+    },
+    {
+      "identity_sha256": "e7a3f6f086929bebf4d1c15955244bf8dee5c455244ddc73805e319382df449e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_0_e7a3f6f086_777318.mp4",
+      "bytes": 13919498,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        67.6036148071289,
+        57.714805603027344,
+        47.588783264160156
+      ],
+      "sample_temporal_mean_abs_delta": [
+        65.41242218017578,
+        44.08944320678711
+      ]
+    },
+    {
+      "identity_sha256": "b341701329cd179068f1db6fc3eea218c5f4ef7aea5e865eadda695dc78b7bd5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_4_b341701329_777318.mp4",
+      "bytes": 3712331,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 104,
+      "action_count": 104,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        52,
+        103
+      ],
+      "sample_spatial_std": [
+        64.15608978271484,
+        76.8743667602539,
+        77.4085922241211
+      ],
+      "sample_temporal_mean_abs_delta": [
+        53.8162727355957,
+        61.806331634521484
+      ]
+    },
+    {
+      "identity_sha256": "bbe513616b37669fa3e1337755f2b9ebf0d23be61e0b6f54f179947c5528704b",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_bbe513616b_777318.mp4",
+      "bytes": 15888828,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        75.40351104736328,
+        51.5017204284668,
+        70.7174301147461
+      ],
+      "sample_temporal_mean_abs_delta": [
+        57.391361236572266,
+        57.88481903076172
+      ]
+    },
+    {
+      "identity_sha256": "512b73463cfe0f64cd68ef9ffb420e3ecfc86f51c078d9ea486859bf0587a103",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_1_512b73463c_777318.mp4",
+      "bytes": 10448126,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 380,
+      "action_count": 380,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        190,
+        379
+      ],
+      "sample_spatial_std": [
+        72.05650329589844,
+        60.17227554321289,
+        55.30994415283203
+      ],
+      "sample_temporal_mean_abs_delta": [
+        54.445579528808594,
+        42.43732452392578
+      ]
+    },
+    {
+      "identity_sha256": "bbc5d52754129ff6e7345bf7e98b2efb997a8f8e83ec264b2205c2e9687befba",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_0_1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16/rollout/videos/nav3r_zplusm_mtu3d_3_bbc5d52754_777318.mp4",
+      "bytes": 18514814,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        54.58601379394531,
+        66.609375,
+        58.73241424560547
+      ],
+      "sample_temporal_mean_abs_delta": [
+        57.41476821899414,
+        55.45795822143555
+      ]
+    },
+    {
+      "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_4_ef4699a6b3_3968615.mp4",
+      "bytes": 4577389,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 138,
+      "action_count": 138,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        69,
+        137
+      ],
+      "sample_spatial_std": [
+        66.21820068359375,
+        74.1958236694336,
+        70.43495178222656
+      ],
+      "sample_temporal_mean_abs_delta": [
+        60.092124938964844,
+        69.94393157958984
+      ]
+    },
+    {
+      "identity_sha256": "51e9ee28187afad599ac40e63031b2d341d8a7c368240284544859b46d7d44a5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_51e9ee2818_3968615.mp4",
+      "bytes": 4231091,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 120,
+      "action_count": 120,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        60,
+        119
+      ],
+      "sample_spatial_std": [
+        61.45182800292969,
+        63.71551513671875,
+        63.5669059753418
+      ],
+      "sample_temporal_mean_abs_delta": [
+        37.43647003173828,
+        25.927783966064453
+      ]
+    },
+    {
+      "identity_sha256": "c83566eccf61a5bbfa70b8392e7dfee714d61bbb8cf8e08bc3fe90416a2bade8",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_1_c83566eccf_3968615.mp4",
+      "bytes": 6751312,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 173,
+      "action_count": 173,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        86,
+        172
+      ],
+      "sample_spatial_std": [
+        68.10819244384766,
+        74.41844177246094,
+        91.69918060302734
+      ],
+      "sample_temporal_mean_abs_delta": [
+        56.43297576904297,
+        71.66768646240234
+      ]
+    },
+    {
+      "identity_sha256": "6662b4fbb753c12c57754d7f535f4ada5cfe791719864cbfe7467b02a7035592",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_6662b4fbb7_3968615.mp4",
+      "bytes": 3618854,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 124,
+      "action_count": 124,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        62,
+        123
+      ],
+      "sample_spatial_std": [
+        61.99003219604492,
+        61.79988479614258,
+        56.80625915527344
+      ],
+      "sample_temporal_mean_abs_delta": [
+        40.872161865234375,
+        28.062007904052734
+      ]
+    },
+    {
+      "identity_sha256": "a923d701e40fcf4fd498ed8446cab5788874cdb65fc1ec3d539b1ecac37faf7c",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_5_a923d701e4_3968615.mp4",
+      "bytes": 18594906,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        66.88693237304688,
+        64.92984008789062,
+        70.10631561279297
+      ],
+      "sample_temporal_mean_abs_delta": [
+        48.12567138671875,
+        44.28440475463867
+      ]
+    },
+    {
+      "identity_sha256": "4b3ebeaeb0499590cec158ab83a910c4e8043c8d749245b883a8854d392a76d8",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_4b3ebeaeb0_3968615.mp4",
+      "bytes": 1812233,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 78,
+      "action_count": 78,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        39,
+        77
+      ],
+      "sample_spatial_std": [
+        65.31590270996094,
+        74.52413940429688,
+        56.1751823425293
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.35173797607422,
+        43.88341522216797
+      ]
+    },
+    {
+      "identity_sha256": "ca55fda62370207efafbca519416068caddad3fe497b3136dde7caad23bd4ba4",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_ca55fda623_3968615.mp4",
+      "bytes": 7584108,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 222,
+      "action_count": 222,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        111,
+        221
+      ],
+      "sample_spatial_std": [
+        71.66197967529297,
+        71.48117065429688,
+        52.160797119140625
+      ],
+      "sample_temporal_mean_abs_delta": [
+        73.21158599853516,
+        37.83766174316406
+      ]
+    },
+    {
+      "identity_sha256": "9181e0c435d87309a6ca4db37d336648cf91c9ee8005d9a185a22a1320af3834",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_6_9181e0c435_3968615.mp4",
+      "bytes": 4529164,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 126,
+      "action_count": 126,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        63,
+        125
+      ],
+      "sample_spatial_std": [
+        23.177202224731445,
+        36.8731689453125,
+        30.341779708862305
+      ],
+      "sample_temporal_mean_abs_delta": [
+        18.241668701171875,
+        18.469255447387695
+      ]
+    },
+    {
+      "identity_sha256": "0c1653daab30d6f30f0d996e1ae8a781d7cb3d9c98044835a40535531c12c56c",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_0c1653daab_3968615.mp4",
+      "bytes": 1986098,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 69,
+      "action_count": 69,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        34,
+        68
+      ],
+      "sample_spatial_std": [
+        51.32966232299805,
+        65.8013687133789,
+        89.67687225341797
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.77915573120117,
+        54.24977493286133
+      ]
+    },
+    {
+      "identity_sha256": "02e111f1dc3f44b04dafc49c0324b51eb48ddaba80e9b01c06b9e30f61eeb9e5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_4_02e111f1dc_3968615.mp4",
+      "bytes": 5512622,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 139,
+      "action_count": 139,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        69,
+        138
+      ],
+      "sample_spatial_std": [
+        69.55352020263672,
+        50.51062774658203,
+        77.66741943359375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.553924560546875,
+        48.95841598510742
+      ]
+    },
+    {
+      "identity_sha256": "30c66a5100b040fddba341b639e9ee7675de04d25633d848e38558260506bd13",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_30c66a5100_3968615.mp4",
+      "bytes": 13000848,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 357,
+      "action_count": 357,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        178,
+        356
+      ],
+      "sample_spatial_std": [
+        71.0467758178711,
+        66.90930938720703,
+        65.84103393554688
+      ],
+      "sample_temporal_mean_abs_delta": [
+        52.744144439697266,
+        56.102108001708984
+      ]
+    },
+    {
+      "identity_sha256": "ba359d943869a01a7ce4dc0b0008e82d85ae646d0854a8187b1a02458125fd6e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_2_ba359d9438_3968615.mp4",
+      "bytes": 20446897,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        47.25838088989258,
+        68.76165008544922,
+        63.27143859863281
+      ],
+      "sample_temporal_mean_abs_delta": [
+        54.38249969482422,
+        50.752620697021484
+      ]
+    },
+    {
+      "identity_sha256": "29d9f6b64d72723e2e6f3f5317c023d51dc77cf949421f169ea0f13e5d36d017",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_1_29d9f6b64d_3968615.mp4",
+      "bytes": 3361726,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 100,
+      "action_count": 100,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        50,
+        99
+      ],
+      "sample_spatial_std": [
+        65.5932846069336,
+        76.58452606201172,
+        78.75884246826172
+      ],
+      "sample_temporal_mean_abs_delta": [
+        58.01459503173828,
+        59.32856369018555
+      ]
+    },
+    {
+      "identity_sha256": "65c7674a6e4600ac4c22dd18003ab7284487da89c6762712b5b4eff83b5ffbb6",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_1_65c7674a6e_3968615.mp4",
+      "bytes": 7566220,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 276,
+      "action_count": 276,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        138,
+        275
+      ],
+      "sample_spatial_std": [
+        80.36204528808594,
+        69.61944580078125,
+        68.36164093017578
+      ],
+      "sample_temporal_mean_abs_delta": [
+        48.37916564941406,
+        22.87761116027832
+      ]
+    },
+    {
+      "identity_sha256": "a01317e812c33d6ee7367269a2fe2a46f6d9c1b3ae7afd7966d30b6dcf51e075",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_3_a01317e812_3968615.mp4",
+      "bytes": 10951374,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 365,
+      "action_count": 365,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        182,
+        364
+      ],
+      "sample_spatial_std": [
+        69.79910278320312,
+        66.14153289794922,
+        66.22250366210938
+      ],
+      "sample_temporal_mean_abs_delta": [
+        50.29798126220703,
+        35.45729446411133
+      ]
+    },
+    {
+      "identity_sha256": "f22f5c92c2301c1b5241c2063fc3d01289c9316a3e6f0cabfd9c54dfaa57c73d",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker5_render4_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49/rollout/videos/nav3r_zplusm_mtu3d_0_f22f5c92c2_3968615.mp4",
+      "bytes": 3490436,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 100,
+      "action_count": 100,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        50,
+        99
+      ],
+      "sample_spatial_std": [
+        67.5608901977539,
+        62.64570617675781,
+        66.08294677734375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        47.554744720458984,
+        35.339080810546875
+      ]
+    },
+    {
+      "identity_sha256": "8e3f0bb3539d5c48cf752a2e10236d2297ba9a065045233c05fef83fc31c123a",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_6_8e3f0bb353_777319.mp4",
+      "bytes": 8862517,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 194,
+      "action_count": 194,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        97,
+        193
+      ],
+      "sample_spatial_std": [
+        70.35579681396484,
+        67.40443420410156,
+        67.73041534423828
+      ],
+      "sample_temporal_mean_abs_delta": [
+        51.09928894042969,
+        47.31826400756836
+      ]
+    },
+    {
+      "identity_sha256": "6a2f459eee8379e246c1c747354652a12f0d677e5c73479e733212ffcce79b84",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_8_6a2f459eee_777319.mp4",
+      "bytes": 8935722,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 223,
+      "action_count": 223,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        111,
+        222
+      ],
+      "sample_spatial_std": [
+        52.06333541870117,
+        45.98519515991211,
+        38.944305419921875
+      ],
+      "sample_temporal_mean_abs_delta": [
+        48.0003662109375,
+        30.108922958374023
+      ]
+    },
+    {
+      "identity_sha256": "88a69723948c4af044652c279bd3cac491379ba045257230fc6ea147f3095ec8",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_5_88a6972394_777319.mp4",
+      "bytes": 16826114,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        61.02245330810547,
+        74.70503234863281,
+        72.3284683227539
+      ],
+      "sample_temporal_mean_abs_delta": [
+        62.48930740356445,
+        46.41535949707031
+      ]
+    },
+    {
+      "identity_sha256": "b9d7fca6d95101f80274adb1efa0065c9d801efcf150cbeb04cf38d6f6f5014e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_3_b9d7fca6d9_777319.mp4",
+      "bytes": 8351364,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 282,
+      "action_count": 282,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        141,
+        281
+      ],
+      "sample_spatial_std": [
+        67.9090347290039,
+        72.98956298828125,
+        53.635833740234375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        53.58926010131836,
+        63.2227668762207
+      ]
+    },
+    {
+      "identity_sha256": "9289d8e0425e95f821daee2ad51a8672d5bf1a698d6545a2869a565dedc30916",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_9289d8e042_777319.mp4",
+      "bytes": 6555434,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 249,
+      "action_count": 249,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        124,
+        248
+      ],
+      "sample_spatial_std": [
+        61.22514343261719,
+        75.6021957397461,
+        85.41240692138672
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.2957649230957,
+        64.7470703125
+      ]
+    },
+    {
+      "identity_sha256": "770d98f4b108ca774ac6a72000b89e4293c1b8ec9ba220d9dc03188ab07c502e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_770d98f4b1_777319.mp4",
+      "bytes": 13954938,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        48.219783782958984,
+        59.27394104003906,
+        57.58354949951172
+      ],
+      "sample_temporal_mean_abs_delta": [
+        78.04862213134766,
+        38.2315788269043
+      ]
+    },
+    {
+      "identity_sha256": "f9943ad226eb9c9d48f60acc7add570815d13100d7379f97d7a66f6eedda70ee",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_3_f9943ad226_777319.mp4",
+      "bytes": 3098163,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 107,
+      "action_count": 107,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        53,
+        106
+      ],
+      "sample_spatial_std": [
+        57.253936767578125,
+        73.45435333251953,
+        59.043853759765625
+      ],
+      "sample_temporal_mean_abs_delta": [
+        59.56068420410156,
+        46.97328186035156
+      ]
+    },
+    {
+      "identity_sha256": "818bebb375e07585f9c91325087392df88c6e8a8fd76109371a75c3728a0444b",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_0_818bebb375_777319.mp4",
+      "bytes": 3913238,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 129,
+      "action_count": 129,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        64,
+        128
+      ],
+      "sample_spatial_std": [
+        78.83091735839844,
+        54.31441879272461,
+        68.49423217773438
+      ],
+      "sample_temporal_mean_abs_delta": [
+        66.00028991699219,
+        53.30586624145508
+      ]
+    },
+    {
+      "identity_sha256": "835f19e33de15e693fffa6df144e88e26a0c5b5029869639c4c7b8da99afef0f",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_0_835f19e33d_777319.mp4",
+      "bytes": 4289052,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 121,
+      "action_count": 121,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        60,
+        120
+      ],
+      "sample_spatial_std": [
+        63.43766403198242,
+        64.22899627685547,
+        77.0241470336914
+      ],
+      "sample_temporal_mean_abs_delta": [
+        34.65058898925781,
+        44.124855041503906
+      ]
+    },
+    {
+      "identity_sha256": "c83faf4c4c3a0ceeb5cd1e415ce4efc04ae702702255f3144a1ad8171de4dd61",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_c83faf4c4c_777319.mp4",
+      "bytes": 1932890,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 65,
+      "action_count": 65,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        32,
+        64
+      ],
+      "sample_spatial_std": [
+        67.8630599975586,
+        69.94580078125,
+        69.0286865234375
+      ],
+      "sample_temporal_mean_abs_delta": [
+        55.36447525024414,
+        31.996950149536133
+      ]
+    },
+    {
+      "identity_sha256": "abec5096bd1f307a79e4bc84c0a9e948512894fab4b51d26b5e11151f92531a1",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_2_abec5096bd_777319.mp4",
+      "bytes": 2578076,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 95,
+      "action_count": 95,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        47,
+        94
+      ],
+      "sample_spatial_std": [
+        48.05431365966797,
+        69.05644989013672,
+        64.60242462158203
+      ],
+      "sample_temporal_mean_abs_delta": [
+        72.94900512695312,
+        27.040191650390625
+      ]
+    },
+    {
+      "identity_sha256": "3c7ab83161c9fa873d038e12a0696322d4fc6b0636e009e536a7bd1d50df417e",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_0_3c7ab83161_777319.mp4",
+      "bytes": 3217804,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 99,
+      "action_count": 99,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        49,
+        98
+      ],
+      "sample_spatial_std": [
+        60.4676628112793,
+        63.44194030761719,
+        46.23585510253906
+      ],
+      "sample_temporal_mean_abs_delta": [
+        62.6045036315918,
+        48.22064971923828
+      ]
+    },
+    {
+      "identity_sha256": "883f950148302e5365bb361edcf5dd01e8dafd1ce6a45b9aec663fb08a6512a3",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_4_883f950148_777319.mp4",
+      "bytes": 4278610,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 139,
+      "action_count": 139,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        69,
+        138
+      ],
+      "sample_spatial_std": [
+        52.09151840209961,
+        75.57404327392578,
+        79.66974639892578
+      ],
+      "sample_temporal_mean_abs_delta": [
+        62.34885025024414,
+        64.52861022949219
+      ]
+    },
+    {
+      "identity_sha256": "3527af07de853577083a87cec91d58bb6c5cdeb219a86374bdf96de86206323f",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_1_3527af07de_777319.mp4",
+      "bytes": 11595721,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 286,
+      "action_count": 286,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        143,
+        285
+      ],
+      "sample_spatial_std": [
+        81.04471588134766,
+        65.27032470703125,
+        54.19045639038086
+      ],
+      "sample_temporal_mean_abs_delta": [
+        70.1927719116211,
+        43.15817642211914
+      ]
+    },
+    {
+      "identity_sha256": "4eccf465ddeb2d14c422d041c784e8392b93e56a9c55f5fcf24a6b5151489f4a",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_8_4eccf465dd_777319.mp4",
+      "bytes": 5837247,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 154,
+      "action_count": 154,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        77,
+        153
+      ],
+      "sample_spatial_std": [
+        67.2064208984375,
+        66.52421569824219,
+        61.178375244140625
+      ],
+      "sample_temporal_mean_abs_delta": [
+        45.374717712402344,
+        55.70671844482422
+      ]
+    },
+    {
+      "identity_sha256": "349118a0e5d0bfe2b86a49ead1ae91dde3733b369e65e2c58ad528e8031adce7",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_4_349118a0e5_777319.mp4",
+      "bytes": 16308377,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        67.41529846191406,
+        62.01113510131836,
+        75.06317138671875
+      ],
+      "sample_temporal_mean_abs_delta": [
+        40.91245651245117,
+        48.73117446899414
+      ]
+    },
+    {
+      "identity_sha256": "4e83493762d7d0d60e3e64c3d39a30323942580235f2ee9d70dc4b04954a21cf",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33/rollout/videos/nav3r_zplusm_mtu3d_1_4e83493762_777319.mp4",
+      "bytes": 5667489,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 182,
+      "action_count": 182,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        91,
+        181
+      ],
+      "sample_spatial_std": [
+        77.6742935180664,
+        65.27116394042969,
+        75.4869155883789
+      ],
+      "sample_temporal_mean_abs_delta": [
+        42.46831130981445,
+        53.33015060424805
+      ]
+    },
+    {
+      "identity_sha256": "1635e29702e0143d9c0b2bf62bd06a9615b3cabe44b54948363d90911375f3c0",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_1635e29702_3968614.mp4",
+      "bytes": 3128625,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 104,
+      "action_count": 104,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        52,
+        103
+      ],
+      "sample_spatial_std": [
+        54.662017822265625,
+        47.27045822143555,
+        68.19176483154297
+      ],
+      "sample_temporal_mean_abs_delta": [
+        46.86656951904297,
+        51.667510986328125
+      ]
+    },
+    {
+      "identity_sha256": "d3d192206948316387cbc9645980a96817b304f46c5266199542b220dc986068",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_0_d3d1922069_3968614.mp4",
+      "bytes": 7073676,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 184,
+      "action_count": 184,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        92,
+        183
+      ],
+      "sample_spatial_std": [
+        63.54627227783203,
+        67.55104064941406,
+        77.0797119140625
+      ],
+      "sample_temporal_mean_abs_delta": [
+        71.42121124267578,
+        64.324951171875
+      ]
+    },
+    {
+      "identity_sha256": "07f195afb70743278983ba57f35fe8f553cfff160eaf0f41b1d061f4d361fa54",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_07f195afb7_3968614.mp4",
+      "bytes": 8689809,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 212,
+      "action_count": 212,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        106,
+        211
+      ],
+      "sample_spatial_std": [
+        61.5494270324707,
+        69.51287078857422,
+        72.09525299072266
+      ],
+      "sample_temporal_mean_abs_delta": [
+        58.140201568603516,
+        57.83562469482422
+      ]
+    },
+    {
+      "identity_sha256": "0c35c07fdece8d934c31734a1b41fbf9c6fb42015791aa63d32e848424547a02",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_6_0c35c07fde_3968614.mp4",
+      "bytes": 8743132,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 272,
+      "action_count": 272,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        136,
+        271
+      ],
+      "sample_spatial_std": [
+        72.51603698730469,
+        80.66706085205078,
+        79.54218292236328
+      ],
+      "sample_temporal_mean_abs_delta": [
+        74.32392883300781,
+        51.121543884277344
+      ]
+    },
+    {
+      "identity_sha256": "46b634d5444aa9bbc8454fa52f5e1052e088c7f4b73ea993db088b7501c5d8a4",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_46b634d544_3968614.mp4",
+      "bytes": 5795027,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 164,
+      "action_count": 164,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        82,
+        163
+      ],
+      "sample_spatial_std": [
+        75.91637420654297,
+        68.44905090332031,
+        85.37696075439453
+      ],
+      "sample_temporal_mean_abs_delta": [
+        76.0433578491211,
+        84.29634094238281
+      ]
+    },
+    {
+      "identity_sha256": "d2910772d7474781ed336ea79fe30a4effb900b9096cf10d68a0add6218c9a6b",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_3_d2910772d7_3968614.mp4",
+      "bytes": 10620720,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 300,
+      "action_count": 300,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        150,
+        299
+      ],
+      "sample_spatial_std": [
+        66.31407928466797,
+        82.68952941894531,
+        74.58866119384766
+      ],
+      "sample_temporal_mean_abs_delta": [
+        48.05611801147461,
+        41.85282516479492
+      ]
+    },
+    {
+      "identity_sha256": "a5d7f7f4e2f02fd8221153bb9345eabd64a162a446e5a6fc42ec884a2fada3f7",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_a5d7f7f4e2_3968614.mp4",
+      "bytes": 6905784,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 186,
+      "action_count": 186,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        93,
+        185
+      ],
+      "sample_spatial_std": [
+        67.12632751464844,
+        70.7159423828125,
+        71.41421508789062
+      ],
+      "sample_temporal_mean_abs_delta": [
+        39.35083770751953,
+        38.65972900390625
+      ]
+    },
+    {
+      "identity_sha256": "32d4d19b9e15ddb6e3d0be857db81f93a94961672ffe7b8a33aa3c420e07dadd",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_4_32d4d19b9e_3968614.mp4",
+      "bytes": 4180986,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 119,
+      "action_count": 119,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        59,
+        118
+      ],
+      "sample_spatial_std": [
+        79.92123413085938,
+        56.944847106933594,
+        55.12645721435547
+      ],
+      "sample_temporal_mean_abs_delta": [
+        59.949249267578125,
+        51.38449478149414
+      ]
+    },
+    {
+      "identity_sha256": "fa59eb59103514cac537607cdbe021797a071d64233799ec2eb6eb5c9d735355",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_6_fa59eb5910_3968614.mp4",
+      "bytes": 6257445,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 182,
+      "action_count": 182,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        91,
+        181
+      ],
+      "sample_spatial_std": [
+        64.64522552490234,
+        64.4791259765625,
+        57.232200622558594
+      ],
+      "sample_temporal_mean_abs_delta": [
+        62.28298568725586,
+        47.60964584350586
+      ]
+    },
+    {
+      "identity_sha256": "904ae570a2acce88b6f0b56b1304630f51d911277322952bfa29924cd6b67270",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_4_904ae570a2_3968614.mp4",
+      "bytes": 15380364,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        68.34098815917969,
+        63.1312255859375,
+        64.1250228881836
+      ],
+      "sample_temporal_mean_abs_delta": [
+        36.48086929321289,
+        16.209245681762695
+      ]
+    },
+    {
+      "identity_sha256": "2727eeb334398faddc9f99fe28ce1691adc0228f7a13ca26950f3677212b95fd",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_2_2727eeb334_3968614.mp4",
+      "bytes": 3837817,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 123,
+      "action_count": 123,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        61,
+        122
+      ],
+      "sample_spatial_std": [
+        59.95234298706055,
+        80.38117980957031,
+        29.698219299316406
+      ],
+      "sample_temporal_mean_abs_delta": [
+        68.91361999511719,
+        75.36015319824219
+      ]
+    },
+    {
+      "identity_sha256": "087b4b1d7839dba698344e90053a54e1b87f7dcd17b1a6c4d875086f48a19c09",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_0_087b4b1d78_3968614.mp4",
+      "bytes": 3132062,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 118,
+      "action_count": 118,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        59,
+        117
+      ],
+      "sample_spatial_std": [
+        70.09214782714844,
+        67.92683410644531,
+        69.27195739746094
+      ],
+      "sample_temporal_mean_abs_delta": [
+        31.88166618347168,
+        18.245803833007812
+      ]
+    },
+    {
+      "identity_sha256": "707c7d109a591369638261b0d5aef9b66134981daf25507ee068f9ba1c246344",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_5_707c7d109a_3968614.mp4",
+      "bytes": 14666384,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 500,
+      "action_count": 500,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        250,
+        499
+      ],
+      "sample_spatial_std": [
+        65.82354736328125,
+        59.918251037597656,
+        63.10795211791992
+      ],
+      "sample_temporal_mean_abs_delta": [
+        54.912715911865234,
+        36.195152282714844
+      ]
+    },
+    {
+      "identity_sha256": "0d7620bcd34b280e4cbe7ebc018e04b082bfd1dc3a9668c0624bbacbe72ac7c5",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_1_0d7620bcd3_3968614.mp4",
+      "bytes": 6595291,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 165,
+      "action_count": 165,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        82,
+        164
+      ],
+      "sample_spatial_std": [
+        55.301307678222656,
+        67.30345916748047,
+        69.62989807128906
+      ],
+      "sample_temporal_mean_abs_delta": [
+        67.25977325439453,
+        67.00188446044922
+      ]
+    },
+    {
+      "identity_sha256": "12e423b5b6750487f42c0f78af546860da5c80a21ab62f05cd1d1a66460194f9",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_3_12e423b5b6_3968614.mp4",
+      "bytes": 5660465,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 177,
+      "action_count": 177,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        88,
+        176
+      ],
+      "sample_spatial_std": [
+        68.42504119873047,
+        59.88185119628906,
+        61.093345642089844
+      ],
+      "sample_temporal_mean_abs_delta": [
+        51.1441764831543,
+        50.68601989746094
+      ]
+    },
+    {
+      "identity_sha256": "e5ade343a68d24ca56d4a2443a7ef95755a73844468336ae13674fabb61f33a4",
+      "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/icra2027_v011_new_experiments_20260831/results/e1_no_v183_formal_disjoint_pairs_r1/treatment/worker7_render6_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65/rollout/videos/nav3r_zplusm_mtu3d_0_e5ade343a6_3968614.mp4",
+      "bytes": 2692368,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "frame_count": 102,
+      "action_count": 102,
+      "fps": 6.0,
+      "sample_indices": [
+        0,
+        51,
+        101
+      ],
+      "sample_spatial_std": [
+        56.27400588989258,
+        66.97054290771484,
+        66.81079864501953
+      ],
+      "sample_temporal_mean_abs_delta": [
+        40.269161224365234,
+        44.6109504699707
+      ]
+    }
+  ]
+}

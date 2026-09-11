@@ -1,0 +1,220 @@
+{
+  "errors": [],
+  "minimum_font_pt": 7.294736842105262,
+  "text_count": 15,
+  "raster_regions": [
+    {
+      "id": "observation-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_000.png",
+      "bbox": [
+        40.0,
+        126.0,
+        230.0,
+        129.375
+      ]
+    },
+    {
+      "id": "observation-4",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_003.png",
+      "bbox": [
+        282.0,
+        126.0,
+        230.0,
+        129.375
+      ]
+    },
+    {
+      "id": "observation-8",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_007.png",
+      "bbox": [
+        524.0,
+        126.0,
+        230.0,
+        129.375
+      ]
+    },
+    {
+      "id": "observation-20",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_019.png",
+      "bbox": [
+        766.0,
+        126.0,
+        230.0,
+        129.375
+      ]
+    },
+    {
+      "id": "observation-31",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_030.png",
+      "bbox": [
+        1008.0,
+        126.0,
+        230.0,
+        129.375
+      ]
+    },
+    {
+      "id": "observation-40",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\data\\observations\\rgb_039.png",
+      "bbox": [
+        1250.0,
+        126.0,
+        230.0,
+        129.375
+      ]
+    },
+    {
+      "id": "cloud-stage-1",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\round_02\\assets\\cloud_1.png",
+      "bbox": [
+        28.015873015873012,
+        315.0,
+        475.968253968254,
+        258.5
+      ]
+    },
+    {
+      "id": "cloud-stage-8",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\round_02\\assets\\cloud_8.png",
+      "bbox": [
+        522.015873015873,
+        315.0,
+        475.968253968254,
+        258.5
+      ]
+    },
+    {
+      "id": "cloud-stage-40",
+      "source": "D:\\Desktop\\Nav3R\\paper\\icra2027\\teaser_stream3r_20260906\\round_02\\assets\\cloud_40.png",
+      "bbox": [
+        1016.015873015873,
+        315.0,
+        475.968253968254,
+        258.5
+      ]
+    }
+  ],
+  "native_structure_count": 181,
+  "labels": [
+    {
+      "text": "CC-STream3R",
+      "x0": 28,
+      "y0": 13.399999999999999,
+      "x1": 234.1875,
+      "y1": 46.04,
+      "size": 32
+    },
+    {
+      "text": "Streaming RGB-D into persistent 3D geometry",
+      "x0": 285,
+      "y0": 17.4,
+      "x1": 794.1767578125,
+      "y1": 44.94,
+      "size": 27
+    },
+    {
+      "text": "HM3D simulation",
+      "x0": 1323.9697265625,
+      "y0": 20.599999999999998,
+      "x1": 1492.0,
+      "y1": 44.06,
+      "size": 23
+    },
+    {
+      "text": "View 1",
+      "x0": 121.4658203125,
+      "y0": 80.6,
+      "x1": 188.5341796875,
+      "y1": 104.06,
+      "size": 23
+    },
+    {
+      "text": "View 4",
+      "x0": 363.4658203125,
+      "y0": 80.6,
+      "x1": 430.5341796875,
+      "y1": 104.06,
+      "size": 23
+    },
+    {
+      "text": "View 8",
+      "x0": 605.4658203125,
+      "y0": 80.6,
+      "x1": 672.5341796875,
+      "y1": 104.06,
+      "size": 23
+    },
+    {
+      "text": "View 20",
+      "x0": 841.7158203125,
+      "y0": 80.6,
+      "x1": 920.2841796875,
+      "y1": 104.06,
+      "size": 23
+    },
+    {
+      "text": "View 31",
+      "x0": 1083.7158203125,
+      "y0": 80.6,
+      "x1": 1162.2841796875,
+      "y1": 104.06,
+      "size": 23
+    },
+    {
+      "text": "View 40",
+      "x0": 1325.7158203125,
+      "y0": 80.6,
+      "x1": 1404.2841796875,
+      "y1": 104.06,
+      "size": 23
+    },
+    {
+      "text": "RGB sequence with depth / validity / confidence conditioning",
+      "x0": 28,
+      "y0": 53.599999999999994,
+      "x1": 597.7666015625,
+      "y1": 77.06,
+      "size": 23
+    },
+    {
+      "text": "After view 1",
+      "x0": 200.75341796875,
+      "y0": 292.0,
+      "x1": 331.24658203125,
+      "y1": 317.5,
+      "size": 25
+    },
+    {
+      "text": "After view 8",
+      "x0": 694.75341796875,
+      "y0": 292.0,
+      "x1": 825.24658203125,
+      "y1": 317.5,
+      "size": 25
+    },
+    {
+      "text": "After view 40",
+      "x0": 1182.50341796875,
+      "y0": 292.0,
+      "x1": 1325.49658203125,
+      "y1": 317.5,
+      "size": 25
+    },
+    {
+      "text": "Bounded feature cache; accepted geometry persists across observations",
+      "x0": 417.80078125,
+      "y0": 639.8,
+      "x1": 1102.19921875,
+      "y1": 664.28,
+      "size": 24
+    },
+    {
+      "text": "Predicted depth with RGB-D metric calibration and simulator poses; qualitative camera sequence",
+      "x0": 331.4404296875,
+      "y0": 674.4,
+      "x1": 1188.5595703125,
+      "y1": 696.84,
+      "size": 22
+    }
+  ]
+}

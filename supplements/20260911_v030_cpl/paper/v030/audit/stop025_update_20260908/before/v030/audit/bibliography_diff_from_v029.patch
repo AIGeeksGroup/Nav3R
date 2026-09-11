@@ -1,0 +1,33 @@
+--- v029/references.bib
++++ v030/references.bib
+@@ -59,9 +59,9 @@
+ }
+ 
+ @inproceedings{ramakrishnan2021hm3d,
+-  title     = {{HM3D}: A Strong Dataset for 3D Semantic Segmentation and Embodied {AI}},
+-  author    = {Ramakrishnan, Santhosh Kumar and Gokaslan, Aaron and Wijmans, Erik and Clegg, Alexander and Turner, John and Undersander, Eric and Galuba, Wojciech and Westbury, Andrew and Chang, Angel X. and Savva, Manolis and Zhao, Yili and Batra, Dhruv},
+-  booktitle = {Adv. Neural Inf. Process. Syst. (Datasets and Benchmarks Track)},
++  title     = {Habitat-Matterport {3D} Dataset ({HM3D}): 1000 Large-scale {3D} Environments for Embodied {AI}},
++  author    = {Ramakrishnan, Santhosh Kumar and Gokaslan, Aaron and Wijmans, Erik and Maksymets, Oleksandr and Clegg, Alexander and Turner, John and Undersander, Eric and Galuba, Wojciech and Westbury, Andrew and Chang, Angel X. and Savva, Manolis and Zhao, Yili and Batra, Dhruv},
++  booktitle = {Proc. Neural Inf. Process. Syst. Track on Datasets and Benchmarks},
+   year      = {2021}
+ }
+ 
+@@ -127,7 +127,7 @@
+ }
+ 
+ @inproceedings{wang2025spann3r,
+-  title     = {{Spann3R}: 3D Reconstruction with Spatial Memory},
++  title     = {{3D} Reconstruction with Spatial Memory},
+   author    = {Wang, Hengyi and Agapito, Lourdes},
+   booktitle = {Int. Conf. 3D Vis. (3DV)},
+   pages     = {78--89},
+@@ -136,7 +136,7 @@
+ }
+ 
+ @inproceedings{wang2025cut3r,
+-  title     = {{CUT3R}: Continuous 3D Perception Model with Persistent State},
++  title     = {Continuous {3D} Perception Model with Persistent State},
+   author    = {Wang, Qianqian and Zhang, Yifei and Holynski, Aleksander and Efros, Alexei A. and Kanazawa, Angjoo},
+   booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+   pages     = {10510--10522},

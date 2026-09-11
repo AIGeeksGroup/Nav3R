@@ -1,0 +1,38 @@
+{
+  "venue": "IEEE International Conference on Robotics and Automation (ICRA) 2027",
+  "retrieved_on": "2026-08-29",
+  "official_call_for_papers": "https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/",
+  "papercept_latex_support": "https://ras.papercept.net/conferences/support/tex.php",
+  "downloads": {
+    "ieeeconf_zip": {
+      "url": "https://ras.papercept.net/conferences/support/files/ieeeconf.zip",
+      "sha256": "11D1051D5FE3DAFD1E25BC7A8B66265CBE65DC135E26440CC6661BAEEEB90C76"
+    },
+    "ieeetran_bst_zip": {
+      "url": "https://ras.papercept.net/conferences/support/files/IEEEtranBST.zip",
+      "sha256": "C6C0AA0EF6794EB502223EB6BF0CA6DFC5BE0D8F6D288D06BBC8C9DE3E5287A3"
+    }
+  },
+  "verified_template_files": {
+    "ieeeconf.cls": "4BEFEF671C2A996889D325F5170D3387BF42AAC9A37DCAA93724AD49816E4EC2",
+    "IEEEtran.bst": "B11AF8E5096681F1ECCDCE6C72C047DC056DDEEF52DFF340213104019BCF3409"
+  },
+  "draft_constraints": {
+    "paper_size": "US Letter",
+    "columns": 2,
+    "font_size_pt": 10,
+    "complete_paper_page_limit": 8,
+    "review_mode": "double anonymous",
+    "main_document": "root.tex"
+  },
+  "historical_compliance_output_before_v026": {
+    "pdf_version": "1.4",
+    "linearized": true,
+    "font_embedding": "all embedded; no Type 3 fonts",
+    "raster_image_xobjects": 0,
+    "postprocessor": "pikepdf 10.12.0 installed under D:/Desktop/Nav3R/tools/pikepdf_runtime"
+  },
+  "current_version": "v027",
+  "current_compliance_evidence": "audit/release_verification.json",
+  "note": "Official downloads were rechecked on 2026-09-06: audit/official_template_recheck.json. The class and bibliography style are byte-identical to the downloads. The zero-raster result above is historical, not a v027 claim: the approved reconstruction figure contains 17 real-output image insets. The released PDF is 1.4 and linearized; all fonts embedded, no Type 3. See ICRA2027_REQUIREMENTS_CHECKLIST.md for unresolved AI disclosure and upload-size verification. No upload has been performed."
+}

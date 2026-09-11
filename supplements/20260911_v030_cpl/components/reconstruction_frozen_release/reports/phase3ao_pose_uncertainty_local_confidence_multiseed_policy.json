@@ -1,0 +1,81 @@
+{
+  "status": "predeclared_while_phase3an_stage_b_is_running",
+  "activation_condition": "Phase3an Stage B seed42 report must be complete, accepted, and pass its explicit pose-uncertainty contract.",
+  "purpose": "Determine whether the explicit pose-uncertainty local-confidence improvement is reproducible rather than a seed42-specific effect.",
+  "required_training_seeds": [42, 123, 777],
+  "parents": {
+    "42": {
+      "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+      "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+      "clean_metrics": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed42_n500_step400_input_both/HM3D/metrics.json",
+      "clean_metrics_sha256": "029477b2366879ced53266e69a5da5402f38047cc926af1ed62937d5936a8102"
+    },
+    "123": {
+      "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed123_n500_step400/model.safetensors",
+      "weights_sha256": "9291c6f91db822ddd653cc972382cdab4879c8e7f9a80f99d3c4dcea8442877f",
+      "clean_metrics": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed123_n500_step400_input_both/HM3D/metrics.json",
+      "clean_metrics_sha256": "1d207c294bf2bf20c1fa7546def63237df02a61edc5e4a1bfc24a92f9746e58c"
+    },
+    "777": {
+      "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed777_n500_step400/model.safetensors",
+      "weights_sha256": "88855c84175d4cd30190926852f550e21070190e69c3ec9791d3fb24972c5609",
+      "clean_metrics": "experiments/recon_phase3_20260721/val_phase3ah_phase3x_ratio_preserved_global_seed777_n500_step400_input_both/HM3D/metrics.json",
+      "clean_metrics_sha256": "2bffd6811a767f39961dfb384fddda17861a63176e20635d0a31be0e09e30e0c"
+    }
+  },
+  "training": {
+    "seed42": "Reuse the exact completed Phase3an Stage B artifacts; do not retrain.",
+    "seed123_and_seed777": "Train independently from each seed's own Phase3ah step400 parent.",
+    "training_batches": 100,
+    "evaluated_checkpoint": 100,
+    "checkpoint_search": false,
+    "freeze_mode": "local_hint_gate",
+    "learning_rate": 0.0001,
+    "scheduler_preserve_group_ratios": true,
+    "calibration_weight": 0.05,
+    "reliability_scale": 0.1,
+    "calibration_target_aggregation": "patch_mean_error",
+    "pose_noise_probability": 0.5,
+    "pose_residual_sampling": "trajectory",
+    "pose_residual_scale": 0.1,
+    "pose_uncertainty_translation_reference_m": 0.626469722201914,
+    "pose_uncertainty_rotation_reference_deg": 16.9579819781286,
+    "pose_uncertainty_min_scale": 0.2
+  },
+  "validation": {
+    "manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+    "clean_validation_required_for_each_seed": true,
+    "noise_seeds": [20260721, 20260722, 20260723],
+    "complete_pair_count": 9,
+    "all_pairs_must_pass": true,
+    "camera_policy": "input_both",
+    "raw_accuracy_max_regression_fraction": 0.005,
+    "raw_completeness_max_regression_fraction": 0.005,
+    "metric_accuracy_max_regression_fraction": 0.005,
+    "metric_completeness_max_regression_fraction": 0.005,
+    "normal_metric_min_retention_fraction": 0.99,
+    "depth_metric_max_regression_fraction": 0.05,
+    "depth_average_candidate_over_parent_max": 1.0,
+    "shared_geometry_trajectory_must_match": true,
+    "candidate_correlation_must_be_negative": true,
+    "candidate_high_minus_low_error_must_be_negative": true,
+    "minimum_correlation_improvement": 0.02,
+    "minimum_gap_improvement": 0.005,
+    "both_material_reliability_improvements_required": true,
+    "raw_accuracy_and_completeness_are_primary": true
+  },
+  "provenance": {
+    "every_seed_must_use_its_own_parent": true,
+    "three_candidate_weights_must_be_distinct": true,
+    "weights_configs_metrics_and_training_configs_must_be_sha256_recorded": true,
+    "missing_or_duplicate_seed_noise_pairs_are_rejected": true
+  },
+  "promotion_policy": {
+    "development_candidate_only": true,
+    "reason": "The original official HM3D test set was already revealed by the Phase3am promotion and cannot be reused as an unbiased selection or final-test set for Phase3ao.",
+    "requirements_for_replacing_phase3am": "A new disjoint blind holdout or external dataset must be fixed before evaluation. Until then Phase3am remains the officially promoted reconstruction baseline."
+  },
+  "no_hyperparameter_sweep": true,
+  "official_test_set_used": false,
+  "navigation_allowed": false
+}

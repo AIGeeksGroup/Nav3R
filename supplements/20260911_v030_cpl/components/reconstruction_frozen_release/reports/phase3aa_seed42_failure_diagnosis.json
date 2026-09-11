@@ -1,0 +1,56 @@
+{
+  "status": "complete_no_candidate",
+  "phase": "phase3aa_bidirectional_accum2_global",
+  "selection_report": "reports/phase3_phase3aa_bidirectional_accum2_global_seed42_n1000_checkpoint_selection.json",
+  "selection_report_sha256": "fbb731685c4ea43c4b7f9f5f69b8209c9bbb119f211335bb27adf594b5e9c7e9",
+  "fixed_checkpoint_grid": [50, 100, 150, 200, 250, 300, 350, 400, 450, 500],
+  "eligible_checkpoint_count": 0,
+  "selected": null,
+  "paired_reference": "phase3y_accum2_ratio_preserved_global",
+  "paired_change": "coverage direction completion -> bidirectional",
+  "paired_mean_relative_improvement_percent": {
+    "raw_accuracy": -0.493979,
+    "raw_completeness": -0.026441,
+    "raw_normal_consistency": -0.020223,
+    "metric_accuracy": -0.130491,
+    "metric_completeness": -0.048538,
+    "metric_normal_consistency": -0.034576,
+    "trajectory_global_log_scale_error": 0.027635
+  },
+  "paired_improved_checkpoint_count": {
+    "raw_accuracy": 2,
+    "raw_completeness": 4,
+    "raw_normal_consistency": 7,
+    "metric_accuracy": 6,
+    "metric_completeness": 3,
+    "metric_normal_consistency": 5,
+    "trajectory_global_log_scale_error": 6
+  },
+  "closest_material_point": {
+    "checkpoint": "step350",
+    "raw_accuracy_improvement_percent": 1.540093,
+    "raw_completeness_improvement_percent": 0.081486,
+    "raw_normal_consistency_change_percent": -1.000068,
+    "metric_accuracy_improvement_percent": 1.978497,
+    "metric_completeness_regression_percent": 0.802935,
+    "metric_normal_consistency_change_percent": -1.415202,
+    "trajectory_global_log_scale_error_regression_percent": 7.431614,
+    "material_improvement_shortfall_percentage_points": 0.459907
+  },
+  "conclusion": "The sparse bidirectional Chamfer intervention is rejected. Relative to the completion-only parent it worsened Raw Accuracy on average and improved it at only 2/10 matched checkpoints; it did not improve Raw Completeness or Raw NC on average, and no checkpoint passed the frozen gate.",
+  "rejected_followups": [
+    "Do not sweep the bidirectional coverage weight: earlier Phase3s already proved the coverage-strength Accuracy/Completeness trade-off.",
+    "Do not switch blindly to evaluator normalization: Phases 3g-3l already tested that normalization and staged curricula without reproducible success.",
+    "Do not increase the scalar surface-normal weight: Phase3z worsened Raw Accuracy at all ten matched checkpoints and still selected no candidate."
+  ],
+  "next_diagnostic": {
+    "name": "validation_input_pose_geometry_oracle",
+    "reason": "The MVSplat hint path already consumes supplied camera poses, but final depth unprojection still uses the independent Stream3R camera-head prediction. Earlier head ablation identified the camera head as the main completeness/consistency trade-off. A validation-only input-pose geometry diagnostic isolates whether predicted pose, rather than depth, is the dominant remaining blocker.",
+    "weights": "phase3aa step350",
+    "comparison": "same checkpoint and validation scenes; predicted-pose geometry versus supplied-pose geometry",
+    "default_evaluator_behavior_must_remain_unchanged": true,
+    "official_test_set_used": false,
+    "decision_rule": "If supplied-pose geometry materially improves both prioritized Raw metrics and the metric/global consistency failures, implement a conservative pose-prior fusion and later test it with the frozen real-pose residual protocol. Otherwise stop pose fusion and redesign depth supervision."
+  },
+  "official_test_set_used": false
+}

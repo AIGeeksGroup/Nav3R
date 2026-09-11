@@ -1,0 +1,56 @@
+{
+  "name": "nav3r_external_blind_v1",
+  "status": "frozen_before_first_nav3r_evaluation",
+  "created_after": "Phase3am HM3D promotion and Phase3an/Phase3ap validation-only diagnostics",
+  "prior_nav3r_result_files_found": 0,
+  "datasets": {
+    "7scenes": {
+      "root": "data/7scenes",
+      "split": "test",
+      "resolution": [518, 392],
+      "keyframe_interval": 200,
+      "sequence_count": 18,
+      "sequences": {
+        "chess/seq-03": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "chess/seq-05": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "fire/seq-03": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "fire/seq-04": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "heads/seq-01": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "office/seq-02": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "office/seq-06": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "office/seq-07": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "office/seq-09": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "pumpkin/seq-01": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "pumpkin/seq-07": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "redkitchen/seq-03": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "redkitchen/seq-04": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "redkitchen/seq-06": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "redkitchen/seq-12": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "redkitchen/seq-14": {"frame_count": 1000, "selected_indices": [0, 200, 400, 600, 800]},
+        "stairs/seq-01": {"frame_count": 500, "selected_indices": [0, 200, 400]},
+        "stairs/seq-04": {"frame_count": 500, "selected_indices": [0, 200, 400]}
+      }
+    },
+    "NRGBD": {
+      "root": "data/neural_rgbd",
+      "split": "test",
+      "resolution": [518, 392],
+      "sequence_count": 9,
+      "sequences": {
+        "breakfast_room": {"frame_count": 1167, "selected_indices": [0, 500, 1000]},
+        "complete_kitchen": {"frame_count": 1211, "selected_indices": [0, 500, 1000]},
+        "green_room": {"frame_count": 1442, "selected_indices": [0, 500, 1000]},
+        "grey_white_room": {"frame_count": 1493, "selected_indices": [0, 500, 1000]},
+        "kitchen": {"frame_count": 1517, "selected_indices": [0, 500, 1000, 1500]},
+        "morning_apartment": {"frame_count": 920, "selected_indices": [0, 460]},
+        "staircase": {"frame_count": 1149, "selected_indices": [0, 500, 1000]},
+        "thin_geometry": {"frame_count": 395, "selected_indices": [0, 197, 394]},
+        "whiteroom": {"frame_count": 1676, "selected_indices": [0, 500, 1000, 1500]}
+      }
+    }
+  },
+  "total_sequence_count": 27,
+  "preflight_correction": "office/seq-09 was the non-newline-terminated final TestSplit entry and was added before any model evaluation.",
+  "hm3d_overlap": 0,
+  "navigation_allowed": false
+}

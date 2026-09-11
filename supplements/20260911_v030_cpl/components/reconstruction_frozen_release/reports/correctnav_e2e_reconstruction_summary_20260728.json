@@ -1,0 +1,67 @@
+{
+  "num_images": 4,
+  "input_frames_before_limit": 4,
+  "max_frames": 4,
+  "uploaded_images": 4,
+  "video_frames": 0,
+  "prior_source": "mvsplat",
+  "hint_confidence_mode": "mask_confidence",
+  "hint_coverage": 0.22988484799861908,
+  "local_hint_fusion": true,
+  "local_hint_hidden_dim": 64,
+  "load_prefix": "net.",
+  "missing_keys": 0,
+  "unexpected_keys": 0,
+  "requested_mode": "causal",
+  "actual_mode": "causal",
+  "stage1_requested_pairs": 3,
+  "stage1_used_pairs": 3,
+  "export_stats": {
+    "points_total": 812224.0,
+    "points_kept": 406112.0,
+    "conf_threshold_percentile": 50.0,
+    "conf_threshold_value": 6.561174392700195
+  },
+  "show_cam": true,
+  "requested_image_resolution_wh": [
+    518,
+    392
+  ],
+  "actual_image_resolution_wh": [
+    518,
+    392
+  ],
+  "stage1_resolution_wh": [
+    256,
+    256
+  ],
+  "camera_policy": "estimated_from_first_pass",
+  "official_metric_compatible": false,
+  "official_metric_note": "The delivered Raw Acc/Raw Completeness evaluation uses input_both ground-truth cameras. This interactive demo estimates cameras from the uploaded images, so its visual output is not directly comparable.",
+  "navr1_bridge": {
+    "enabled": true,
+    "instruction": "Walk forward through the room and stop before the obstacle.",
+    "goal_view": -1,
+    "artifacts": {
+      "package": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260728_141456_205854/navr1_scene_input.npz",
+      "manifest": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260728_141456_205854/navr1_scene_manifest.json",
+      "plan": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260728_141456_205854/navr1_navigation_plan.json"
+    },
+    "semantic_policy_executed": false,
+    "note": "The public Nav-R1 checkpoint must be structurally verified before semantic policy inference. The generated offline plan only validates the geometry-to-action contract."
+  },
+  "correctnav_bridge": {
+    "enabled": true,
+    "instruction": "Walk forward through the room and stop before the obstacle.",
+    "artifacts": {
+      "package": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260728_141456_205854/correctnav_scene_input.npz",
+      "manifest": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260728_141456_205854/correctnav_scene_manifest.json"
+    },
+    "semantic_policy_executed": true,
+    "execution_policy": "one_action_then_reobserve_and_reconstruct",
+    "note": "CorrectNav consumes the RGB history and instruction. zplusm geometry is used as a confidence/clearance gate for the first action; the point cloud is not injected into the language model.",
+    "reviewed_plan": "/root/userdata/Nav3R/nav3r/visualization/runs/nav3r_20260728_141456_205854/correctnav_reviewed_plan.json",
+    "approved_action": "TURN_RIGHT",
+    "model_path": "/root/userdata/Nav3R/CorrectNav/deploy/correctnav-checkpoint-1400-localvision"
+  }
+}

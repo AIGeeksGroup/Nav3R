@@ -1,0 +1,26 @@
+{
+  "schema": "nav3r-objectnav-v187-state-synced-coordinate66-preregistration-amendment/v1",
+  "created_at": "2026-08-23T23:06:00+08:00",
+  "scope": "launcher_only_before_any_episode_executed",
+  "failure": {
+    "kind": "bash_set_u_local_initialization_order",
+    "line": 43,
+    "message": "gpu: unbound variable",
+    "episodes_executed": 0,
+    "model_loaded": false
+  },
+  "change": "Split gpu, indices, and target local declarations into separate statements so target is expanded after gpu and indices are assigned.",
+  "unchanged": [
+    "episode_selection",
+    "condition",
+    "point_control",
+    "model_and_checkpoints",
+    "metrics",
+    "causal_gates",
+    "acceptance_thresholds",
+    "randomness",
+    "GPU_assignment"
+  ],
+  "launcher_sha256_before": "f6f68dcf53979cbd98aa10440021ea89ac12e23a298f3686c173725c1c80d631",
+  "launcher_sha256_after": "ced04c296747612e150776bc47ffe1dba77b1f37e4a9ab4a3dedb8ec129a3952"
+}

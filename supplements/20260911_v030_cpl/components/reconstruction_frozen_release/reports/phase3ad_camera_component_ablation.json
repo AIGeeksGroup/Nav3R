@@ -1,0 +1,63 @@
+{
+  "candidate_selection": false,
+  "diagnostic": "camera_extrinsic_intrinsic_component_ablation",
+  "extrinsics_capture_ratio_of_supplied_both": {
+    "metric_acc": 0.9990145177281279,
+    "metric_comp": 0.9983188911746856,
+    "raw_acc": 1.002489235936644,
+    "raw_comp": 0.984691325223063
+  },
+  "extrinsics_explain_at_least_75_percent_of_each_distance_gain": true,
+  "geometry_gate": {
+    "supplied_both": true,
+    "supplied_extrinsics": true,
+    "supplied_intrinsics": false
+  },
+  "model_depth_metric_max_absolute_difference": 0.0,
+  "official_test_set_used": false,
+  "relative_improvement_vs_predicted": {
+    "supplied_both": {
+      "metric_acc": 0.18859195973787438,
+      "metric_comp": 0.6423141212281626,
+      "metric_nc": 0.1598583235475234,
+      "raw_acc": 0.6497608988294221,
+      "raw_comp": 0.39030141460090945,
+      "raw_nc": 0.17025712321451425
+    },
+    "supplied_extrinsics": {
+      "metric_acc": 0.18840610570493507,
+      "metric_comp": 0.6412343212903419,
+      "metric_nc": 0.1586495529268922,
+      "raw_acc": 0.6513783070090144,
+      "raw_comp": 0.3843264171798057,
+      "raw_nc": 0.1717566506763836
+    },
+    "supplied_intrinsics": {
+      "metric_acc": -0.003937197943212235,
+      "metric_comp": 0.002857597624970267,
+      "metric_nc": -0.003697462582945039,
+      "raw_acc": 0.0335200231504241,
+      "raw_comp": 0.02472454318584508,
+      "raw_nc": -0.016013127054133634
+    }
+  },
+  "scene_ids": [
+    "hm3d-66seV3BWPoX",
+    "hm3d-7MXmsvcQjpJ",
+    "hm3d-GLAQ4DNUx5U",
+    "hm3d-Nfvxx8J5NCo",
+    "hm3d-XB4GS9ShBRE",
+    "hm3d-y9hTuugGdiq"
+  ],
+  "selected_production_camera_policy": "supplied_both",
+  "status": "complete",
+  "supplied_intrinsics_add_material_value": true,
+  "supplied_intrinsics_incremental_improvement_vs_supplied_extrinsics": {
+    "metric_acc": 0.00022899880623265513,
+    "metric_comp": 0.0030097637591878714,
+    "metric_nc": 0.0010432581772268374,
+    "raw_acc": -0.004639436420940518,
+    "raw_comp": 0.009704813699711275,
+    "raw_nc": -0.0012797260088122872
+  }
+}

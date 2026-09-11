@@ -1,0 +1,38 @@
+{
+  "schema": "nav3r-v187-v191-small-reproduction-round1-boundary/v1",
+  "date": "2026-08-31",
+  "round": "r1",
+  "status": "invalidated_before_reproduction_acceptance",
+  "remote_outputs_preserved": [
+    "runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v187_fresh2_r1_20260831",
+    "runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v189_core_controls_fresh2_r1_20260831",
+    "runtime/publication/recovery_v182_v191_20260831/smoke_reproduction/v191_fresh320_subset2_r1_20260831"
+  ],
+  "observations": {
+    "simultaneous_habitat_jobs": 10,
+    "complete_episode_rows_before_stop": {
+      "v187": 0,
+      "v189": 1,
+      "v191": 0
+    },
+    "failures": [
+      "multiple run_mtu3d_objectnav_ab processes aborted in native code without a Python traceback",
+      "V187 correct and V189 PTv3-zero encountered no accepted reconstruction before a navigation decision"
+    ],
+    "host_oom": false,
+    "gpu_oom": false
+  },
+  "harness_fidelity_issue": {
+    "present": true,
+    "description": "The first small-run wrapper assigned indices 0,1 to GPUs different from the original formal shard mapping and launched all versions together. The historical launchers mapped V187/V189 index ranges and V191 slots to fixed GPUs.",
+    "model_data_loss_threshold_or_checkpoint_changed": false
+  },
+  "r2_correction_fixed_before_outcomes": {
+    "v187": "indices 0,1 on original GPU4 mapping; baseline/correct max parallel 2",
+    "v189": "indices 34,35 on original GPU6 mapping; at most 4 conditions in one wave",
+    "v191": "indices 60,61 on original GPU7 slot3 mapping; conditions sequential",
+    "cross_version_policy": "only one clean reproduction controller per selected GPU mapping; no r1 record is reused"
+  },
+  "r1_outputs_overwritten": false,
+  "r1_remaining_jobs_stopped_after_invalidity_known": true
+}
