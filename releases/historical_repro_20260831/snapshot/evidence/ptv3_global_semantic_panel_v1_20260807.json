@@ -1,0 +1,261 @@
+{
+  "schema": "nav3r-ptv3-global-semantic-panel/v1",
+  "status": "complete",
+  "metric_scope": "offline_heldout_ovon_not_closed_loop_navigation",
+  "architecture": "explicit_ptv3_global_scene_semantic_query_attention_with_independent_gates",
+  "jobs": [
+    {
+      "name": "global_semantic_v1_tok64_d64",
+      "result": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v1_tok64_d64/result.json",
+      "steps": 1088,
+      "train_decision_count": 1088,
+      "point_token_count": 64,
+      "spatial_residual_token_count": 64,
+      "spatial_residual_enabled": false,
+      "learned_gate": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.6906821156626393,
+          "ground_accuracy": 0.41875,
+          "ground_top5_accuracy": 0.759375,
+          "decision_accuracy": 0.715625,
+          "decision_balanced_accuracy": 0.715625,
+          "decision_precision": 0.6885245901639344,
+          "decision_recall": 0.7875,
+          "decision_f1": 0.7346938775510203,
+          "joint_accuracy": 0.38125,
+          "sample_count": 320
+        }
+      },
+      "fixed_scale_0_5": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.6990887481042591,
+          "ground_accuracy": 0.415625,
+          "ground_top5_accuracy": 0.759375,
+          "decision_accuracy": 0.721875,
+          "decision_balanced_accuracy": 0.721875,
+          "decision_precision": 0.6983240223463687,
+          "decision_recall": 0.78125,
+          "decision_f1": 0.7374631268436579,
+          "joint_accuracy": 0.3875,
+          "sample_count": 320
+        }
+      },
+      "semantic_gate": 0.39587482810020447,
+      "spatial_gate": null
+    },
+    {
+      "name": "global_semantic_v1_tok256_d64",
+      "result": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_v1_tok256_d64/result.json",
+      "steps": 1088,
+      "train_decision_count": 1088,
+      "point_token_count": 256,
+      "spatial_residual_token_count": 256,
+      "spatial_residual_enabled": false,
+      "learned_gate": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.6966197645881038,
+          "ground_accuracy": 0.415625,
+          "ground_top5_accuracy": 0.759375,
+          "decision_accuracy": 0.725,
+          "decision_balanced_accuracy": 0.7250000000000001,
+          "decision_precision": 0.7045454545454546,
+          "decision_recall": 0.775,
+          "decision_f1": 0.7380952380952381,
+          "joint_accuracy": 0.3875,
+          "sample_count": 320
+        }
+      },
+      "fixed_scale_0_5": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.7069905756878143,
+          "ground_accuracy": 0.415625,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.7011494252873564,
+          "decision_recall": 0.7625,
+          "decision_f1": 0.7305389221556886,
+          "joint_accuracy": 0.384375,
+          "sample_count": 320
+        }
+      },
+      "semantic_gate": 0.39720410108566284,
+      "spatial_gate": null
+    },
+    {
+      "name": "global_semantic_local_v1_tok64_sp2048_d64",
+      "result": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_local_v1_tok64_sp2048_d64/result.json",
+      "steps": 1088,
+      "train_decision_count": 1088,
+      "point_token_count": 64,
+      "spatial_residual_token_count": 2048,
+      "spatial_residual_enabled": true,
+      "learned_gate": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.6850842316925991,
+          "ground_accuracy": 0.415625,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.715625,
+          "decision_balanced_accuracy": 0.715625,
+          "decision_precision": 0.6885245901639344,
+          "decision_recall": 0.7875,
+          "decision_f1": 0.7346938775510203,
+          "joint_accuracy": 0.378125,
+          "sample_count": 320
+        }
+      },
+      "fixed_scale_0_5": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.6907570253519225,
+          "ground_accuracy": 0.40625,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.721875,
+          "decision_balanced_accuracy": 0.721875,
+          "decision_precision": 0.6939890710382514,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7405247813411079,
+          "joint_accuracy": 0.36875,
+          "sample_count": 320
+        }
+      },
+      "semantic_gate": 0.394418865442276,
+      "spatial_gate": 0.34695783257484436
+    },
+    {
+      "name": "global_semantic_local_v1_tok64_sp2048_d128",
+      "result": "${NAV3R_ROOT}/runtime/ptv3/optimized_v3_trials/global_semantic_local_v1_tok64_sp2048_d128/result.json",
+      "steps": 2176,
+      "train_decision_count": 2176,
+      "point_token_count": 64,
+      "spatial_residual_token_count": 2048,
+      "spatial_residual_enabled": true,
+      "learned_gate": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.671633369931078,
+          "ground_accuracy": 0.40625,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.725,
+          "decision_balanced_accuracy": 0.7250000000000001,
+          "decision_precision": 0.7045454545454546,
+          "decision_recall": 0.775,
+          "decision_f1": 0.7380952380952381,
+          "joint_accuracy": 0.375,
+          "sample_count": 320
+        }
+      },
+      "fixed_scale_0_5": {
+        "baseline": {
+          "mean_loss": 0.6675461881699448,
+          "ground_accuracy": 0.4,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.71875,
+          "decision_balanced_accuracy": 0.71875,
+          "decision_precision": 0.6902173913043478,
+          "decision_recall": 0.79375,
+          "decision_f1": 0.7383720930232557,
+          "joint_accuracy": 0.365625,
+          "sample_count": 320
+        },
+        "fused": {
+          "mean_loss": 0.6772320465894154,
+          "ground_accuracy": 0.415625,
+          "ground_top5_accuracy": 0.75625,
+          "decision_accuracy": 0.728125,
+          "decision_balanced_accuracy": 0.728125,
+          "decision_precision": 0.7109826589595376,
+          "decision_recall": 0.76875,
+          "decision_f1": 0.7387387387387387,
+          "joint_accuracy": 0.384375,
+          "sample_count": 320
+        }
+      },
+      "semantic_gate": 0.36040598154067993,
+      "spatial_gate": 0.3544238209724426
+    }
+  ],
+  "sr_spl_claim_allowed": false
+}

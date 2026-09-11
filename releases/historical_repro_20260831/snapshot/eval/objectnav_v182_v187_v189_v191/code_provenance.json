@@ -1,0 +1,77 @@
+{
+  "schema": "nav3r-objectnav-v182-v187-v189-v191-code-provenance/v1",
+  "formal_vs_packaged": {
+    "code_snapshot/nav3r/navigation/objectnav_online.py": {
+      "formal_sha256": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+      "packaged_sha256": "053d9579ccb7fd349427bf2d0e932f2730eac014db59f8a8266fe3edfc924b94",
+      "status": "byte_exact"
+    },
+    "code_snapshot/scripts/run_mtu3d_objectnav_ab.py": {
+      "formal_sha256": "17ad9d19946f46b5af8983541d3e1500082a7356b8c6dd7180b95e7bc1e7e288",
+      "packaged_sha256": "da4298f1ab83f9a9d2f0ea4343fdd1009ad7faec31fd6785bf8e3291da68e6cf",
+      "status": "later_vlnce_compatible_superset_original_objectnav_entrypoint_unavailable"
+    },
+    "code_snapshot/scripts/mtu3d_objectnav_worker.py": {
+      "formal_sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+      "packaged_sha256": "9a5ee91d3c55d8cab17d83b12d9d69a4e83a40ca004cee4d02573d9bfd8e4e79",
+      "status": "byte_exact"
+    },
+    "code_snapshot/scripts/run_objectnav_v26_eval_h100.sh": {
+      "formal_sha256": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+      "packaged_sha256": "46e9ded95b6dcd6d9b15d402e0bee9174489484cb3ee57a1948ccefdd3f5221e",
+      "status": "byte_exact"
+    },
+    "code_snapshot/scripts/analyze_objectnav_v187_state_synced_confirmatory66.py": {
+      "formal_sha256": "cdfd5e6ef64d1945fc461e4c85badf47c65b6312deea286cfa74fe0864e0f9fb",
+      "packaged_sha256": "cdfd5e6ef64d1945fc461e4c85badf47c65b6312deea286cfa74fe0864e0f9fb",
+      "status": "byte_exact"
+    },
+    "code_snapshot/scripts/run_objectnav_v187_state_synced_confirmatory66_h100.sh": {
+      "formal_sha256": "801c43cb9221119819cc4472326075e522c71d0f51d9e90b1005968878edbb78",
+      "packaged_sha256": "801c43cb9221119819cc4472326075e522c71d0f51d9e90b1005968878edbb78",
+      "status": "byte_exact"
+    },
+    "code_snapshot/scripts/audit_objectnav_v26_ggf_chain.py": {
+      "formal_sha256": "6254ac42afc23850daa88e41b2a0622bb7ed49fc9cada0336bb5103b82b26440",
+      "packaged_sha256": "6254ac42afc23850daa88e41b2a0622bb7ed49fc9cada0336bb5103b82b26440",
+      "status": "byte_exact"
+    },
+    "code_snapshot/scripts/audit_navigation_videos_v30.py": {
+      "formal_sha256": "38d205a3a8d0d5a7a2e3c675792df41b64612d07a2033255d5a1de24f6a6960b",
+      "packaged_sha256": "38d205a3a8d0d5a7a2e3c675792df41b64612d07a2033255d5a1de24f6a6960b",
+      "status": "byte_exact"
+    },
+    "code_snapshot/scripts/summarize_zplusm_runtime_v26.py": {
+      "formal_sha256": "3e576569909a8322516c5b13b97f7b264ae8ccd9858f7718579368def8400df8",
+      "packaged_sha256": "3e576569909a8322516c5b13b97f7b264ae8ccd9858f7718579368def8400df8",
+      "status": "byte_exact"
+    },
+    "launchers/v189_v187_full_ablation66_20260824/analyze_objectnav_v189_v187_full_ablation66.py": {
+      "formal_sha256": "cd29d8a26a2ebda87454ff02f0e5ce8e16c924073f11a056729627d6d983386d",
+      "packaged_sha256": "0b2b6f4d7b013930f6b2ec5071e4e3ad909c6dba4baf8ba4c57ab5251ba56a05",
+      "status": "later_diagnostics_superset_exact_output_replay_passed",
+      "archived_analysis_sha256": "eefa9903414242c577ad35081ccc89a7600dd79682f2b82b693a735eef896a78",
+      "replayed_analysis_sha256": "eefa9903414242c577ad35081ccc89a7600dd79682f2b82b693a735eef896a78"
+    },
+    "launchers/v191_v187_full386_20260824/build_v191_fresh320_selection.py": {
+      "formal_sha256": "b8e9cf268197dcf4c9a5ceee68248fa787a0445ab884b09d1ccb82ecf4810ec4",
+      "packaged_sha256": "b8e9cf268197dcf4c9a5ceee68248fa787a0445ab884b09d1ccb82ecf4810ec4",
+      "status": "byte_exact"
+    },
+    "launchers/v191_v187_full386_20260824/analyze_objectnav_v191_full386.py": {
+      "formal_sha256": "48c3eb6e33b2f5a03e086c850a4caf0bdd8852e337476629c02027c3a22ff9fa",
+      "packaged_sha256": "48c3eb6e33b2f5a03e086c850a4caf0bdd8852e337476629c02027c3a22ff9fa",
+      "status": "byte_exact"
+    },
+    "launchers/v191_v187_full386_20260824/test_analyze_objectnav_v191_full386.py": {
+      "formal_sha256": "d6fd11128baeacc29c6d555058ba847a39e440ad013d9e9168b609c14a0f8ae8",
+      "packaged_sha256": "d6fd11128baeacc29c6d555058ba847a39e440ad013d9e9168b609c14a0f8ae8",
+      "status": "byte_exact"
+    }
+  },
+  "test_evidence": {
+    "v182_v183_worker_state_sync_tests": "34 passed",
+    "v189_v191_analysis_tests": "14 passed",
+    "v189_current_analyzer_replay": "byte-identical analysis.json"
+  }
+}

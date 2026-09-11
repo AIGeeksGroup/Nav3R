@@ -1,0 +1,30 @@
+{
+  "audit_projection_changed_fields": [
+    "schema"
+  ],
+  "audit_projection_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v179_global_semantic_b64_large66_r2_20260822/controller/selection_v6_audit_projection.json",
+  "audit_projection_schema": "nav3r-hm3d-objectnav-selection/v6-heldout-model",
+  "audit_projection_sha256": "a52dd4862056d781b3f09081abb545d807542b7dd1cb6ef4da49388d2bf5241a",
+  "auditor_sha256": "ef03171e8765f89b422d48ed64c3c4c14a3f8113081b1185125c44cbf866f97a",
+  "classification": "audit_schema_compatibility_only",
+  "metric_analyzer_uses_original_selection": true,
+  "model_data_records_metrics_thresholds_changed": false,
+  "postprocess_after_amendment_sha256": "78d8b0e169a8d1f1c6ab6b42c547c33a04b609fd4570aaabcb3bfa6792d48a83",
+  "postprocess_before_amendment_sha256": "36c3e9257f0cc24e079dc2fdc8c1637f17a04e6c60bf83c70f599e2dbce72d90",
+  "reason": "immutable v16 auditor accepts only v5/v6 selection schema labels",
+  "schema": "nav3r-v179-postprocess-amendment/v1",
+  "selection_invariant_checks": {
+    "all_official_goal_viewpoints": true,
+    "declared_episode_count_66": true,
+    "development_scene_overlap_zero": true,
+    "episode_count_66": true,
+    "model_scene_overlap_zero": true,
+    "no_goal_coordinates_for_policy": true,
+    "source_schema": true,
+    "unique_episode_identities": true
+  },
+  "source_selection_immutable": true,
+  "source_selection_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/v179_global_semantic_b64_large66_r2_20260822/selection.json",
+  "source_selection_schema": "nav3r-hm3d-objectnav-selection/v179-v16-compatible",
+  "source_selection_sha256": "3b83f0df74191430b0377a139868101ef685ce4b034e919e0f6ab34281a59515"
+}

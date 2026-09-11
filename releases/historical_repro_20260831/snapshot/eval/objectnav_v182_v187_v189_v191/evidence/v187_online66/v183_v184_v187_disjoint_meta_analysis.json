@@ -1,0 +1,213 @@
+{
+  "schema": "nav3r-objectnav-v183-v184-v187-disjoint-panel-meta-analysis/v1",
+  "status": "prospectively_fixed_before_v187_inspection_with_two_historical_panels",
+  "panel_count": 3,
+  "episode_count": 198,
+  "episode_identity_sets_disjoint": true,
+  "scene_count": 14,
+  "panel_roles": {
+    "v183": "historical first identity-fresh development panel",
+    "v184": "historical second identity-fresh confirmatory panel",
+    "v187": "third identity-fresh state-synchronized confirmation"
+  },
+  "source_status": {
+    "v183_positive_small_gain": true,
+    "v184_status": "failed",
+    "v184_failed_gates": [
+      "zplusm_action_update_acceptance_at_least_090"
+    ],
+    "v187_status": "passed"
+  },
+  "correct_vs_baseline": {
+    "success_010m": {
+      "larger_is_better": true,
+      "raw_correct_minus_baseline_episode_micro": 0.005050505050505051,
+      "benefit_episode_micro": 0.005050505050505051,
+      "benefit_scene_macro": 0.0106583892298178,
+      "pooled_scene_cluster_ci95": [
+        -0.035312306740878166,
+        0.0580609866324152
+      ],
+      "panel_stratified_scene_bootstrap_ci95": [
+        -0.035714285714285705,
+        0.06349206349206349
+      ],
+      "episode_direction": {
+        "positive": 14,
+        "ties": 171,
+        "negative": 13
+      },
+      "per_panel_benefit_episode_micro": {
+        "v183": 0.0,
+        "v184": -0.045454545454545456,
+        "v187": 0.06060606060606061
+      },
+      "scene_count": 14,
+      "bootstrap_seed": 2026082304,
+      "bootstrap_samples": 100000
+    },
+    "success_025m": {
+      "larger_is_better": true,
+      "raw_correct_minus_baseline_episode_micro": 0.10606060606060606,
+      "benefit_episode_micro": 0.10606060606060606,
+      "benefit_scene_macro": 0.10399481470910042,
+      "pooled_scene_cluster_ci95": [
+        0.04597069597069597,
+        0.16233795965938813
+      ],
+      "panel_stratified_scene_bootstrap_ci95": [
+        0.047619047619047616,
+        0.1523809523809524
+      ],
+      "episode_direction": {
+        "positive": 28,
+        "ties": 163,
+        "negative": 7
+      },
+      "per_panel_benefit_episode_micro": {
+        "v183": 0.030303030303030304,
+        "v184": 0.07575757575757576,
+        "v187": 0.21212121212121213
+      },
+      "scene_count": 14,
+      "bootstrap_seed": 2026082304,
+      "bootstrap_samples": 100000
+    },
+    "spl_010m": {
+      "larger_is_better": true,
+      "raw_correct_minus_baseline_episode_micro": -0.001366616919692167,
+      "benefit_episode_micro": -0.001366616919692167,
+      "benefit_scene_macro": -0.0005255457754020772,
+      "pooled_scene_cluster_ci95": [
+        -0.010442279176896649,
+        0.008651221738756775
+      ],
+      "panel_stratified_scene_bootstrap_ci95": [
+        -0.009705993346271346,
+        0.008766938868671791
+      ],
+      "episode_direction": {
+        "positive": 16,
+        "ties": 164,
+        "negative": 18
+      },
+      "per_panel_benefit_episode_micro": {
+        "v183": 0.00021282651139422593,
+        "v184": -0.016282579736593906,
+        "v187": 0.011969902466123178
+      },
+      "scene_count": 14,
+      "bootstrap_seed": 2026082304,
+      "bootstrap_samples": 100000
+    },
+    "spl_025m": {
+      "larger_is_better": true,
+      "raw_correct_minus_baseline_episode_micro": 0.03073822769803911,
+      "benefit_episode_micro": 0.03073822769803911,
+      "benefit_scene_macro": 0.029782627657414882,
+      "pooled_scene_cluster_ci95": [
+        0.01336271851744405,
+        0.04764127156823738
+      ],
+      "panel_stratified_scene_bootstrap_ci95": [
+        0.01579838905049972,
+        0.04429938875045267
+      ],
+      "episode_direction": {
+        "positive": 45,
+        "ties": 131,
+        "negative": 22
+      },
+      "per_panel_benefit_episode_micro": {
+        "v183": 0.0051224306219774945,
+        "v184": 0.0221075459448535,
+        "v187": 0.06498470652728634
+      },
+      "scene_count": 14,
+      "bootstrap_seed": 2026082304,
+      "bootstrap_samples": 100000
+    },
+    "soft_spl": {
+      "larger_is_better": true,
+      "raw_correct_minus_baseline_episode_micro": 0.008164256374531846,
+      "benefit_episode_micro": 0.008164256374531846,
+      "benefit_scene_macro": 0.007055892627044224,
+      "pooled_scene_cluster_ci95": [
+        -0.008834721901812437,
+        0.022623605358234513
+      ],
+      "panel_stratified_scene_bootstrap_ci95": [
+        -0.007317522309146911,
+        0.02306016160092092
+      ],
+      "episode_direction": {
+        "positive": 50,
+        "ties": 103,
+        "negative": 45
+      },
+      "per_panel_benefit_episode_micro": {
+        "v183": -0.0008080553722841951,
+        "v184": 0.0031668465464590955,
+        "v187": 0.022133977949420635
+      },
+      "scene_count": 14,
+      "bootstrap_seed": 2026082304,
+      "bootstrap_samples": 100000
+    },
+    "final_dtg_m": {
+      "larger_is_better": false,
+      "raw_correct_minus_baseline_episode_micro": -0.20126209053860017,
+      "benefit_episode_micro": 0.20126209053860017,
+      "benefit_scene_macro": 0.18056050185160663,
+      "pooled_scene_cluster_ci95": [
+        -0.16292449918818488,
+        0.5377129347561933
+      ],
+      "panel_stratified_scene_bootstrap_ci95": [
+        -0.13532097989028055,
+        0.5151537339307646
+      ],
+      "episode_direction": {
+        "positive": 55,
+        "ties": 93,
+        "negative": 50
+      },
+      "per_panel_benefit_episode_micro": {
+        "v183": 0.0038920196732788377,
+        "v184": 0.21172013109775656,
+        "v187": 0.38817412084476516
+      },
+      "scene_count": 14,
+      "bootstrap_seed": 2026082304,
+      "bootstrap_samples": 100000
+    },
+    "collision_per_action_rate": {
+      "larger_is_better": false,
+      "raw_correct_minus_baseline_episode_micro": 0.0005311654600237792,
+      "benefit_episode_micro": -0.0005311654600237792,
+      "benefit_scene_macro": -0.00051608854679545,
+      "pooled_scene_cluster_ci95": [
+        -0.001050020701977822,
+        -1.3116816706937547e-05
+      ],
+      "panel_stratified_scene_bootstrap_ci95": [
+        -0.0010781498343032775,
+        5.813807626760514e-05
+      ],
+      "episode_direction": {
+        "positive": 28,
+        "ties": 125,
+        "negative": 45
+      },
+      "per_panel_benefit_episode_micro": {
+        "v183": 0.0001058963825669428,
+        "v184": -0.0012841159455734919,
+        "v187": -0.0004152768170647882
+      },
+      "scene_count": 14,
+      "bootstrap_seed": 2026082304,
+      "bootstrap_samples": 100000
+    }
+  },
+  "interpretation": "The v187 contribution and the three-panel analysis rule were fixed before v187 results were inspected. v183 and v184 remain historical panels, so this meta-analysis complements rather than replaces each panel's own gate status."
+}

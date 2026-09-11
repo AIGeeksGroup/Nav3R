@@ -1,0 +1,34 @@
+{
+  "schema": "nav3r-objectnav-v191-runtime-partial-log-exposure/v1",
+  "observed_at": "2026-08-24T11:52:00+08:00",
+  "experiment_status_at_observation": "running",
+  "purpose": "verify that one disappeared slot process had completed normally rather than crashed",
+  "slot": 15,
+  "episode_indices": "300-319",
+  "slot_completion_evidence": {
+    "baseline_complete_rows": 20,
+    "correct_complete_rows": 20,
+    "raw_rgbd_complete_rows": 20,
+    "key_error_count": 0,
+    "interpretation": "normal completed slot"
+  },
+  "unplanned_output_exposure": {
+    "source": "tail -5 of the three slot15 condition logs",
+    "episode_indices_visible": [
+      318,
+      319
+    ],
+    "aggregate_or_condition_summary_read": false,
+    "bootstrap_or_gate_read": false
+  },
+  "post_exposure_invariants": {
+    "v191_model_changed": false,
+    "v191_thresholds_changed": false,
+    "v191_episode_selection_changed": false,
+    "v191_code_changed": false,
+    "v191_analysis_changed": false,
+    "v190_protocol_or_selection_changed_in_response": false,
+    "partial_values_used_for_any_decision": false
+  },
+  "required_handling": "retain the original preregistration and report this incidental two-episode log exposure; only the automatic complete fresh320/full386 analysis may support conclusions"
+}

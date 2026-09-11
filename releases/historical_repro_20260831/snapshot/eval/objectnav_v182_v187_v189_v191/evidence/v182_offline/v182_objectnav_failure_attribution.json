@@ -1,0 +1,48 @@
+{
+  "schema": "nav3r-v182-objectnav-failure-attribution/v1",
+  "pilot_episode_count": 2,
+  "expand_gate_passed": false,
+  "point_branch_live": {
+    "active_decisions": 21,
+    "quality_audited_decisions": 21,
+    "mean_abs_candidate_quality_gate": 0.17870393253508068
+  },
+  "paired_outcomes": {
+    "episode_200": {
+      "baseline_final_dtg_m": 0.20623522996902466,
+      "correct_final_dtg_m": 1.2471657991409302,
+      "baseline_success_025m": 1.0,
+      "correct_success_025m": 0.0,
+      "first_divergence_decision_index": 0,
+      "first_divergence_step": 12
+    },
+    "episode_203": {
+      "baseline_final_dtg_m": 0.10568982362747192,
+      "correct_final_dtg_m": 0.10568982362747192,
+      "all_14_targets_equal": true
+    }
+  },
+  "first_divergence": {
+    "policy_stage": "official_first_four_decisions_forced_frontier",
+    "baseline_selected_frontier_index": 0,
+    "correct_selected_frontier_index": 5,
+    "baseline_frontier_0_minus_5_margin": 0.025209426879882812,
+    "v182_relative_delta_frontier_5_minus_0": 0.030748367309570312,
+    "correct_frontier_5_minus_0_margin": 0.0055255889892578125,
+    "full_candidate_ground_argmax_equal": true,
+    "candidate_counts_equal": true,
+    "candidate_type_masks_equal": true,
+    "candidate_coordinate_max_abs_difference_m": 0.0000019073486328125,
+    "reconstruction_median_depth_error_m": 0.025156497955322266,
+    "reconstruction_p90_depth_error_m": 0.1892203688621521,
+    "ptv3_trusted_voxels": 56131,
+    "cumulative_points": 87791
+  },
+  "root_cause": "The quality gate measures reconstruction and local evidence but does not constrain ranking risk inside the candidate class actually executed by the deployed controller. A small differential residual flipped a near-tied forced-frontier decision and the closed loop amplified that first-step divergence.",
+  "required_next_repair": [
+    "audit and train on deployed active-class candidate ranking rather than global Ground argmax",
+    "include active-class baseline margin and point-source agreement in the trust gate",
+    "hard-abstain on unsupported early forced-frontier flips",
+    "preserve no-point and PTv3-zero exact baseline"
+  ]
+}

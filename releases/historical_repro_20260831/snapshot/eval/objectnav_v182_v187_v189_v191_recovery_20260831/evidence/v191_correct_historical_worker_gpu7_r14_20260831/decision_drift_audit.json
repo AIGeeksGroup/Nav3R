@@ -1,0 +1,74 @@
+{
+  "schema": "nav3r-objectnav-historical-decision-drift/v1",
+  "identity_sha256": "6450ac2dd91f69a3834d878c5b4c4854ef6aa1cbe1c467570eb89c1531ae12b6",
+  "decision_count": {
+    "historical": 6,
+    "reproduced": 6
+  },
+  "behavioral_decision_projection_exact": false,
+  "differing_behavioral_decisions": [
+    {
+      "decision_index": 5,
+      "historical": {
+        "step": 152,
+        "phase": "navigation",
+        "decision_reason": "object_waypoint_validation",
+        "target_world": [
+          -1.7048530578613281,
+          -0.4708614647388458,
+          -1.8589032888412476
+        ],
+        "is_object_target": true,
+        "raw_model_target_world": [
+          -1.7048530578613281,
+          -0.4708614647388458,
+          -1.8589032888412476
+        ],
+        "raw_model_is_object_target": true,
+        "failed_object_recovery_requested": false,
+        "model_ranked_frontier_fallback": null,
+        "object_confirmation_count": 2,
+        "object_candidate_count": 121,
+        "frontier_candidate_count": 11,
+        "selected_object_index": 52,
+        "selected_frontier_index": null,
+        "ground_argmax": 52,
+        "decision_argmax": 1,
+        "candidate_local_control_mode": null,
+        "nav3r_adapter_kind": "candidate_local_v182",
+        "nav3r_point_branch_active": true
+      },
+      "reproduced": {
+        "step": 152,
+        "phase": "navigation",
+        "decision_reason": "object_waypoint_validation",
+        "target_world": [
+          -1.7048531770706177,
+          -0.4708614647388458,
+          -1.8589032888412476
+        ],
+        "is_object_target": true,
+        "raw_model_target_world": [
+          -1.7048531770706177,
+          -0.4708614647388458,
+          -1.8589032888412476
+        ],
+        "raw_model_is_object_target": true,
+        "failed_object_recovery_requested": false,
+        "model_ranked_frontier_fallback": null,
+        "object_confirmation_count": 2,
+        "object_candidate_count": 121,
+        "frontier_candidate_count": 11,
+        "selected_object_index": 52,
+        "selected_frontier_index": null,
+        "ground_argmax": 52,
+        "decision_argmax": 1,
+        "candidate_local_control_mode": null,
+        "nav3r_adapter_kind": "candidate_local_v182",
+        "nav3r_point_branch_active": true
+      }
+    }
+  ],
+  "maximum_absolute_ground_logit_difference": 0.00016307830810546875,
+  "maximum_absolute_decision_logit_difference": 1.52587890625e-05
+}
