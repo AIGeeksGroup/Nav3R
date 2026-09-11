@@ -1,0 +1,70 @@
+{
+  "changed_operational_buffers": {
+    "epoch_fraction": {
+      "after": 0.09799999743700027,
+      "before": 0.9900000095367432
+    },
+    "train_total_images": {
+      "after": 400.0,
+      "before": 800.0
+    },
+    "train_total_samples": {
+      "after": 50.0,
+      "before": 100.0
+    }
+  },
+  "child": {
+    "path": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step50/model.safetensors",
+    "sha256": "5b4edfa6e74b80a0f8ae7ac44b7fedfd4a597657a7078e3edafbe8c87a7d5d68"
+  },
+  "extra_child_keys": [
+    "net.aggregator.hint_local_gate.0.bias",
+    "net.aggregator.hint_local_gate.0.weight",
+    "net.aggregator.hint_local_gate.1.bias",
+    "net.aggregator.hint_local_gate.1.weight",
+    "net.aggregator.hint_local_gate.3.bias",
+    "net.aggregator.hint_local_gate.3.weight"
+  ],
+  "extra_parent_keys": [],
+  "groups": {
+    "backbone_other": {
+      "changed_key_count": 0,
+      "delta_l2": 0.0,
+      "key_count": 1210,
+      "max_absolute_delta": 0.0,
+      "relative_l2": 0.0
+    },
+    "camera_head": {
+      "changed_key_count": 69,
+      "delta_l2": 0.11743926352228351,
+      "key_count": 69,
+      "max_absolute_delta": 3.6250799894332886e-05,
+      "relative_l2": 0.0008092388982397302
+    },
+    "depth_head": {
+      "changed_key_count": 62,
+      "delta_l2": 0.09612581455958195,
+      "key_count": 62,
+      "max_absolute_delta": 0.00012186728417873383,
+      "relative_l2": 0.0009757436583337598
+    },
+    "hint_adapter": {
+      "changed_key_count": 5,
+      "delta_l2": 0.01551395192910567,
+      "key_count": 5,
+      "max_absolute_delta": 7.773720426484942e-05,
+      "relative_l2": 0.0004196481260961524
+    },
+    "point_head": {
+      "changed_key_count": 0,
+      "delta_l2": 0.0,
+      "key_count": 62,
+      "max_absolute_delta": 0.0,
+      "relative_l2": 0.0
+    }
+  },
+  "parent": {
+    "path": "experiments/phase2_train_20260721/phase2_maskconf_guarded_pose_s100/model.safetensors",
+    "sha256": "c4b9dbedd85e568539a48f765be4de781cedaa8ae525f670527e045938040916"
+  }
+}

@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.csv text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+
+# Frozen experiment evidence has its own SHA256 manifest.
+# Preserve those files byte-for-byte across platforms.
+20260723/** -text
+
+# Preserve the line endings of this already-vendored upstream subtree.
+mvsplat/src/model/encoder/backbone/unimatch/** -text

@@ -1,0 +1,77 @@
+{
+  "status": "predeclared_after_phase3an_failure_before_phase3ap_implementation_or_evaluation",
+  "purpose": "Preserve the reliability-ranking benefit of explicit pose uncertainty without changing the sequence-wide amount of local MVSplat hint fusion, which is the diagnosed cause of Phase3an depth-scale regression.",
+  "parent_failure": {
+    "report": "reports/phase3an_pose_uncertainty_local_confidence_seed42.json",
+    "report_sha256": "b558dd5aedef63b39895a65b8f8a09de9e5f0d2bbf65bbda8f4fee6dbe32d451",
+    "accepted": false,
+    "clean_depth_average_candidate_over_parent": 1.0001828796652543,
+    "noise_depth_average_candidate_over_parent": {
+      "20260721": 1.0065962820282488,
+      "20260722": 1.0089579161867834,
+      "20260723": 1.003175522009266
+    },
+    "raw_and_reliability_diagnosis": "All three noisy pairs kept Raw Accuracy/Completeness inside the 0.5% guardrail and materially corrected confidence reliability, but every pair failed the predeclared no-depth-average-regression gate."
+  },
+  "hypothesis": {
+    "cause": "Directly multiplying patch confidence by per-frame pose reliability lowers the sequence-wide local-hint fusion mass. This changes global depth scale even when the intended intervention is only to redistribute trust between frames.",
+    "single_structural_change": "Add per-sequence log-odds reliability biases, then solve one scalar offset per sequence so the sum of calibrated local gates over valid patches exactly equals the no-pose-uncertainty baseline.",
+    "expected_effect": "Uncertain frames receive less relative trust and reliable frames receive more, while total local-hint fusion mass and therefore global depth scale remain anchored."
+  },
+  "implementation_constraints": {
+    "training": false,
+    "checkpoint_search": false,
+    "hyperparameter_sweep": false,
+    "uncertainty_references_unchanged": true,
+    "minimum_reliability_unchanged": 0.2,
+    "per_sequence_mass_constraint": true,
+    "zero_uncertainty_must_be_bit_exact_identity": true,
+    "normalization_has_no_tunable_coefficient": true
+  },
+  "stage_a": {
+    "training_seed": 42,
+    "weights": "experiments/phase3_train_20260721/phase3_phase3x_ratio_preserved_global_seed42_n500_step400/model.safetensors",
+    "weights_sha256": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+    "noise_seed": 20260721,
+    "pose_residual_scale": 0.1,
+    "pose_residual_sampling": "trajectory",
+    "camera_policy": "input_both",
+    "scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+    "candidate_only_evaluation": true,
+    "parent_metrics_are_reused_and_sha256_verified": true
+  },
+  "stage_a_acceptance": {
+    "raw_accuracy_max_regression_fraction": 0.005,
+    "raw_completeness_max_regression_fraction": 0.005,
+    "metric_accuracy_max_regression_fraction": 0.005,
+    "metric_completeness_max_regression_fraction": 0.005,
+    "normal_metric_min_retention_fraction": 0.99,
+    "individual_depth_metric_max_regression_fraction": 0.05,
+    "depth_average_candidate_over_parent_max": 1.0,
+    "shared_geometry_trajectory_must_match": true,
+    "candidate_correlation_must_be_negative": true,
+    "candidate_high_minus_low_error_must_be_negative": true,
+    "minimum_correlation_improvement": 0.02,
+    "minimum_gap_improvement": 0.005,
+    "both_reliability_improvements_required": true,
+    "local_gate_mass_relative_error_max": 1e-6,
+    "raw_accuracy_and_completeness_are_primary": true
+  },
+  "stage_b_only_if_stage_a_passes": {
+    "training": false,
+    "training_seeds": [42, 123, 777],
+    "noise_seeds": [20260721, 20260722, 20260723],
+    "complete_pair_count": 9,
+    "all_pairs_must_pass": true,
+    "each_seed_uses_its_own_phase3ah_parent": true,
+    "clean_identity_required_for_each_seed": true,
+    "same_stage_a_gates_apply": true
+  },
+  "promotion_policy": {
+    "development_candidate_only": true,
+    "phase3am_remains_official_baseline": true,
+    "new_disjoint_blind_holdout_required_for_replacement": true
+  },
+  "official_test_set_used": false,
+  "navigation_allowed": false
+}

@@ -1,0 +1,27 @@
+name: lightweight-validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight test dependencies
+        run: python -m pip install --upgrade pytest numpy opencv-python-headless
+      - name: Verify public package
+        run: python scripts/verify_github_release.py
+      - name: Run bridge and policy tests
+        run: |
+          python -m pytest -q \
+            nav3r/tests/test_correctnav_bridge.py \
+            nav3r/tests/test_r2r_closed_loop.py \
+            nav3r/tests/test_navigation_proxy.py \
+            nav3r/tests/test_official_threeway_20260723.py
+      - name: Verify frozen reconstruction evidence
+        run: python 20260723/scripts/verify_package.py

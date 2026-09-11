@@ -1,0 +1,18 @@
+{
+  "schema": "nav3r-habitat-render-smoke/v1",
+  "status": "complete",
+  "formal_r2r_result": false,
+  "scene": "/root/userdata/worldmodel_dev/assets/mesh3d/mc-e02e1ce581.glb",
+  "habitat_sim": "0.3.3",
+  "gpu_device_id": 0,
+  "sensor_shape": [
+    256,
+    256,
+    4
+  ],
+  "first_frame_mean": 123.4610366821289,
+  "second_frame_mean": 124.82740020751953,
+  "frames_differ": true,
+  "action": "turn_left_30_degrees",
+  "note": "This verifies EGL rendering and action stepping only. It is not an R2R-CE metric and does not substitute for MP3D."
+}

@@ -1,0 +1,58 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+runtime/
+CorrectNav/
+Nav-R1/
+
+# Model weights and large artifacts
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.onnx
+*.tar
+*.tar.gz
+weights/
+checkpoints/
+
+# Datasets and experiment outputs
+/data/
+/datasets/
+habitat-data-*/
+experiments/
+outputs/
+output/
+logs/
+eval_results/
+demo_cache/
+nav3r/visualization/runs/
+.gradio/
+
+# Generated geometry/media
+*.ply
+*.glb
+*.obj
+*.mp4
+
+# Credentials and local connection settings
+.env
+*.pem
+*.key
+id_rsa*
+.codex*
+.remote*
+
+# Editors and operating-system files
+.vscode/
+.idea/
+*.code-workspace
+desktop.ini
+.DS_Store

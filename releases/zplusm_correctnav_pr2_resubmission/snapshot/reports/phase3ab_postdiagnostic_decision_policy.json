@@ -1,0 +1,77 @@
+{
+  "status": "preregistered_while_phase3ab_is_running",
+  "purpose": "Use the Phase3ab result to choose one reconstruction mechanism without post-hoc parameter fishing.",
+  "authoritative_diagnostic": {
+    "report": "reports/phase3ab_step350_input_pose_oracle.json",
+    "checkpoint": "phase3aa seed42 step350",
+    "validation_scene_manifest": "configs/data_splits/hm3d_nav3r_v1_val.txt",
+    "official_test_set_used": false
+  },
+  "fixed_gate": {
+    "raw_accuracy_max_regression": 0.005,
+    "raw_completeness_max_regression": 0.005,
+    "raw_normal_consistency_max_regression": 0.01,
+    "minimum_raw_accuracy_or_completeness_improvement": 0.02,
+    "each_consistency_metric_max_regression": 0.05,
+    "consistency_average_must_not_regress": true,
+    "metric_accuracy_max_regression": 0.005,
+    "metric_completeness_max_regression": 0.005,
+    "metric_normal_consistency_max_regression": 0.01,
+    "required_training_seeds": [42, 123, 777]
+  },
+  "decision_tree": [
+    {
+      "condition": "phase3ab_pose_is_dominant_geometry_blocker_is_false",
+      "action": "Stop all pose-prior work and redesign depth supervision from per-view metric depth residuals. Do not change any pose or camera-fusion parameter."
+    },
+    {
+      "condition": "phase3ab_pose_is_dominant_geometry_blocker_is_true",
+      "action": "Before training, separate supplied extrinsics from supplied intrinsics on the identical checkpoint and validation scenes. This is required because Phase3ab changes both and cannot by itself attribute the gain to pose."
+    },
+    {
+      "condition": "supplied_extrinsics_explain_the_geometry_gain",
+      "action": "Implement one shared external-pose path: the exact same prepared input pose must drive MVSplat hint generation and final depth unprojection. Predicted Stream3R pose remains available as a fallback and as an independent diagnostic; the default changes only in an explicitly selected production policy."
+    },
+    {
+      "condition": "supplied_intrinsics_explain_a_material_fraction_of_the_gain",
+      "action": "Use calibrated input intrinsics together with the shared external pose. Intrinsics are not tuned on validation; they are sensor calibration inputs already required by MVSplat."
+    },
+    {
+      "condition": "the_shared_input_camera_policy_is_implemented_and_unit_verified",
+      "action": "Evaluate the frozen Phase1 model and all existing Phase3x step50 models for seeds 42, 123, and 777 under the same clean input-camera policy. No retraining or checkpoint search is allowed in this comparison."
+    },
+    {
+      "condition": "all_three_phase3x_models_pass_the_frozen_system_gate",
+      "action": "Require a same-policy incremental audit against Phase1, then promote the three frozen Phase3x parents to local-confidence training."
+    },
+    {
+      "condition": "any_phase3x_seed_fails_the_frozen_system_gate",
+      "action": "Do not start local-confidence training. Use the paired Phase1/Phase3x input-camera results to decide whether the remaining error is model depth or external-pose sensitivity; change only that mechanism."
+    },
+    {
+      "condition": "three_global_seeds_and_local_confidence_all_pass",
+      "action": "Run the fixed training-only empirical pose-residual grid at scales 0.1, 0.25, and 1.0 with seeds 20260721, 20260722, and 20260723. The same perturbed external pose must feed both hint generation and final unprojection."
+    }
+  ],
+  "same_policy_incremental_audit": {
+    "reference": "Phase1 evaluated with the identical clean input-camera policy",
+    "per_seed_max_regression": {
+      "raw_accuracy": 0.005,
+      "raw_completeness": 0.005,
+      "raw_normal_consistency": 0.01,
+      "metric_accuracy": 0.005,
+      "metric_completeness": 0.005,
+      "metric_normal_consistency": 0.01
+    },
+    "aggregate_requirement": "The mean over Phase3x seeds must improve Raw Accuracy or Raw Completeness by at least 0.5% versus the same-policy Phase1 reference."
+  },
+  "prohibited_actions": [
+    "random_hyperparameter_sweeps",
+    "changing_pose_and_depth_training_in_one_experiment",
+    "treating_clean_HM3D_pose_as_a_production_result",
+    "using_different_sampled_pose_errors_for_baseline_and_candidate",
+    "starting_local_confidence_before_three_global_seeds_pass",
+    "selecting_on_the_official_test_set",
+    "starting_navigation_during_the_current_reconstruction_only_scope"
+  ]
+}

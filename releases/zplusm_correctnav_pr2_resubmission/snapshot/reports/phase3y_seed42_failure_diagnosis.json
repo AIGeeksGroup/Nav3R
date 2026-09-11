@@ -1,0 +1,68 @@
+{
+  "status": "complete_no_candidate",
+  "selection_report": {
+    "path": "reports/phase3_phase3y_accum2_ratio_preserved_global_seed42_n1000_checkpoint_selection.json",
+    "sha256": "9a96ff883af58d3fd44f592f90bad27882ea34126979fcbf043f1af74790b113"
+  },
+  "evaluated_checkpoint_grid": [50, 100, 150, 200, 250, 300, 350, 400, 450, 500],
+  "eligible_checkpoint_count": 0,
+  "closest_checkpoint": {
+    "name": "step150",
+    "raw_accuracy_change_percent": -1.5053607030377158,
+    "raw_completeness_change_percent": 0.31485917368717,
+    "raw_normal_consistency_change_percent": -1.440019486531884,
+    "metric_completeness_change_percent": 0.5370445235228667,
+    "consistency_metric_gate": true,
+    "normalized_gate_violations": {
+      "material_improvement_shortfall": 0.247319648481142,
+      "raw_normal_consistency_excess": 0.440019486531884,
+      "metric_completeness_excess": 0.0740890470457334
+    },
+    "dominant_violation": "raw_normal_consistency"
+  },
+  "curve_diagnosis": {
+    "early_checkpoints": "Steps 50 and 100 preserve the metric and consistency gates but improve Raw Accuracy by only 1.000270% and 0.921478%, while Raw NC regresses by 1.202210% and 1.474642%.",
+    "middle_checkpoint": "Step150 is the closest point: the Accuracy signal rises to 1.505361% and global consistency still passes, but Raw NC is outside tolerance and metric Completeness narrowly misses.",
+    "late_checkpoints": "After step150, the material Accuracy signal fades and global trajectory-scale error eventually exceeds 5%; extending the same objective does not solve the failure.",
+    "accumulation_conclusion": "Accumulation2 reduces some matched-exposure variance but also removes the isolated greater-than-2% seed42 peak seen in Phase3x. Increasing accumulation again is not the next action."
+  },
+  "training_loss_scale_audit": {
+    "logged_update_count": 50,
+    "surface_normal_term_mean": 0.663118998408318,
+    "current_surface_normal_weight": 0.05,
+    "current_surface_normal_weighted_mean": 0.0331559499204159,
+    "total_consistency_weighted_mean": 0.423737159371376,
+    "total_training_loss_mean": 3.86223781347275
+  },
+  "next_single_variable_intervention": {
+    "phase": "phase3z_normal075_accum2_global",
+    "changed_variable": "surface_normal_weight",
+    "old_value": 0.05,
+    "new_value": 0.075,
+    "unchanged": [
+      "accumulation=2",
+      "1000 training batches",
+      "500 optimizer updates",
+      "point_coverage_weight=0.10",
+      "pose_global_scale_weight=0.50",
+      "depth_global_scale_weight=0.10",
+      "relative_rms anti-forgetting weight=500",
+      "base learning rate=5e-6",
+      "camera learning-rate multiplier=0.30",
+      "ratio-preserving scheduler",
+      "freeze=hint_camera_depth_no_local",
+      "deterministic training",
+      "fixed HM3D held-out validation gate"
+    ],
+    "magnitude_rationale": "A 50% normal-weight increase targets the dominant 44.0%-of-tolerance excess. It adds only about 0.01658 to the mean loss, approximately 3.91% of the existing consistency contribution and 0.43% of total training loss, so it is a controlled correction rather than a broad retune.",
+    "automatic_fallback": false
+  },
+  "prohibited_next_actions": [
+    "phase3y multiseed replication",
+    "accumulation4 without new evidence",
+    "coverage or scale-weight changes in the same experiment",
+    "local-confidence training",
+    "official-test evaluation",
+    "navigation"
+  ]
+}
