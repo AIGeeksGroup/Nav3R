@@ -25,6 +25,7 @@ def main():
     for name in ('code', 'data', 'weights', 'mvsplat', 'output'):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--gpu', type=int, choices=[4,5,6,7], required=True)
+    p.add_argument('--dependency-overlay', type=Path)
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
     for f, expected in [(a.weights, '68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1'),
@@ -44,7 +45,17 @@ def main():
                   'selected_by':'input completeness before inference; no outcome selection', 'training':False,
                   'command':cmd,'gpu':a.gpu,'code_sha256':{x:sha(a.code/x) for x in ['nav3r/eval/in_domain.py','nav3r/eval/common.py','stream3r/models/stream3r.py']}}
     (a.output/'preregistration.json').write_text(json.dumps(provenance,indent=2)+'\n')
-    env = dict(os.environ,CUDA_VISIBLE_DEVICES=str(a.gpu),PYTHONPATH=':'.join(str(x) for x in [a.code,a.code/'stream3r',a.code/'mvsplat']))
+    paths = [a.code, a.code/'stream3r', a.code/'mvsplat']
+    if a.dependency_overlay:
+        if not a.dependency_overlay.is_dir(): raise FileNotFoundError(a.dependency_overlay)
+        paths.append(a.dependency_overlay)
+    env = dict(os.environ,CUDA_VISIBLE_DEVICES=str(a.gpu),PYTHONPATH=':'.join(map(str, paths)))
+    (a.output/'runtime_environment.json').write_text(json.dumps({
+        'python':sys.executable, 'python_version':sys.version,
+        'dependency_overlay':str(a.dependency_overlay) if a.dependency_overlay else None,
+        'pythonpath':paths and list(map(str, paths)),
+        'runner_sha256':sha(Path(__file__)),
+    },indent=2)+'\n')
     start=time.monotonic()
     with (a.output/'run.log').open('w') as f:
         rc=subprocess.call(cmd,cwd=a.code,env=env,stdout=f,stderr=subprocess.STDOUT)

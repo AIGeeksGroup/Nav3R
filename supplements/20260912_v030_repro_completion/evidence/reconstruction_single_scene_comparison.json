@@ -1,0 +1,64 @@
+{
+  "scene": "hm3d-QHhQZWdMpGJ",
+  "num_views": 8,
+  "scope": "one availability-selected scene, not a full benchmark",
+  "reference_sha256": "93dfb2aa7e8144361eb290cff26b8e563af4ee518b39c93b0c630b7f1db8741d",
+  "observed_sha256": "4e782d45f2b4173340ace5407eb9dc79e09223a9dd01a9633747fa019dc110cf",
+  "finite_metrics_and_matching_scene": true,
+  "bitwise_metric_reproduction": false,
+  "performance_acceptance_threshold": null,
+  "retrospective_tolerance_not_selected": true,
+  "difference_cause": "not isolated; recovered evaluator and runtime are not certified as the original byte-identical environment",
+  "metrics": {
+    "raw_acc": {
+      "historical": 0.27995736222253903,
+      "observed": 0.27946001167470663,
+      "observed_minus_historical": -0.0004973505478323981
+    },
+    "raw_comp": {
+      "historical": 0.2566029820704104,
+      "observed": 0.25619368975288526,
+      "observed_minus_historical": -0.00040929231752512285
+    },
+    "metric_acc": {
+      "historical": 0.27099495115972594,
+      "observed": 0.26975242905754604,
+      "observed_minus_historical": -0.0012425221021798993
+    },
+    "metric_comp": {
+      "historical": 0.24189706152334967,
+      "observed": 0.24101146408552362,
+      "observed_minus_historical": -0.0008855974378260412
+    },
+    "metric_nc": {
+      "historical": 0.7542575805137622,
+      "observed": 0.7560924994123792,
+      "observed_minus_historical": 0.0018349188986169773
+    },
+    "depth_scale_consistency": {
+      "historical": 0.09571396559476852,
+      "observed": 0.09622334688901901,
+      "observed_minus_historical": 0.0005093812942504883
+    },
+    "hint_coverage": {
+      "historical": 0.07677992433309555,
+      "observed": 0.07677561789751053,
+      "observed_minus_historical": -4.306435585021973e-06
+    },
+    "hint_count": {
+      "historical": 124539.0,
+      "observed": 124532.0,
+      "observed_minus_historical": -7.0
+    },
+    "geometry_trajectory_ate_sim3": {
+      "historical": 0.0005488784905527237,
+      "observed": 4.640332471870236e-07,
+      "observed_minus_historical": -0.0005484144573055366
+    },
+    "trajectory_ate_sim3": {
+      "historical": 2.6973223173155185,
+      "observed": 2.684757621233443,
+      "observed_minus_historical": -0.012564696082075333
+    }
+  }
+}

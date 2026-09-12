@@ -8,6 +8,7 @@
 2. **重新生成导航缓存/训练输入**：读 [CACHE_REGENERATION_ZH.md](CACHE_REGENERATION_ZH.md)。自有数据与公开依赖分开获取，不上传约136GiB供体缓存或约117GiB训练特征缓存。
 3. **重建输入与真实静态图**：读 [RECONSTRUCTION_AND_FIGURES_ZH.md](RECONSTRUCTION_AND_FIGURES_ZH.md)。静态点云/深度/相机数组不是视频，本次单独补齐可取得的必要切片。
 4. **是否全部可复现**：以 [STATUS.json](STATUS.json) 和后续验收回执为准，不用“已上传”替代模型运行或训练验收。
+5. **恢复连接后的最新进展**：读 [20260912_恢复连接后核验报告_ZH.md](20260912_恢复连接后核验报告_ZH.md)，含实际GPU单场景重建结果与HF额度阻塞。
 
 ## 发布范围与尚未闭合项
 
@@ -25,6 +26,8 @@
 ## 三组补传资产
 
 HF目标新前缀：`experiments/nav3r_v030_repro_completion_20260912`，不改已有文件。
+
+**2026-09-12上传状态**：SSH已经恢复；HF鉴权通过，但本次约583MiB上传在提交阶段被“Private repository storage limit reached”拒绝。随后只读核查确认仓库仍为原commit `51538542907802c566f5f1cf7dfaa49e36729c16`，目标新目录已发布文件数为0。**不能将已传输字节当作发布成功**。未删除旧文件、未改变可见性；需要仓库所有者解决私有存储额度后再上传。见 [核查回执](evidence/completion_hub_after_rejection_20260912.json)。
 
 |归档|压缩字节|用途|
 |---|---:|---|
