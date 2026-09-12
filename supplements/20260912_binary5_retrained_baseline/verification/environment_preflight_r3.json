@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "module": "lightning",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-nav3r-reconstruction/lib/python3.10/site-packages/lightning/__init__.py"
+    },
+    {
+      "module": "hydra",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-mtu3d/lib/python3.10/site-packages/hydra/__init__.py"
+    },
+    {
+      "module": "rootutils",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-nav3r-reconstruction/lib/python3.10/site-packages/rootutils/__init__.py"
+    },
+    {
+      "module": "pl_bolts",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/physbench_binary5_reproduction_20260912/training_dependency_overlay_r1/pl_bolts/__init__.py"
+    },
+    {
+      "module": "stream3r.train",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/physbench_binary5_reproduction_20260912/frozen_code/stream3r/train.py"
+    },
+    {
+      "module": "stream3r.models.multiview_dust3r_module",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/physbench_binary5_reproduction_20260912/frozen_code/stream3r/models/multiview_dust3r_module.py"
+    },
+    {
+      "module": "stream3r.data.multiview_dust3r_datamodule",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/physbench_binary5_reproduction_20260912/frozen_code/stream3r/data/multiview_dust3r_datamodule.py"
+    },
+    {
+      "module": "stream3r.dust3r.datasets_cut3r.hm3d",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/physbench_binary5_reproduction_20260912/frozen_code/stream3r/dust3r/datasets_cut3r/hm3d.py"
+    },
+    {
+      "module": "src.model.encoder.encoder_costvolume",
+      "passed": true,
+      "origin": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/physbench_binary5_reproduction_20260912/frozen_code/mvsplat/src/model/encoder/encoder_costvolume.py"
+    }
+  ],
+  "versions": {
+    "torch": "2.5.0",
+    "torchvision": "0.20.0",
+    "lightning": "2.5.0",
+    "pytorch-lightning": "1.9.5",
+    "lightning-bolts": "0.7.0",
+    "numpy": "1.26.4",
+    "omegaconf": "2.3.0",
+    "hydra-core": "1.3.2",
+    "timm": "1.0.28",
+    "safetensors": "0.8.0"
+  },
+  "python": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-nav3r-reconstruction/bin/python",
+  "copied_frozen_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/nav3r_v030_supplement_20260911/independent_audit_20260912/supplements/20260911_v030_cpl/components/reconstruction_frozen_release",
+  "code": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_binary5_reproduction_20260912/portable_workspace_audit_r1/runtime/publication/physbench_binary5_reproduction_20260912/frozen_code",
+  "source_hashes": {
+    "stream3r/train.py": "399fd3fa9c934b32489062cfa3a0223bbeeed91e9c43e77f8fce894041d30672",
+    "stream3r/models/multiview_dust3r_module.py": "8876b3c8c2e0d673aa57cbe11215c9720389362d4664256a0fc980c2a4dadf89",
+    "stream3r/models/stream3r.py": "3a3debe011d7239d8f35a5aded7a3fecbacd327e9f30addb585ceded2d0fe75b",
+    "stream3r/data/multiview_dust3r_datamodule.py": "92621d468334b305f4b9be2300902253aba397cf2f7cf5ab70df10bac1696daf",
+    "stream3r/dust3r/datasets_cut3r/hm3d.py": "94955e00b4fd345a9f08e0236135833e7e45bf4e4bd853657c0280588c93da03"
+  },
+  "added_empty_rootutils_marker_only": true,
+  "gpu_used": false,
+  "training_started": false
+}
