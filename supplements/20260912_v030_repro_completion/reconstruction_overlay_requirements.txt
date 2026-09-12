@@ -1,0 +1,17 @@
+# Compatibility overlay only; does not replace the PyTorch/CUDA environment.
+# Install with --no-deps --target NEW_DIRECTORY, prepend it via PYTHONPATH.
+# wandb/colorspacious/svg.py pins follow the frozen MVSplat requirements.
+numpy==1.26.4
+scikit-video==1.1.11
+wandb==0.17.0
+docker-pycreds==0.4.0
+GitPython==3.1.43
+gitdb==4.0.11
+smmap==5.0.1
+protobuf==4.25.3
+sentry-sdk==2.6.0
+setproctitle==1.3.3
+colorspacious==1.1.2
+svg.py==1.4.3
+imageio==2.34.1
+beartype==0.18.5

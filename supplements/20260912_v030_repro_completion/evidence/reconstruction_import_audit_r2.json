@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "module": "skvideo.io",
+      "passed": true
+    },
+    {
+      "module": "wandb",
+      "passed": true
+    },
+    {
+      "module": "src.model.encoder",
+      "passed": true
+    },
+    {
+      "module": "src.model.encoder.encoder_costvolume",
+      "passed": true
+    },
+    {
+      "module": "nav3r.eval.in_domain",
+      "passed": true
+    },
+    {
+      "module": "open3d_numpy_roundtrip",
+      "passed": true
+    }
+  ],
+  "versions": {
+    "numpy": "1.26.4",
+    "torch": "2.5.0",
+    "open3d": "0.17.0",
+    "scikit-video": "1.1.11",
+    "wandb": "0.17.0",
+    "scipy": "1.15.3"
+  }
+}

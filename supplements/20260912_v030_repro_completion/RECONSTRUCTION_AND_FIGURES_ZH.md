@@ -16,6 +16,21 @@
 
 用户已允许新机生成缺失数据：有原始K/Pose、渲染配置和对应场景时可先在已有帧上验证RGB/Depth一致再补缺帧。没有原始轨迹时只能生成**另行标识的新复现实验数据集**；不能冒充旧表II输入或直接覆盖论文指标。五通道训练后置，不能为补权重而偷偷换训练集。
 
+### 单例环境预检与隔离依赖
+
+2026-09-12独立运行暴露了现有环境未安装`skvideo`以及MVSplat延迟导入的`wandb`。前两次运行在加载阶段退出，不能计作性能失败或成功。新增独立依赖目录，不修改共享环境或冻结源码：
+
+```bash
+PY=/path/to/physbench-nav3r-reconstruction/bin/python
+OVERLAY=/data/physbench_reconstruction_dependency_overlay
+$PY -m pip install --no-deps --target "$OVERLAY" -r reconstruction_overlay_requirements.txt
+CODE=/path/to/supplements/20260911_v030_cpl/components/reconstruction_frozen_release
+export PYTHONPATH="$CODE:$CODE/stream3r:$CODE/mvsplat:$OVERLAY"
+WANDB_MODE=disabled $PY tools/preflight_reconstruction_imports.py --output /data/reconstruction_import_audit.json
+```
+
+预检包含实际MVSplat编码器的延迟导入及Open3D/NumPy数组往返，不只是`--help`。通过后再执行`tools/run_reconstruction_check.py`，提供`--code/--data/--weights/--mvsplat/--output/--gpu 5 --dependency-overlay "$OVERLAY"`；输出必须为新目录。此依赖覆盖层不是原训练环境逐包复刻；数值对照另行报告，不能仅凭导入成功宣称表II重现。
+
 ## B. 外部27序列：不用重传公开数据
 
 原 manifest：`../20260911_v030_cpl/components/diagnostics/configs/nav3r_external_blind_v1.json`；其SHA为 `7dec5cad207be8a42220f461e782b7fae8b5756cad7c4883488b6b12628d3046`。

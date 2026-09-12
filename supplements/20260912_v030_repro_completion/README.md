@@ -8,6 +8,7 @@
 2. **重新生成导航缓存/训练输入**：读 [CACHE_REGENERATION_ZH.md](CACHE_REGENERATION_ZH.md)。自有数据与公开依赖分开获取，不上传约136GiB供体缓存或约117GiB训练特征缓存。
 3. **重建输入与真实静态图**：读 [RECONSTRUCTION_AND_FIGURES_ZH.md](RECONSTRUCTION_AND_FIGURES_ZH.md)。静态点云/深度/相机数组不是视频，本次单独补齐可取得的必要切片。
 4. **是否全部可复现**：以 [STATUS.json](STATUS.json) 和后续验收回执为准，不用“已上传”替代模型运行或训练验收。
+5. **最新发布验收**：读 [20260912_HF历史分片清理与补充发布验收_ZH.md](20260912_HF历史分片清理与补充发布验收_ZH.md)。补充包现已发布并从HF独立恢复全部1,325个文件；此前GPU单场景核验及额度失败记录仍保留。
 
 ## 发布范围与尚未闭合项
 
@@ -26,6 +27,8 @@
 
 HF目标新前缀：`experiments/nav3r_v030_repro_completion_20260912`，不改已有文件。
 
+**2026-09-12最新上传状态：已发布并核验通过。** 用户明确授权永久删除此前回退的唯一4,294,502,400字节历史LFS分片后，约583MiB补充包成功提交到固定HF版本 `d8345658943f3adda9f36f6eb1276a7c1194294a`。从全新服务器缓存实际下载、解包并校验1,325/1,325个文件通过；原main的2,633个路径均未删除或修改，Git历史没有重写。见 [发布与独立恢复回执](evidence/completion_published_verification_20260912.json)。此前额度拒绝的[历史回执](evidence/completion_hub_after_rejection_20260912.json)仍保留，不代表当前状态。
+
 |归档|压缩字节|用途|
 |---|---:|---|
 |cache_regeneration.tar.gz|132,136,373|本项目供体采集记录、选择、索引、必要历史适配器；没有大特征缓存|
@@ -34,10 +37,10 @@ HF目标新前缀：`experiments/nav3r_v030_repro_completion_20260912`，不改�
 
 三组合计610,899,731字节，约582.6MiB；`asset_manifest.json`列出1325个文件的大小、SHA及归档映射。自有数据/权重只保留在研究服务器与HF，Git只含代码/文档/元数据。
 
-下载到研究服务器（上传完成后从`STATUS.json`取固定增补commit）：
+下载到研究服务器（以下使用已核验的固定数据commit）：
 
 ```bash
-python tools/restore_completion.py --revision <40位增补HF提交> --output /data/nav3r_v030_completion
+python tools/restore_completion.py --revision d8345658943f3adda9f36f6eb1276a7c1194294a --output /data/nav3r_v030_completion
 python tools/verify_figure_inputs.py --assets /data/nav3r_v030_completion --output /data/figure_input_audit.json
 ```
 
