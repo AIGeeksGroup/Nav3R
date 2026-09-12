@@ -2,7 +2,9 @@
 
 This directory supplements existing releases; it does not replace historical experiments or checkpoints. It contains no videos or large intermediate feature banks.
 
-Code, detailed Chinese instructions and the current verification status are in [GitHub PR #7](https://github.com/AIGeeksGroup/Nav3R/pull/7), under `supplements/20260912_v030_repro_completion`. The repositories require access permission while private.
+Code and detailed Chinese instructions are in [the GitHub supplement](https://github.com/AIGeeksGroup/Nav3R/tree/main/supplements/20260912_v030_repro_completion), initially merged through PR #7. The latest publication receipts and single-scene inference audit are in [GitHub PR #8](https://github.com/AIGeeksGroup/Nav3R/pull/8). The repositories require access permission while private.
+
+Publication verified on 2026-09-12: all three archives and all 1,325 extracted files were independently downloaded into a fresh server cache and SHA-256 verified. The immutable **data revision** is `d8345658943f3adda9f36f6eb1276a7c1194294a`; later README changes do not replace this pinned data revision. All 2,633 pre-existing main paths were preserved.
 
 ## Contents
 
@@ -19,7 +21,7 @@ Use the immutable HF commit recorded in the GitHub supplement's `STATUS.json`:
 
 ```bash
 cd supplements/20260912_v030_repro_completion
-python tools/restore_completion.py --revision <40-character-HF-commit> --output /data/nav3r_v030_completion
+python tools/restore_completion.py --revision d8345658943f3adda9f36f6eb1276a7c1194294a --output /data/nav3r_v030_completion
 python tools/verify_figure_inputs.py --assets /data/nav3r_v030_completion --output /data/figure_input_audit.json
 ```
 

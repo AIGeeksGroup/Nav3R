@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "checked_at": "2026-09-12T06:52:20.917562+00:00",
+  "previous_revision": "51538542907802c566f5f1cf7dfaa49e36729c16",
+  "uploaded_revision": "d8345658943f3adda9f36f6eb1276a7c1194294a",
+  "main_revision_checked": "d8345658943f3adda9f36f6eb1276a7c1194294a",
+  "old_file_count_preserved": 2633,
+  "changed_old_paths": [],
+  "removed_old_paths": [],
+  "added_files": {
+    "experiments/nav3r_v030_repro_completion_20260912/README.md": {
+      "bytes": 2684,
+      "blob_id": "30295159dbf43dcb8cf5309ee6344bd7874905a9",
+      "lfs_sha256": null
+    },
+    "experiments/nav3r_v030_repro_completion_20260912/asset_manifest.json": {
+      "bytes": 406488,
+      "blob_id": "f74c6b25ef56eab9cea1b1044cc4b958db58acc2",
+      "lfs_sha256": null
+    },
+    "experiments/nav3r_v030_repro_completion_20260912/cache_regeneration.tar.gz": {
+      "bytes": 132136373,
+      "blob_id": "1e33fc9e3516569758a5c099c7e9b460cd931f0a",
+      "lfs_sha256": "6cd6dd9eda3eb499ec16a5e5e0ee0ec0e33e7af8ab9ec4c8607056a1ce9b9e23"
+    },
+    "experiments/nav3r_v030_repro_completion_20260912/external_selected_input_contract.json": {
+      "bytes": 66145,
+      "blob_id": "364b64ddfd7021920df40103d4acafbbb6a4828d",
+      "lfs_sha256": null
+    },
+    "experiments/nav3r_v030_repro_completion_20260912/reconstruction_input_contract.json": {
+      "bytes": 2333,
+      "blob_id": "5b666ef5568f56b89c1139f6c005ad028094e664",
+      "lfs_sha256": null
+    },
+    "experiments/nav3r_v030_repro_completion_20260912/reconstruction_test_inputs.tar.gz": {
+      "bytes": 114750287,
+      "blob_id": "6505cce7e411fddcf82ed03f7ef611f4d14b7aab",
+      "lfs_sha256": "48227952da326323e4fa517ff481e68a9de49a9528e64c49b53f6b847ea08bde"
+    },
+    "experiments/nav3r_v030_repro_completion_20260912/static_figures.tar.gz": {
+      "bytes": 364013071,
+      "blob_id": "91f47cc485e3c1389fcfc8061aa603dc7d49e328",
+      "lfs_sha256": "a1c9def8d3e15903a6af94fea292aab1e36d7cc53956cc09e1e274ac6eab67ec"
+    },
+    "experiments/nav3r_v030_repro_completion_20260912/static_source_verification.json": {
+      "bytes": 5774,
+      "blob_id": "b00bdfd445339b0b17c01688f0df013b74a90e96",
+      "lfs_sha256": null
+    }
+  },
+  "purged_oid_absent": true,
+  "total_lfs_object_bytes": 46507808331,
+  "used_storage_metadata": 46507808331,
+  "independent_hub_redownload_and_restore": {
+    "status": "passed",
+    "files_verified": 1325,
+    "groups": [
+      "cache_regeneration",
+      "reconstruction_test_inputs",
+      "static_figures"
+    ],
+    "revision": "d8345658943f3adda9f36f6eb1276a7c1194294a",
+    "manifest_sha256": "256479cd8cf34b0829ac92b6379556fa8a1ce0d9d05e1fd2ddcfdfb739793211",
+    "scope": "archive integrity; not model inference or training reproduction"
+  },
+  "no_models_or_datasets_downloaded_to_user_pc": true,
+  "scope": "Publication integrity only; does not establish full model training reproduction"
+}
