@@ -1,0 +1,2076 @@
+{
+  "comparison_scope": "Fresh historical-recipe retraining vs archived original measurements; not original checkpoint recovery",
+  "historical_weights_recovered": false,
+  "retrained_weight_sha256": "307619dd7b0f47d8426ddff01c9854f0da22e76e1845ca6ee83eb73c4738adf1",
+  "historical_weight_sha256": "a8150018a25bc572f50cfb7ba57d82b5cc8141746e679d1c7d48be36e57064ed",
+  "architecture_and_freezing_verified": true,
+  "training_steps": 100,
+  "no_test_based_selection": true,
+  "same_seed_does_not_guarantee_cross_environment_bitwise_retraining": true,
+  "aggregate_weighting": "Equal sequence weights; external = 18 SevenScenes + 9 NRGBD, not equal dataset means",
+  "groups": {
+    "HM3D": {
+      "sequence_count": 6,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.648474486778079,
+          "retrained": 0.6481099900679552,
+          "delta": -0.00036449671012372953,
+          "relative_delta_percent": -0.05620833472334705,
+          "max_absolute_per_sequence_difference": 0.0022566378232876105
+        },
+        "raw_comp": {
+          "historical": 1.0344704441359667,
+          "retrained": 1.0348214949237933,
+          "delta": 0.00035105078782660115,
+          "relative_delta_percent": 0.0339353134559406,
+          "max_absolute_per_sequence_difference": 0.0032337952029373174
+        },
+        "metric_acc": {
+          "historical": 0.5028806686079521,
+          "retrained": 0.5021476737568983,
+          "delta": -0.0007329948510538253,
+          "relative_delta_percent": -0.14575920229402797,
+          "max_absolute_per_sequence_difference": 0.003084397501335434
+        },
+        "metric_comp": {
+          "historical": 1.0682000012574773,
+          "retrained": 1.06816337621567,
+          "delta": -3.6625041807347714e-05,
+          "relative_delta_percent": -0.0034286689537757894,
+          "max_absolute_per_sequence_difference": 0.0022323344134346224
+        },
+        "raw_nc": {
+          "historical": 0.6946012729972718,
+          "retrained": 0.6941507670510269,
+          "delta": -0.0004505059462449612,
+          "relative_delta_percent": -0.06485820912780427,
+          "max_absolute_per_sequence_difference": 0.0028525006728694624
+        },
+        "metric_nc": {
+          "historical": 0.6708393039473141,
+          "retrained": 0.6710486949294137,
+          "delta": 0.00020939098209959983,
+          "relative_delta_percent": 0.03121328474159362,
+          "max_absolute_per_sequence_difference": 0.002679276396914565
+        },
+        "acc": {
+          "historical": 0.7451836554645932,
+          "retrained": 0.7541669440338313,
+          "delta": 0.008983288569238135,
+          "relative_delta_percent": 1.2055133661831863,
+          "max_absolute_per_sequence_difference": 0.03091024745350235
+        },
+        "comp": {
+          "historical": 1.2248582485380186,
+          "retrained": 1.2292960703699032,
+          "delta": 0.00443782183188457,
+          "relative_delta_percent": 0.36231309518317895,
+          "max_absolute_per_sequence_difference": 0.04020577815541726
+        }
+      }
+    },
+    "7scenes": {
+      "sequence_count": 18,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.3279697995191904,
+          "retrained": 0.32807710347297986,
+          "delta": 0.00010730395378943935,
+          "relative_delta_percent": 0.03271763252188124,
+          "max_absolute_per_sequence_difference": 0.0007847618011628255
+        },
+        "raw_comp": {
+          "historical": 0.3703423994024583,
+          "retrained": 0.3702124779799936,
+          "delta": -0.00012992142246465166,
+          "relative_delta_percent": -0.03508143347191082,
+          "max_absolute_per_sequence_difference": 0.00110538172134389
+        },
+        "metric_acc": {
+          "historical": 0.48906005605785424,
+          "retrained": 0.48909854553764315,
+          "delta": 3.848947978890571e-05,
+          "relative_delta_percent": 0.007870092703778803,
+          "max_absolute_per_sequence_difference": 0.0009599722588714554
+        },
+        "metric_comp": {
+          "historical": 0.7654042797553398,
+          "retrained": 0.7657221313381704,
+          "delta": 0.0003178515828305972,
+          "relative_delta_percent": 0.041527280580688414,
+          "max_absolute_per_sequence_difference": 0.008782625264704302
+        },
+        "raw_nc": {
+          "historical": 0.5954998620733715,
+          "retrained": 0.5955384364612117,
+          "delta": 3.857438784027334e-05,
+          "relative_delta_percent": 0.006477648492808651,
+          "max_absolute_per_sequence_difference": 0.0036149105635877588
+        },
+        "metric_nc": {
+          "historical": 0.5881874433149754,
+          "retrained": 0.5879703366036376,
+          "delta": -0.00021710671133778892,
+          "relative_delta_percent": -0.036911143514760124,
+          "max_absolute_per_sequence_difference": 0.008210818920335039
+        },
+        "acc": {
+          "historical": 0.2800137807171275,
+          "retrained": 0.2804815043834555,
+          "delta": 0.00046772366632796825,
+          "relative_delta_percent": 0.16703594556314605,
+          "max_absolute_per_sequence_difference": 0.006313676353628228
+        },
+        "comp": {
+          "historical": 0.35601828023359705,
+          "retrained": 0.35510019868467274,
+          "delta": -0.0009180815489243099,
+          "relative_delta_percent": -0.2578748339332244,
+          "max_absolute_per_sequence_difference": 0.008693509771911578
+        }
+      }
+    },
+    "NRGBD": {
+      "sequence_count": 9,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.7932631456582061,
+          "retrained": 0.7940967202531255,
+          "delta": 0.0008335745949193951,
+          "relative_delta_percent": 0.10508172470659037,
+          "max_absolute_per_sequence_difference": 0.002868869893726922
+        },
+        "raw_comp": {
+          "historical": 0.8238917749962739,
+          "retrained": 0.8248245664423028,
+          "delta": 0.0009327914460289799,
+          "relative_delta_percent": 0.11321771552255132,
+          "max_absolute_per_sequence_difference": 0.0035172078398308937
+        },
+        "metric_acc": {
+          "historical": 1.0480015543511516,
+          "retrained": 1.0479492925929115,
+          "delta": -5.2261758240135237e-05,
+          "relative_delta_percent": -0.004986801596157176,
+          "max_absolute_per_sequence_difference": 0.001064907317531949
+        },
+        "metric_comp": {
+          "historical": 1.3860042079602821,
+          "retrained": 1.3858716947464218,
+          "delta": -0.0001325132138603191,
+          "relative_delta_percent": -0.009560808913800676,
+          "max_absolute_per_sequence_difference": 0.0026853316910511182
+        },
+        "raw_nc": {
+          "historical": 0.5835620982984854,
+          "retrained": 0.5823602561195256,
+          "delta": -0.0012018421789598,
+          "relative_delta_percent": -0.20594932098298668,
+          "max_absolute_per_sequence_difference": 0.005195769030352015
+        },
+        "metric_nc": {
+          "historical": 0.5773122804278695,
+          "retrained": 0.5783810379446882,
+          "delta": 0.0010687575168186747,
+          "relative_delta_percent": 0.18512641304400718,
+          "max_absolute_per_sequence_difference": 0.0049330513389955755
+        },
+        "acc": {
+          "historical": 0.7399544878418752,
+          "retrained": 0.7507754213795582,
+          "delta": 0.010820933537682986,
+          "relative_delta_percent": 1.4623782564307346,
+          "max_absolute_per_sequence_difference": 0.09440306304051571
+        },
+        "comp": {
+          "historical": 0.7832825729716157,
+          "retrained": 0.7962840157228753,
+          "delta": 0.013001442751259584,
+          "relative_delta_percent": 1.6598662091937957,
+          "max_absolute_per_sequence_difference": 0.1146592698421498
+        }
+      }
+    },
+    "External27": {
+      "sequence_count": 27,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.483067581565529,
+          "retrained": 0.4834169757330284,
+          "delta": 0.0003493941674994061,
+          "relative_delta_percent": 0.07232821676153198,
+          "max_absolute_per_sequence_difference": 0.002868869893726922
+        },
+        "raw_comp": {
+          "historical": 0.5215255246003968,
+          "retrained": 0.5217498408007634,
+          "delta": 0.00022431620036655886,
+          "relative_delta_percent": 0.04301154781224455,
+          "max_absolute_per_sequence_difference": 0.0035172078398308937
+        },
+        "metric_acc": {
+          "historical": 0.6753738888222868,
+          "retrained": 0.6753821278893993,
+          "delta": 8.239067112558729e-06,
+          "relative_delta_percent": 0.0012199268063096086,
+          "max_absolute_per_sequence_difference": 0.001064907317531949
+        },
+        "metric_comp": {
+          "historical": 0.9722709224903205,
+          "retrained": 0.9724386524742542,
+          "delta": 0.00016772998393366212,
+          "relative_delta_percent": 0.017251362768727865,
+          "max_absolute_per_sequence_difference": 0.008782625264704302
+        },
+        "raw_nc": {
+          "historical": 0.5915206074817427,
+          "retrained": 0.5911457096806497,
+          "delta": -0.0003748978010930104,
+          "relative_delta_percent": -0.0633786543277077,
+          "max_absolute_per_sequence_difference": 0.005195769030352015
+        },
+        "metric_nc": {
+          "historical": 0.5845623890192735,
+          "retrained": 0.5847739037173212,
+          "delta": 0.00021151469804769896,
+          "relative_delta_percent": 0.03618342575932047,
+          "max_absolute_per_sequence_difference": 0.008210818920335039
+        },
+        "acc": {
+          "historical": 0.43332734975871007,
+          "retrained": 0.4372461433821564,
+          "delta": 0.003918793623446326,
+          "relative_delta_percent": 0.9043494775089619,
+          "max_absolute_per_sequence_difference": 0.09440306304051571
+        },
+        "comp": {
+          "historical": 0.49843971114626995,
+          "retrained": 0.5021614710307403,
+          "delta": 0.0037217598844703215,
+          "relative_delta_percent": 0.7466820562734316,
+          "max_absolute_per_sequence_difference": 0.1146592698421498
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "dataset": "HM3D",
+      "scene_id": "hm3d-QHhQZWdMpGJ",
+      "num_views": 8,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.26460001260358673,
+          "retrained": 0.2623433747802991,
+          "delta": -0.0022566378232876105,
+          "relative_delta_percent": -0.8528487210121248
+        },
+        "raw_comp": {
+          "historical": 0.24060439163907957,
+          "retrained": 0.23920744879503864,
+          "delta": -0.0013969428440409326,
+          "relative_delta_percent": -0.5805974007891042
+        },
+        "metric_acc": {
+          "historical": 0.25954098226250816,
+          "retrained": 0.2564565847611727,
+          "delta": -0.003084397501335434,
+          "relative_delta_percent": -1.1884048039148494
+        },
+        "metric_comp": {
+          "historical": 0.23474573706431756,
+          "retrained": 0.23251340265088294,
+          "delta": -0.0022323344134346224,
+          "relative_delta_percent": -0.9509584460837255
+        },
+        "raw_nc": {
+          "historical": 0.7705600744113854,
+          "retrained": 0.7723539957760857,
+          "delta": 0.001793921364700246,
+          "relative_delta_percent": 0.232807463593359
+        },
+        "metric_nc": {
+          "historical": 0.7718218746990919,
+          "retrained": 0.7745011510960065,
+          "delta": 0.002679276396914565,
+          "relative_delta_percent": 0.34713662371374576
+        },
+        "acc": {
+          "historical": 0.2856600130975268,
+          "retrained": 0.2824344262552876,
+          "delta": -0.0032255868422392253,
+          "relative_delta_percent": -1.1291698852992709
+        },
+        "comp": {
+          "historical": 0.25723217501838525,
+          "retrained": 0.2555043723059979,
+          "delta": -0.0017278027123873718,
+          "relative_delta_percent": -0.6716899673471564
+        }
+      }
+    },
+    {
+      "dataset": "HM3D",
+      "scene_id": "hm3d-Qpor2mEya8F",
+      "num_views": 8,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.8622094434527996,
+          "retrained": 0.860650586419031,
+          "delta": -0.001558857033768568,
+          "relative_delta_percent": -0.18079795409407454
+        },
+        "raw_comp": {
+          "historical": 1.2186028042351469,
+          "retrained": 1.2180972588619359,
+          "delta": -0.0005055453732110138,
+          "relative_delta_percent": -0.04148565647921007
+        },
+        "metric_acc": {
+          "historical": 0.6287649348275873,
+          "retrained": 0.6281774853869994,
+          "delta": -0.0005874494405879727,
+          "relative_delta_percent": -0.09342910331808758
+        },
+        "metric_comp": {
+          "historical": 1.545408292319496,
+          "retrained": 1.5457278790132454,
+          "delta": 0.0003195866937493186,
+          "relative_delta_percent": 0.020679757921426217
+        },
+        "raw_nc": {
+          "historical": 0.6287624085959704,
+          "retrained": 0.6287868548673257,
+          "delta": 2.4446271355227367e-05,
+          "relative_delta_percent": 0.0038879982360612193
+        },
+        "metric_nc": {
+          "historical": 0.5922021655430676,
+          "retrained": 0.5915369338745762,
+          "delta": -0.0006652316684914172,
+          "relative_delta_percent": -0.11233185341046151
+        },
+        "acc": {
+          "historical": 0.8482300058959529,
+          "retrained": 0.8498931328230427,
+          "delta": 0.0016631269270898086,
+          "relative_delta_percent": 0.19607027758150472
+        },
+        "comp": {
+          "historical": 1.2087556340277448,
+          "retrained": 1.2093391197071452,
+          "delta": 0.000583485679400475,
+          "relative_delta_percent": 0.04827159956692141
+        }
+      }
+    },
+    {
+      "dataset": "HM3D",
+      "scene_id": "hm3d-bCPU9suPUw9",
+      "num_views": 8,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.5000861291114316,
+          "retrained": 0.4990251340523113,
+          "delta": -0.0010609950591202733,
+          "relative_delta_percent": -0.21216246509485914
+        },
+        "raw_comp": {
+          "historical": 0.8258538144970214,
+          "retrained": 0.8253852575693075,
+          "delta": -0.00046855692771397006,
+          "relative_delta_percent": -0.05673606145408922
+        },
+        "metric_acc": {
+          "historical": 0.44691207431530333,
+          "retrained": 0.4472428890448343,
+          "delta": 0.00033081472953094826,
+          "relative_delta_percent": 0.07402232979222517
+        },
+        "metric_comp": {
+          "historical": 0.8490387582653626,
+          "retrained": 0.8496618974486854,
+          "delta": 0.0006231391833227962,
+          "relative_delta_percent": 0.07339349084556601
+        },
+        "raw_nc": {
+          "historical": 0.7755819784068655,
+          "retrained": 0.7758541778115384,
+          "delta": 0.0002721994046729348,
+          "relative_delta_percent": 0.035096148731055314
+        },
+        "metric_nc": {
+          "historical": 0.7513378555528858,
+          "retrained": 0.7523522868749062,
+          "delta": 0.0010144313220203927,
+          "relative_delta_percent": 0.13501666587448927
+        },
+        "acc": {
+          "historical": 0.5343755549546537,
+          "retrained": 0.5337880471331983,
+          "delta": -0.0005875078214554463,
+          "relative_delta_percent": -0.10994286995506397
+        },
+        "comp": {
+          "historical": 0.8974653106730491,
+          "retrained": 0.8977504752839869,
+          "delta": 0.00028516461093774925,
+          "relative_delta_percent": 0.03177444381932619
+        }
+      }
+    },
+    {
+      "dataset": "HM3D",
+      "scene_id": "hm3d-eF36g7L6Z9M",
+      "num_views": 8,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.6953769981741798,
+          "retrained": 0.6955861085000505,
+          "delta": 0.00020911032587078715,
+          "relative_delta_percent": 0.030071504582383193
+        },
+        "raw_comp": {
+          "historical": 1.7848168500125867,
+          "retrained": 1.7845625394271896,
+          "delta": -0.000254310585397155,
+          "relative_delta_percent": -0.014248553592227773
+        },
+        "metric_acc": {
+          "historical": 0.610823087052504,
+          "retrained": 0.6100669284678373,
+          "delta": -0.0007561585846667107,
+          "relative_delta_percent": -0.12379338644770548
+        },
+        "metric_comp": {
+          "historical": 1.7661090875188978,
+          "retrained": 1.7654685789655404,
+          "delta": -0.0006405085533573995,
+          "relative_delta_percent": -0.03626664728039037
+        },
+        "raw_nc": {
+          "historical": 0.5449223865845454,
+          "retrained": 0.5449720554145314,
+          "delta": 4.966882998602706e-05,
+          "relative_delta_percent": 0.0091148448309016
+        },
+        "metric_nc": {
+          "historical": 0.5249288194116484,
+          "retrained": 0.5249278031431264,
+          "delta": -1.0162685220027612e-06,
+          "relative_delta_percent": -0.0001936012054247311
+        },
+        "acc": {
+          "historical": 0.4057504207769199,
+          "retrained": 0.43322507334706256,
+          "delta": 0.027474652570142644,
+          "relative_delta_percent": 6.771318318668634
+        },
+        "comp": {
+          "historical": 1.8551042164495912,
+          "retrained": 1.8823939244330832,
+          "delta": 0.02728970798349195,
+          "relative_delta_percent": 1.4710606413110643
+        }
+      }
+    },
+    {
+      "dataset": "HM3D",
+      "scene_id": "hm3d-q5QZSEeHe5g",
+      "num_views": 8,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.7598280740395246,
+          "retrained": 0.7613152020435578,
+          "delta": 0.001487128004033278,
+          "relative_delta_percent": 0.19571901260862345
+        },
+        "raw_comp": {
+          "historical": 1.025236579014214,
+          "retrained": 1.0284703742171513,
+          "delta": 0.0032337952029373174,
+          "relative_delta_percent": 0.31541941334620327
+        },
+        "metric_acc": {
+          "historical": 0.5738819613562557,
+          "retrained": 0.5739705453055597,
+          "delta": 8.858394930399971e-05,
+          "relative_delta_percent": 0.015435918057896295
+        },
+        "metric_comp": {
+          "historical": 1.0059268520969669,
+          "retrained": 1.0071986430065683,
+          "delta": 0.001271790909601389,
+          "relative_delta_percent": 0.1264297604691831
+        },
+        "raw_nc": {
+          "historical": 0.7916045870416275,
+          "retrained": 0.7896138161663124,
+          "delta": -0.0019907708753150732,
+          "relative_delta_percent": -0.2514855153574781
+        },
+        "metric_nc": {
+          "historical": 0.7470909623150422,
+          "retrained": 0.7466299649013289,
+          "delta": -0.0004609974137133044,
+          "relative_delta_percent": -0.061705660617924256
+        },
+        "acc": {
+          "historical": 1.6090326726152755,
+          "retrained": 1.6399429200687778,
+          "delta": 0.03091024745350235,
+          "relative_delta_percent": 1.9210453572245814
+        },
+        "comp": {
+          "historical": 2.0399510602079056,
+          "retrained": 2.080156838363323,
+          "delta": 0.04020577815541726,
+          "relative_delta_percent": 1.9709187607333878
+        }
+      }
+    },
+    {
+      "dataset": "HM3D",
+      "scene_id": "hm3d-uLz9jNga3kC",
+      "num_views": 8,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.8087462632869513,
+          "retrained": 0.8097395346124818,
+          "delta": 0.0009932713255305092,
+          "relative_delta_percent": 0.1228161873037411
+        },
+        "raw_comp": {
+          "historical": 1.111708225417751,
+          "retrained": 1.1132060906721366,
+          "delta": 0.0014978652543855553,
+          "relative_delta_percent": 0.13473546566795405
+        },
+        "metric_acc": {
+          "historical": 0.4973609718335545,
+          "retrained": 0.4969716095749866,
+          "delta": -0.0003893622585678935,
+          "relative_delta_percent": -0.07828564777257924
+        },
+        "metric_comp": {
+          "historical": 1.0079712802798224,
+          "retrained": 1.0084098562090975,
+          "delta": 0.0004385759292750979,
+          "relative_delta_percent": 0.04351075649232239
+        },
+        "raw_nc": {
+          "historical": 0.6561762029432368,
+          "retrained": 0.6533237022703673,
+          "delta": -0.0028525006728694624,
+          "relative_delta_percent": -0.43471565412990465
+        },
+        "metric_nc": {
+          "historical": 0.6376541461621485,
+          "retrained": 0.6363440296865381,
+          "delta": -0.0013101164756104122,
+          "relative_delta_percent": -0.2054587872588323
+        },
+        "acc": {
+          "historical": 0.7880532654472303,
+          "retrained": 0.7857180645756188,
+          "delta": -0.0023352008716115424,
+          "relative_delta_percent": -0.29632525794893905
+        },
+        "comp": {
+          "historical": 1.0906410948514351,
+          "retrained": 1.0506316921258827,
+          "delta": -0.04000940272555242,
+          "relative_delta_percent": -3.6684297808347686
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "chess/seq-03",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.30993809783537735,
+          "retrained": 0.31025320261092243,
+          "delta": 0.0003151047755450831,
+          "relative_delta_percent": 0.1016670031034552
+        },
+        "raw_comp": {
+          "historical": 0.34741495178560555,
+          "retrained": 0.34780152962205557,
+          "delta": 0.0003865778364500194,
+          "relative_delta_percent": 0.11127265377126941
+        },
+        "metric_acc": {
+          "historical": 0.487719331135923,
+          "retrained": 0.4881830062053976,
+          "delta": 0.000463675069474645,
+          "relative_delta_percent": 0.09507006179039948
+        },
+        "metric_comp": {
+          "historical": 0.6341766534490727,
+          "retrained": 0.6349935585635486,
+          "delta": 0.0008169051144758521,
+          "relative_delta_percent": 0.1288134954248128
+        },
+        "raw_nc": {
+          "historical": 0.5457751330520075,
+          "retrained": 0.5468939442172001,
+          "delta": 0.0011188111651925237,
+          "relative_delta_percent": 0.20499489577989088
+        },
+        "metric_nc": {
+          "historical": 0.6236231502668002,
+          "retrained": 0.6236421975663669,
+          "delta": 1.904729956669904e-05,
+          "relative_delta_percent": 0.0030542964222143084
+        },
+        "acc": {
+          "historical": 0.21749718767906492,
+          "retrained": 0.2169611954979592,
+          "delta": -0.0005359921811057267,
+          "relative_delta_percent": -0.24643637318962827
+        },
+        "comp": {
+          "historical": 0.24247123282613972,
+          "retrained": 0.24230031757919904,
+          "delta": -0.00017091524694068383,
+          "relative_delta_percent": -0.07048887612298156
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "chess/seq-05",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.24399790540602453,
+          "retrained": 0.24388956117126012,
+          "delta": -0.00010834423476441257,
+          "relative_delta_percent": -0.044403756083119826
+        },
+        "raw_comp": {
+          "historical": 0.36455479076646896,
+          "retrained": 0.36422237963788395,
+          "delta": -0.00033241112858500843,
+          "relative_delta_percent": -0.091182762373283
+        },
+        "metric_acc": {
+          "historical": 0.34960162704728387,
+          "retrained": 0.3492553522992071,
+          "delta": -0.00034627474807674696,
+          "relative_delta_percent": -0.09904838000937366
+        },
+        "metric_comp": {
+          "historical": 0.5440502655673328,
+          "retrained": 0.5435560664337654,
+          "delta": -0.0004941991335674079,
+          "relative_delta_percent": -0.09083703562795976
+        },
+        "raw_nc": {
+          "historical": 0.5731190294103222,
+          "retrained": 0.5719588115187815,
+          "delta": -0.001160217891540749,
+          "relative_delta_percent": -0.2024392546753313
+        },
+        "metric_nc": {
+          "historical": 0.5842250266537623,
+          "retrained": 0.5839982694862135,
+          "delta": -0.00022675716754883002,
+          "relative_delta_percent": -0.03881332657856446
+        },
+        "acc": {
+          "historical": 0.24161347742160075,
+          "retrained": 0.2414312843662828,
+          "delta": -0.00018219305531794183,
+          "relative_delta_percent": -0.07540682633362629
+        },
+        "comp": {
+          "historical": 0.3507973287913153,
+          "retrained": 0.35049882774319224,
+          "delta": -0.00029850104812306766,
+          "relative_delta_percent": -0.08509216679373348
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "fire/seq-03",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.18152052375521313,
+          "retrained": 0.18152915519378848,
+          "delta": 8.631438575351646e-06,
+          "relative_delta_percent": 0.004755075843099399
+        },
+        "raw_comp": {
+          "historical": 0.25624741033509657,
+          "retrained": 0.2561286368687165,
+          "delta": -0.00011877346638006214,
+          "relative_delta_percent": -0.046351089450910446
+        },
+        "metric_acc": {
+          "historical": 0.3327486312574758,
+          "retrained": 0.33305880534129473,
+          "delta": 0.0003101740838189482,
+          "relative_delta_percent": 0.0932157354477411
+        },
+        "metric_comp": {
+          "historical": 0.4338539384079261,
+          "retrained": 0.4339402621826464,
+          "delta": 8.63237747203427e-05,
+          "relative_delta_percent": 0.01989696694632233
+        },
+        "raw_nc": {
+          "historical": 0.5730926413736199,
+          "retrained": 0.5724587957473246,
+          "delta": -0.0006338456262953152,
+          "relative_delta_percent": -0.11060090123929686
+        },
+        "metric_nc": {
+          "historical": 0.5876455634911484,
+          "retrained": 0.5876053293367999,
+          "delta": -4.02341543485063e-05,
+          "relative_delta_percent": -0.006846670314241612
+        },
+        "acc": {
+          "historical": 0.15265610945896116,
+          "retrained": 0.1525754533356011,
+          "delta": -8.065612336005668e-05,
+          "relative_delta_percent": -0.05283517551044337
+        },
+        "comp": {
+          "historical": 0.19220415524374557,
+          "retrained": 0.19235524802820894,
+          "delta": 0.0001510927844633747,
+          "relative_delta_percent": 0.07861057128123215
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "fire/seq-04",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.15368711870291862,
+          "retrained": 0.1536008707852257,
+          "delta": -8.624791769293316e-05,
+          "relative_delta_percent": -0.05611915847004246
+        },
+        "raw_comp": {
+          "historical": 0.11120972723507715,
+          "retrained": 0.11110103665653231,
+          "delta": -0.00010869057854483166,
+          "relative_delta_percent": -0.09773477666668451
+        },
+        "metric_acc": {
+          "historical": 0.2665940627870377,
+          "retrained": 0.26653679623917625,
+          "delta": -5.7266547861423156e-05,
+          "relative_delta_percent": -0.021480803909413832
+        },
+        "metric_comp": {
+          "historical": 0.3759720349242978,
+          "retrained": 0.3753809044677889,
+          "delta": -0.000591130456508937,
+          "relative_delta_percent": -0.15722724075155256
+        },
+        "raw_nc": {
+          "historical": 0.6288494195120519,
+          "retrained": 0.6288008818499355,
+          "delta": -4.853766211632138e-05,
+          "relative_delta_percent": -0.007718487226080863
+        },
+        "metric_nc": {
+          "historical": 0.6242543429147356,
+          "retrained": 0.6242375503707278,
+          "delta": -1.679254400777097e-05,
+          "relative_delta_percent": -0.0026900163688672323
+        },
+        "acc": {
+          "historical": 0.10148347727106864,
+          "retrained": 0.10151422709107862,
+          "delta": 3.074982000997317e-05,
+          "relative_delta_percent": 0.03030032162559675
+        },
+        "comp": {
+          "historical": 0.08411015540491223,
+          "retrained": 0.08411651618262311,
+          "delta": 6.360777710878729e-06,
+          "relative_delta_percent": 0.007562437235144193
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "heads/seq-01",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.030316197168681936,
+          "retrained": 0.030225897284535865,
+          "delta": -9.029988414607087e-05,
+          "relative_delta_percent": -0.2978601954712015
+        },
+        "raw_comp": {
+          "historical": 0.022371984796958507,
+          "retrained": 0.0222734776917633,
+          "delta": -9.850710519520786e-05,
+          "relative_delta_percent": -0.44031455451641466
+        },
+        "metric_acc": {
+          "historical": 0.04338592643550766,
+          "retrained": 0.04324721168656393,
+          "delta": -0.00013871474894373154,
+          "relative_delta_percent": -0.3197229155632491
+        },
+        "metric_comp": {
+          "historical": 0.030473449267110594,
+          "retrained": 0.030339119301190844,
+          "delta": -0.00013432996591974944,
+          "relative_delta_percent": -0.4408098497229494
+        },
+        "raw_nc": {
+          "historical": 0.7356907969525319,
+          "retrained": 0.7361142382283066,
+          "delta": 0.00042344127577464974,
+          "relative_delta_percent": 0.057556962453340424
+        },
+        "metric_nc": {
+          "historical": 0.7554093269294679,
+          "retrained": 0.7558645919023863,
+          "delta": 0.00045526497291836776,
+          "relative_delta_percent": 0.06026732219059238
+        },
+        "acc": {
+          "historical": 0.029458672011718937,
+          "retrained": 0.029426333165355284,
+          "delta": -3.2338846363652585e-05,
+          "relative_delta_percent": -0.1097769999638405
+        },
+        "comp": {
+          "historical": 0.02278385931801249,
+          "retrained": 0.02268434555073636,
+          "delta": -9.951376727613051e-05,
+          "relative_delta_percent": -0.43677309400105363
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "office/seq-02",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.5968481663788457,
+          "retrained": 0.5965263724044246,
+          "delta": -0.000321793974421114,
+          "relative_delta_percent": -0.05391555047801843
+        },
+        "raw_comp": {
+          "historical": 0.3096822162135621,
+          "retrained": 0.30936777934342485,
+          "delta": -0.00031443687013726906,
+          "relative_delta_percent": -0.10153533321410618
+        },
+        "metric_acc": {
+          "historical": 0.6140832352849406,
+          "retrained": 0.6137991756988803,
+          "delta": -0.00028405958606025905,
+          "relative_delta_percent": -0.0462575054550142
+        },
+        "metric_comp": {
+          "historical": 1.0720148468182873,
+          "retrained": 1.0707787858324924,
+          "delta": -0.0012360609857948734,
+          "relative_delta_percent": -0.11530259953614178
+        },
+        "raw_nc": {
+          "historical": 0.5664646342672834,
+          "retrained": 0.5656004171593506,
+          "delta": -0.0008642171079328298,
+          "relative_delta_percent": -0.15256329445009154
+        },
+        "metric_nc": {
+          "historical": 0.6150877061678071,
+          "retrained": 0.616172916828136,
+          "delta": 0.0010852106603289613,
+          "relative_delta_percent": 0.17643185670059486
+        },
+        "acc": {
+          "historical": 0.5238393432680004,
+          "retrained": 0.5233863736362288,
+          "delta": -0.0004529696317716603,
+          "relative_delta_percent": -0.08647109797935078
+        },
+        "comp": {
+          "historical": 0.23942572711325308,
+          "retrained": 0.23920067551623253,
+          "delta": -0.000225051597020548,
+          "relative_delta_percent": -0.0939964137246179
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "office/seq-06",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.10960125059704066,
+          "retrained": 0.10990401434051301,
+          "delta": 0.0003027637434723507,
+          "relative_delta_percent": 0.2762411394241204
+        },
+        "raw_comp": {
+          "historical": 0.15255076923220368,
+          "retrained": 0.1534244798979404,
+          "delta": 0.0008737106657367155,
+          "relative_delta_percent": 0.5727343560010538
+        },
+        "metric_acc": {
+          "historical": 0.29425428688059474,
+          "retrained": 0.2951056923942873,
+          "delta": 0.0008514055136925602,
+          "relative_delta_percent": 0.289343452806875
+        },
+        "metric_comp": {
+          "historical": 0.4246290571018895,
+          "retrained": 0.4249562983318579,
+          "delta": 0.0003272412299684113,
+          "relative_delta_percent": 0.0770651994947887
+        },
+        "raw_nc": {
+          "historical": 0.5821552459844712,
+          "retrained": 0.5801495491003489,
+          "delta": -0.002005696884122332,
+          "relative_delta_percent": -0.3445295559830502
+        },
+        "metric_nc": {
+          "historical": 0.6205697618883113,
+          "retrained": 0.6190666840313024,
+          "delta": -0.001503077857008872,
+          "relative_delta_percent": -0.24220932912283802
+        },
+        "acc": {
+          "historical": 0.09463129783303034,
+          "retrained": 0.09461373855287823,
+          "delta": -1.7559280152110168e-05,
+          "relative_delta_percent": -0.018555467962715854
+        },
+        "comp": {
+          "historical": 0.12575390685231969,
+          "retrained": 0.1266096204557573,
+          "delta": 0.0008557136034376134,
+          "relative_delta_percent": 0.680466813999289
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "office/seq-07",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.6456719102815192,
+          "retrained": 0.6460031166815597,
+          "delta": 0.00033120640004058455,
+          "relative_delta_percent": 0.051296392915122384
+        },
+        "raw_comp": {
+          "historical": 0.8131876353670853,
+          "retrained": 0.8132628925001308,
+          "delta": 7.52571330455698e-05,
+          "relative_delta_percent": 0.009254584031100964
+        },
+        "metric_acc": {
+          "historical": 0.6475439190886845,
+          "retrained": 0.6474802376733434,
+          "delta": -6.368141534107696e-05,
+          "relative_delta_percent": -0.009834300572337777
+        },
+        "metric_comp": {
+          "historical": 1.520792869391267,
+          "retrained": 1.52086583651835,
+          "delta": 7.296712708315667e-05,
+          "relative_delta_percent": 0.004797966149878351
+        },
+        "raw_nc": {
+          "historical": 0.605833524923197,
+          "retrained": 0.6063431510719761,
+          "delta": 0.0005096261487791409,
+          "relative_delta_percent": 0.08411983289365631
+        },
+        "metric_nc": {
+          "historical": 0.4826965628209473,
+          "retrained": 0.4833592346034611,
+          "delta": 0.0006626717825137796,
+          "relative_delta_percent": 0.1372853741988614
+        },
+        "acc": {
+          "historical": 0.5615856539738224,
+          "retrained": 0.5622426621811386,
+          "delta": 0.0006570082073161787,
+          "relative_delta_percent": 0.1169916294455065
+        },
+        "comp": {
+          "historical": 0.6865933694658638,
+          "retrained": 0.686559567750339,
+          "delta": -3.380171552480604e-05,
+          "relative_delta_percent": -0.004923105440284419
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "office/seq-09",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.6977294379004132,
+          "retrained": 0.698514199701576,
+          "delta": 0.0007847618011628255,
+          "relative_delta_percent": 0.11247365504948559
+        },
+        "raw_comp": {
+          "historical": 0.7890783362378985,
+          "retrained": 0.7896300587896462,
+          "delta": 0.0005517225517477353,
+          "relative_delta_percent": 0.06991987061489888
+        },
+        "metric_acc": {
+          "historical": 0.5698443969246327,
+          "retrained": 0.5697607828557895,
+          "delta": -8.361406884327405e-05,
+          "relative_delta_percent": -0.014673140473877957
+        },
+        "metric_comp": {
+          "historical": 1.2251704818498421,
+          "retrained": 1.2245423380104647,
+          "delta": -0.0006281438393773708,
+          "relative_delta_percent": -0.05126991293725575
+        },
+        "raw_nc": {
+          "historical": 0.5665169621573862,
+          "retrained": 0.5665012591728631,
+          "delta": -1.570298452313601e-05,
+          "relative_delta_percent": -0.0027718471947135634
+        },
+        "metric_nc": {
+          "historical": 0.6194225623604863,
+          "retrained": 0.6188854808081232,
+          "delta": -0.0005370815523630945,
+          "relative_delta_percent": -0.08670681131090739
+        },
+        "acc": {
+          "historical": 0.6755060209044742,
+          "retrained": 0.6784298721154496,
+          "delta": 0.002923851210975381,
+          "relative_delta_percent": 0.4328386602772936
+        },
+        "comp": {
+          "historical": 0.8520208459110792,
+          "retrained": 0.8544480907093638,
+          "delta": 0.0024272447982846,
+          "relative_delta_percent": 0.28488091693215667
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "pumpkin/seq-01",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.587645640920612,
+          "retrained": 0.5877845971068274,
+          "delta": 0.00013895618621539985,
+          "relative_delta_percent": 0.02364625490928676
+        },
+        "raw_comp": {
+          "historical": 0.5447038062990587,
+          "retrained": 0.5446832606317662,
+          "delta": -2.0545667292481973e-05,
+          "relative_delta_percent": -0.003771897140223358
+        },
+        "metric_acc": {
+          "historical": 0.8002571244800588,
+          "retrained": 0.7998018373437069,
+          "delta": -0.00045528713635190066,
+          "relative_delta_percent": -0.05689260644167445
+        },
+        "metric_comp": {
+          "historical": 1.0723248270125678,
+          "retrained": 1.0776500165648495,
+          "delta": 0.005325189552281673,
+          "relative_delta_percent": 0.49660228114995053
+        },
+        "raw_nc": {
+          "historical": 0.5568629284682527,
+          "retrained": 0.5604778390318405,
+          "delta": 0.0036149105635877588,
+          "relative_delta_percent": 0.6491562606854064
+        },
+        "metric_nc": {
+          "historical": 0.49677194118857104,
+          "retrained": 0.49940389897734105,
+          "delta": 0.002631957788770012,
+          "relative_delta_percent": 0.5298120869050733
+        },
+        "acc": {
+          "historical": 0.6027421426908071,
+          "retrained": 0.6008769069591943,
+          "delta": -0.001865235731612791,
+          "relative_delta_percent": -0.30945832380093163
+        },
+        "comp": {
+          "historical": 0.5896035572135181,
+          "retrained": 0.5880139959010389,
+          "delta": -0.0015895613124792263,
+          "relative_delta_percent": -0.26959832467625106
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "pumpkin/seq-07",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.22467334146512122,
+          "retrained": 0.22477928503861444,
+          "delta": 0.00010594357349322236,
+          "relative_delta_percent": 0.04715449229639435
+        },
+        "raw_comp": {
+          "historical": 0.1992842259722461,
+          "retrained": 0.19938405507933743,
+          "delta": 9.982910709133153e-05,
+          "relative_delta_percent": 0.050093832868254466
+        },
+        "metric_acc": {
+          "historical": 1.0291887913252264,
+          "retrained": 1.029297021372299,
+          "delta": 0.0001082300470724995,
+          "relative_delta_percent": 0.010516053807109382
+        },
+        "metric_comp": {
+          "historical": 0.8722302238770002,
+          "retrained": 0.8669523770382206,
+          "delta": -0.005277846838779632,
+          "relative_delta_percent": -0.6050979081325553
+        },
+        "raw_nc": {
+          "historical": 0.6322641735654269,
+          "retrained": 0.6327578163668839,
+          "delta": 0.0004936428014570282,
+          "relative_delta_percent": 0.07807540298753712
+        },
+        "metric_nc": {
+          "historical": 0.5161800238726357,
+          "retrained": 0.5079692049523007,
+          "delta": -0.008210818920335039,
+          "relative_delta_percent": -1.590689011700501
+        },
+        "acc": {
+          "historical": 0.19500311823226169,
+          "retrained": 0.1950966493226585,
+          "delta": 9.353109039680896e-05,
+          "relative_delta_percent": 0.04796389475444552
+        },
+        "comp": {
+          "historical": 0.18486831021609065,
+          "retrained": 0.18508224706217827,
+          "delta": 0.00021393684608761454,
+          "relative_delta_percent": 0.11572391495197093
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "redkitchen/seq-03",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.5035035238220805,
+          "retrained": 0.503915690855947,
+          "delta": 0.000412167033866484,
+          "relative_delta_percent": 0.08185981117624284
+        },
+        "raw_comp": {
+          "historical": 0.5137556916533252,
+          "retrained": 0.5135701824255361,
+          "delta": -0.00018550922778914902,
+          "relative_delta_percent": -0.036108452091724544
+        },
+        "metric_acc": {
+          "historical": 0.5327777227451037,
+          "retrained": 0.5336122409789658,
+          "delta": 0.0008345182338620472,
+          "relative_delta_percent": 0.15663534683136607
+        },
+        "metric_comp": {
+          "historical": 0.7195634919093348,
+          "retrained": 0.7206928664070346,
+          "delta": 0.0011293744976997866,
+          "relative_delta_percent": 0.1569527234772617
+        },
+        "raw_nc": {
+          "historical": 0.6536690492218062,
+          "retrained": 0.651945871410695,
+          "delta": -0.0017231778111111984,
+          "relative_delta_percent": -0.26361624635014363
+        },
+        "metric_nc": {
+          "historical": 0.6245518500692429,
+          "retrained": 0.6230915546392718,
+          "delta": -0.001460295429971059,
+          "relative_delta_percent": -0.23381492342215607
+        },
+        "acc": {
+          "historical": 0.6450450495520118,
+          "retrained": 0.65135872590564,
+          "delta": 0.006313676353628228,
+          "relative_delta_percent": 0.9787961876481526
+        },
+        "comp": {
+          "historical": 0.9301884789267255,
+          "retrained": 0.9234935677278253,
+          "delta": -0.0066949111989002,
+          "relative_delta_percent": -0.7197370587329736
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "redkitchen/seq-04",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.42462541496031886,
+          "retrained": 0.423872414888599,
+          "delta": -0.0007530000717198559,
+          "relative_delta_percent": -0.17733278442370756
+        },
+        "raw_comp": {
+          "historical": 0.42317099205660086,
+          "retrained": 0.42206561033525697,
+          "delta": -0.00110538172134389,
+          "relative_delta_percent": -0.26121396364428506
+        },
+        "metric_acc": {
+          "historical": 0.4849409708851075,
+          "retrained": 0.4849225107941227,
+          "delta": -1.8460090984828703e-05,
+          "relative_delta_percent": -0.003806667634441281
+        },
+        "metric_comp": {
+          "historical": 0.7946084274710071,
+          "retrained": 0.794940941027556,
+          "delta": 0.0003325135565488413,
+          "relative_delta_percent": 0.04184621570238427
+        },
+        "raw_nc": {
+          "historical": 0.5214811550573728,
+          "retrained": 0.5221853018980187,
+          "delta": 0.0007041468406459028,
+          "relative_delta_percent": 0.13502824288414284
+        },
+        "metric_nc": {
+          "historical": 0.5845797021436183,
+          "retrained": 0.5874449237555925,
+          "delta": 0.0028652216119742224,
+          "relative_delta_percent": 0.49013361248562487
+        },
+        "acc": {
+          "historical": 0.19891439533915847,
+          "retrained": 0.1989045908487842,
+          "delta": -9.804490374271113e-06,
+          "relative_delta_percent": -0.00492899991353265
+        },
+        "comp": {
+          "historical": 0.2685228877138487,
+          "retrained": 0.2673883491002852,
+          "delta": -0.001134538613563496,
+          "relative_delta_percent": -0.42251095361841806
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "redkitchen/seq-06",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.22570251748517825,
+          "retrained": 0.2256793438385243,
+          "delta": -2.317364665394006e-05,
+          "relative_delta_percent": -0.010267340795373212
+        },
+        "raw_comp": {
+          "historical": 0.406293114932551,
+          "retrained": 0.4061152588341852,
+          "delta": -0.00017785609836579175,
+          "relative_delta_percent": -0.04377531684122134
+        },
+        "metric_acc": {
+          "historical": 0.5220542206844712,
+          "retrained": 0.5220721030780912,
+          "delta": 1.7882393619994552e-05,
+          "relative_delta_percent": 0.003425390105370424
+        },
+        "metric_comp": {
+          "historical": 0.9767542584282393,
+          "retrained": 0.9770631696211227,
+          "delta": 0.00030891119288345426,
+          "relative_delta_percent": 0.03162629599184384
+        },
+        "raw_nc": {
+          "historical": 0.5418028901703035,
+          "retrained": 0.5397894982559134,
+          "delta": -0.0020133919143900947,
+          "relative_delta_percent": -0.37160966671056894
+        },
+        "metric_nc": {
+          "historical": 0.613256566476716,
+          "retrained": 0.6127179792415363,
+          "delta": -0.0005385872351797438,
+          "relative_delta_percent": -0.08782412853302775
+        },
+        "acc": {
+          "historical": 0.16173592049906815,
+          "retrained": 0.1616721601624203,
+          "delta": -6.376033664784453e-05,
+          "relative_delta_percent": -0.03942249591253409
+        },
+        "comp": {
+          "historical": 0.3504227683502788,
+          "retrained": 0.3501572041493088,
+          "delta": -0.0002655642009700143,
+          "relative_delta_percent": -0.07578394583783415
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "redkitchen/seq-12",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.24492185025701632,
+          "retrained": 0.24516645900985962,
+          "delta": 0.000244608752843295,
+          "relative_delta_percent": 0.09987216436043056
+        },
+        "raw_comp": {
+          "historical": 0.23913444660715003,
+          "retrained": 0.2391326785627211,
+          "delta": -1.7680444289180919e-06,
+          "relative_delta_percent": -0.0007393516300153255
+        },
+        "metric_acc": {
+          "historical": 0.3969182534533428,
+          "retrained": 0.3977671199768118,
+          "delta": 0.000848866523468994,
+          "relative_delta_percent": 0.21386431994082558
+        },
+        "metric_comp": {
+          "historical": 0.46892532712803103,
+          "retrained": 0.46937435285706963,
+          "delta": 0.00044902572903859905,
+          "relative_delta_percent": 0.09575633966898128
+        },
+        "raw_nc": {
+          "historical": 0.7205097957904874,
+          "retrained": 0.7214344407188047,
+          "delta": 0.0009246449283173419,
+          "relative_delta_percent": 0.1283320412462808
+        },
+        "metric_nc": {
+          "historical": 0.6219232875077672,
+          "retrained": 0.6237404885553125,
+          "delta": 0.001817201047545347,
+          "relative_delta_percent": 0.2921905456905169
+        },
+        "acc": {
+          "historical": 0.19090393340705375,
+          "retrained": 0.1910139373185671,
+          "delta": 0.0001100039115133622,
+          "relative_delta_percent": 0.05762265321102998
+        },
+        "comp": {
+          "historical": 0.16907004760086108,
+          "retrained": 0.16892455525546834,
+          "delta": -0.00014549234539273925,
+          "relative_delta_percent": -0.08605447709828305
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "redkitchen/seq-14",
+      "num_views": 5,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.2696713669665173,
+          "retrained": 0.26977291409296134,
+          "delta": 0.00010154712644405706,
+          "relative_delta_percent": 0.0376558800388568
+        },
+        "raw_comp": {
+          "historical": 0.4565545340868808,
+          "retrained": 0.45620635507014506,
+          "delta": -0.00034817901673572793,
+          "relative_delta_percent": -0.07626230619570862
+        },
+        "metric_acc": {
+          "historical": 0.5261355474775731,
+          "retrained": 0.52592636001676,
+          "delta": -0.00020918746081310946,
+          "relative_delta_percent": -0.039759233493347305
+        },
+        "metric_comp": {
+          "historical": 1.044504786980046,
+          "retrained": 1.0442964056416604,
+          "delta": -0.00020838133838552153,
+          "relative_delta_percent": -0.01995025211784907
+        },
+        "raw_nc": {
+          "historical": 0.5847246884611633,
+          "retrained": 0.5857253908281992,
+          "delta": 0.0010007023670358661,
+          "relative_delta_percent": 0.17114077561346744
+        },
+        "metric_nc": {
+          "historical": 0.5678997698280246,
+          "retrained": 0.5682240658160089,
+          "delta": 0.00032429598798433545,
+          "relative_delta_percent": 0.05710444082105211
+        },
+        "acc": {
+          "historical": 0.24730729078736616,
+          "retrained": 0.2474956897789108,
+          "delta": 0.00018839899154463047,
+          "relative_delta_percent": 0.07618012026447502
+        },
+        "comp": {
+          "historical": 0.42059070796396597,
+          "retrained": 0.4208446460369926,
+          "delta": 0.0002539380730266494,
+          "relative_delta_percent": 0.060376529537691424
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "stairs/seq-01",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.10982040119485331,
+          "retrained": 0.11045608003596126,
+          "delta": 0.0006356788411079478,
+          "relative_delta_percent": 0.5788349288399236
+        },
+        "raw_comp": {
+          "historical": 0.31422340414521,
+          "retrained": 0.3131389329389068,
+          "delta": -0.0010844712063031725,
+          "relative_delta_percent": -0.34512744499515796
+        },
+        "metric_acc": {
+          "historical": 0.4819949810553413,
+          "retrained": 0.4810350087964698,
+          "delta": -0.0009599722588714554,
+          "relative_delta_percent": -0.19916644293049893
+        },
+        "metric_comp": {
+          "historical": 0.81135778130729,
+          "retrained": 0.8080181253171701,
+          "delta": -0.003339655990119872,
+          "relative_delta_percent": -0.4116132324187356
+        },
+        "raw_nc": {
+          "historical": 0.6392773236353109,
+          "retrained": 0.6396943688234447,
+          "delta": 0.0004170451881337911,
+          "relative_delta_percent": 0.0652369750521142
+        },
+        "metric_nc": {
+          "historical": 0.5119645365124913,
+          "retrained": 0.5106795275925107,
+          "delta": -0.0012850089199806236,
+          "relative_delta_percent": -0.2509956898058057
+        },
+        "acc": {
+          "historical": 0.03337775498142987,
+          "retrained": 0.03330558257347102,
+          "delta": -7.217240795884955e-05,
+          "relative_delta_percent": -0.21622906633176367
+        },
+        "comp": {
+          "historical": 0.28049587115244395,
+          "retrained": 0.2794134772068983,
+          "delta": -0.0010823939455456566,
+          "relative_delta_percent": -0.38588587457581397
+        }
+      }
+    },
+    {
+      "dataset": "7scenes",
+      "scene_id": "stairs/seq-04",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.3435817262476957,
+          "retrained": 0.34351468747253666,
+          "delta": -6.70387751590118e-05,
+          "relative_delta_percent": -0.01951174059550596
+        },
+        "raw_comp": {
+          "historical": 0.4027451515212702,
+          "retrained": 0.4023159987539365,
+          "delta": -0.0004291527673337403,
+          "relative_delta_percent": -0.10655690471076358
+        },
+        "metric_acc": {
+          "historical": 0.4230379800930713,
+          "retrained": 0.4229125569264095,
+          "delta": -0.00012542316666180886,
+          "relative_delta_percent": -0.029648204786297174
+        },
+        "metric_comp": {
+          "historical": 0.7558743147055742,
+          "retrained": 0.7646569399702785,
+          "delta": 0.008782625264704302,
+          "relative_delta_percent": 1.1619160876137566
+        },
+        "raw_nc": {
+          "historical": 0.490908125317691,
+          "retrained": 0.49086028090192524,
+          "delta": -4.784441576577425e-05,
+          "relative_delta_percent": -0.00974610386308268
+        },
+        "metric_nc": {
+          "historical": 0.5373122985770236,
+          "retrained": 0.5373621604020862,
+          "delta": 4.986182506261372e-05,
+          "relative_delta_percent": 0.009279859254043493
+        },
+        "acc": {
+          "historical": 0.1669472075973962,
+          "retrained": 0.1683616960905805,
+          "delta": 0.0014144884931842905,
+          "relative_delta_percent": 0.8472669375791054
+        },
+        "comp": {
+          "historical": 0.4184058341403729,
+          "retrained": 0.40971232436846133,
+          "delta": -0.008693509771911578,
+          "relative_delta_percent": -2.0777697303797518
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "breakfast_room",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.5682372599855563,
+          "retrained": 0.5677974012285033,
+          "delta": -0.00043985875705299105,
+          "relative_delta_percent": -0.07740758799663569
+        },
+        "raw_comp": {
+          "historical": 0.3198020172302869,
+          "retrained": 0.31921842421381424,
+          "delta": -0.0005835930164726499,
+          "relative_delta_percent": -0.18248572086160708
+        },
+        "metric_acc": {
+          "historical": 0.9294695840132299,
+          "retrained": 0.9289018276567922,
+          "delta": -0.0005677563564376875,
+          "relative_delta_percent": -0.06108390916744686
+        },
+        "metric_comp": {
+          "historical": 1.476227692824824,
+          "retrained": 1.474777068435346,
+          "delta": -0.0014506243894778503,
+          "relative_delta_percent": -0.09826562640225367
+        },
+        "raw_nc": {
+          "historical": 0.7251665810646557,
+          "retrained": 0.7254638479783387,
+          "delta": 0.00029726691368303637,
+          "relative_delta_percent": 0.04099291410348819
+        },
+        "metric_nc": {
+          "historical": 0.5936053549692644,
+          "retrained": 0.595113066191124,
+          "delta": 0.0015077112218596644,
+          "relative_delta_percent": 0.25399218676821583
+        },
+        "acc": {
+          "historical": 0.608055288095473,
+          "retrained": 0.607751690752647,
+          "delta": -0.0003035973428260341,
+          "relative_delta_percent": -0.0499292332078798
+        },
+        "comp": {
+          "historical": 0.3235696712137804,
+          "retrained": 0.3233135251997739,
+          "delta": -0.0002561460140064753,
+          "relative_delta_percent": -0.07916255347592244
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "complete_kitchen",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.8409664980903215,
+          "retrained": 0.8408244322654371,
+          "delta": -0.00014206582488440755,
+          "relative_delta_percent": -0.016893161048271557
+        },
+        "raw_comp": {
+          "historical": 0.6410562549671422,
+          "retrained": 0.6430167425551834,
+          "delta": 0.0019604875880411265,
+          "relative_delta_percent": 0.30582145839004604
+        },
+        "metric_acc": {
+          "historical": 1.164683018952774,
+          "retrained": 1.1653368311402814,
+          "delta": 0.0006538121875074854,
+          "relative_delta_percent": 0.056136491806617166
+        },
+        "metric_comp": {
+          "historical": 1.2602778545895312,
+          "retrained": 1.2612378949813632,
+          "delta": 0.0009600403918319511,
+          "relative_delta_percent": 0.07617688340200451
+        },
+        "raw_nc": {
+          "historical": 0.4003024260656689,
+          "retrained": 0.39985809557382146,
+          "delta": -0.00044433049184744444,
+          "relative_delta_percent": -0.11099870071098515
+        },
+        "metric_nc": {
+          "historical": 0.5322613541635925,
+          "retrained": 0.5350096708801488,
+          "delta": 0.002748316716556287,
+          "relative_delta_percent": 0.5163472221038955
+        },
+        "acc": {
+          "historical": 0.8138699203878274,
+          "retrained": 0.8134172981113994,
+          "delta": -0.0004526222764279497,
+          "relative_delta_percent": -0.05561358948027776
+        },
+        "comp": {
+          "historical": 0.6515900976727823,
+          "retrained": 0.6534301532594307,
+          "delta": 0.0018400555866483481,
+          "relative_delta_percent": 0.28239465167139377
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "green_room",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 1.2851200597881336,
+          "retrained": 1.2879889296818605,
+          "delta": 0.002868869893726922,
+          "relative_delta_percent": 0.22323750002002826
+        },
+        "raw_comp": {
+          "historical": 1.3110384844265106,
+          "retrained": 1.3135345542713583,
+          "delta": 0.002496069844847737,
+          "relative_delta_percent": 0.19038875475418224
+        },
+        "metric_acc": {
+          "historical": 0.766460329115913,
+          "retrained": 0.7661561360898483,
+          "delta": -0.0003041930260646586,
+          "relative_delta_percent": -0.039688032701644886
+        },
+        "metric_comp": {
+          "historical": 1.5580666721005636,
+          "retrained": 1.5555850551644055,
+          "delta": -0.0024816169361581153,
+          "relative_delta_percent": -0.15927540076397592
+        },
+        "raw_nc": {
+          "historical": 0.5806575264479057,
+          "retrained": 0.5817886491155532,
+          "delta": 0.0011311226676474773,
+          "relative_delta_percent": 0.1948003110485742
+        },
+        "metric_nc": {
+          "historical": 0.5586091311334485,
+          "retrained": 0.5573766177774933,
+          "delta": -0.0012325133559552004,
+          "relative_delta_percent": -0.2206396722256157
+        },
+        "acc": {
+          "historical": 1.243723171458781,
+          "retrained": 1.3381262344992968,
+          "delta": 0.09440306304051571,
+          "relative_delta_percent": 7.590359752627989
+        },
+        "comp": {
+          "historical": 1.1540126704758285,
+          "retrained": 1.2686719403179783,
+          "delta": 0.1146592698421498,
+          "relative_delta_percent": 9.935702854533902
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "grey_white_room",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.9924312190623976,
+          "retrained": 0.9947312378143629,
+          "delta": 0.0023000187519652826,
+          "relative_delta_percent": 0.23175598548161677
+        },
+        "raw_comp": {
+          "historical": 0.7115130678670804,
+          "retrained": 0.7113425797905695,
+          "delta": -0.00017048807651087738,
+          "relative_delta_percent": -0.023961341570570664
+        },
+        "metric_acc": {
+          "historical": 0.6772988199183788,
+          "retrained": 0.677424099885531,
+          "delta": 0.00012527996715216982,
+          "relative_delta_percent": 0.01849700065434446
+        },
+        "metric_comp": {
+          "historical": 1.1065000815851587,
+          "retrained": 1.1091854132762098,
+          "delta": 0.0026853316910511182,
+          "relative_delta_percent": 0.24268698536417135
+        },
+        "raw_nc": {
+          "historical": 0.4344578649736124,
+          "retrained": 0.42926209594326037,
+          "delta": -0.005195769030352015,
+          "relative_delta_percent": -1.1959201223500904
+        },
+        "metric_nc": {
+          "historical": 0.5862486948471834,
+          "retrained": 0.591181746186179,
+          "delta": 0.0049330513389955755,
+          "relative_delta_percent": 0.8414605238961711
+        },
+        "acc": {
+          "historical": 0.8651992777455773,
+          "retrained": 0.8670637759595704,
+          "delta": 0.0018644982139931487,
+          "relative_delta_percent": 0.21549927998685037
+        },
+        "comp": {
+          "historical": 0.6690528791104395,
+          "retrained": 0.6650641390263122,
+          "delta": -0.003988740084127307,
+          "relative_delta_percent": -0.5961771047799186
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "kitchen",
+      "num_views": 4,
+      "metrics": {
+        "raw_acc": {
+          "historical": 1.7842584079411463,
+          "retrained": 1.784816955776755,
+          "delta": 0.0005585478356087137,
+          "relative_delta_percent": 0.03130420084460868
+        },
+        "raw_comp": {
+          "historical": 2.190579283185355,
+          "retrained": 2.1919400808680827,
+          "delta": 0.0013607976827274548,
+          "relative_delta_percent": 0.06212044883163041
+        },
+        "metric_acc": {
+          "historical": 1.3452634600355176,
+          "retrained": 1.3441985527179856,
+          "delta": -0.001064907317531949,
+          "relative_delta_percent": -0.07915975934586325
+        },
+        "metric_comp": {
+          "historical": 1.5409076461089573,
+          "retrained": 1.5391499918532094,
+          "delta": -0.0017576542557478092,
+          "relative_delta_percent": -0.11406616484681431
+        },
+        "raw_nc": {
+          "historical": 0.5296984935540507,
+          "retrained": 0.5287903023860628,
+          "delta": -0.000908191167987904,
+          "relative_delta_percent": -0.17145436112047988
+        },
+        "metric_nc": {
+          "historical": 0.5064577433062042,
+          "retrained": 0.505912220371349,
+          "delta": -0.0005455229348552137,
+          "relative_delta_percent": -0.10771341579141198
+        },
+        "acc": {
+          "historical": 1.7842584079411463,
+          "retrained": 1.784816955776755,
+          "delta": 0.0005585478356087137,
+          "relative_delta_percent": 0.03130420084460868
+        },
+        "comp": {
+          "historical": 2.190579283185355,
+          "retrained": 2.1919400808680827,
+          "delta": 0.0013607976827274548,
+          "relative_delta_percent": 0.06212044883163041
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "morning_apartment",
+      "num_views": 2,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.5555099926975882,
+          "retrained": 0.5578920362315575,
+          "delta": 0.0023820435339693136,
+          "relative_delta_percent": 0.42880300359710444
+        },
+        "raw_comp": {
+          "historical": 0.4706469744650194,
+          "retrained": 0.4741641823048503,
+          "delta": 0.0035172078398308937,
+          "relative_delta_percent": 0.7473133857556133
+        },
+        "metric_acc": {
+          "historical": 0.9456892393685793,
+          "retrained": 0.9464609020480552,
+          "delta": 0.0007716626794759263,
+          "relative_delta_percent": 0.08159791264952453
+        },
+        "metric_comp": {
+          "historical": 1.0449832810549384,
+          "retrained": 1.0457109337929542,
+          "delta": 0.0007276527380157827,
+          "relative_delta_percent": 0.06963295501543315
+        },
+        "raw_nc": {
+          "historical": 0.7491906760303226,
+          "retrained": 0.7465166259041134,
+          "delta": -0.0026740501262092486,
+          "relative_delta_percent": -0.3569251742931488
+        },
+        "metric_nc": {
+          "historical": 0.7343425724890336,
+          "retrained": 0.7389321439035146,
+          "delta": 0.00458957141448102,
+          "relative_delta_percent": 0.6249905134772176
+        },
+        "acc": {
+          "historical": 0.3601263460617443,
+          "retrained": 0.3540816075359869,
+          "delta": -0.0060447385257574315,
+          "relative_delta_percent": -1.6785049446843443
+        },
+        "comp": {
+          "historical": 0.3819951834511964,
+          "retrained": 0.3832924661167821,
+          "delta": 0.0012972826655857084,
+          "relative_delta_percent": 0.33960707406444274
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "staircase",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.40178698880517233,
+          "retrained": 0.40225858508004897,
+          "delta": 0.00047159627487664,
+          "relative_delta_percent": 0.11737470052951825
+        },
+        "raw_comp": {
+          "historical": 0.6100045793458784,
+          "retrained": 0.6096838793992692,
+          "delta": -0.0003206999466092153,
+          "relative_delta_percent": -0.05257336706440943
+        },
+        "metric_acc": {
+          "historical": 1.807588913376059,
+          "retrained": 1.8073486343156242,
+          "delta": -0.0002402790604347782,
+          "relative_delta_percent": -0.013292793436423863
+        },
+        "metric_comp": {
+          "historical": 2.12795187480417,
+          "retrained": 2.1268129331186056,
+          "delta": -0.0011389416855642764,
+          "relative_delta_percent": -0.05352290618269224
+        },
+        "raw_nc": {
+          "historical": 0.5092266639794695,
+          "retrained": 0.5057964999768629,
+          "delta": -0.0034301640026065394,
+          "relative_delta_percent": -0.6736025909956737
+        },
+        "metric_nc": {
+          "historical": 0.5071593255100013,
+          "retrained": 0.5060869368263893,
+          "delta": -0.0010723886836120355,
+          "relative_delta_percent": -0.21145005714597429
+        },
+        "acc": {
+          "historical": 0.29068637123865754,
+          "retrained": 0.29095774197310703,
+          "delta": 0.0002713707344494942,
+          "relative_delta_percent": 0.09335516257371938
+        },
+        "comp": {
+          "historical": 0.5751925436725092,
+          "retrained": 0.574675303251427,
+          "delta": -0.0005172404210821435,
+          "relative_delta_percent": -0.08992474377008594
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "thin_geometry",
+      "num_views": 3,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.18338953854836615,
+          "retrained": 0.1832301604487091,
+          "delta": -0.0001593780996570482,
+          "relative_delta_percent": -0.08690686552712748
+        },
+        "raw_comp": {
+          "historical": 0.171901034597642,
+          "retrained": 0.1718324129584538,
+          "delta": -6.86216391881933e-05,
+          "relative_delta_percent": -0.03991927061335709
+        },
+        "metric_acc": {
+          "historical": 0.2671478521498899,
+          "retrained": 0.266904040340747,
+          "delta": -0.00024381180914290201,
+          "relative_delta_percent": -0.0912647461624005
+        },
+        "metric_comp": {
+          "historical": 0.30762945584758333,
+          "retrained": 0.30852397237080487,
+          "delta": 0.0008945165232215335,
+          "relative_delta_percent": 0.2907772666817467
+        },
+        "raw_nc": {
+          "historical": 0.8694162893902004,
+          "retrained": 0.871453060643961,
+          "delta": 0.002036771253760561,
+          "relative_delta_percent": 0.2342688167470535
+        },
+        "metric_nc": {
+          "historical": 0.6168526549131031,
+          "retrained": 0.6163705624958138,
+          "delta": -0.00048209241728935925,
+          "relative_delta_percent": -0.07815357743045984
+        },
+        "acc": {
+          "historical": 0.1448780866667155,
+          "retrained": 0.14479553231784242,
+          "delta": -8.255434887308177e-05,
+          "relative_delta_percent": -0.056981943075348415
+        },
+        "comp": {
+          "historical": 0.1462722604000466,
+          "retrained": 0.14632741055596807,
+          "delta": 5.515015592147399e-05,
+          "relative_delta_percent": 0.03770376951216953
+        }
+      }
+    },
+    {
+      "dataset": "NRGBD",
+      "scene_id": "whiteroom",
+      "num_views": 4,
+      "metrics": {
+        "raw_acc": {
+          "historical": 0.527668346005173,
+          "retrained": 0.5273307437508946,
+          "delta": -0.00033760225427836854,
+          "relative_delta_percent": -0.06398000881316061
+        },
+        "raw_comp": {
+          "historical": 0.9884842788815492,
+          "retrained": 0.9886882416191438,
+          "delta": 0.0002039627375945985,
+          "relative_delta_percent": 0.02063388785761756
+        },
+        "metric_acc": {
+          "historical": 1.528412772230024,
+          "retrained": 1.528812609141339,
+          "delta": 0.0003998369113149547,
+          "relative_delta_percent": 0.026160270221477825
+        },
+        "metric_comp": {
+          "historical": 2.0514933127268127,
+          "retrained": 2.0518619897248978,
+          "delta": 0.00036867699808507126,
+          "relative_delta_percent": 0.017971152808440385
+        },
+        "raw_nc": {
+          "historical": 0.45394236318048276,
+          "retrained": 0.4523131275537567,
+          "delta": -0.0016292356267260666,
+          "relative_delta_percent": -0.358908037423751
+        },
+        "metric_nc": {
+          "historical": 0.5602736925189951,
+          "retrained": 0.5594463768701821,
+          "delta": -0.0008273156488129985,
+          "relative_delta_percent": -0.14766276908226417
+        },
+        "acc": {
+          "historical": 0.5487935209809544,
+          "retrained": 0.5559679554894186,
+          "delta": 0.0071744345084642225,
+          "relative_delta_percent": 1.307310351558106
+        },
+        "comp": {
+          "historical": 0.9572785675626034,
+          "retrained": 0.9598411229101235,
+          "delta": 0.0025625553475200347,
+          "relative_delta_percent": 0.2676917079680101
+        }
+      }
+    }
+  ],
+  "historical_gate": 0.005303615238517523,
+  "retrained_gate": 0.0052724783308804035
+}
