@@ -1,0 +1,39 @@
+{
+  "format": "binary5-retrained-baseline-release-v1",
+  "files": [
+    {
+      "path": "binary5_retrained_adapter.safetensors",
+      "bytes": 1618412,
+      "sha256": "bd46aee5a5fe724b3061096f30617af9c674cb3f7d22af9cce5e992bbe2f70ff"
+    },
+    {
+      "path": "adapter_manifest.json",
+      "bytes": 70689,
+      "sha256": "c0873e46fa3a2bf5a04157c752f109fe1c5b4065a466d3d0cabc56639ed2031c"
+    },
+    {
+      "path": "binary5_reproduction_small_delivery.tar.gz",
+      "bytes": 263567,
+      "sha256": "1067e239afc6c86155b988af6c75c09c34068df511cdf6d8f6a8194df76018da"
+    },
+    {
+      "path": "small_delivery_receipt.json",
+      "bytes": 3820,
+      "sha256": "54cd3a83a045168b22cb3f8bdbc91e0c84e72a633bac31819e022f266544a748"
+    },
+    {
+      "path": "reproduction_comparison.json",
+      "bytes": 72102,
+      "sha256": "d11df0c9acbe8842ec972fb1ace4a563b673e05fd37b43dabeba91f4f61e5b20"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3436,
+      "sha256": "57202bb7caf19e47fd6e2df2ca3a1112228cbded6b58e0478634e2b8cf7d0805"
+    }
+  ],
+  "original_historical_weight_recovered": false,
+  "new_training_run": true,
+  "data_and_initializer_reused_not_reuploaded": true,
+  "total_payload_bytes_excluding_manifest": 2032026
+}

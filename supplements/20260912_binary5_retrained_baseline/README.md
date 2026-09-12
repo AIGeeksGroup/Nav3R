@@ -11,7 +11,7 @@
 - [新旧逐序列比较](runner/reproduction_comparison.json)：全部配对数据与等权汇总。
 - [适配器还原清单](adapter_manifest.json)：初始化固定 revision、五个改变张量、文件 SHA256。
 - [实际环境与代码清单](observed_code_environment.json)：实际导入版本及源码 SHA，不是声称 183 个包都需要安装的 requirements。
-- [HF 小型数据与权重目录](https://huggingface.co/AIGeeksGroup/Nav3R/tree/main/experiments/nav3r_binary5_retrained_baseline_20260912)：约 2 MB，包含增量权重、日志、配置、逐序列结果和完整核验回执。固定发布 revision 见本目录发布回执（发布核验完成后补入）。
+- [HF 小型数据与权重目录（固定版本）](https://huggingface.co/AIGeeksGroup/Nav3R/tree/be8ab46b0104e067771c82d7953024372522f6e5/experiments/nav3r_binary5_retrained_baseline_20260912)：7 个文件、2,033,264 bytes，包含增量权重、日志、配置、逐序列结果和完整核验回执。[发布回执](publication_receipt.json) 确认既有 2,641 个文件未修改或删除。
 
 ## 2. 新旧结果与权重身份
 
@@ -38,7 +38,7 @@ Raw 是评测器归一化尺度，Metric 为米。External27 是 18 条 SevenSce
 
 ```bash
 cd /path/to/Nav3R/supplements/20260912_binary5_retrained_baseline
-REV=填入publication_receipt.json中的40位HF提交号
+REV=be8ab46b0104e067771c82d7953024372522f6e5
 python download_published_artifacts.py --revision "$REV" \
   --output /scratch/binary5_download --with-initializer
 python verify_published_metrics.py --evidence /scratch/binary5_download/evidence
@@ -52,6 +52,8 @@ python runner/restore_adapter_weight.py \
 ```
 
 输出文件 SHA 必须等于上面的 `307619dd...`。核验工具会检查下载文件 SHA、解压路径安全及所有 33 对序列和四个分组的八项汇总指标。**这验证发布包及统计还原，不等于重新执行网络推理**；本轮已完成的网络推理证据保存在 HF 归档中。
+
+上述发布后核验已在新机实际通过：[下载与完整还原回执](verification/post_download_verification.json)、[原始输出](verification/post_download_verification.log)。也可在一个尚未还原模型的新下载目录中，一次运行 `python verify_restored_release.py --download-root /scratch/binary5_download`，它将生成 `restored_from_hub.safetensors` 并复算全部指标。
 
 ## 4. 重新执行网络评测／历史训练
 
@@ -125,3 +127,11 @@ python audit_training_trace.py
 五通道历史配置有57个候选训练场景，本轮100批实际抽到43个、800个视图；与6个测试场景无交集。后续六通道模型才采用51/6/6划分，不能将该划分倒套到五通道历史配方。历史五通道研发曾利用六场景测试反馈选配置，本轮没有新增调参，但不能消除这项历史限制。
 
 本目录只增加五通道重建 baseline 的复现与核验材料，不覆盖旧目录、结果、权重、SHA 或论文；不声称所有论文实验由本次发布自动完成独立重跑。本补充包没有视频需求，也没有改变导航视频生成逻辑。
+
+## 6. 本次发布核验范围
+
+- GitHub：新目录、新分支，提交 [PR #9](https://github.com/AIGeeksGroup/Nav3R/pull/9) 到 main；不自动合并。
+- Hugging Face：从固定发布版本重新下载补充包和既有初始化，逐文件 SHA 检查通过；完整模型无损还原 SHA 与本轮已评测模型完全相同。
+- 统计：33 对序列、四种分组、八项指标从原始逐序列记录复算完全一致。
+- 部署：换新路径准备工作目录时验证了 848 个计算源码文件 SHA；九项 CPU 导入预检通过，见 [工作目录回执](verification/workspace_preparation.json) 和 [环境预检](verification/environment_preflight_r3.json)。复用同机兼容环境/overlay，**没有声称已在全新空白容器里重新训练**。
+- 保护：GitHub 仅新增本目录；HF 只新增上述 7 个文件；模型/数据未下载到桌面，GitHub/HF 仓库访问权限未改动。协作者需有仓库访问授权及相应数据许可。
