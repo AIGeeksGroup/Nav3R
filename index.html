@@ -79,6 +79,12 @@
 
     .topbar-link:hover { color: var(--accent); }
 
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
     .hero {
       padding: clamp(76px, 11vw, 164px) 0 clamp(62px, 8vw, 112px);
     }
@@ -112,8 +118,11 @@
       line-height: 0.94;
     }
 
+    .title-accent { color: var(--accent); }
+
     .teaser-wrap {
-      margin-top: clamp(42px, 7vw, 92px);
+      width: min(100%, 1120px);
+      margin: clamp(42px, 7vw, 92px) auto 0;
       border: 1px solid var(--line);
       background: #000;
     }
@@ -206,7 +215,8 @@
     }
 
     .video-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: stretch;
       gap: 12px;
       overflow-x: auto;
@@ -216,7 +226,7 @@
     }
 
     .video-card {
-      flex: 0 0 auto;
+      min-width: 0;
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--panel);
@@ -224,11 +234,14 @@
 
     .video-card video {
       display: block;
-      width: auto;
-      height: clamp(170px, 19vw, 290px);
-      max-width: none;
+      width: 100%;
+      height: clamp(180px, 17vw, 260px);
       background: #000;
       object-fit: contain;
+    }
+
+    #real-world-demo .video-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .video-label {
@@ -260,6 +273,12 @@
       .topbar-inner { justify-content: center; padding: 17px 0; }
       .section-note { white-space: normal; }
       .teaser-caption { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .topbar-links { flex-wrap: wrap; justify-content: center; }
+      .video-row,
+      #real-world-demo .video-row {
+        grid-template-columns: repeat(3, minmax(250px, 1fr));
+      }
+      .video-card video { height: 180px; }
     }
   </style>
 </head>
@@ -267,13 +286,16 @@
   <header class="topbar">
     <div class="topbar-inner page-shell">
       <span class="wordmark">Nav3R</span>
-      <a class="topbar-link" href="#navigation-simulation">Navigation Simulation</a>
+      <div class="topbar-links">
+        <a class="topbar-link" href="#real-world-demo">Real World Demo</a>
+        <a class="topbar-link" href="#navigation-simulation">Navigation Simulation</a>
+      </div>
     </div>
   </header>
 
   <section class="hero page-shell" aria-labelledby="page-title">
     <p class="eyebrow">Streaming scene reconstruction</p>
-    <h1 id="page-title">Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation</h1>
+    <h1 id="page-title"><span class="title-accent">Nav3R:</span> Streaming Scene Reconstruction for Embodied Understanding and Navigation</h1>
     <figure class="teaser-wrap">
       <video controls autoplay muted loop playsinline preload="metadata" aria-label="Nav3R living room motion teaser">
         <source src="video/nav3r_livingroom_motion_v12.mp4" type="video/mp4">
@@ -286,6 +308,60 @@
   </section>
 
   <main>
+    <section class="simulation-section page-shell" id="real-world-demo" aria-labelledby="real-world-title">
+      <div class="section-heading">
+        <h2 id="real-world-title">Real World Demo</h2>
+        <span class="section-note">Reconstruction · Ego RGB · Exo</span>
+      </div>
+
+      <div class="scene-list">
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">01 /</span><h3>Task 1</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 1 reconstruction view"><source src="video/real/task1/reconstruction_synced.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 1 ego RGB view"><source src="video/real/task1/ego_rgb.mp4" type="video/mp4"></video><span class="video-label">Ego RGB</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 1 exo view"><source src="video/real/task1/exo.mp4" type="video/mp4"></video><span class="video-label">Exo</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">02 /</span><h3>Task 2</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 2 reconstruction view"><source src="video/real/task2/online_reconstruction.mp4" type="video/mp4"></video><span class="video-label">Online Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 2 ego RGB view"><source src="video/real/task2/ego_rgb.mp4" type="video/mp4"></video><span class="video-label">Ego RGB</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 2 exo view"><source src="video/real/task2/exo.mp4" type="video/mp4"></video><span class="video-label">Exo</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">03 /</span><h3>Task 3</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 3 reconstruction view"><source src="video/real/task3/reconstruction_synced.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 3 ego RGB view"><source src="video/real/task3/ego_rgb.mp4" type="video/mp4"></video><span class="video-label">Ego RGB</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 3 exo view"><source src="video/real/task3/exo.mp4" type="video/mp4"></video><span class="video-label">Exo</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">04 /</span><h3>Task 4</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 4 reconstruction view"><source src="video/real/task4/reconstruction_synced.mp4" type="video/mp4"></video><span class="video-label">Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 4 ego RGB view"><source src="video/real/task4/ego_rgb.mp4" type="video/mp4"></video><span class="video-label">Ego RGB</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 4 exo view"><source src="video/real/task4/exo.mp4" type="video/mp4"></video><span class="video-label">Exo</span></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="scene-heading"><span class="scene-number">05 /</span><h3>Task 5</h3></div>
+          <div class="video-row">
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 5 reconstruction view"><source src="video/real/task5/online_reconstruction.mp4" type="video/mp4"></video><span class="video-label">Online Reconstruction</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 5 ego RGB view"><source src="video/real/task5/ego_rgb.mp4" type="video/mp4"></video><span class="video-label">Ego RGB</span></div>
+            <div class="video-card"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Task 5 exo view"><source src="video/real/task5/exo.mp4" type="video/mp4"></video><span class="video-label">Exo</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="simulation-section page-shell" id="navigation-simulation" aria-labelledby="simulation-title">
       <div class="section-heading">
         <h2 id="simulation-title">Navigation Simulation</h2>
