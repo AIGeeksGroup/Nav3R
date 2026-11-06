@@ -23,11 +23,11 @@ HF 模型仓库 `main` 上移除的旧内容仍在历史版本 `e9dbe7a4a8b77606
 
 ## 只重算论文数字
 
-不需要 GPU，也不需要 HF 数据：
+不需要 GPU，也不需要 HF 数据，只需要带 numpy 的 Python：
 
 ```bash
 cd release_v050/docs/reports/release_prep_20261105/repro
-python recompute_paper_tables.py
+python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v050/root.tex --out /tmp/nav3r_recompute
 ```
 
 ## 恢复完整项目
@@ -36,7 +36,7 @@ python recompute_paper_tables.py
 bash release_v050/restore_from_hf.sh /path/to/new_empty_dir
 ```
 
-看到 `RESTORE_OK` 才算成功。恢复后约 170 GiB，下载约 97 GB。
+看到 `RESTORE_OK` 才算成功。恢复后约 180 GiB，下载约 98 GB。脚本需要 `hf`、`zstd`、`tar`，账号要能读两个私有仓库。
 
 重跑实验还需要：
 

@@ -6,7 +6,7 @@
 set -eu
 DEST=$1
 ORG_REPO=AIGeeksGroup/Nav3R;     ORG_REV=8ecd1feb7188869a8c2beb499aaaf5c595dbc344
-ARCHIVE_REPO=ZplusM/Nav3R-archive; ARCHIVE_REV=0bd9a8a10f38589ff28cd6c577ca6c9e770b7eda
+ARCHIVE_REPO=ZplusM/Nav3R-archive; ARCHIVE_REV=0249c95b5bb22553971cbcab27a491b59a5b81bc
 HF=${HF:-hf}
 if [ -e "$DEST" ] && [ -n "$(ls -A "$DEST" 2>/dev/null)" ]; then echo "DEST must be new or empty: $DEST"; exit 2; fi
 mkdir -p "$DEST"; DEST=$(cd "$DEST" && pwd); DL="$DEST/.hf_download"; mkdir -p "$DL"
@@ -27,6 +27,9 @@ for a in "$DL"/release_v050/tier4/physbench_envs_*.tar.zst; do unpack "$a"; rm -
 mkdir -p "$DEST/_home"
 zstd -dcq "$DL/release_v050/tier4/home_miniconda_physbench-objectnav-main.tar.zst" | tar -xf - -C "$DEST/_home"
 zstd -dcq "$DL/release_v050/tier4/conda_history_files.tar.zst" | tar -xf - -C "$DEST" --transform 's,^miniconda3,_home/miniconda3,'
+fetch "$ARCHIVE_REPO" "$ARCHIVE_REV" 'release_v050/extra/*'
+# every directory of the original project: some are empty but checked at startup
+(cd "$DEST" && zstd -dcq "$DL/release_v050/extra/all_dirs.list0.zst" | xargs -0 -n 2000 mkdir -p)
 unpack "$DL/release_v050/tier1/symlinks.tar.zst"
 fail=0; n=0
 cd "$DEST"
@@ -35,4 +38,6 @@ for m in "$DL"/release_v050/manifests/*.files.sha256.zst; do
   zstd -dcq "$m" | sha256sum -c --quiet - || fail=$((fail+1))
 done
 echo "manifests checked: $n, failed: $fail"
-[ "$fail" = 0 ] && echo RESTORE_OK
+[ "$fail" = 0 ] || exit 1
+rm -rf "$DL"
+echo RESTORE_OK

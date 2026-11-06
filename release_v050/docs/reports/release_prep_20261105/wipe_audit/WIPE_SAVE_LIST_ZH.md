@@ -89,7 +89,31 @@
 
 **清空前的最后一关：恢复测试。** 从 HF 下载到新目录，用 bwrap 隔离出只有恢复内容的环境，重跑回合 765，结果一致才算通过。这是唯一能证明清单完整的办法。
 
-## 7. 文件
+## 7. 上传与恢复结果（2026-11-06）
+
+本节取代第 5 节的额度估算。组织私有额度实测已满（`Private storage limit reached`），所以第 2–4 档放在个人私有数据集。
+
+| 内容 | 位置 | 版本 | 大小 |
+|---|---|---|---|
+| 第 1 档、sha 清单 | HF 私有 `AIGeeksGroup/Nav3R`，`release_v050/` | `8ecd1feb` | 6.75 GB |
+| 第 2–4 档、目录清单 | HF 私有 `ZplusM/Nav3R-archive`，`release_v050/` | `0249c95b` | 90.8 GB |
+| `s1_ft_v2` 权重 | HF 公开 `AIGeeksGroup/Nav3R`，`nav3r_v050/` | `e9dbe7a4` | 0.44 GB |
+| 代码、配置、记录、论文 | GitHub `release/v050-reproduction` | PR #10 | 约 210 MB |
+
+HF 公开仓库 `main` 移除 2,621 个文件（35.77 GB），提交 `b1e4e151`，旧版本 `e9dbe7a4` 仍可下载。
+
+**恢复测试结果：** 用 `restore_from_hf.sh` 从固定版本全新恢复，85 份清单逐文件核对 0 失败。隐藏整个 home 后实跑回合 765，成功、SPL、终点距离、步数、碰撞数完全一致，118 个动作相同；内部 logit 最大差 9.0e-5，候选坐标最大差 3.0e-6。
+
+**测试抓到的漏项（已修复）：** `physbench_envs/torch_home` 是启动时检查的空目录，按文件打包会丢；`physbench_envs` 顶层的编译脚本、补丁和 `pkgs_ptv3` 也被规则排除。现已保存全部 80,263 个目录的清单和这些文件。
+
+**测试的边界：**
+
+- 实跑只覆盖导航。理解、主动探索、训练和表 II 只做了文件存在性检查：静态闭包 8,193 个文件只缺 5 个 `.pytest_cache`。
+- 测试时公开模型和 HM3D 来自服务器原件，没有测试重新下载。
+- HM3D（第 5 档）没有上传，清空后重跑需要重新取得；`external_sha256.tsv.gz` 可核对 5,899 个文件。
+- 4 个含路径的小权重（验证器、R2 点头、身份头 adapter 和 source）只在私有第 1 档。
+
+## 8. 文件
 
 - `build_save_list.py`：分档规则和交叉校验
 - `outputs/save_list_summary.json`、`outputs/save_list_by_package.tsv`、`outputs/uncovered_dependencies.tsv`
