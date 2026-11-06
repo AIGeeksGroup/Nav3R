@@ -15,6 +15,7 @@
 | 第 2 档：训练采集、GT 点云、错场景供体库 | HF 数据集 `ZplusM/Nav3R-archive`，`release_v050/tier2/` | 私有 |
 | 第 3 档：路线、回放和评分 npz | 上面的仓库，`release_v050/tier3/` | 私有 |
 | 第 4 档：conda 环境和源码包 | 上面的仓库，`release_v050/tier4/` | 私有 |
+| 补充档：重建依赖 overlay、重建测试输入、被论文链路引用的文件、大型记录、小权重 | 上面的仓库，`release_v050/tier1b/` | 私有 |
 | ZPlusM 重建权重、Binary 初始权重、STream3R | HF 模型 `AIGeeksGroup/Nav3R` 的 `nav3r/`、`stream3r/` | 公开 |
 | 点分支最终权重 `s1_ft_v2` | HF 模型 `AIGeeksGroup/Nav3R` 的 `nav3r_v050/` | 公开 |
 | HM3D、MTU3D、Sonata 等公开资源 | 不在存档里，用 `external_sha256.tsv.gz` 核对重新下载的文件 | 外部 |
@@ -36,13 +37,28 @@ python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v050/ro
 bash release_v050/restore_from_hf.sh /path/to/new_empty_dir
 ```
 
-看到 `RESTORE_OK` 才算成功。恢复后约 180 GiB，下载约 98 GB。脚本需要 `hf`、`zstd`、`tar`，账号要能读两个私有仓库。
+看到 `RESTORE_OK` 才算成功。恢复后约 190 GiB，下载约 102 GB。脚本需要 `hf`、`zstd`、`tar`，账号要能读两个私有仓库。
 
 重跑实验还需要：
 
 1. 把恢复目录放回原路径，或用 bwrap 绑定到原路径。脚本写死了绝对路径、GPU 编号和部分 sha 断言。
 2. 放回 `external_sha256.tsv.gz` 列出的公开模型和 HM3D 文件。HM3D 需要自行申请授权，原服务器的资产来源记录见 `docs/reports/release_prep_20261105/wipe_audit/WIPE_SAVE_LIST_ZH.md`。
 3. 安装 NVIDIA EGL 配置和 `jq`。原系统环境见本目录 `system_snapshot.txt`。
+
+## 表 II
+
+- 复现环境要用 `runtime/publication/nav3r_v030_supplement_20260911/reconstruction_dependency_overlay_r2_20260912/`。不加这个 overlay 时，E4 评测器在 `in_domain.py:853` 段错误（numpy 2.0.1 与 open3d 0.17）。
+- 重建测试输入 `reconstruction_test_inputs.tar.gz` 只含 1 个完整测试场景。其余 HM3D 场景和外部序列需要 HF 私有数据集里的 `data.tar.gz`（36.5 GB）。
+- Binary 权重要用公开初始权重和 `nav3r_binary5_retrained_baseline_20260912` 的 adapter 重建，脚本是 `restore_adapter_weight.py`。`external_sha256.tsv.gz` 里的 `restored_from_hub.safetensors` 不在 HF 上。
+- 表 II 数字来自 7 月的运行。Binary 原权重已丢失；Nav3R 在现有环境上的单场景结果与 7 月最多差 0.46%，与 9 月记录完全一致。
+
+## 重跑时的注意事项
+
+- 结果不保证逐位相同。PTv3 有运行间噪声，比较时要留容差。
+- 部分脚本写死了 GPU 编号（如 4–7），GPU 少于 6 块的机器要改脚本。
+- 2026-10-28 删除的观测帧无法直接重新评分已冻结的主动实验运行；重跑采集时会重新生成，试跑中帧文件的 sha 与冻结清单一致。
+
+试跑详情见 `receipts/trials/`。
 
 ## 无法恢复的内容
 

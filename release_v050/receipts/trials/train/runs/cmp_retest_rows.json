@@ -1,0 +1,52 @@
+{
+ "episodes": {
+  "22a03d77bbec": {
+   "decisions": 9,
+   "clusters_mine": 33,
+   "clusters_frozen": 33
+  },
+  "27fdfa2eb719": {
+   "decisions": 6,
+   "clusters_mine": 17,
+   "clusters_frozen": 18
+  },
+  "4bce2b1f4810": {
+   "decisions": 10,
+   "clusters_mine": 31,
+   "clusters_frozen": 31
+  },
+  "e70e49306321": {
+   "decisions": 9,
+   "clusters_mine": 34,
+   "clusters_frozen": 35
+  }
+ },
+ "totals": {
+  "dec": 34,
+  "dec_all_equal": 20,
+  "clusters_mine": 115,
+  "clusters_frozen": 117,
+  "cluster_keys_equal": 115,
+  "m5_sha_equal": 25,
+  "cfeat_bitexact": 2
+ },
+ "worst_abs_diff": {
+  "mean_p": 0.01451420783996582,
+  "hand": 0.028812289237976074,
+  "center": 0.0013802051544189453,
+  "cfeat": 0.1560872197151184,
+  "p_max": 0.00022211670875549316,
+  "purity": 0.0
+ },
+ "fields_with_diffs": {
+  "n_protected_after": 12,
+  "n_protected_before": 10,
+  "m5_sha": 9,
+  "n_above_tau": 11,
+  "n_points": 8,
+  "n_clusters_all": 2,
+  "n_clusters_kept": 2,
+  "target_pts": 7,
+  "cluster_n": 28
+ }
+}

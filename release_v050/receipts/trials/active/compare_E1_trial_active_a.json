@@ -1,0 +1,1288 @@
+{
+ "arm": "E1",
+ "tag": "trial_active_a",
+ "episodes": {
+  "abec5096bd1f307a79e4bc84c0a9e948512894fab4b51d26b5e11151f92531a1": {
+   "index": 96,
+   "scene": "mL8ThkuaVTM",
+   "category": "bed",
+   "frozen_run": "chunk_096",
+   "scalars": {
+    "steps": {
+     "frozen": 124,
+     "reproduced": 124,
+     "same": true
+    },
+    "decision_count": {
+     "frozen": 6,
+     "reproduced": 6,
+     "same": true
+    },
+    "stop_called": {
+     "frozen": true,
+     "reproduced": true,
+     "same": true
+    },
+    "success": {
+     "frozen": 1.0,
+     "reproduced": 1.0,
+     "same": true
+    },
+    "success_010m": {
+     "frozen": 1.0,
+     "reproduced": 1.0,
+     "same": true
+    },
+    "success_025m": {
+     "frozen": 1.0,
+     "reproduced": 1.0,
+     "same": true
+    },
+    "spl_010m": {
+     "frozen": 0.7703878061676279,
+     "reproduced": 0.7703878061676279,
+     "same": true
+    },
+    "spl_025m": {
+     "frozen": 0.7703878061676279,
+     "reproduced": 0.7703878061676279,
+     "same": true
+    },
+    "soft_spl": {
+     "frozen": 0.7650273653446333,
+     "reproduced": 0.7650273653446333,
+     "same": true
+    },
+    "final_dtg_m": {
+     "frozen": 0.034842874854803085,
+     "reproduced": 0.034842874854803085,
+     "same": true
+    },
+    "path_length_m": {
+     "frozen": 6.500001773238182,
+     "reproduced": 6.500001773238182,
+     "same": true
+    },
+    "collisions": {
+     "frozen": 0,
+     "reproduced": 0,
+     "same": true
+    },
+    "oracle_success": {
+     "frozen": null,
+     "reproduced": null,
+     "same": true
+    }
+   },
+   "action_sequence_identical": true,
+   "actions_n": [
+    124,
+    124
+   ],
+   "record_deep": {
+    "leaves": 9350,
+    "equal": 7878,
+    "differing": 1472,
+    "max_abs_diff": 7.62939453125e-05,
+    "diff_patterns": [
+     [
+      "decision_trace[].details.candidate_locs_mtu3d_xzy[][]",
+      862,
+      5.245208740234375e-06
+     ],
+     [
+      "decision_trace[].details.candidate_locs_habitat_world_xyz[][]",
+      292,
+      5.245208740234375e-06
+     ],
+     [
+      "decision_trace[].details.ground_logits[]",
+      260,
+      7.62939453125e-05
+     ],
+     [
+      "action_trace[].planner_target_snap_m",
+      13,
+      3.5762786865234375e-07
+     ],
+     [
+      "action_trace[].current_target_logit",
+      12,
+      5.9604644775390625e-06
+     ],
+     [
+      "decision_trace[].details.decision_logits[]",
+      12,
+      2.09808349609375e-05
+     ],
+     [
+      "action_trace[].target_distance_m",
+      8,
+      4.76837158203125e-07
+     ],
+     [
+      "decision_trace[].details.frontier_probability",
+      5,
+      1.424923539161682e-07
+     ],
+     [
+      "decision_trace[].raw_model_target_world[]",
+      3,
+      4.76837158203125e-07
+     ],
+     [
+      "decision_trace[].target_world[]",
+      3,
+      4.76837158203125e-07
+     ],
+     [
+      "decision_trace[].current_target_logit",
+      2,
+      5.9604644775390625e-06
+     ]
+    ]
+   },
+   "decisions": [
+    {
+     "decision": 0,
+     "native_n": [
+      129,
+      129
+     ],
+     "selected_n": [
+      129,
+      129
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      12,
+      12
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      16,
+      16
+     ],
+     "native_ground_max_abs_diff": 7.62939453125e-05
+    },
+    {
+     "decision": 1,
+     "native_n": [
+      4372,
+      4372
+     ],
+     "selected_n": [
+      4372,
+      4372
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      30,
+      30
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      0,
+      0
+     ],
+     "native_ground_max_abs_diff": 2.1457672119140625e-05
+    },
+    {
+     "decision": 2,
+     "native_n": [
+      487,
+      487
+     ],
+     "selected_n": [
+      487,
+      487
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      46,
+      46
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      29,
+      29
+     ],
+     "native_ground_max_abs_diff": 4.57763671875e-05
+    },
+    {
+     "decision": 3,
+     "native_n": [
+      2177,
+      2177
+     ],
+     "selected_n": [
+      2177,
+      2177
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      63,
+      63
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      29,
+      29
+     ],
+     "native_ground_max_abs_diff": 3.337860107421875e-05
+    },
+    {
+     "decision": 4,
+     "native_n": [
+      7931,
+      7931
+     ],
+     "selected_n": [
+      7931,
+      7931
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      81,
+      81
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      29,
+      29
+     ],
+     "native_ground_max_abs_diff": 1.811981201171875e-05
+    },
+    {
+     "decision": 5,
+     "native_n": [
+      11840,
+      11840
+     ],
+     "selected_n": [
+      11840,
+      11840
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      99,
+      99
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      29,
+      29
+     ],
+     "native_ground_max_abs_diff": 5.53131103515625e-05
+    }
+   ],
+   "recorder_deep": {
+    "leaves": 470,
+    "equal": 198,
+    "differing": 272,
+    "max_abs_diff": 7.62939453125e-05,
+    "diff_patterns": [
+     [
+      "5.native_ground[]",
+      66,
+      5.53131103515625e-05
+     ],
+     [
+      "4.native_ground[]",
+      64,
+      1.811981201171875e-05
+     ],
+     [
+      "3.native_ground[]",
+      45,
+      3.337860107421875e-05
+     ],
+     [
+      "2.native_ground[]",
+      40,
+      4.57763671875e-05
+     ],
+     [
+      "1.native_ground[]",
+      24,
+      2.1457672119140625e-05
+     ],
+     [
+      "0.native_ground[]",
+      21,
+      7.62939453125e-05
+     ],
+     [
+      "0.native_decision[]",
+      2,
+      2.09808349609375e-05
+     ],
+     [
+      "1.native_decision[]",
+      2,
+      3.337860107421875e-06
+     ],
+     [
+      "2.native_decision[]",
+      2,
+      1.0728836059570312e-06
+     ],
+     [
+      "3.native_decision[]",
+      2,
+      7.152557373046875e-07
+     ],
+     [
+      "4.native_decision[]",
+      2,
+      2.384185791015625e-06
+     ],
+     [
+      "5.native_decision[]",
+      2,
+      8.106231689453125e-06
+     ]
+    ]
+   },
+   "all_points_sha_same": true,
+   "frames": {
+    "frozen": 99,
+    "reproduced": 99,
+    "key_same": 99,
+    "file_sha_same": 99,
+    "frozen_frame_files_on_disk": 0,
+    "reproduced_frame_files_on_disk": 99
+   },
+   "audit_deep": {
+    "leaves": 78,
+    "equal": 78,
+    "differing": 0,
+    "max_abs_diff": 0.0,
+    "diff_patterns": []
+   },
+   "scored_states": {
+    "frozen": [
+     0,
+     2,
+     5
+    ],
+    "reproduced": [
+     0,
+     2,
+     5
+    ]
+   },
+   "scores_deep": {
+    "leaves": 595,
+    "equal": 595,
+    "differing": 0,
+    "max_abs_diff": 0.0,
+    "diff_patterns": []
+   },
+   "scores_table": [
+    {
+     "decision": 0,
+     "step": [
+      12,
+      12
+     ],
+     "last": false,
+     "visible_ref": [
+      false,
+      false
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      14577,
+      14577
+     ],
+     "deployed_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_precision_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_recall_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_inst_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "native_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "orig_success_010": [
+      false,
+      false
+     ],
+     "orig_f1_010": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "decision": 2,
+     "step": [
+      57,
+      57
+     ],
+     "last": false,
+     "visible_ref": [
+      true,
+      true
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      29275,
+      29275
+     ],
+     "deployed_cat_overlap_010": [
+      0.7923497267759563,
+      0.7923497267759563
+     ],
+     "deployed_cat_precision_010": [
+      0.8123249299719888,
+      0.8123249299719888
+     ],
+     "deployed_cat_recall_010": [
+      0.9698996655518395,
+      0.9698996655518395
+     ],
+     "deployed_inst_overlap_010": [
+      0.7923497267759563,
+      0.7923497267759563
+     ],
+     "native_cat_overlap_010": [
+      0.7923497267759563,
+      0.7923497267759563
+     ],
+     "orig_success_010": [
+      true,
+      true
+     ],
+     "orig_f1_010": [
+      0.9511200867646509,
+      0.9511200867646509
+     ]
+    },
+    {
+     "decision": 5,
+     "step": [
+      119,
+      119
+     ],
+     "last": true,
+     "visible_ref": [
+      true,
+      true
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      52624,
+      52624
+     ],
+     "deployed_cat_overlap_010": [
+      0.5933667781493869,
+      0.5933667781493869
+     ],
+     "deployed_cat_precision_010": [
+      0.5933667781493869,
+      0.5933667781493869
+     ],
+     "deployed_cat_recall_010": [
+      1.0,
+      1.0
+     ],
+     "deployed_inst_overlap_010": [
+      0.5933667781493869,
+      0.5933667781493869
+     ],
+     "native_cat_overlap_010": [
+      0.5933667781493869,
+      0.5933667781493869
+     ],
+     "orig_success_010": [
+      true,
+      true
+     ],
+     "orig_f1_010": [
+      0.943536117563872,
+      0.943536117563872
+     ]
+    }
+   ]
+  },
+  "dd2764a10722cdef5bcb1422303fd6db60eed4a838f9c948f66b5fd9a98cdf0a": {
+   "index": 351,
+   "scene": "q3zU7Yy5E5s",
+   "category": "chair",
+   "frozen_run": "chunk_351",
+   "scalars": {
+    "steps": {
+     "frozen": 181,
+     "reproduced": 181,
+     "same": true
+    },
+    "decision_count": {
+     "frozen": 8,
+     "reproduced": 8,
+     "same": true
+    },
+    "stop_called": {
+     "frozen": true,
+     "reproduced": true,
+     "same": true
+    },
+    "success": {
+     "frozen": 1.0,
+     "reproduced": 1.0,
+     "same": true
+    },
+    "success_010m": {
+     "frozen": 1.0,
+     "reproduced": 1.0,
+     "same": true
+    },
+    "success_025m": {
+     "frozen": 1.0,
+     "reproduced": 1.0,
+     "same": true
+    },
+    "spl_010m": {
+     "frozen": 0.3619866839388164,
+     "reproduced": 0.3619866839388164,
+     "same": true
+    },
+    "spl_025m": {
+     "frozen": 0.3619866839388164,
+     "reproduced": 0.3619866839388164,
+     "same": true
+    },
+    "soft_spl": {
+     "frozen": 0.35381200682386665,
+     "reproduced": 0.35381200682386665,
+     "same": true
+    },
+    "final_dtg_m": {
+     "frozen": 0.07561364024877548,
+     "reproduced": 0.07561364024877548,
+     "same": true
+    },
+    "path_length_m": {
+     "frozen": 9.249740287661552,
+     "reproduced": 9.249740287661552,
+     "same": true
+    },
+    "collisions": {
+     "frozen": 1,
+     "reproduced": 1,
+     "same": true
+    },
+    "oracle_success": {
+     "frozen": null,
+     "reproduced": null,
+     "same": true
+    }
+   },
+   "action_sequence_identical": true,
+   "actions_n": [
+    181,
+    181
+   ],
+   "record_deep": {
+    "leaves": 18326,
+    "equal": 13902,
+    "differing": 4424,
+    "max_abs_diff": 8.0108642578125e-05,
+    "diff_patterns": [
+     [
+      "decision_trace[].details.candidate_locs_mtu3d_xzy[][]",
+      2785,
+      1.1682510375976562e-05
+     ],
+     [
+      "decision_trace[].details.candidate_locs_habitat_world_xyz[][]",
+      814,
+      4.291534423828125e-06
+     ],
+     [
+      "decision_trace[].details.ground_logits[]",
+      769,
+      8.0108642578125e-05
+     ],
+     [
+      "action_trace[].current_target_logit",
+      19,
+      6.198883056640625e-05
+     ],
+     [
+      "decision_trace[].details.decision_logits[]",
+      16,
+      1.093745231628418e-05
+     ],
+     [
+      "decision_trace[].details.frontier_probability",
+      8,
+      5.304813385009766e-06
+     ],
+     [
+      "decision_trace[].raw_model_target_world[]",
+      4,
+      1.9073486328125e-06
+     ],
+     [
+      "decision_trace[].target_world[]",
+      4,
+      1.9073486328125e-06
+     ],
+     [
+      "decision_trace[].current_target_logit",
+      3,
+      6.198883056640625e-05
+     ],
+     [
+      "action_trace[].planner_target_snap_m",
+      1,
+      1.5497207641601562e-06
+     ],
+     [
+      "action_trace[].target_distance_m",
+      1,
+      1.5497207641601562e-06
+     ]
+    ]
+   },
+   "decisions": [
+    {
+     "decision": 0,
+     "native_n": [
+      83,
+      83
+     ],
+     "selected_n": [
+      83,
+      83
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      12,
+      12
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      24,
+      24
+     ],
+     "native_ground_max_abs_diff": 8.0108642578125e-05
+    },
+    {
+     "decision": 1,
+     "native_n": [
+      86,
+      86
+     ],
+     "selected_n": [
+      86,
+      86
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      30,
+      30
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      24,
+      24
+     ],
+     "native_ground_max_abs_diff": 4.100799560546875e-05
+    },
+    {
+     "decision": 2,
+     "native_n": [
+      312,
+      312
+     ],
+     "selected_n": [
+      312,
+      312
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      48,
+      48
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      58,
+      58
+     ],
+     "native_ground_max_abs_diff": 6.29425048828125e-05
+    },
+    {
+     "decision": 3,
+     "native_n": [
+      312,
+      312
+     ],
+     "selected_n": [
+      312,
+      312
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      66,
+      66
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      58,
+      58
+     ],
+     "native_ground_max_abs_diff": 5.14984130859375e-05
+    },
+    {
+     "decision": 4,
+     "native_n": [
+      312,
+      312
+     ],
+     "selected_n": [
+      312,
+      312
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      84,
+      84
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      58,
+      58
+     ],
+     "native_ground_max_abs_diff": 4.673004150390625e-05
+    },
+    {
+     "decision": 5,
+     "native_n": [
+      187,
+      187
+     ],
+     "selected_n": [
+      187,
+      187
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      102,
+      102
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      99,
+      99
+     ],
+     "native_ground_max_abs_diff": 7.963180541992188e-05
+    },
+    {
+     "decision": 6,
+     "native_n": [
+      62,
+      62
+     ],
+     "selected_n": [
+      62,
+      62
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      119,
+      119
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      118,
+      118
+     ],
+     "native_ground_max_abs_diff": 6.580352783203125e-05
+    },
+    {
+     "decision": 7,
+     "native_n": [
+      65,
+      65
+     ],
+     "selected_n": [
+      65,
+      65
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "points_sha_same": true,
+     "membership_same": true,
+     "frames": [
+      130,
+      130
+     ],
+     "current_frame_same": true,
+     "native_candidate": [
+      118,
+      118
+     ],
+     "native_ground_max_abs_diff": 6.198883056640625e-05
+    }
+   ],
+   "recorder_deep": {
+    "leaves": 1061,
+    "equal": 276,
+    "differing": 785,
+    "max_abs_diff": 8.0108642578125e-05,
+    "diff_patterns": [
+     [
+      "7.native_ground[]",
+      143,
+      6.198883056640625e-05
+     ],
+     [
+      "6.native_ground[]",
+      140,
+      6.580352783203125e-05
+     ],
+     [
+      "5.native_ground[]",
+      118,
+      7.963180541992188e-05
+     ],
+     [
+      "3.native_ground[]",
+      90,
+      5.14984130859375e-05
+     ],
+     [
+      "2.native_ground[]",
+      87,
+      6.29425048828125e-05
+     ],
+     [
+      "4.native_ground[]",
+      87,
+      4.673004150390625e-05
+     ],
+     [
+      "1.native_ground[]",
+      65,
+      4.100799560546875e-05
+     ],
+     [
+      "0.native_ground[]",
+      39,
+      8.0108642578125e-05
+     ],
+     [
+      "0.native_decision[]",
+      2,
+      1.093745231628418e-05
+     ],
+     [
+      "1.native_decision[]",
+      2,
+      7.331371307373047e-06
+     ],
+     [
+      "2.native_decision[]",
+      2,
+      2.771615982055664e-06
+     ],
+     [
+      "3.native_decision[]",
+      2,
+      3.337860107421875e-06
+     ],
+     [
+      "4.native_decision[]",
+      2,
+      3.5762786865234375e-07
+     ],
+     [
+      "5.native_decision[]",
+      2,
+      8.821487426757812e-06
+     ],
+     [
+      "6.native_decision[]",
+      2,
+      2.9727816581726074e-06
+     ],
+     [
+      "7.native_decision[]",
+      2,
+      1.6242265701293945e-06
+     ]
+    ]
+   },
+   "all_points_sha_same": true,
+   "frames": {
+    "frozen": 130,
+    "reproduced": 130,
+    "key_same": 130,
+    "file_sha_same": 130,
+    "frozen_frame_files_on_disk": 0,
+    "reproduced_frame_files_on_disk": 130
+   },
+   "audit_deep": {
+    "leaves": 104,
+    "equal": 104,
+    "differing": 0,
+    "max_abs_diff": 0.0,
+    "diff_patterns": []
+   },
+   "scored_states": {
+    "frozen": [
+     0,
+     2,
+     5,
+     6,
+     7
+    ],
+    "reproduced": [
+     0,
+     2,
+     5,
+     6,
+     7
+    ]
+   },
+   "scores_deep": {
+    "leaves": 808,
+    "equal": 808,
+    "differing": 0,
+    "max_abs_diff": 0.0,
+    "diff_patterns": []
+   },
+   "scores_table": [
+    {
+     "decision": 0,
+     "step": [
+      12,
+      12
+     ],
+     "last": false,
+     "visible_ref": [
+      true,
+      true
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      13966,
+      13966
+     ],
+     "deployed_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_precision_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_recall_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_inst_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "native_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "orig_success_010": [
+      false,
+      false
+     ],
+     "orig_f1_010": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "decision": 2,
+     "step": [
+      54,
+      54
+     ],
+     "last": false,
+     "visible_ref": [
+      true,
+      true
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      35512,
+      35512
+     ],
+     "deployed_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_precision_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_recall_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_inst_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "native_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "orig_success_010": [
+      false,
+      false
+     ],
+     "orig_f1_010": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "decision": 5,
+     "step": [
+      137,
+      137
+     ],
+     "last": false,
+     "visible_ref": [
+      true,
+      true
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      63297,
+      63297
+     ],
+     "deployed_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_precision_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_recall_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_inst_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "native_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "orig_success_010": [
+      false,
+      false
+     ],
+     "orig_f1_010": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "decision": 6,
+     "step": [
+      167,
+      167
+     ],
+     "last": false,
+     "visible_ref": [
+      true,
+      true
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      69336,
+      69336
+     ],
+     "deployed_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_precision_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_recall_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_inst_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "native_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "orig_success_010": [
+      false,
+      false
+     ],
+     "orig_f1_010": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "decision": 7,
+     "step": [
+      180,
+      180
+     ],
+     "last": true,
+     "visible_ref": [
+      true,
+      true
+     ],
+     "point_selected": [
+      false,
+      false
+     ],
+     "reference_n": [
+      69336,
+      69336
+     ],
+     "deployed_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_precision_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_cat_recall_010": [
+      0.0,
+      0.0
+     ],
+     "deployed_inst_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "native_cat_overlap_010": [
+      0.0,
+      0.0
+     ],
+     "orig_success_010": [
+      false,
+      false
+     ],
+     "orig_f1_010": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ }
+}
