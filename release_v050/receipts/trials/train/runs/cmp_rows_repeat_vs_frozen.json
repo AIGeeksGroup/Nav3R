@@ -1,0 +1,97 @@
+{
+ "episodes": {
+  "22a03d77bbec": {
+   "decisions": 9,
+   "clusters_mine": 33,
+   "clusters_frozen": 33
+  },
+  "27fdfa2eb719": {
+   "decisions": 6,
+   "clusters_mine": 18,
+   "clusters_frozen": 18
+  },
+  "4bce2b1f4810": {
+   "decisions": 10,
+   "clusters_mine": 31,
+   "clusters_frozen": 31
+  },
+  "582f2d26fa80": {
+   "decisions": 8,
+   "clusters_mine": 27,
+   "clusters_frozen": 26
+  },
+  "668bd55f2a06": {
+   "decisions": 6,
+   "clusters_mine": 30,
+   "clusters_frozen": 30
+  },
+  "67dc1bce2983": {
+   "decisions": 6,
+   "clusters_mine": 38,
+   "clusters_frozen": 38
+  },
+  "787ab83e6939": {
+   "decisions": 6,
+   "clusters_mine": 20,
+   "clusters_frozen": 20
+  },
+  "868782a43d7b": {
+   "decisions": 9,
+   "clusters_mine": 24,
+   "clusters_frozen": 24
+  },
+  "a80239230441": {
+   "decisions": 7,
+   "clusters_mine": 27,
+   "clusters_frozen": 27
+  },
+  "d26ce39c2c6b": {
+   "decisions": 7,
+   "clusters_mine": 34,
+   "clusters_frozen": 34
+  },
+  "d4985266235d": {
+   "decisions": 7,
+   "clusters_mine": 26,
+   "clusters_frozen": 26
+  },
+  "e70e49306321": {
+   "decisions": 9,
+   "clusters_mine": 34,
+   "clusters_frozen": 35
+  },
+  "f625b0354ebe": {
+   "decisions": 6,
+   "clusters_mine": 17,
+   "clusters_frozen": 17
+  }
+ },
+ "totals": {
+  "dec": 96,
+  "dec_all_equal": 70,
+  "clusters_mine": 359,
+  "clusters_frozen": 359,
+  "cluster_keys_equal": 358,
+  "m5_sha_equal": 81,
+  "cfeat_bitexact": 60
+ },
+ "worst_abs_diff": {
+  "mean_p": 0.005349278450012207,
+  "hand": 2.397895336151123,
+  "center": 0.0019335746765136719,
+  "cfeat": 0.09753171354532242,
+  "p_max": 0.0018244236707687378,
+  "purity": 0.0
+ },
+ "fields_with_diffs": {
+  "n_above_tau": 22,
+  "m5_sha": 15,
+  "n_points": 13,
+  "target_pts": 15,
+  "cluster_n": 60,
+  "n_protected_after": 13,
+  "n_protected_before": 9,
+  "n_clusters_all": 2,
+  "n_clusters_kept": 2
+ }
+}

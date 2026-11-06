@@ -1,0 +1,99 @@
+===== E1 trial_active_a
+ idx 96 mL8ThkuaVTM bed frozen run chunk_096 | actions same True 124 | all scalars same True | success_010m 1.0 spl_010m 0.7703878061676279 final_dtg 0.034842874854803085
+   frames 99 key same 99 file sha same 99 | decisions 6 points sha same 6
+   max|native_ground| 7.62939453125e-05
+   scores leaves 595 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.5933667781493869, 0.5933667781493869] prec [0.5933667781493869, 0.5933667781493869] rec [1.0, 1.0] inst [0.5933667781493869, 0.5933667781493869] native [0.5933667781493869, 0.5933667781493869] orig f1 [0.943536117563872, 0.943536117563872] orig succ [True, True]
+   record diffs >=1e-3: []
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): []
+ idx 351 q3zU7Yy5E5s chair frozen run chunk_351 | actions same True 181 | all scalars same True | success_010m 1.0 spl_010m 0.3619866839388164 final_dtg 0.07561364024877548
+   frames 130 key same 130 file sha same 130 | decisions 8 points sha same 8
+   max|native_ground| 8.0108642578125e-05
+   scores leaves 808 differing 0 max 0.0 states [0, 2, 5, 6, 7]
+   last decision 7 deployed cat overlap [0.0, 0.0] prec [0.0, 0.0] rec [0.0, 0.0] inst [0.0, 0.0] native [0.0, 0.0] orig f1 [0.0, 0.0] orig succ [False, False]
+   record diffs >=1e-3: []
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): []
+===== abl_fshuf trial_active_a
+ idx 96 mL8ThkuaVTM bed frozen run chunk_096 | actions same True 120 | all scalars same True | success_010m 1.0 spl_010m 0.8012033364144556 final_dtg 0.0184071883559227
+   frames 119 key same 119 file sha same 119 | decisions 6 points sha same 6
+   max|native_ground| 7.82012939453125e-05
+   scores leaves 639 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.1220979111427278, 0.1220979111427278] prec [0.12412070212346328, 0.12412070212346328] rec [0.8822429906542056, 0.8822429906542056] inst [0.1220979111427278, 0.1220979111427278] native [0.5937846836847946, 0.5937846836847946] orig f1 [0.1954823004899844, 0.1954823004899844] orig succ [False, False]
+   record diffs >=1e-3: [('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 6, 0.01501), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 6, 0.01501), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 4, 0.0194), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 4, 0.0194)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): []
+ idx 351 q3zU7Yy5E5s chair frozen run chunk_351_r1 | actions same True 125 | all scalars same True | success_010m 1.0 spl_010m 0.5575915316694059 final_dtg 0.03705374523997307
+   frames 123 key same 123 file sha same 123 | decisions 6 points sha same 6
+   max|native_ground| 0.00036334991455078125
+   scores leaves 621 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.04557956777996071, 0.04557956777996071] prec [0.0456423372024395, 0.0456423372024395] rec [0.9707112970711297, 0.9707112970711297] inst [0.04561093089550772, 0.04561093089550772] native [0.0, 0.0] orig f1 [0.1040927448455924, 0.1040927448455924] orig succ [False, False]
+   record diffs >=1e-3: [('decision_trace[].details.p1_audit.proposals[].q', 22, 0.00112), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 6, 0.02498), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 6, 0.01844), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 6, 0.02498), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 6, 0.01844), ('decision_trace[].details.p1_audit.n_p_gt_0.1', 2, 6.0), ('decision_trace[].details.p1_audit.n_p_gt_0.3', 2, 8.0)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): [('1.p1_best_q', 1, 0.00036066770553588867), ('2.p1_best_q', 1, 1.6450881958007812e-05), ('3.p1_best_q', 1, 1.1324882507324219e-06), ('4.p1_best_q', 1, 2.384185791015625e-07)]
+===== abl_raw trial_active_a
+ idx 96 mL8ThkuaVTM bed frozen run chunk_096 | actions same True 126 | all scalars same True | success_010m 1.0 spl_010m 0.7703878061676279 final_dtg 0.034842874854803085
+   frames 125 key same 125 file sha same 125 | decisions 6 points sha same 6
+   max|native_ground| 9.441375732421875e-05
+   scores leaves 553 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.7528368794326241, 0.7528368794326241] prec [0.7601145721446473, 0.7601145721446473] rec [0.9874418604651163, 0.9874418604651163] inst [0.7528368794326241, 0.7528368794326241] native [0.5929398786541644, 0.5929398786541644] orig f1 [0.9672038150909451, 0.9672038150909451] orig succ [True, True]
+   record diffs >=1e-3: [('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 5, 0.00561), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 5, 0.00561), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 3, 0.01032), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 3, 0.01032)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): [('3.p1_best_q', 1, 5.960464477539063e-08), ('5.p1_best_q', 1, 1.1920928955078125e-07)]
+ idx 351 q3zU7Yy5E5s chair frozen run chunk_351_r1 | actions same True 128 | all scalars same True | success_010m 1.0 spl_010m 0.5253035474014449 final_dtg 0.023404717445373535
+   frames 126 key same 126 file sha same 126 | decisions 6 points sha same 6
+   max|native_ground| 0.0006256103515625
+   scores leaves 501 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.7427652733118971, 0.7427652733118971] prec [0.7542857142857143, 0.7542857142857143] rec [0.9798515376458112, 0.9798515376458112] inst [0.751219512195122, 0.751219512195122] native [0.0, 0.0] orig f1 [0.9617127637342502, 0.9617127637342502] orig succ [True, True]
+   record diffs >=1e-3: []
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): [('5.p1_best_q', 1, 2.1457672119140625e-06)]
+===== e1p1 trial_active_a
+ idx 96 mL8ThkuaVTM bed frozen run chunk_096 | actions same True 122 | all scalars same True | success_010m 1.0 spl_010m 0.8012033364144556 final_dtg 0.0184071883559227
+   frames 121 key same 121 file sha same 121 | decisions 6 points sha same 6
+   max|native_ground| 0.0001277923583984375
+   scores leaves 561 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.6683135704874835, 0.6683135704874835] prec [0.6960548885077187, 0.6960548885077187] rec [0.9437209302325581, 0.9437209302325581] inst [0.6683135704874835, 0.6683135704874835] native [0.5929398786541644, 0.5929398786541644] orig f1 [0.8068037123981882, 0.8068037123981882] orig succ [True, True]
+   record diffs >=1e-3: [('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 4, 0.01531), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 4, 0.01978), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 4, 0.01531), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 4, 0.01978)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): []
+ idx 351 q3zU7Yy5E5s chair frozen run chunk_351 | actions same True 130 | all scalars same True | success_010m 1.0 spl_010m 0.477991349807678 final_dtg 0.04109242931008339
+   frames 128 key same 128 file sha same 128 | decisions 6 points sha same 5
+   DIFF decision 4 selected_n frozen/repro [8182, 8192] native_n [312, 312] point_selected [True, True]
+   max|native_ground| 0.00015544891357421875
+   scores leaves 509 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.6194573130377233, 0.6194573130377233] prec [0.625250501002004, 0.625250501002004] rec [0.9852631578947368, 0.9852631578947368] inst [0.625250501002004, 0.625250501002004] native [0.0, 0.0] orig f1 [0.8014143695503267, 0.8014143695503267] orig succ [True, True]
+   record diffs >=1e-3: [('action_trace[].bearing_deg', 22, 0.13359), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 6, 0.0337), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 6, 0.00696), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 6, 0.0337), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 6, 0.00696), ('decision_trace[].details.p1_audit.n_p_gt_0.3', 3, 14.0), ('decision_trace[].details.p1_audit.n_p_gt_0.1', 1, 7.0), ('decision_trace[].details.p1_audit.proposals[].n', 1, 10.0)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): [('0.p1_best_q', 1, 1.5795230865478516e-06), ('1.p1_best_q', 1, 0.00014001131057739258), ('2.p1_best_q', 1, 6.508827209472656e-05), ('4.p1_best_q', 1, 8.535385131835938e-05), ('5.p1_best_q', 1, 1.7881393432617188e-07)]
+===== e1p1 trial_active_b
+ idx 351 q3zU7Yy5E5s chair frozen run chunk_351 | actions same True 130 | all scalars same True | success_010m 1.0 spl_010m 0.477991349807678 final_dtg 0.04109242931008339
+   frames 128 key same 128 file sha same 128 | decisions 6 points sha same 4
+   DIFF decision 4 selected_n frozen/repro [8182, 8189] native_n [312, 312] point_selected [True, True]
+   DIFF decision 5 selected_n frozen/repro [9414, 9380] native_n [312, 312] point_selected [True, True]
+   max|native_ground| 0.0006418228149414062
+   scores leaves 509 differing 44 max 34.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.6194573130377233, 0.6211015262110152] prec [0.625250501002004, 0.6269256530475552] rec [0.9852631578947368, 0.9852631578947368] inst [0.625250501002004, 0.6269256530475552] native [0.0, 0.0] orig f1 [0.8014143695503267, 0.8030087321866638] orig succ [True, True]
+   record diffs >=1e-3: [('action_trace[].bearing_deg', 22, 0.05263), ('action_trace[].navigation_point_update.zplusm_runtime.ptv3_trusted_voxels', 12, 2.0), ('decision_trace[].details.p1_audit.proposals[].mean_p', 6, 0.00187), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 6, 0.0317), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 6, 0.0116), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 6, 0.0317), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 6, 0.0116), ('decision_trace[].details.p1_audit.n_p_gt_0.3', 3, 18.0), ('decision_trace[].details.p1_audit.n_p_gt_0.1', 2, 12.0), ('decision_trace[].details.p1_audit.proposals[].n', 2, 34.0)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): [('0.p1_best_q', 1, 5.304813385009766e-06), ('1.p1_best_q', 1, 0.00033730268478393555), ('2.p1_best_q', 1, 1.341104507446289e-05), ('4.p1_best_q', 1, 1.0073184967041016e-05), ('5.p1_best_q', 1, 0.0006030797958374023)]
+===== e1p1 trial_active_c
+ idx 96 mL8ThkuaVTM bed frozen run chunk_096 | actions same True 122 | all scalars same True | success_010m 1.0 spl_010m 0.8012033364144556 final_dtg 0.0184071883559227
+   frames 121 key same 121 file sha same 121 | decisions 6 points sha same 6
+   max|native_ground| 0.0001201629638671875
+   scores leaves 561 differing 0 max 0.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.6683135704874835, 0.6683135704874835] prec [0.6960548885077187, 0.6960548885077187] rec [0.9437209302325581, 0.9437209302325581] inst [0.6683135704874835, 0.6683135704874835] native [0.5929398786541644, 0.5929398786541644] orig f1 [0.8068037123981882, 0.8068037123981882] orig succ [True, True]
+   record diffs >=1e-3: [('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 5, 0.01639), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 5, 0.01639), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 3, 0.02106), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 3, 0.02106)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): []
+ idx 351 q3zU7Yy5E5s chair frozen run chunk_351 | actions same True 130 | all scalars same True | success_010m 1.0 spl_010m 0.477991349807678 final_dtg 0.04109242931008339
+   frames 128 key same 128 file sha same 128 | decisions 6 points sha same 4
+   DIFF decision 4 selected_n frozen/repro [8182, 8188] native_n [312, 312] point_selected [True, True]
+   DIFF decision 5 selected_n frozen/repro [9414, 9380] native_n [312, 312] point_selected [True, True]
+   max|native_ground| 0.0006561279296875
+   scores leaves 509 differing 44 max 34.0 states [0, 2, 5]
+   last decision 5 deployed cat overlap [0.6194573130377233, 0.6211015262110152] prec [0.625250501002004, 0.6269256530475552] rec [0.9852631578947368, 0.9852631578947368] inst [0.625250501002004, 0.6269256530475552] native [0.0, 0.0] orig f1 [0.8014143695503267, 0.8030087321866638] orig succ [True, True]
+   record diffs >=1e-3: [('action_trace[].bearing_deg', 22, 0.03614), ('action_trace[].navigation_point_update.zplusm_runtime.ptv3_trusted_voxels', 12, 2.0), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_source_delta', 6, 0.01815), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_source_delta', 6, 0.01815), ('decision_trace[].details.p1_audit.proposals[].mean_p', 5, 0.00187), ('decision_trace[].details.ptv3_candidate_memory_audit.gate_audit.max_abs_public_delta', 5, 0.03171), ('decision_trace[].details.v182_layer34_quality_gate_audit.gate_audit.max_abs_public_delta', 5, 0.03171), ('decision_trace[].details.p1_audit.n_p_gt_0.1', 4, 12.0), ('decision_trace[].details.p1_audit.n_p_gt_0.3', 3, 12.0), ('decision_trace[].details.p1_audit.proposals[].n', 2, 34.0)]
+   record non-numeric diffs: []
+   audit diffs (excluding write_observation counters): [('0.p1_best_q', 1, 1.5795230865478516e-06), ('1.p1_best_q', 1, 0.0001938939094543457), ('2.p1_best_q', 1, 0.00011008977890014648), ('4.p1_best_q', 1, 0.00012046098709106445), ('5.p1_best_q', 1, 0.0006025433540344238)]

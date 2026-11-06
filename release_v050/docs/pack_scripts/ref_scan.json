@@ -1,0 +1,713 @@
+{
+"files": {
+"runtime/ptv3/candidate_local_v25/seed42/best_adapter.pt": [
+"code/scripts/run_objectnav_baseline_pilot_v30_h100.sh",
+"code/scripts/run_objectnav_formal_four_policy_v30_h100.sh",
+"code/scripts/run_objectnav_v56_v44_two_scene_pilot_h100.sh"
+],
+"runtime/ptv3/objectnav_v139_seed42_waiter_20260818.pid": [
+"code/scripts/start_objectnav_v139_waiter_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/start_objectnav_v139_waiter_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/start_objectnav_v139_waiter_h100.sh"
+],
+"runtime/ptv3/bare_v182b_R0S2_L0_seed42_20260919/gate/best_adapter_v182b.pt": [
+"runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json"
+],
+"runtime/ptv3/bare_v182b_R0S2_L0_seed123_20260919/gate/best_adapter_v182b.pt": [
+"runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json"
+],
+"runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt": [
+"runtime/publication/bare_depthspin_rerun_20261006_r1/arms_depthspin.json",
+"runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+"runtime/publication/bare_redo_closedloop_20261007_r1/components_OLDPLACEHOLDER.json"
+],
+"runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/verifier_mlp_hand_ptv3.pt": [
+"runtime/publication/bare_depthspin_rerun_20261006_r1/arms_depthspin.json",
+"runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+"runtime/publication/bare_redo_closedloop_20261007_r1/components_OLDPLACEHOLDER.json"
+],
+"runtime/publication/bare_f3_input_fusion_20260919_r1/packed/pack_00.pt": [
+"runtime/publication/bare_redo_closedloop_20261007_r1/tests/f4_cpu_result_v1.json"
+],
+"runtime/ptv3/objectnav_v132_goal_prompt_positive_mass_rank64_seed20260826_20260818/best_objectnav_task_adapter.pt": [
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_disjoint_pairs_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_recovered_formal_h100.sh"
+],
+"runtime/ptv3/objectnav_v182_layer34_source_formal_r2_seed123_20260823/best_source_v182.pt": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_e4_offline_gate_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_e4_offline_gate_smoke_h100.sh"
+],
+"runtime/ptv3/objectnav_v182_layer34_gate_formal_r2_seed123_20260823/best_adapter_v182.pt": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_e4_offline_gate_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/resume_objectnav_v183_two_scene_baseline_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_bare_onpolicy_capture_h100.sh"
+],
+"runtime/ptv3/objectnav_v171_early_token_ground_fast_seed42_20260821/best_adapter_v171.pt": [
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v172_v171_onpolicy_capture_240_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/smoke_objectnav_v172_v171_onpolicy_capture_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_objectnav_v172_v171_onpolicy_capture_240_h100.sh"
+]
+},
+"dirs": {
+"runtime/ptv3/bare_e4_offline_gate_smoke_r3_20260918": {
+"bytes": 36205,
+"n": 27,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_e4_offline_gate_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_e4_offline_gate_smoke_h100.sh"
+]
+},
+"runtime/ptv3/candidate_local_online_v28_semantic_20260816": {
+"bytes": 95360778,
+"n": 3,
+"refs": [
+"code/scripts/run_train_online_candidate_v28_ggf_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_train_online_candidate_v28_ggf_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_train_online_candidate_v28_ggf_h100.sh"
+]
+},
+"runtime/ptv3/candidate_local_online_v29_mv_aligned_20260816": {
+"bytes": 88251378,
+"n": 3,
+"refs": [
+"code/scripts/run_train_online_candidate_v29_ggf_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_train_online_candidate_v29_ggf_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_train_online_candidate_v29_ggf_h100.sh"
+]
+},
+"runtime/ptv3/candidate_local_online_v30_mtu3d_official_20260816": {
+"bytes": 440514,
+"n": 1,
+"refs": [
+"code/scripts/launch_train_objectnav_candidate_v30_h100.sh",
+"code/scripts/orchestrate_objectnav_v31_after_v30_h100.sh",
+"code/scripts/run_objectnav_formal_four_policy_v30_h100.sh",
+"code/scripts/run_objectnav_three_seed_pilot_v30_h100.sh",
+"code/scripts/run_train_online_candidate_v30_ggf_h100.sh"
+]
+},
+"runtime/ptv3/data/extracted/embodied_scan_stage2_feat/HM3D": {
+"bytes": 739542455,
+"n": 127,
+"refs": [
+"code/scripts/finalize_ptv3_validation_manifest.py",
+"code/scripts/train_ptv3_mtu3d_real_ovon_l40s.py",
+"code/scripts\\finalize_ptv3_validation_manifest.py",
+"code/scripts\\train_ptv3_mtu3d_real_ovon_l40s.py",
+"runtime/staging/memory_fix_20260921/code/scripts/finalize_ptv3_validation_manifest.py"
+]
+},
+"runtime/ptv3/data/extracted/embodied_scan_vle_data": {
+"bytes": 161089205,
+"n": 6,
+"refs": [
+"code/scripts/build_ptv3_mtu3d_alignment_manifest.py",
+"code/scripts\\build_ptv3_mtu3d_alignment_manifest.py",
+"runtime/staging/memory_fix_20260921/code/scripts/build_ptv3_mtu3d_alignment_manifest.py",
+"runtime/staging/recon_fix_20260920/code/scripts/build_ptv3_mtu3d_alignment_manifest.py"
+]
+},
+"runtime/ptv3/data/processed_hm3d_official_train": {
+"bytes": 10279060,
+"n": 255,
+"refs": [
+"code/scripts/run_zplusm_known_camera_17train_h800.sh",
+"code/scripts/run_zplusm_known_camera_gate_h800.sh",
+"code/scripts/run_zplusm_multiwindow_22scene_h800.sh",
+"code/scripts/train_ptv3_mtu3d_real_ovon_l40s.py",
+"code/scripts\\run_zplusm_known_camera_17train_h800.sh"
+]
+},
+"runtime/ptv3/objectnav_v100_frozen_v99h_scorer_gate_diag1000_seed42_fold0_20260817": {
+"bytes": 11745127,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v100_frozen_scorer_gate_diag1000_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v100_frozen_scorer_gate_diag1000_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v100_frozen_scorer_gate_diag1000_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v101_joint_aligned_raw_probe251_seed42_fold0_20260817": {
+"bytes": 23488327,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v101_joint_aligned_raw_probe251_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v101_joint_aligned_raw_probe251_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v101_joint_aligned_raw_probe251_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v102_hierarchical_multipositive_dev_seed42_20260817": {
+"bytes": 964768,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v102_hierarchical_multipositive_seed42_h100.sh",
+"code/scripts/launch_objectnav_v103_hierarchical_logit_fusion_seed42_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v102_hierarchical_multipositive_seed42_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v103_hierarchical_logit_fusion_seed42_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v102_hierarchical_multipositive_seed42_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v107_max_type_multipositive_dev_seed42_20260817": {
+"bytes": 965287,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v108_full_replica_seed42_h100.sh",
+"code/scripts/launch_objectnav_v108_groundonly_seed42_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v108_full_replica_seed42_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v108_groundonly_seed42_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v108_full_replica_seed42_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v108c_groundonly_taskselect_from_v107_seed42_20260817": {
+"bytes": 5279,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v108_groundonly_seed42_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v108_groundonly_seed42_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v108_groundonly_seed42_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v108d_full_taskselect_replica_from_v107_seed42_20260817": {
+"bytes": 6123,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v108_full_replica_seed42_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v108_full_replica_seed42_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v108_full_replica_seed42_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v110r_accum8_v107_lr3e4_type3_seed777_gpu7_20260817": {
+"bytes": 965295,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v110_seed777_replica_gpu7_h100.sh",
+"code/scripts/launch_objectnav_v120_sharedtask_groundonly_three_seeds_h100.sh",
+"code/scripts/package_objectnav_v124_sharedtask_three_seed_deploy_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v110_seed777_replica_gpu7_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v120_sharedtask_groundonly_three_seeds_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v128_positive_mass_accum8_v107_seed42_20260818": {
+"bytes": 965359,
+"n": 2,
+"refs": [
+"code/scripts/wait_and_launch_objectnav_v139_seed42_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/wait_and_launch_objectnav_v139_seed42_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/wait_and_launch_objectnav_v139_seed42_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v128_positive_mass_accum8_v107_seed777_20260818": {
+"bytes": 965359,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v142_seed777_userapproved_fusion_h100.sh",
+"code/scripts/launch_objectnav_v145_seed777_calibration_probe_h100.sh",
+"code/scripts/launch_objectnav_v152_advantage_query_smoke_h100.sh",
+"code/scripts/package_objectnav_v143_seed777_userapproved_deploy_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v142_seed777_userapproved_fusion_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v132_goal_prompt_positive_mass_rank64_seed20260826_20260818": {
+"bytes": 21254673,
+"n": 3,
+"refs": [
+"code/scripts/launch_objectnav_v132_goal_prompt_taskalign_h100.sh",
+"code/scripts/launch_objectnav_v136_v132_positive_mass_fusion_h100.sh",
+"code/scripts/launch_objectnav_v137_v132_oldranker_diagnostic_h100.sh",
+"code/scripts/launch_objectnav_v138_v132_internal_v77_seed42_dev_h100.sh",
+"code/scripts/launch_objectnav_v139_v132_internal_ranker_seed_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v134_idle_gpu_wait_20260818": {
+"bytes": 8,
+"n": 1,
+"refs": [
+"code/scripts/wait_and_launch_objectnav_v134_idle_gpu_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/wait_and_launch_objectnav_v134_idle_gpu_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/wait_and_launch_objectnav_v134_idle_gpu_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v136_wait_after_v128_20260818": {
+"bytes": 8,
+"n": 1,
+"refs": [
+"code/scripts/start_objectnav_v136_waiter_h100.sh",
+"code/scripts/wait_and_launch_objectnav_v136_after_v128_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/start_objectnav_v136_waiter_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/wait_and_launch_objectnav_v136_after_v128_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/start_objectnav_v136_waiter_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v138_v132_internal_v77_dev_seed42_20260818": {
+"bytes": 65449798,
+"n": 3,
+"refs": [
+"code/scripts/launch_objectnav_v138_v132_internal_v77_seed42_dev_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v138_v132_internal_v77_seed42_dev_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v138_v132_internal_v77_seed42_dev_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v140_geometric_shell_accum8_seed777_20260818": {
+"bytes": 1197030,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v159_v140_query_bridge_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v161_ground_score_residual_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v159_v140_query_bridge_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v161_ground_score_residual_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v142_seed777_userapproved_v129_fusion_20260818": {
+"bytes": 6494,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v142_seed777_userapproved_fusion_h100.sh",
+"code/scripts/package_objectnav_v143_seed777_userapproved_deploy_h100.sh",
+"code/scripts/wait_and_launch_objectnav_v146_seed777_pilot_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v142_seed777_userapproved_fusion_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/package_objectnav_v143_seed777_userapproved_deploy_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v143_seed777_userapproved_deploy_20260818": {
+"bytes": 971028,
+"n": 1,
+"refs": [
+"code/scripts/package_objectnav_v143_seed777_userapproved_deploy_h100.sh",
+"code/scripts/wait_and_launch_objectnav_v146_seed777_pilot_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/package_objectnav_v143_seed777_userapproved_deploy_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/wait_and_launch_objectnav_v146_seed777_pilot_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/package_objectnav_v143_seed777_userapproved_deploy_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v145_seed777_dense_joint_calibration_20260818": {
+"bytes": 8,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v145_seed777_calibration_probe_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v145_seed777_calibration_probe_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v145_seed777_calibration_probe_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v145_seed777_predictedclass_calibration_20260818": {
+"bytes": 6752,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v145_seed777_calibration_probe_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v145_seed777_calibration_probe_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v145_seed777_calibration_probe_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v152_advantage_query_smoke_seed777_20260818": {
+"bytes": 1076938,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v152_advantage_query_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v152_advantage_query_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v152_advantage_query_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v159_v140_query_bridge_smoke_r5_seed777_20260819": {
+"bytes": 1418128,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v159_v140_query_bridge_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v159_v140_query_bridge_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v161_online_action_aligned_e2e_oof_controller_20260819": {
+"bytes": 159,
+"n": 19,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v161_e2e_oof_all_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v161_e2e_oof_all_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v161_online_action_aligned_e2e_oof_seed777_fold0_20260819": {
+"bytes": 84840103,
+"n": 6,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v166_joint_action_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v169_selective_poe_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v166_joint_action_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v169_selective_poe_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v166_joint_action_e2e_oof_controller_20260819": {
+"bytes": 240,
+"n": 30,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/check_objectnav_v166_status_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v166_e2e_oof_all_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/check_objectnav_v166_status_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v166_e2e_oof_all_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v166_joint_action_smoke_seed777_fold0_20260819": {
+"bytes": 2242666,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v166_joint_action_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v166_joint_action_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v169_selective_poe_smoke_seed777_fold0_20260820": {
+"bytes": 2041281,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v169_selective_poe_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v169_selective_poe_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v170_early_token_srt_fast_seed123_20260821": {
+"bytes": 43417155,
+"n": 3,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v170_two_scene_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_objectnav_v170_two_scene_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v170_early_token_srt_fast_seed42_20260821": {
+"bytes": 43419249,
+"n": 3,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v170_two_scene_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_objectnav_v170_two_scene_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v170_early_token_srt_fast_seed777_20260821": {
+"bytes": 43417155,
+"n": 3,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v170_two_scene_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_objectnav_v170_two_scene_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v171_early_token_ground_fast_seed42_20260821": {
+"bytes": 43425748,
+"n": 3,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v176_advantage_probe_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_objectnav_v176_advantage_probe_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v171_early_token_ground_smoke_r1_seed777_20260821": {
+"bytes": 24951415,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v171_ground_only_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v171_ground_only_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v172_onpolicy_trust_smoke_r6_source_panel_seed777_20260821": {
+"bytes": 24961370,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v178_early_quality_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v178_early_quality_three_seed_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/recover_objectnav_v175_r2_correct_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v175_dev12_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v175_two_scene_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v176_advantage_probe_r1_20260821": {
+"bytes": 25324762,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v176_advantage_probe_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_objectnav_v176_advantage_probe_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v178_early_quality_smoke_r4_seed777_20260822": {
+"bytes": 49922410,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v178_early_quality_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v178_early_quality_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v182_layer34_gate_formal_r2_seed123_20260823": {
+"bytes": 11867032,
+"n": 1,
+"refs": [
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_disjoint_pairs_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_recovered_formal_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_recovered_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_unique_render_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v182_layer34_gate_formal_r3_seed42_20260823": {
+"bytes": 11867032,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v182_two_scene_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/run_objectnav_v182_two_scene_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v182_layer34_gate_smoke_r1_seed777_20260823": {
+"bytes": 11867032,
+"n": 1,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v182_layer34_gate_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v182_layer34_gate_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v31_token_attention_oof5_20260816": {
+"bytes": 3487345,
+"n": 5,
+"refs": [
+"code/scripts/launch_objectnav_v31_oof5_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v31_oof5_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v31_oof5_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v49_candidate_token_ranker_smoke250_20260817/seed42": {
+"bytes": 961860,
+"n": 1,
+"refs": [
+"code/scripts/wait_and_train_ptv3_ranker_v49_smoke_h100.sh",
+"code/scripts/wait_v49_smoke_and_launch_v50_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/wait_and_train_ptv3_ranker_v49_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/wait_v49_smoke_and_launch_v50_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/wait_and_train_ptv3_ranker_v49_smoke_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v80_formal_oof12_20260817": {
+"bytes": 281894040,
+"n": 24,
+"refs": [
+"code/scripts/launch_objectnav_v80_oof12_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v80_oof12_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v80_oof12_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v90_multipositive_listwise_diag2000_seed42_fold0_20260817": {
+"bytes": 11743950,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v90_multipositive_listwise_diag2000_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v90_multipositive_listwise_diag2000_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v90_multipositive_listwise_diag2000_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v91_multipositive_listwise_pure_gate1e3_diag2000_seed42_fold0_20260817": {
+"bytes": 11743950,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v91_v92_listwise_gate_diagnostics_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v91_v92_listwise_gate_diagnostics_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v91_v92_listwise_gate_diagnostics_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v92_multipositive_listwise_pure_gate1e4_diag2000_seed42_fold0_20260817": {
+"bytes": 11743950,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v91_v92_listwise_gate_diagnostics_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v91_v92_listwise_gate_diagnostics_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v91_v92_listwise_gate_diagnostics_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v94_multipositive_maxlistwise_raw1000_diag2000_seed42_fold0_20260817": {
+"bytes": 11743950,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v94_maxlistwise_raw_warmup_diag2000_h100.sh",
+"code/scripts/launch_objectnav_v96_v94_external_causal_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v94_maxlistwise_raw_warmup_diag2000_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v96_v94_external_causal_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v94_maxlistwise_raw_warmup_diag2000_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v95_multipositive_maxlistwise_top1margin_raw1000_diag2000_seed42_fold0_20260817": {
+"bytes": 11743950,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v95_maxlistwise_top1margin_raw_warmup_diag2000_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v95_maxlistwise_top1margin_raw_warmup_diag2000_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v95_maxlistwise_top1margin_raw_warmup_diag2000_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v96_v94_maxlistwise_external_causal_seed42_fold0_20260817": {
+"bytes": 44054695,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v96_v94_external_causal_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v96_v94_external_causal_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v96_v94_external_causal_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v97_v94_v77_maxlistwise_external_causal_seed42_fold0_20260817": {
+"bytes": 44050549,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v97_v94_v77_external_causal_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v97_v94_v77_external_causal_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v97_v94_v77_external_causal_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v98_dualtype_gate_maxlistwise_raw1000_diag2000_seed42_fold0_20260817": {
+"bytes": 11744404,
+"n": 1,
+"refs": [
+"code/scripts/launch_objectnav_v98_dualtype_gate_diag2000_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v98_dualtype_gate_diag2000_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v98_dualtype_gate_diag2000_h100.sh"
+]
+},
+"runtime/ptv3/objectnav_v99i_exact_raw_scorer_probe501_seed42_fold0_20260817": {
+"bytes": 23488289,
+"n": 2,
+"refs": [
+"code/scripts/launch_objectnav_v100_frozen_scorer_gate_diag1000_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v100_frozen_scorer_gate_diag1000_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v100_frozen_scorer_gate_diag1000_h100.sh"
+]
+},
+"runtime/ptv3/tokenizers/clip-vit-large-patch14": {
+"bytes": 798,
+"n": 8,
+"refs": [
+"code/scripts/train_ptv3_mtu3d_real_ovon_l40s.py",
+"code/scripts\\train_ptv3_mtu3d_real_ovon_l40s.py",
+"runtime/staging/memory_fix_20260921/code/scripts/train_ptv3_mtu3d_real_ovon_l40s.py",
+"runtime/staging/recon_fix_20260920/code/scripts/train_ptv3_mtu3d_real_ovon_l40s.py"
+]
+},
+"runtime/publication": {
+"bytes": 233182272151,
+"n": 152439,
+"refs": [
+"runtime/publication/physbench_binary5_reproduction_20260912/release_code/README.md"
+]
+},
+"runtime/staging/bare_frame_20260918/code": {
+"bytes": 27667,
+"n": 5,
+"refs": [
+"runtime/publication/bare_e5x_panel66_20260919_r1/package_config.json",
+"runtime/publication/bare_e7x_understanding144_20260929_r1/package_config.json",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_e4_offline_gate_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v182b_gate_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v182b_source_h100.sh"
+]
+},
+"runtime/staging/e2_failure_diagnostic_short_r1_20260831": {
+"bytes": 29831,
+"n": 6,
+"refs": [
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e2_failure_identity_isolated_reproduction_r2_h100.sh"
+]
+},
+"runtime/staging/icra_v011_e4_formal_20260831": {
+"bytes": 415444274,
+"n": 42,
+"refs": [
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/prepare_e4_code_staging_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e4_confidence_sensitivity_h100.sh"
+]
+},
+"runtime/staging/memory_fix_20260921/code": {
+"bytes": 27667,
+"n": 5,
+"refs": [
+"runtime/publication/bare_active_osg_conf360_20261012_r1/E1/package_config.json",
+"runtime/publication/bare_active_osg_conf360_20261012_r1/e1p1/package_config.json",
+"runtime/publication/bare_active_osg_e1p1_20261011_r1/E1/package_config.json",
+"runtime/publication/bare_active_osg_e1p1_20261011_r1/e1p1/package_config.json",
+"runtime/publication/bare_active_osg_ext360_20261011_r1/E1/package_config.json"
+]
+},
+"runtime/staging/v159_v140_online_bridge_20260819": {
+"bytes": 1416,
+"n": 4,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v159_v140_query_bridge_seed_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v159_v140_query_bridge_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v159_v140_query_bridge_seed_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v159_v140_query_bridge_smoke_h100.sh"
+]
+},
+"runtime/staging/v161_ground_score_residual_20260819": {
+"bytes": 1917,
+"n": 4,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v161_ground_score_residual_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v161_ground_score_residual_smoke_h100.sh"
+]
+},
+"runtime/staging/v161_online_action_aligned_20260819": {
+"bytes": 3254,
+"n": 4,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v161_e2e_oof_all_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v161_e2e_oof_pipeline_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v161_e2e_oof_all_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v161_e2e_oof_pipeline_h100.sh"
+]
+},
+"runtime/staging/v166_joint_action_fusion_20260819": {
+"bytes": 4863,
+"n": 4,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v166_e2e_oof_all_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v166_e2e_oof_pipeline_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v166_joint_action_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v166_external_fold0_chain_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v166_external_fold0_two_scene_h100.sh"
+]
+},
+"runtime/staging/v169_selective_poe_20260820": {
+"bytes": 6748,
+"n": 4,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v169_selective_poe_oof_all_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v169_selective_poe_oof_pipeline_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v169_selective_poe_smoke_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v169_selective_poe_oof_all_h100.sh",
+"runtime/staging/recon_fix_20260920/code/scripts/launch_objectnav_v169_selective_poe_oof_pipeline_h100.sh"
+]
+},
+"runtime/staging/v170_early_ptv3_token_srt_20260821": {
+"bytes": 25871,
+"n": 5,
+"refs": [
+"runtime/staging/memory_fix_20260921/code/scripts/check_v178_remote_static.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v170_fast_three_seed.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v171_fast_three_seed.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v171_ground_only_smoke_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/launch_objectnav_v178_early_quality_smoke_h100.sh"
+]
+},
+"runtime/staging/v183_active_class_safe_20260823/code": {
+"bytes": 29831,
+"n": 6,
+"refs": [
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/resume_objectnav_v183_two_scene_baseline_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v183_fresh66_controls_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v183_fresh66_parallel_h100.sh",
+"runtime/staging/memory_fix_20260921/code/scripts/run_objectnav_v183_two_scene_h100.sh"
+]
+},
+"runtime/staging/v187_e3_memory_profile_20260831/code": {
+"bytes": 29831,
+"n": 6,
+"refs": [
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e3_memory_profile_h100.sh"
+]
+},
+"runtime/staging/v187_recovery_split_gpu_r1_20260831/code": {
+"bytes": 29831,
+"n": 6,
+"refs": [
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_disjoint_pairs_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_recovered_formal_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_recovered_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e1_e2_single_variable_unique_render_h100.sh",
+"runtime/publication/icra2027_v011_new_experiments_20260831/code/run_e2_failure_identity_isolated_reproduction_h100.sh"
+]
+}
+}
+}
