@@ -1,0 +1,37 @@
+{
+ "schema": "nav3r-und-abl-conf360-build/v1",
+ "created": 1792435357.176654,
+ "builder_sha256": "8bfb86bc0e3428eff90f39abeb382daf4cb0157c6cfe2c06fc5ad56813fd5436",
+ "sources": {
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_conf360_20261012_r1/active_capture.py": "adce4bb99cf65c7c82be5ebb372ad447083e8d48047aca49d5b55f57e1fffaf5",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/active_redesign_20261012/score_active_ref_v1.py": "b41a677193460b43a4d7503e94f5ef659e0720649b9eeddc6058d3493b37421d",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_conf360_20261012_r1/selection360.json": "ca48c2621fb9f2017fb12fd8deb6a3c0120c05fc6337a38d7eb671bc954a7e0a"
+ },
+ "derived": {
+  "active_capture_abl.py": {
+   "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_conf360_20261012_r1/active_capture.py",
+   "source_sha256": "adce4bb99cf65c7c82be5ebb372ad447083e8d48047aca49d5b55f57e1fffaf5",
+   "sha256": "cbdc6645325962b22e19f5ae5717c35b04ffa409150f2cd339751d00af0215c9",
+   "patches": [
+    "docstring",
+    "PPIN -> p1_proposals_abl.py sha",
+    "instrument(): import p1_proposals_abl + class assert",
+    "test_same_input_proposer replaced (adds gated-high-P_raw and nogate cases)",
+    "test_original_instrument_restores_gate added"
+   ]
+  },
+  "score_active_ref_v1.py": {
+   "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/active_redesign_20261012/score_active_ref_v1.py",
+   "source_sha256": "b41a677193460b43a4d7503e94f5ef659e0720649b9eeddc6058d3493b37421d",
+   "sha256": "0d3efed07eaa50d6b71f510e3b184d81904ce9c24b738c9f7adf996d1872bf5d",
+   "patches": [
+    "output-root guard -> this package (1 line)"
+   ]
+  },
+  "selection360.json": {
+   "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_conf360_20261012_r1/selection360.json",
+   "sha256": "ca48c2621fb9f2017fb12fd8deb6a3c0120c05fc6337a38d7eb671bc954a7e0a",
+   "patches": []
+  }
+ }
+}

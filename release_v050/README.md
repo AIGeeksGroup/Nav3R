@@ -1,0 +1,54 @@
+# Nav3R v050 复现包
+
+这里说明论文 v050 的代码、数据和权重存放在哪里，以及如何恢复。原开发服务器之后会被清空，这个目录和下表的 HF 仓库就是保存下来的内容。
+
+## 内容位置
+
+| 内容 | 位置 | 可见性 |
+|---|---|---|
+| 论文链路代码、配置、预注册和小型记录 | 本目录 `project/`，路径与原项目根目录相同 | 私有 |
+| 论文源文件和 PDF | 本目录 `paper_v050/` | 私有 |
+| 一键重算、文件闭包和保存审计 | 本目录 `docs/reports/` | 私有 |
+| 第 1 档：完整代码、配置、记录和权重原件 | HF 数据集 `AIGeeksGroup/Nav3R`，`release_v050/tier1/` | 私有 |
+| 逐文件 sha256 清单 | 上面的仓库，`release_v050/manifests/` | 私有 |
+| 重建训练数据 `data.tar.gz`、评测结果 `eval_results.tar.gz` | HF 数据集 `AIGeeksGroup/Nav3R` 根目录 | 私有 |
+| 第 2 档：训练采集、GT 点云、错场景供体库 | HF 数据集 `ZplusM/Nav3R-archive`，`release_v050/tier2/` | 私有 |
+| 第 3 档：路线、回放和评分 npz | 上面的仓库，`release_v050/tier3/` | 私有 |
+| 第 4 档：conda 环境和源码包 | 上面的仓库，`release_v050/tier4/` | 私有 |
+| ZPlusM 重建权重、Binary 初始权重、STream3R | HF 模型 `AIGeeksGroup/Nav3R` 的 `nav3r/`、`stream3r/` | 公开 |
+| 点分支最终权重 `s1_ft_v2` | HF 模型 `AIGeeksGroup/Nav3R` 的 `nav3r_v050/` | 公开 |
+| HM3D、MTU3D、Sonata 等公开资源 | 不在存档里，用 `external_sha256.tsv.gz` 核对重新下载的文件 | 外部 |
+
+HF 模型仓库 `main` 上移除的旧内容仍在历史版本 `e9dbe7a4a8b7760667f4b27f00cf54dc640349b3`，清单见 `hf_public_removed_manifest.json`。
+
+## 只重算论文数字
+
+不需要 GPU，也不需要 HF 数据，只需要带 numpy 的 Python：
+
+```bash
+cd release_v050/docs/reports/release_prep_20261105/repro
+python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v050/root.tex --out /tmp/nav3r_recompute
+```
+
+## 恢复完整项目
+
+```bash
+bash release_v050/restore_from_hf.sh /path/to/new_empty_dir
+```
+
+看到 `RESTORE_OK` 才算成功。恢复后约 180 GiB，下载约 98 GB。脚本需要 `hf`、`zstd`、`tar`，账号要能读两个私有仓库。
+
+重跑实验还需要：
+
+1. 把恢复目录放回原路径，或用 bwrap 绑定到原路径。脚本写死了绝对路径、GPU 编号和部分 sha 断言。
+2. 放回 `external_sha256.tsv.gz` 列出的公开模型和 HM3D 文件。HM3D 需要自行申请授权，原服务器的资产来源记录见 `docs/reports/release_prep_20261105/wipe_audit/WIPE_SAVE_LIST_ZH.md`。
+3. 安装 NVIDIA EGL 配置和 `jq`。原系统环境见本目录 `system_snapshot.txt`。
+
+## 无法恢复的内容
+
+- 五通道原权重和 Phase 2 权重已丢失，表 II 的 Binary 列只能用重训版本。
+- 重建模块无法精确重训：帧渲染脚本没找到，训练时的准确代码没有保留。
+- 2026-10-28 删除的观测帧只能重渲染，论文结论只读评分文件，不受影响。
+- 重跑不保证逐位相同。真机实验（图 3）不能复现。
+
+完整说明见 `docs/reports/release_prep_20261105/wipe_audit/WIPE_SAVE_LIST_ZH.md`。

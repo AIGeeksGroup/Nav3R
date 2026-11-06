@@ -1,0 +1,1 @@
+run_readout_v1_2.sh = run_readout_v1_1.sh with CRLF line endings converted to LF (tr -d CR); the v1_1 file failed at "set -euo pipefail" (pipefail) before running anything (logs/r4v11_chain.log, exit 2). No other change. Wed Oct  7 20:08:05 UTC 2026

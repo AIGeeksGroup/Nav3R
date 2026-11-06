@@ -1,0 +1,43 @@
+{
+ "created": 1792446235.8551986,
+ "manifest": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/BUILD_MANIFEST_v1_1_20261019.json",
+ "manifest_sha256": "1e5b834756e36b4dbf6cea82312d593b4e87bcbee9612926fd371108879c68f3",
+ "note": "frozen replay_abl.py, run_abl_pipeline.py and validate_every_v1.py carry CRLF line endings (harmless for Python); the builders write LF, so the plain diffs in the manifest list every line of those pairs. These CR-insensitive diffs show the real changes.",
+ "diffs_cr_insensitive": {
+  "validate_every_v1.py -> validate_every_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs_nocr/validate_every_v1__to__validate_every_v1_1.diff",
+   "diff_sha256": "938b63f394e7f9b459f93e4d68d8bab2ebbcabd3885ab77db47f814b3c79f82b",
+   "changed_lines": 46
+  },
+  "run_every_capture_v1.py -> run_every_capture_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs_nocr/run_every_capture_v1__to__run_every_capture_v1_1.diff",
+   "diff_sha256": "0204d91e5d704c5ffd0bd881e5b92c74ad6f8eadd75fa6b9c5663c07195c8199",
+   "changed_lines": 32
+  },
+  "replay_abl.py -> replay_abl_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs_nocr/replay_abl__to__replay_abl_v1_1.diff",
+   "diff_sha256": "708224ad95ae1326e72a3455077001e0b4ad560a6d20ea78893b0dd5ac702755",
+   "changed_lines": 29
+  },
+  "replay_abl_v1_1.py -> replay_abl_v1_2.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs_nocr/replay_abl_v1_1__to__replay_abl_v1_2.diff",
+   "diff_sha256": "1b7a959a2359683ccccfa67ecd9387143c798ed44d6ee9838847311917611f64",
+   "changed_lines": 9
+  },
+  "validate_abl.py -> validate_abl_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs_nocr/validate_abl__to__validate_abl_v1_1.diff",
+   "diff_sha256": "a7f13281653961cebc221668ff63c3da18c760f652a785c4f096cdeae8640b52",
+   "changed_lines": 20
+  },
+  "run_abl_pipeline.py -> run_abl_pipeline_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs_nocr/run_abl_pipeline__to__run_abl_pipeline_v1_1.diff",
+   "diff_sha256": "597be4318f78e5db29a9d386b46561a4a6b480380878d5112efdee4b751f320c",
+   "changed_lines": 15
+  },
+  "run_abl_pipeline_v1_1.py -> run_abl_pipeline_v1_2.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs_nocr/run_abl_pipeline_v1_1__to__run_abl_pipeline_v1_2.diff",
+   "diff_sha256": "8e9e436b13f7e1a19b9ae93ffaeb2a026b474e2dc017b75c00bf715a3b02642e",
+   "changed_lines": 11
+  }
+ }
+}

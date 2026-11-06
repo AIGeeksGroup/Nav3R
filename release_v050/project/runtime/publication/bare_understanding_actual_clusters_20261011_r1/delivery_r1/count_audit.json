@@ -1,0 +1,32 @@
+{
+  "baseline_empty": 3,
+  "point_empty": 3,
+  "category": {
+    "0.25": {
+      "baseline_success": 340,
+      "point_success": 366,
+      "rescue": 29,
+      "harm": 3
+    },
+    "0.5": {
+      "baseline_success": 209,
+      "point_success": 230,
+      "rescue": 31,
+      "harm": 10
+    }
+  },
+  "instance": {
+    "0.25": {
+      "baseline_success": 441,
+      "point_success": 442,
+      "rescue": 16,
+      "harm": 15
+    },
+    "0.5": {
+      "baseline_success": 285,
+      "point_success": 295,
+      "rescue": 31,
+      "harm": 21
+    }
+  }
+}

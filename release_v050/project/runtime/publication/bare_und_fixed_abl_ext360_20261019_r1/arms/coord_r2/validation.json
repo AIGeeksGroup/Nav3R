@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "arm": "coord",
+  "kind": "coord",
+  "relaxations": [
+    "R4 exact Morton realignment assert (r4:134-137) NOT applicable: coordinates are scrambled before PTv3; the nav NN realignment (mh_policy_patch.protect_hook_code) is used and its max distance recorded",
+    "cache-reuse rule check: inflow reference pose == pose of the encode decision e(d) (asserted in the replay)"
+  ],
+  "route": {
+    "name": "ext360",
+    "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+    "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection360.json",
+    "selection_sha256": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "selection_config_pin": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/runs/*_chunk*"
+  },
+  "episodes": 359,
+  "states": 2040,
+  "decisions": 2931,
+  "m0_checked_decisions": 3048,
+  "same_input_exact": true,
+  "native_equals_head_cache": true,
+  "panel_states_without_deployment_row": 0,
+  "point_selected_states": 0,
+  "arm_encode_failed_rows": 0,
+  "p1_reasons": {
+    "no_points_above_tau": 2930,
+    "below_theta_q": 1
+  },
+  "every_native_max_abs_diff": null,
+  "coord_nn_dmax": 8.424890753593024,
+  "rolled_back_merges": 4,
+  "policy_dependent": 0,
+  "merge": {
+    "shards": 8,
+    "deployment_rows": 2931,
+    "episode_markers": 359,
+    "source_files": {
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard00/deployment.jsonl": "1d6531c876f7726a3aa3acc4c69854e2fe83c21dfd0a82671633b0b21393889d",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard00/rows_shard00.jsonl": "c8698e8d6c4e7f59035a4e56023a3a9adcd6db4ffbc9b58eb40e1a9d6e4f9b6b",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard01/deployment.jsonl": "babb91dc0b9fa1ace5e2919b96942dc7cc2e360d899710c149f4df4aee44dc72",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard01/rows_shard01.jsonl": "28418ce7567e875a00b5ef42d74c8e2dd78ee5541826b7147e27bb859fabe72a",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard02/deployment.jsonl": "610e2eff594b8776086cd30c5339c14b4f659ab1a1e71d626d4faff89048a07f",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard02/rows_shard02.jsonl": "dd51ce2485ef28bc62d9c3c1071101d236523448137dc391c69bce5d78e99628",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard03/deployment.jsonl": "1129eae8c18e568bbc57a4bb461fd41caf4d4583450fc8aa899082b27ec6e4a7",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard03/rows_shard03.jsonl": "b3abe877b9ba007cefe9e2fffa19be7f31931af6d208c4c47d035864798e744d",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard04/deployment.jsonl": "1c2f628a875a929c3bb960ca4cede9fe829faea86f8ce596bf68ec95363facf8",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard04/rows_shard04.jsonl": "f1333280fb9dbdfc94b5567c6f4707979cde91158ce27936f30fed7acaa39a9d",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard05/deployment.jsonl": "c0f01bbb9fa05b8c006cd8065ebc041f0c8c3fdef9ba12039518c883fbf7df0f",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard05/rows_shard05.jsonl": "9526fe56de457bc81270ba7b7edc7e02d0b74831a411d9b889672c824bbbefab",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard06/deployment.jsonl": "cb78dd3f2ec906c27a2cb08585485e34296da2bb21852daf5e7218f44ba65a46",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard06/rows_shard06.jsonl": "a26c52796c13e376b15726e6996840eac733fcaa36c5ec435d198040932b90a0",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard07/deployment.jsonl": "1dae7df77c30bc3218f65502325f8b21e5ac96caf8b822d774a59297b389183b",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/coord_r2/replay/shard07/rows_shard07.jsonl": "f3b2000335cfc352eaa3ba91a816d945658a178e8429cbbdfba9ee38cbc8ab11"
+    },
+    "deployment_sha256": "ad9311e5257e98fee71f0cfa725036bef36fe864030b7f2305c32c4a2d9eb66e",
+    "rows_sha256": "9f26d5aabe183ef1d8e8ab7b996ab6a47da8424c16af49e8d18387a2b034718c",
+    "arm_episodes": {
+      "rows": 359,
+      "sha256": "0eb9fc5b7b561ac9c348d6b817bde2dc63df986dfd84041562d5735d691c504b"
+    }
+  }
+}

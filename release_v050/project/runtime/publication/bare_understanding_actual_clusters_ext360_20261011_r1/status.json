@@ -1,0 +1,49 @@
+{
+  "stage": "blocked",
+  "pid": 2852085,
+  "started": 1791784135.2804897,
+  "route": "ext360",
+  "prefix": "",
+  "nshards": 8,
+  "panel": {
+    "states": 2040,
+    "episodes": 359,
+    "missing": 0
+  },
+  "child_pids": [
+    2872896,
+    2872897,
+    2872898,
+    2872899,
+    2872900,
+    2872901,
+    2872902,
+    2872904
+  ],
+  "episodes": 359,
+  "shards": 8,
+  "gpu": 5,
+  "validation": {
+    "passed": true,
+    "route": {
+      "name": "ext360",
+      "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+      "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection360.json",
+      "selection_sha256": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+      "selection_config_pin": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+      "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/runs/*_chunk*"
+    },
+    "episodes": 359,
+    "states": 2040,
+    "decisions": 2931,
+    "m0_checked_decisions": 3048,
+    "same_input_exact": true,
+    "native_equals_head_cache": true,
+    "panel_states_without_deployment_row": 0,
+    "point_selected_states": 318,
+    "rolled_back_merges": 4,
+    "policy_dependent": 0
+  },
+  "error": "Traceback (most recent call last):\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/run_pipeline.py\", line 49, in main\n    with (H/f'{pre}scoring.log').open('x') as f:subprocess.run([sys.executable,'-B',str(H/'score_actual.py'),'--route',a.route,'--panel',str(panel_path),'--replay',str(H/f'{pre}replay_full_r1/merged'),'--out',str(H/f'{pre}scores_actual_r1'),'--expect-scenes',str(a.expect_scenes)],stdout=f,stderr=subprocess.STDOUT,check=True)\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-mtu3d/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-mtu3d/bin/python', '-B', '/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/score_actual.py', '--route', 'ext360', '--panel', '/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/panel.json', '--replay', '/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/merged', '--out', '/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/scores_actual_r1', '--expect-scenes', '36']' returned non-zero exit status 1.\n",
+  "finished": 1791786530.9027836
+}

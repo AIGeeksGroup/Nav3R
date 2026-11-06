@@ -1,0 +1,126 @@
+{
+  "schema": "nav3r-hm3d-objectnav-selection/v8-all-official-generator-navmesh",
+  "dataset": "official HM3D ObjectNav-v2",
+  "split": "val",
+  "seed": 2026090101,
+  "episode_count": 3,
+  "selection_mode": "smoke_reuse_of_rank0_identities_already_run_in_original",
+  "category_counts": {
+    "bed": 2,
+    "toilet": 1
+  },
+  "unique_scene_count": 3,
+  "maximum_episodes_per_scene": 1,
+  "requires_unique_scenes": true,
+  "duplicate_scene_episode_count": 964,
+  "scene_episode_counts": {
+    "Nfvxx8J5NCo": 1,
+    "mL8ThkuaVTM": 1,
+    "q3zU7Yy5E5s": 1
+  },
+  "uses_goal_coordinates_for_policy": false,
+  "simulator_observation_modalities": [
+    "rgb",
+    "depth"
+  ],
+  "simulator_semantic_sensor_enabled": false,
+  "semantic_scene_descriptor_required": false,
+  "maximum_navmesh_snap_m": Infinity,
+  "requires_start_on_navmesh": true,
+  "requires_at_least_one_goal_viewpoint_on_navmesh": false,
+  "filters_off_navmesh_goal_viewpoints_for_evaluation": false,
+  "evaluation_uses_all_official_goal_viewpoints": true,
+  "excluded_scene_ids": [],
+  "excluded_identity_ids": [],
+  "excluded_development_scene_ids": [],
+  "excluded_development_identity_ids": [],
+  "excluded_model_scene_ids": [],
+  "excluded_selection_file_sha256": [],
+  "excluded_identity_selection_file_sha256": [],
+  "excluded_identity_only_count": 0,
+  "excluded_model_result_file_sha256": [],
+  "development_scene_overlap_count": 0,
+  "model_scene_overlap_count": 0,
+  "selection_template_sha256": null,
+  "evaluation_navmesh_settings": {
+    "agent_height": 1.41,
+    "agent_radius": 0.17,
+    "agent_max_climb": 0.1,
+    "cell_height": 0.05,
+    "other": "habitat_sim NavMeshSettings.set_defaults()"
+  },
+  "evaluation_navmesh_source": "re-baked after Simulator creation as in MTU3D common/embodied_utils/simulator.py (HabitatSimulator); = objectnav_hm3d_v2 generator navmesh (bare_navmesh_offset_20261004_r1)",
+  "built": "2026-10-05T05:32:27Z",
+  "validity_stats": {
+    "start_snap_gt_1cm": 0,
+    "start_hsnap_gt_1e4": 0,
+    "unreachable": 0,
+    "geo_match_le_2cm": 1000
+  },
+  "superseded_selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e1_full983_20260918_r1/selection983.json",
+  "episodes": [
+    {
+      "identity_sha256": "995ab20b360be3c1b0b7ee7432cfb3d6550f05f9b775592068b9dc5acb205d9e",
+      "scene_id": "Nfvxx8J5NCo",
+      "episode_index": 5,
+      "episode_id": "1",
+      "object_category": "toilet",
+      "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Nfvxx8J5NCo.json.gz",
+      "runtime_initial_dtg_m_audit": 1.683530330657959,
+      "start_navmesh_snap_distance_m_audit": 2.9280781745910645e-06,
+      "start_navmesh_horizontal_snap_distance_m_audit": 0.0,
+      "goal_navmesh_snap_distance_max_m_audit": 5.815124495711643e-06,
+      "goal_navmesh_snap_distance_min_m_audit": 4.377216100692749e-08,
+      "goal_navmesh_horizontal_snap_distance_max_m_audit": 5.024144684284693e-06,
+      "goal_navmesh_horizontal_snap_distance_min_m_audit": 0.0,
+      "official_goal_viewpoint_count_audit": 116,
+      "navmesh_aligned_official_goal_viewpoint_count_audit": 116,
+      "in_selection983": true
+    },
+    {
+      "identity_sha256": "f22d672b4ce690ed89621374500d2e3a94c9f2e28ac9abc6a910625e37786d10",
+      "scene_id": "mL8ThkuaVTM",
+      "episode_index": 15,
+      "episode_id": "1",
+      "object_category": "bed",
+      "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mL8ThkuaVTM.json.gz",
+      "runtime_initial_dtg_m_audit": 2.487152099609375,
+      "start_navmesh_snap_distance_m_audit": 1.9073486328125e-06,
+      "start_navmesh_horizontal_snap_distance_m_audit": 0.0,
+      "goal_navmesh_snap_distance_max_m_audit": 5.657184374285862e-06,
+      "goal_navmesh_snap_distance_min_m_audit": 0.0,
+      "goal_navmesh_horizontal_snap_distance_max_m_audit": 5.130242698214715e-06,
+      "goal_navmesh_horizontal_snap_distance_min_m_audit": 0.0,
+      "official_goal_viewpoint_count_audit": 1226,
+      "navmesh_aligned_official_goal_viewpoint_count_audit": 1226,
+      "in_selection983": true
+    },
+    {
+      "identity_sha256": "32e9453fe114afa160dff2b0ef4a6d31d2e9db1192e76f984c6d8cef88b1e710",
+      "scene_id": "q3zU7Yy5E5s",
+      "episode_index": 6,
+      "episode_id": "6",
+      "object_category": "bed",
+      "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q3zU7Yy5E5s.json.gz",
+      "runtime_initial_dtg_m_audit": 4.562664985656738,
+      "start_navmesh_snap_distance_m_audit": 4.3585896492004395e-07,
+      "start_navmesh_horizontal_snap_distance_m_audit": 0.0,
+      "goal_navmesh_snap_distance_max_m_audit": 5.907779723202111e-06,
+      "goal_navmesh_snap_distance_min_m_audit": 2.384185791015625e-07,
+      "goal_navmesh_horizontal_snap_distance_max_m_audit": 5.902966677240329e-06,
+      "goal_navmesh_horizontal_snap_distance_min_m_audit": 0.0,
+      "official_goal_viewpoint_count_audit": 977,
+      "navmesh_aligned_official_goal_viewpoint_count_audit": 977,
+      "in_selection983": true
+    }
+  ],
+  "selection_sha256": "c95c692b99bac52531e8c06599f0c06e285e4a4c00ba8e71e27a13ce11e9b595",
+  "ext360_smoke": {
+    "original_selection36_indices": [
+      12,
+      24,
+      27
+    ],
+    "note": "rank-0 identities only; no rank 1..10 identity"
+  }
+}

@@ -1,0 +1,185 @@
+{
+ "rows": [
+  {
+   "file": "097d70691f5a71f5ff8b",
+   "n": 80672,
+   "arrays_equal_after_cast": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": false,
+    "confidence_feature": true,
+    "agent_coord": true
+   },
+   "train_path_bitwise_equal": false,
+   "deployed_path_bitwise_equal": true,
+   "deployed_dtype": "torch.float16",
+   "morton_realign_exact": true,
+   "bf16_train_vs_fp32_deployed": {
+    "max_abs": 2.7249908447265625,
+    "mean_abs": 0.09499410539865494,
+    "feat_abs_mean": 0.35427939891815186,
+    "cos_mean": 0.9749695062637329
+   },
+   "deployed_repeat_bitwise_equal": true,
+   "deployed_repeat_max_abs": 0.0,
+   "train_path_repeat_max_abs": 2.1115646362304688,
+   "train_full_vs_compact_max_abs": 2.2076778411865234,
+   "train_path_fp32_vs_deployed_max_abs": 3.051189422607422,
+   "model_input_tensors_equal": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": true,
+    "agent_coord": true
+   },
+   "head_bf16_vs_fp32": {
+    "argmax_agree": 0.9913724660873413,
+    "goal_p_max_abs": 0.27790355682373047,
+    "goal_p_mean_abs": 0.0020094397477805614,
+    "n_goal_gt05_dep": 821,
+    "n_goal_gt05_trn": 847
+   }
+  },
+  {
+   "file": "097d70691f5a71f5ff8b",
+   "n": 81325,
+   "arrays_equal_after_cast": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": false,
+    "confidence_feature": true,
+    "agent_coord": true
+   },
+   "train_path_bitwise_equal": false,
+   "deployed_path_bitwise_equal": true,
+   "deployed_dtype": "torch.float16",
+   "morton_realign_exact": true,
+   "bf16_train_vs_fp32_deployed": {
+    "max_abs": 2.266012191772461,
+    "mean_abs": 0.10458031296730042,
+    "feat_abs_mean": 0.35276690125465393,
+    "cos_mean": 0.9693974852561951
+   },
+   "deployed_repeat_bitwise_equal": true,
+   "deployed_repeat_max_abs": 0.0,
+   "train_path_repeat_max_abs": 2.0754261016845703,
+   "train_full_vs_compact_max_abs": 1.4579410552978516,
+   "train_path_fp32_vs_deployed_max_abs": 2.9725093841552734,
+   "model_input_tensors_equal": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": true,
+    "agent_coord": true
+   },
+   "head_bf16_vs_fp32": {
+    "argmax_agree": 0.9848263263702393,
+    "goal_p_max_abs": 0.8158081769943237,
+    "goal_p_mean_abs": 0.005169397220015526,
+    "n_goal_gt05_dep": 817,
+    "n_goal_gt05_trn": 540
+   }
+  },
+  {
+   "file": "0a6ed8aba7b492967d5b",
+   "n": 64677,
+   "arrays_equal_after_cast": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": false,
+    "confidence_feature": true,
+    "agent_coord": true
+   },
+   "train_path_bitwise_equal": false,
+   "deployed_path_bitwise_equal": false,
+   "deployed_dtype": "torch.float16",
+   "morton_realign_exact": true,
+   "bf16_train_vs_fp32_deployed": {
+    "max_abs": 1.8241591453552246,
+    "mean_abs": 0.09163631498813629,
+    "feat_abs_mean": 0.3626978099346161,
+    "cos_mean": 0.9765977263450623
+   },
+   "deployed_repeat_bitwise_equal": false,
+   "deployed_repeat_max_abs": 0.052764892578125,
+   "train_path_repeat_max_abs": 2.0215015411376953,
+   "train_full_vs_compact_max_abs": 2.0723743438720703,
+   "train_path_fp32_vs_deployed_max_abs": 2.6421337127685547,
+   "model_input_tensors_equal": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": true,
+    "agent_coord": true
+   },
+   "head_bf16_vs_fp32": {
+    "argmax_agree": 0.9795599579811096,
+    "goal_p_max_abs": 0.5938667058944702,
+    "goal_p_mean_abs": 0.004954021889716387,
+    "n_goal_gt05_dep": 102,
+    "n_goal_gt05_trn": 263
+   }
+  },
+  {
+   "file": "0a6ed8aba7b492967d5b",
+   "n": 100784,
+   "arrays_equal_after_cast": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": false,
+    "confidence_feature": true,
+    "agent_coord": true
+   },
+   "train_path_bitwise_equal": false,
+   "deployed_path_bitwise_equal": false,
+   "deployed_dtype": "torch.float16",
+   "morton_realign_exact": true,
+   "bf16_train_vs_fp32_deployed": {
+    "max_abs": 0.8562910556793213,
+    "mean_abs": 0.03878214210271835,
+    "feat_abs_mean": 0.3620682656764984,
+    "cos_mean": 0.9961636066436768
+   },
+   "deployed_repeat_bitwise_equal": false,
+   "deployed_repeat_max_abs": 0.088134765625,
+   "train_path_repeat_max_abs": 2.9239461421966553,
+   "train_full_vs_compact_max_abs": 3.0312914848327637,
+   "train_path_fp32_vs_deployed_max_abs": 3.189089775085449,
+   "model_input_tensors_equal": {
+    "coord": true,
+    "grid_coord": true,
+    "feat": true,
+    "batch": true,
+    "offset": true,
+    "confidence": true,
+    "agent_coord": true
+   },
+   "head_bf16_vs_fp32": {
+    "argmax_agree": 0.9955449104309082,
+    "goal_p_max_abs": 0.07727006077766418,
+    "goal_p_mean_abs": 0.00018950241792481393,
+    "n_goal_gt05_dep": 132,
+    "n_goal_gt05_trn": 133
+   }
+  }
+ ],
+ "peak_gib": 4.46
+}

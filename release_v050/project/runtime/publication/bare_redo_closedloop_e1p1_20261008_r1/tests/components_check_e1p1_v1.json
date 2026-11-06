@@ -1,0 +1,30 @@
+{
+ "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_e1p1_20261008_r1/components_e1p1.json",
+ "sha256": "ac26da2ebcdf864c182aa800c9d9fa1732449fdf1f01312e3c39a0cdf7ab327b",
+ "status": "PRODUCTION",
+ "placeholder": false,
+ "confirm_rule": {
+  "name": "C0"
+ },
+ "stop_flags": [],
+ "theta_q_e1p1": 0.6,
+ "persist": 2,
+ "persist_radius_m": 1.0,
+ "platt": {
+  "a": 0.3573775190704389,
+  "b": -1.1643000513971726
+ },
+ "memory_policy": {
+  "kind": "protect",
+  "cap": 131072,
+  "tau_keep": 0.9,
+  "budget": 16384,
+  "name": "M5t09"
+ },
+ "p1_files": {
+  "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt",
+  "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt",
+  "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt",
+  "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json"
+ }
+}

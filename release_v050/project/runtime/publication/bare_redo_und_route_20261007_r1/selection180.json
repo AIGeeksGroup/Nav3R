@@ -1,0 +1,1822 @@
+{
+ "schema": "nav3r-und-route-selection/v1",
+ "split": "val",
+ "uses_outcomes": false,
+ "order": "manifest: val-36 (selection36 order) then E7X-144 (selection144 order); chunks of 4 in this order, no reshuffle",
+ "scene_order": "sha256(20260915:scene_id)",
+ "episode_order": "sha256(20260915:canonical_identity) within scene",
+ "source_files": {
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e7_understanding36_20260918_r3/selection36.json": "b768f2a0743e36c5765661a7cd5e1167f002443e28c4a4d631f694477af9aa4d",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e7x_understanding144_20260929_r1/selection144.json": "8eb817b6909360e483ca3e62e2447a24e8e01b917d479346ad8cc569845e9b19",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e1_full983_20260918_r1/selection983.json": "50e503e6a8bc74d2d9d784a60bc2c6c05ece24fbcb7c881eaf277f1cba2b05ee"
+ },
+ "subsets": {
+  "val36": 36,
+  "e7x": 144
+ },
+ "primary_endpoint_subset": "e7x",
+ "exclusions": [],
+ "episodes": [
+  {
+   "identity_sha256": "99d11c5117227146d7af58bb502e81af7df515cc1040d56333465d461e149712",
+   "scene_id": "VBzV5z6i1WS",
+   "episode_index": 7,
+   "episode_id": "0",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/VBzV5z6i1WS.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "6b2187a2cfffc67460e36c098d169bcc1a95201bc5fab30c436475d9faab0d78",
+   "scene_id": "mL8ThkuaVTM",
+   "episode_index": 10,
+   "episode_id": "4",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mL8ThkuaVTM.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "c9c32ed437c81be40c41d074bffd7e03edb031a6f195001abf4207548db65208",
+   "scene_id": "a8BtkwhxdRV",
+   "episode_index": 25,
+   "episode_id": "3",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/a8BtkwhxdRV.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "83b5f401b84d0b5c993534680bfca07905bd8a6727668cdeaf27591dad2026e7",
+   "scene_id": "BAbdmeyTvMZ",
+   "episode_index": 2,
+   "episode_id": "2",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/BAbdmeyTvMZ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "fd8f4814312c86bf9cc4228855050de627e0ce1c324c540021cef904834e3743",
+   "scene_id": "q3zU7Yy5E5s",
+   "episode_index": 18,
+   "episode_id": "4",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q3zU7Yy5E5s.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "b2289fd6857a45eff154f01db1201397f810b530cf1ebba20c3b3832c3150719",
+   "scene_id": "DYehNKdT76V",
+   "episode_index": 3,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/DYehNKdT76V.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "7b00e8fe409a0efd6f41f17ddeb8bb1c13df87c0d9e16dc3963681eb3d9e6647",
+   "scene_id": "bxsVRursffK",
+   "episode_index": 27,
+   "episode_id": "4",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bxsVRursffK.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "f0037730e7829b51c7e70bd2eba10fba47d55773fb975a08ef5f9bd9cf6c6092",
+   "scene_id": "y9hTuugGdiq",
+   "episode_index": 11,
+   "episode_id": "1",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/y9hTuugGdiq.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "92ea0c306d0d762cc42f02ffecd95ca5420c3815cfaac7972713b88be66ad10e",
+   "scene_id": "zt1RVoi7PcG",
+   "episode_index": 7,
+   "episode_id": "4",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/zt1RVoi7PcG.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "510415fa4449ccaba99be60c09636534a4753764d3628087bb5000b9af2124a7",
+   "scene_id": "TEEsavR23oF",
+   "episode_index": 3,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/TEEsavR23oF.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "bc80226c9bf90b1509667eb495d4ae23d59d37b3d7f373aa89350641e06bda12",
+   "scene_id": "q5QZSEeHe5g",
+   "episode_index": 0,
+   "episode_id": "4",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q5QZSEeHe5g.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "bbe24151743206707fc133c78b1de238cbaeb04e49677b372c2f2a889b40fffb",
+   "scene_id": "QaLdnwvtxbs",
+   "episode_index": 23,
+   "episode_id": "5",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/QaLdnwvtxbs.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "797bc1a43c53f9b37955a39360c7640358c246b2bca25fb20a38624be6395396",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 7,
+   "episode_id": "2",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "4725a4e11a9be413d011cef04b5b52492b211dfd94ec371de550b0afa129ac8d",
+   "scene_id": "bCPU9suPUw9",
+   "episode_index": 22,
+   "episode_id": "5",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bCPU9suPUw9.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "6a464da3a313667570e7089363efd0aecdbfe3eb95d353ae500e251a37b03d77",
+   "scene_id": "Dd4bFSTQ8gi",
+   "episode_index": 9,
+   "episode_id": "5",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Dd4bFSTQ8gi.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "884140f756a04bdedbcad5a900d0c81ef050fe9b32642782e56cdd890a55ea07",
+   "scene_id": "mv2HUxq3B53",
+   "episode_index": 22,
+   "episode_id": "2",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mv2HUxq3B53.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "301831d0430b1903bc46de0054646e5dfd9acdd7c91f5ced74be1fb4965e2de4",
+   "scene_id": "ziup5kvtCCR",
+   "episode_index": 8,
+   "episode_id": "3",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/ziup5kvtCCR.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "827b9977880ee569644f497df885f8c328baa1338e0f308fd71d90304fd03198",
+   "scene_id": "6s7QHgap2fW",
+   "episode_index": 0,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/6s7QHgap2fW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "be842d1a081d716825454e49adba3640c1a3f479ad61ad5e8fba79e03a5a87ee",
+   "scene_id": "yr17PDCnDDW",
+   "episode_index": 24,
+   "episode_id": "3",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/yr17PDCnDDW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "ef4699a6b37d90bdf4a971a5aa779b6e406c9a2cd5035379b0e8889263268944",
+   "scene_id": "GLAQ4DNUx5U",
+   "episode_index": 25,
+   "episode_id": "4",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/GLAQ4DNUx5U.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "96ee1a6f423ab45d073037d17bdde7dca73e974a2e9a02c31b60b237639081a7",
+   "scene_id": "Nfvxx8J5NCo",
+   "episode_index": 14,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Nfvxx8J5NCo.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "4b6912862e289356a60ea84f610475ee006055d8015b3e503af492dafd597738",
+   "scene_id": "MHPLjHsuG27",
+   "episode_index": 27,
+   "episode_id": "0",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/MHPLjHsuG27.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "877729e7296f9b74f6c48481fadd024bce62811a17471bb0a02e58c8308692ee",
+   "scene_id": "cvZr5TUy5C5",
+   "episode_index": 2,
+   "episode_id": "3",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/cvZr5TUy5C5.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "6a2884321e8e602be2bc0807d407ab6ac634287edd4d15c2876b5d946af9c306",
+   "scene_id": "4ok3usBNeis",
+   "episode_index": 25,
+   "episode_id": "3",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/4ok3usBNeis.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "aa3b7362026efce5540b5d048b5f008d1fd05c1d65f2423bbd4c30a7d17299aa",
+   "scene_id": "XB4GS9ShBRE",
+   "episode_index": 0,
+   "episode_id": "0",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/XB4GS9ShBRE.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "b5ebc9d57558b2039ddca0e693cd12eafec9976bf6f5c7bc8aa93591f28ae580",
+   "scene_id": "h1zeeAwLh9Z",
+   "episode_index": 6,
+   "episode_id": "1",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/h1zeeAwLh9Z.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "aac2ddc5cee876cc27c6c30df222c517455d20ba2dbfb257de15658549762ba6",
+   "scene_id": "LT9Jq6dN3Ea",
+   "episode_index": 19,
+   "episode_id": "0",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/LT9Jq6dN3Ea.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "779dda19e15e810d10b5e234490f54e455bd6d5f09ef7643dbc5362d63cb5911",
+   "scene_id": "HY1NcmCgn3n",
+   "episode_index": 26,
+   "episode_id": "8",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/HY1NcmCgn3n.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "28a58217a74fabd2bb54d1f9488853367c0a918b393bfdc8022d200d2ac3e4ed",
+   "scene_id": "wcojb4TFT35",
+   "episode_index": 23,
+   "episode_id": "1",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/wcojb4TFT35.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "4a8ce6809cb2baad57a6b9febb8d3e49df63dfcf0239b14fe2bcb4302996aa42",
+   "scene_id": "eF36g7L6Z9M",
+   "episode_index": 13,
+   "episode_id": "1",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/eF36g7L6Z9M.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "65c7674a6e4600ac4c22dd18003ab7284487da89c6762712b5b4eff83b5ffbb6",
+   "scene_id": "qyAac8rV8Zk",
+   "episode_index": 23,
+   "episode_id": "1",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/qyAac8rV8Zk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "6791c1b7b99c318c7b751292d7edab7582183f03cb685b38e15ece0d7246585c",
+   "scene_id": "CrMo8WxCyVb",
+   "episode_index": 4,
+   "episode_id": "0",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/CrMo8WxCyVb.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "959193c2b77924abeca570d47981444d513703a3e0181a413dd9f1480280b53a",
+   "scene_id": "5cdEh9F2hJL",
+   "episode_index": 14,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/5cdEh9F2hJL.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "a923d701e40fcf4fd498ed8446cab5788874cdb65fc1ec3d539b1ecac37faf7c",
+   "scene_id": "p53SfW6mjZe",
+   "episode_index": 21,
+   "episode_id": "5",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/p53SfW6mjZe.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "e824942870bd37739753452f8aa852c58ca3a2de41ff36ed62243c5289fd88e9",
+   "scene_id": "svBbv1Pavdk",
+   "episode_index": 17,
+   "episode_id": "3",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/svBbv1Pavdk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "9f51626885f49cf948934fc3605761f75c5680d1bc89769303011a039ca5b004",
+   "scene_id": "k1cupFYWXJ6",
+   "episode_index": 3,
+   "episode_id": "3",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/k1cupFYWXJ6.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "val36"
+  },
+  {
+   "identity_sha256": "ac565785c5c6bee13317a52d237e8b18704b4e86a52ad3226ad020ae57431138",
+   "scene_id": "VBzV5z6i1WS",
+   "episode_index": 25,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/VBzV5z6i1WS.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "d2910772d7474781ed336ea79fe30a4effb900b9096cf10d68a0add6218c9a6b",
+   "scene_id": "VBzV5z6i1WS",
+   "episode_index": 27,
+   "episode_id": "3",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/VBzV5z6i1WS.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "59a3d71e5bb1fba9898a12a7a8e91d0e30057417b5ba7dea23edf4aa62c1d127",
+   "scene_id": "VBzV5z6i1WS",
+   "episode_index": 11,
+   "episode_id": "4",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/VBzV5z6i1WS.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "c991cda35c877f7b32a6706d7e3d503aaf64e85af61a314b525463dc7378b6dd",
+   "scene_id": "VBzV5z6i1WS",
+   "episode_index": 5,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/VBzV5z6i1WS.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "abec5096bd1f307a79e4bc84c0a9e948512894fab4b51d26b5e11151f92531a1",
+   "scene_id": "mL8ThkuaVTM",
+   "episode_index": 19,
+   "episode_id": "2",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mL8ThkuaVTM.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "70e8339e8bb4b0ea4130d0088a7ea7ee509de1833666bcb9e2dc29dfde4ec1df",
+   "scene_id": "mL8ThkuaVTM",
+   "episode_index": 17,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mL8ThkuaVTM.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "fb9f9448913bf2c17d8273ac41065e3bc4a6e31faadc65b5c2182cbe4c92b3a6",
+   "scene_id": "mL8ThkuaVTM",
+   "episode_index": 16,
+   "episode_id": "0",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mL8ThkuaVTM.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "de49347e9cfba57118f94dd721c1bf04d4e01e40058f7ee829ef6c9d80429804",
+   "scene_id": "mL8ThkuaVTM",
+   "episode_index": 1,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mL8ThkuaVTM.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "07b9b11ffd0d38e307a10ef2b0b637936f8f010303208d81d0b75cc164037e79",
+   "scene_id": "a8BtkwhxdRV",
+   "episode_index": 17,
+   "episode_id": "1",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/a8BtkwhxdRV.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "26e95f82db6774bd21a7a293ce84513a62563bcd48c2d0181ff860e744ab25b8",
+   "scene_id": "a8BtkwhxdRV",
+   "episode_index": 16,
+   "episode_id": "3",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/a8BtkwhxdRV.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "d6af53a49d4fd68a3f124b0685647ad3650356df53e5b1a8885acfc3d24ecfa3",
+   "scene_id": "a8BtkwhxdRV",
+   "episode_index": 7,
+   "episode_id": "0",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/a8BtkwhxdRV.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "6e231f4299f34aef4a6d87b4acb72e8af47e996c979de3a9ce592ec644b035cd",
+   "scene_id": "a8BtkwhxdRV",
+   "episode_index": 22,
+   "episode_id": "2",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/a8BtkwhxdRV.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "001c64c80700597e5780662cd1e65ce98fa4b466de4d6011c12830a135df440c",
+   "scene_id": "BAbdmeyTvMZ",
+   "episode_index": 15,
+   "episode_id": "0",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/BAbdmeyTvMZ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "11ab6202634fd2cdd9e76b43a1d83667ab4487f36a3ced794eff439dddb1f0ba",
+   "scene_id": "BAbdmeyTvMZ",
+   "episode_index": 6,
+   "episode_id": "5",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/BAbdmeyTvMZ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "54c0596ca0baed837c71cfcdd6d8aef9607ef63d95b3ec6de531dbfce245e126",
+   "scene_id": "BAbdmeyTvMZ",
+   "episode_index": 13,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/BAbdmeyTvMZ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "140483c5eb57e042b4ddc9b8ed1b67695235f8fc5fb90b91745b23fec90a4338",
+   "scene_id": "BAbdmeyTvMZ",
+   "episode_index": 26,
+   "episode_id": "2",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/BAbdmeyTvMZ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "9c65631289895133e984aa52dda26ee1d91db4dcf43f9dbff6cddd227d78cce6",
+   "scene_id": "q3zU7Yy5E5s",
+   "episode_index": 19,
+   "episode_id": "5",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q3zU7Yy5E5s.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "9d0d0a9c05ecbee7ad9f02131103827f2ebeec3b9c105af5bb19c7bd1a5d2e01",
+   "scene_id": "q3zU7Yy5E5s",
+   "episode_index": 12,
+   "episode_id": "5",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q3zU7Yy5E5s.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "f139be5c3269250351291601922d90092a9a5cf1a4b2bcf0462181c47c3faedf",
+   "scene_id": "q3zU7Yy5E5s",
+   "episode_index": 1,
+   "episode_id": "1",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q3zU7Yy5E5s.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "dd9997b734625959b46d977eee69443e56b9e460d77df427879f1e2c4094d1fd",
+   "scene_id": "q3zU7Yy5E5s",
+   "episode_index": 24,
+   "episode_id": "3",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q3zU7Yy5E5s.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "0f88dba8cee3d05f914e804fe1918970c8248f50533703b2146202a309403f4f",
+   "scene_id": "DYehNKdT76V",
+   "episode_index": 11,
+   "episode_id": "3",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/DYehNKdT76V.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "a66e92db33cfe8619178e11dd12474fff33f7f16b29607fdf47c913c35cafad2",
+   "scene_id": "DYehNKdT76V",
+   "episode_index": 23,
+   "episode_id": "1",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/DYehNKdT76V.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "7c3714189799e7a7875589fe9347bb01077dbc57f6d6c91d950ff186df4a817f",
+   "scene_id": "DYehNKdT76V",
+   "episode_index": 10,
+   "episode_id": "5",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/DYehNKdT76V.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "208b89e98021778f1b23e2bc1883f980847e859de38538c0d43fea4bc9966564",
+   "scene_id": "DYehNKdT76V",
+   "episode_index": 18,
+   "episode_id": "3",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/DYehNKdT76V.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "be913a01b249484236f88943d434523de06d9effe9ec3f98e24e2cd90c887428",
+   "scene_id": "bxsVRursffK",
+   "episode_index": 19,
+   "episode_id": "3",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bxsVRursffK.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "1f3f0ddbbaf38fee48c3b04c2297bdf77401738efa596ee15a455e2dba15a431",
+   "scene_id": "bxsVRursffK",
+   "episode_index": 0,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bxsVRursffK.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "288415023e3b8bd286406eb529f436578973b00eca659f48e7a7db923ba09d8b",
+   "scene_id": "bxsVRursffK",
+   "episode_index": 6,
+   "episode_id": "3",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bxsVRursffK.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "b51501608a349f55ae12e9a8cc36966404b800a67b053a6652ddc0e7a09780b5",
+   "scene_id": "bxsVRursffK",
+   "episode_index": 22,
+   "episode_id": "0",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bxsVRursffK.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "930fb95317779c58e229762b1d70849f669575dbfa716b21b896c2008cd60a1d",
+   "scene_id": "y9hTuugGdiq",
+   "episode_index": 17,
+   "episode_id": "4",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/y9hTuugGdiq.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "a489972f53f627df7394a25e16355eb9ea4980ffccbf48804ea272eeeae4fbfb",
+   "scene_id": "y9hTuugGdiq",
+   "episode_index": 7,
+   "episode_id": "3",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/y9hTuugGdiq.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "99365204704b4a2c0216307b6f558801982c82cf8a02336659deaa1c9a6f05ca",
+   "scene_id": "y9hTuugGdiq",
+   "episode_index": 10,
+   "episode_id": "0",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/y9hTuugGdiq.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "a1099421555cc995a526c14166b95076711290fce40c843a010ae02c01fa7569",
+   "scene_id": "y9hTuugGdiq",
+   "episode_index": 6,
+   "episode_id": "3",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/y9hTuugGdiq.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "79a6f5232bb1781d3bf19fc941c5e5a8ceaf4e09836adaf25f0e7c322b484017",
+   "scene_id": "zt1RVoi7PcG",
+   "episode_index": 21,
+   "episode_id": "2",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/zt1RVoi7PcG.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "d39300b1a0b57eb4cfbb0adb5e21a0efc51b0997e2748de874bbe369a6c47c7b",
+   "scene_id": "zt1RVoi7PcG",
+   "episode_index": 19,
+   "episode_id": "3",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/zt1RVoi7PcG.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "6ed00d085d679dc8e312235b06e1a5bf229d1b39d127f6495787423821ae5595",
+   "scene_id": "zt1RVoi7PcG",
+   "episode_index": 13,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/zt1RVoi7PcG.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "08cc2def8b6b22a39b605202aaf18878e082e81a113e24795742718c84701cc9",
+   "scene_id": "zt1RVoi7PcG",
+   "episode_index": 3,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/zt1RVoi7PcG.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "0b6b348c7e6170a13fb7585193c41e2c03c86866b73a4feaf69308010983d538",
+   "scene_id": "TEEsavR23oF",
+   "episode_index": 11,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/TEEsavR23oF.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "8d5d6330f16be4cffdab1425d49ed2dbe690a78b62461179a854392287c9575d",
+   "scene_id": "TEEsavR23oF",
+   "episode_index": 6,
+   "episode_id": "4",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/TEEsavR23oF.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "cc8f10cec061a5e5585f4461c06d5bb499217e7d2a135e039e5bf7382eb720bb",
+   "scene_id": "TEEsavR23oF",
+   "episode_index": 18,
+   "episode_id": "1",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/TEEsavR23oF.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "783043d0b6c39fcc4f5923d5f57b5c5948fbe204ee613e3ea485506702c5b9c2",
+   "scene_id": "TEEsavR23oF",
+   "episode_index": 9,
+   "episode_id": "4",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/TEEsavR23oF.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "45f3f7cf9240ba6d6ec24417d47617d6bd0fcbfa4285f8416df621fa5b2de709",
+   "scene_id": "q5QZSEeHe5g",
+   "episode_index": 24,
+   "episode_id": "2",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q5QZSEeHe5g.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "d629ca8010799754c90530549d975e2a54e657c8d4f510b2c28d23692c7efb0a",
+   "scene_id": "q5QZSEeHe5g",
+   "episode_index": 1,
+   "episode_id": "0",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q5QZSEeHe5g.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "bda36bee69d30542da9a13a476cf2c2c382f67c49b97beba01fc4b16101552dd",
+   "scene_id": "q5QZSEeHe5g",
+   "episode_index": 12,
+   "episode_id": "3",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q5QZSEeHe5g.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "7dce58c44ca2275e19f70fd3d1d82cdfe78f3dbcb1c80e9c6dd2f863655d2baa",
+   "scene_id": "q5QZSEeHe5g",
+   "episode_index": 22,
+   "episode_id": "3",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/q5QZSEeHe5g.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "020c76812fa6cc0223af66cc3e256d8749a8ad7915511a7a69fff332cfb6f87f",
+   "scene_id": "QaLdnwvtxbs",
+   "episode_index": 8,
+   "episode_id": "3",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/QaLdnwvtxbs.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "cd959d6bd87a14385b5852c2a18cdb61f8f1fdc7de827a119c49fe061b74be15",
+   "scene_id": "QaLdnwvtxbs",
+   "episode_index": 25,
+   "episode_id": "2",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/QaLdnwvtxbs.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "811c23d267ba16cd5e575f1eca37533c3dfa848e8782be7bccfac045ab78474b",
+   "scene_id": "QaLdnwvtxbs",
+   "episode_index": 9,
+   "episode_id": "1",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/QaLdnwvtxbs.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "b749573416ea75c6cf70b459924401f8693f7c8d783b24209ef942fa48f551bc",
+   "scene_id": "QaLdnwvtxbs",
+   "episode_index": 21,
+   "episode_id": "5",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/QaLdnwvtxbs.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "536a593046fe5c04cea2bcdd058867395ae5bd7d425fb653364dd47087a99178",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 22,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "288476fb44c44c159a411f7ccaa144776d94f81babd6f78c817c92eddfa5421a",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 18,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "fcfc8fe378f29cc3ac93008ad9b015d8c9153bc08b5291819b20992cb2d97bd8",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 27,
+   "episode_id": "1",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "22a9c54d8b4836561932488a63e58b096dbe338d0c9c006fee8a5c140b57e419",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 11,
+   "episode_id": "2",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "9ad24a7b0fce1087efc3e195bcab673c9088d4bea1eed48a58a8a1d302a144d1",
+   "scene_id": "bCPU9suPUw9",
+   "episode_index": 1,
+   "episode_id": "5",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bCPU9suPUw9.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "93b18e01190460990bae435cf9140db6d644709ecce85d60df0aee3b4be3412f",
+   "scene_id": "bCPU9suPUw9",
+   "episode_index": 20,
+   "episode_id": "4",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bCPU9suPUw9.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "082996eb5af154e27b7a93bc8d75afaf403c7b99c4fe2f9c0e7338fd267f1f0f",
+   "scene_id": "bCPU9suPUw9",
+   "episode_index": 2,
+   "episode_id": "4",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bCPU9suPUw9.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "52ecfa4a61962495e36e86e80bbd476fe2b485b6df65e25b20c8eba9dd3247b5",
+   "scene_id": "bCPU9suPUw9",
+   "episode_index": 17,
+   "episode_id": "4",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/bCPU9suPUw9.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "2b0ec50345589048d53003e18dd465f968bd965f77f92c7beaa3e04375795759",
+   "scene_id": "Dd4bFSTQ8gi",
+   "episode_index": 22,
+   "episode_id": "2",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Dd4bFSTQ8gi.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "cbf3d6f15a5d1a1d91d994bb4c610624b73c1ba3979afe1e3fa3b9402d08f877",
+   "scene_id": "Dd4bFSTQ8gi",
+   "episode_index": 6,
+   "episode_id": "4",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Dd4bFSTQ8gi.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "6e5979c51a8f999f7a454514b8eb038df1d74536ecab0eb4453c45010e129ce3",
+   "scene_id": "Dd4bFSTQ8gi",
+   "episode_index": 5,
+   "episode_id": "1",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Dd4bFSTQ8gi.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "12c3e6fb883985c92d4d3504686d903f037a305115add0e45012d6ba549f0365",
+   "scene_id": "Dd4bFSTQ8gi",
+   "episode_index": 23,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Dd4bFSTQ8gi.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "432b796d5be2ca705e929ac5b88e9115e7f01bb9a4f7e4ee1008549a3ee4e90a",
+   "scene_id": "mv2HUxq3B53",
+   "episode_index": 11,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mv2HUxq3B53.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "6408a26e5e29ee8559fc63689eb03436916822277823a3a95e38fa2395a7f9ee",
+   "scene_id": "mv2HUxq3B53",
+   "episode_index": 0,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mv2HUxq3B53.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "670e06903294731e5be77db24f776ff3e66e24ddf0b44d5b4882a6305dc1d918",
+   "scene_id": "mv2HUxq3B53",
+   "episode_index": 19,
+   "episode_id": "4",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mv2HUxq3B53.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "ed09fd777c809ce55a7bbc04ea586499d1a968d81a06a51cc62cb1209405cae0",
+   "scene_id": "mv2HUxq3B53",
+   "episode_index": 24,
+   "episode_id": "0",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/mv2HUxq3B53.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "d957cfeedaa40dcbf6993eff42af3379cc5318c3320e4d1b4671ae405dae61b4",
+   "scene_id": "ziup5kvtCCR",
+   "episode_index": 9,
+   "episode_id": "2",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/ziup5kvtCCR.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "67552231125778087736881fe0c2b9847c9936a51bc5afcb2807e78d671b95f8",
+   "scene_id": "ziup5kvtCCR",
+   "episode_index": 12,
+   "episode_id": "1",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/ziup5kvtCCR.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "349118a0e5d0bfe2b86a49ead1ae91dde3733b369e65e2c58ad528e8031adce7",
+   "scene_id": "ziup5kvtCCR",
+   "episode_index": 25,
+   "episode_id": "4",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/ziup5kvtCCR.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "4311d22b8657d91950b8739db5063c72a555cc5f429a854c39cb7d01c8c817c4",
+   "scene_id": "ziup5kvtCCR",
+   "episode_index": 23,
+   "episode_id": "3",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/ziup5kvtCCR.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "12e597e2ccb266adf63e0c76150c6f5ce8028bd985bda2e531f84dcaa2527542",
+   "scene_id": "6s7QHgap2fW",
+   "episode_index": 18,
+   "episode_id": "0",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/6s7QHgap2fW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "28108cdb1992410e5c3541d87c663183267451287f4d7539d5d86372396a6262",
+   "scene_id": "6s7QHgap2fW",
+   "episode_index": 3,
+   "episode_id": "3",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/6s7QHgap2fW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "7a1fe9a78f5b96015cc0eefd93de4ba531e31f0268c719294f458d57fc18e56b",
+   "scene_id": "6s7QHgap2fW",
+   "episode_index": 21,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/6s7QHgap2fW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "07bf910eb21f1a740ac3f05f125a56a0373ec554a281fcc5f4d24bae64539b6e",
+   "scene_id": "6s7QHgap2fW",
+   "episode_index": 11,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/6s7QHgap2fW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "f30955d1c47710f13db9f27a700f5687c6276f855e89f8f26e8055344b6f07de",
+   "scene_id": "yr17PDCnDDW",
+   "episode_index": 10,
+   "episode_id": "3",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/yr17PDCnDDW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "691fb60724c4c806678226516a87a6aa3b3fb5c81e5f7f0338d66e2b9193c41c",
+   "scene_id": "yr17PDCnDDW",
+   "episode_index": 0,
+   "episode_id": "0",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/yr17PDCnDDW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "ffedc26816d56005e58729a467ab44c0294c7f3e246b8e28669db477febb7e13",
+   "scene_id": "yr17PDCnDDW",
+   "episode_index": 15,
+   "episode_id": "1",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/yr17PDCnDDW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "9dec520725de1885bcde22a5d9acb2b956acae0ee84e0f3d9db852cd2250e5e1",
+   "scene_id": "yr17PDCnDDW",
+   "episode_index": 26,
+   "episode_id": "5",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/yr17PDCnDDW.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "809214e954dd40efedf823705b2d2f16f19ab042402df30dcb58c558b2062649",
+   "scene_id": "GLAQ4DNUx5U",
+   "episode_index": 17,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/GLAQ4DNUx5U.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "631d9dfa4c1388c368c898d2b14eb5cb25a6e5e02a2ac2eec746674fb8d42014",
+   "scene_id": "GLAQ4DNUx5U",
+   "episode_index": 4,
+   "episode_id": "0",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/GLAQ4DNUx5U.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "4907a4b1f36a3670944897747c86ed2a450b8106a4b02367f5c8a6603f31468a",
+   "scene_id": "GLAQ4DNUx5U",
+   "episode_index": 1,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/GLAQ4DNUx5U.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "86237a30da6c03c726e8bdf1fbed2ee18e2662c30c6b553e08cfaec760e47e9c",
+   "scene_id": "GLAQ4DNUx5U",
+   "episode_index": 12,
+   "episode_id": "2",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/GLAQ4DNUx5U.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "809ae0d9ab5c7da04bdcb0112f7bb5e18a3dcd3befe72ebbbd3052b0a7f91fef",
+   "scene_id": "Nfvxx8J5NCo",
+   "episode_index": 19,
+   "episode_id": "3",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Nfvxx8J5NCo.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "995ab20b360be3c1b0b7ee7432cfb3d6550f05f9b775592068b9dc5acb205d9e",
+   "scene_id": "Nfvxx8J5NCo",
+   "episode_index": 5,
+   "episode_id": "1",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Nfvxx8J5NCo.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "0c4962168395ecca62a23e2742748a851aece239d1188280deb7cd89d5ef5b28",
+   "scene_id": "Nfvxx8J5NCo",
+   "episode_index": 4,
+   "episode_id": "5",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Nfvxx8J5NCo.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "ea50f93517cbd630046e74bb37b6902840dd6e5ecc41cc248d5e423aae47906a",
+   "scene_id": "Nfvxx8J5NCo",
+   "episode_index": 9,
+   "episode_id": "1",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/Nfvxx8J5NCo.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "05f2b6594e6efa43d34f0a44dcd8d7d4250b47bdaa9ae2736f9354cd8c58109a",
+   "scene_id": "MHPLjHsuG27",
+   "episode_index": 12,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/MHPLjHsuG27.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "de0f0560482c98835035610286e6803dfff514ff59a7bbba7b932f87640baa76",
+   "scene_id": "MHPLjHsuG27",
+   "episode_index": 15,
+   "episode_id": "3",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/MHPLjHsuG27.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "5ccc340cb5bb2d66f05289fb5ced7128f8ce9e25d7aca5c81e19ccc1cdbc69ef",
+   "scene_id": "MHPLjHsuG27",
+   "episode_index": 14,
+   "episode_id": "3",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/MHPLjHsuG27.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "538727fcd6b985c119aac3bbf6855723dc37e4c854ff75008d0b154eb075862c",
+   "scene_id": "MHPLjHsuG27",
+   "episode_index": 9,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/MHPLjHsuG27.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "5c2e6d8127440e5235fa7398496aec7df750f8155d5f57ee533ac1cd0effd4a9",
+   "scene_id": "cvZr5TUy5C5",
+   "episode_index": 9,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/cvZr5TUy5C5.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "47e0fe6b3f51401984cc569703cd779cda0e5f7259ed682cea7d9b59b0c1bea3",
+   "scene_id": "cvZr5TUy5C5",
+   "episode_index": 12,
+   "episode_id": "1",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/cvZr5TUy5C5.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "b957b0ab0faf82ddd5214de54148ef28c837c19208917feba9749756dde105bd",
+   "scene_id": "cvZr5TUy5C5",
+   "episode_index": 5,
+   "episode_id": "1",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/cvZr5TUy5C5.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "eb5ee4a555987ca4f6c4bb284f7ad44f452c5e5da88c68e8af0c31504369cab1",
+   "scene_id": "cvZr5TUy5C5",
+   "episode_index": 3,
+   "episode_id": "3",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/cvZr5TUy5C5.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "913bbac437c8fb840dc3d31de5d832c260a1ed5ea0c9fdc9ec8d57b271281798",
+   "scene_id": "4ok3usBNeis",
+   "episode_index": 20,
+   "episode_id": "3",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/4ok3usBNeis.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "8c41dd5907b6506e3edfd1c9a975a87f2f9c5820831117218074aff500b1fb38",
+   "scene_id": "4ok3usBNeis",
+   "episode_index": 9,
+   "episode_id": "1",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/4ok3usBNeis.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "32d4d19b9e15ddb6e3d0be857db81f93a94961672ffe7b8a33aa3c420e07dadd",
+   "scene_id": "4ok3usBNeis",
+   "episode_index": 23,
+   "episode_id": "4",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/4ok3usBNeis.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "88a69723948c4af044652c279bd3cac491379ba045257230fc6ea147f3095ec8",
+   "scene_id": "4ok3usBNeis",
+   "episode_index": 18,
+   "episode_id": "5",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/4ok3usBNeis.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "16e514aaf4a49290d3a3ef352c375e24fe5c389c8653667e21c028aceb7218e5",
+   "scene_id": "XB4GS9ShBRE",
+   "episode_index": 15,
+   "episode_id": "0",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/XB4GS9ShBRE.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "5b459f925989b1e9b7e39f91191420cd4f67108cb8a6896811a7c55cc32fd342",
+   "scene_id": "XB4GS9ShBRE",
+   "episode_index": 25,
+   "episode_id": "0",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/XB4GS9ShBRE.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "fb12bbec98aef3723861e13f32f3c58a82bd30ac5a117460dcf190e65a45c833",
+   "scene_id": "XB4GS9ShBRE",
+   "episode_index": 14,
+   "episode_id": "4",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/XB4GS9ShBRE.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "576b9a9da257f4ab4dc4f3d7a31085461d50efdee7fcd10301c346679589a161",
+   "scene_id": "XB4GS9ShBRE",
+   "episode_index": 6,
+   "episode_id": "4",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/XB4GS9ShBRE.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "2727eeb334398faddc9f99fe28ce1691adc0228f7a13ca26950f3677212b95fd",
+   "scene_id": "h1zeeAwLh9Z",
+   "episode_index": 18,
+   "episode_id": "2",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/h1zeeAwLh9Z.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "99aac0a491a21b44466c1038c98f14507f3397bc558b85468ea7557a15110e40",
+   "scene_id": "h1zeeAwLh9Z",
+   "episode_index": 17,
+   "episode_id": "3",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/h1zeeAwLh9Z.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "55ea7cf897bd62707ac01934c8fa221990509b4a906cce0d58e1b5eee3d748e2",
+   "scene_id": "h1zeeAwLh9Z",
+   "episode_index": 19,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/h1zeeAwLh9Z.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "3527af07de853577083a87cec91d58bb6c5cdeb219a86374bdf96de86206323f",
+   "scene_id": "h1zeeAwLh9Z",
+   "episode_index": 1,
+   "episode_id": "1",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/h1zeeAwLh9Z.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "4dff2940f7259ea22883989c5e9de9fa673abca54dd04f02adb6d0256b9b0b07",
+   "scene_id": "LT9Jq6dN3Ea",
+   "episode_index": 27,
+   "episode_id": "3",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/LT9Jq6dN3Ea.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "72d7a2ee4dc740e5f130fce39acba1cf231822750c7688ce39569fffb538f986",
+   "scene_id": "LT9Jq6dN3Ea",
+   "episode_index": 24,
+   "episode_id": "0",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/LT9Jq6dN3Ea.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "8adbe7eed50ad5ce5cd7ee1df198967d7d41f445d17d7c46dac7f6094da73dff",
+   "scene_id": "LT9Jq6dN3Ea",
+   "episode_index": 16,
+   "episode_id": "3",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/LT9Jq6dN3Ea.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "8c09c5d22fbf2ccee826ef66d3e090d82964a436dafd4ca27bb373e2f3a49cc3",
+   "scene_id": "LT9Jq6dN3Ea",
+   "episode_index": 11,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/LT9Jq6dN3Ea.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "8e9bdd483067cbb12f19b42c0e5796768279a67aeab8084e98c0270579e53f63",
+   "scene_id": "HY1NcmCgn3n",
+   "episode_index": 15,
+   "episode_id": "6",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/HY1NcmCgn3n.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "42667d54718cf13e1c683443ebc294e6ddf7a8b7f0007b38cd7fb9531ffdac2d",
+   "scene_id": "HY1NcmCgn3n",
+   "episode_index": 5,
+   "episode_id": "5",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/HY1NcmCgn3n.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "aaed53812c33a013c844620c92ede482069da19ea43de562f2136d4c62efa245",
+   "scene_id": "HY1NcmCgn3n",
+   "episode_index": 16,
+   "episode_id": "7",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/HY1NcmCgn3n.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "3ef665dc5c822721bfcf4e385aaaf002d9b938afeda58822f4e29b975b3b1808",
+   "scene_id": "HY1NcmCgn3n",
+   "episode_index": 18,
+   "episode_id": "0",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/HY1NcmCgn3n.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "1c6c06559d07f239c9a40f544d53d99d438891ba29adb071c02972ab97740611",
+   "scene_id": "wcojb4TFT35",
+   "episode_index": 2,
+   "episode_id": "2",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/wcojb4TFT35.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "e5e95155bd46524e90976bf17c7c1494238acbdce9e34dcd2244fcf7adc4e70d",
+   "scene_id": "wcojb4TFT35",
+   "episode_index": 16,
+   "episode_id": "2",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/wcojb4TFT35.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "a6cc355b766c5620abaf92d9a1decf353d9ab5a1af1f4c1dbd0623742a781aa3",
+   "scene_id": "wcojb4TFT35",
+   "episode_index": 9,
+   "episode_id": "3",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/wcojb4TFT35.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "e8574d661daba277e025a55b26e175eb70500779e1b9e2e645df6ad04b58e42d",
+   "scene_id": "wcojb4TFT35",
+   "episode_index": 1,
+   "episode_id": "1",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/wcojb4TFT35.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "be696735b4d9545c7d17a31c9e5818f0fe424cbef0fce303abb1b1f51bf0e079",
+   "scene_id": "eF36g7L6Z9M",
+   "episode_index": 10,
+   "episode_id": "1",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/eF36g7L6Z9M.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "3a3b5804cf91d2fd9295a0686381d7f9764d75f43f7a19fdee51a0b7905c475f",
+   "scene_id": "eF36g7L6Z9M",
+   "episode_index": 7,
+   "episode_id": "2",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/eF36g7L6Z9M.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "d6b5f60331e8a1d1d37d7f157a4ededd5d445cedf53aa373c01312d68e59364c",
+   "scene_id": "eF36g7L6Z9M",
+   "episode_index": 16,
+   "episode_id": "2",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/eF36g7L6Z9M.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "535a52a7cd6c42b0c50eb2482af29cc4d150bf6215ae9df2a61c41a7110f31f9",
+   "scene_id": "eF36g7L6Z9M",
+   "episode_index": 4,
+   "episode_id": "3",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/eF36g7L6Z9M.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "f53362a73d67c8ebb1b12be9e1138d231c655894772c0ae28d005c2a4f65b82c",
+   "scene_id": "qyAac8rV8Zk",
+   "episode_index": 12,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/qyAac8rV8Zk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "ba9c7ce2b5ba04c2667b10a597606599c950567ab467a3bfbb5d86991c5d16ec",
+   "scene_id": "qyAac8rV8Zk",
+   "episode_index": 0,
+   "episode_id": "5",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/qyAac8rV8Zk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "36cb9a15bd6731ad180287319c7fcda2092e370af8c33fccd4cd3a1077eebfcf",
+   "scene_id": "qyAac8rV8Zk",
+   "episode_index": 7,
+   "episode_id": "4",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/qyAac8rV8Zk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "5850c489d6bf07984a3ed859e5bae5eb853d95d104d5a48d893dd0b289586c96",
+   "scene_id": "qyAac8rV8Zk",
+   "episode_index": 9,
+   "episode_id": "5",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/qyAac8rV8Zk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "7560d95a95d1cd58ac7f5e7042cabb8c93a03f19eb0e2b82d0225686c085ecf0",
+   "scene_id": "CrMo8WxCyVb",
+   "episode_index": 23,
+   "episode_id": "0",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/CrMo8WxCyVb.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "0bccfcb11f7c6fd68574555178a1518a1f93861a5ca1f0db9c3a33502685cee0",
+   "scene_id": "CrMo8WxCyVb",
+   "episode_index": 21,
+   "episode_id": "3",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/CrMo8WxCyVb.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "6249a728f80c80b984ff8f5f8bb3e237c797b5272ecfb852deb05b91d7dafbd3",
+   "scene_id": "CrMo8WxCyVb",
+   "episode_index": 12,
+   "episode_id": "2",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/CrMo8WxCyVb.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "242bd09ce54cdbbec1edefcbefb31a4672c8467d2647736d66a25182a68f0960",
+   "scene_id": "CrMo8WxCyVb",
+   "episode_index": 10,
+   "episode_id": "5",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/CrMo8WxCyVb.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "8ce2ce35c74d49ab3eda36e490c1f43d9db53ce33438bf6fff665ce0e2e9b31f",
+   "scene_id": "5cdEh9F2hJL",
+   "episode_index": 0,
+   "episode_id": "3",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/5cdEh9F2hJL.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "4a3beb7578d1a5bd653ffaa623e1fb04d40dfae880c2172dad9679db32fc2628",
+   "scene_id": "5cdEh9F2hJL",
+   "episode_index": 19,
+   "episode_id": "4",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/5cdEh9F2hJL.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "ef9f7a527bc5311b012be020d7c07b13684f618659659e0a62b49c1340b290b0",
+   "scene_id": "5cdEh9F2hJL",
+   "episode_index": 9,
+   "episode_id": "3",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/5cdEh9F2hJL.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "035f81673efe077104758df114649e0f7070d8e2c3cfd9a195cfb736a91f7ba4",
+   "scene_id": "5cdEh9F2hJL",
+   "episode_index": 27,
+   "episode_id": "3",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/5cdEh9F2hJL.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "f685199a2420489bfe618796564fc3988a1508e178d49ec3c38d2093021c57ed",
+   "scene_id": "p53SfW6mjZe",
+   "episode_index": 23,
+   "episode_id": "4",
+   "object_category": "tv_monitor",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/p53SfW6mjZe.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "cc8d9d9b17f9163a4f6fdba52b3101f17765b6b8fd1c33e15211669ca50fe34e",
+   "scene_id": "p53SfW6mjZe",
+   "episode_index": 6,
+   "episode_id": "0",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/p53SfW6mjZe.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "5185f7dc7d15dec01a41c24e7b1b80c51716eb432f3aa9d8f31594963d83e126",
+   "scene_id": "p53SfW6mjZe",
+   "episode_index": 27,
+   "episode_id": "2",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/p53SfW6mjZe.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "2d9a6f6f64d9adad54efc8c69a8cc3f2223c3c486b6f4a17246f1dcde3073e2b",
+   "scene_id": "p53SfW6mjZe",
+   "episode_index": 14,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/p53SfW6mjZe.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "821b89ab0205074fece7ec12f02496632a2ddbad30b5773c4ed20fa2f2542274",
+   "scene_id": "svBbv1Pavdk",
+   "episode_index": 6,
+   "episode_id": "3",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/svBbv1Pavdk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "db2dd986055edb2654f46e7260249ee2634a6fb517db603cbc26d1f2aa2cec55",
+   "scene_id": "svBbv1Pavdk",
+   "episode_index": 8,
+   "episode_id": "2",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/svBbv1Pavdk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "8dc43c8e1c2848000dfa8dd4a8c56351926edfde7a07cad68800cf634b1f168b",
+   "scene_id": "svBbv1Pavdk",
+   "episode_index": 21,
+   "episode_id": "2",
+   "object_category": "toilet",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/svBbv1Pavdk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "eadd109e1ec40fba66be0e0573a4e412432ba54d88b9878e22a9c11efa3af2fa",
+   "scene_id": "svBbv1Pavdk",
+   "episode_index": 12,
+   "episode_id": "1",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/svBbv1Pavdk.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "c10fd3ea90281d92a8f761da95ddbaef208fd5e88e63ddc6dbdd955c3003e6fe",
+   "scene_id": "k1cupFYWXJ6",
+   "episode_index": 20,
+   "episode_id": "2",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/k1cupFYWXJ6.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "eca000b4bcec6cde154b9512dfa8151a738a55450329f9e48db77eebd7d0cbab",
+   "scene_id": "k1cupFYWXJ6",
+   "episode_index": 1,
+   "episode_id": "1",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/k1cupFYWXJ6.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "91d1427fa5b0b059900537a814915f7e706b4048115431ff6283f0c15462840d",
+   "scene_id": "k1cupFYWXJ6",
+   "episode_index": 11,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/k1cupFYWXJ6.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "9181e0c435d87309a6ca4db37d336648cf91c9ee8005d9a185a22a1320af3834",
+   "scene_id": "k1cupFYWXJ6",
+   "episode_index": 24,
+   "episode_id": "6",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/k1cupFYWXJ6.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  }
+ ],
+ "selection_sha256": "29877c9982a105f1b69bcbf8ed95a209db37025a45ff824d10f016e9f2ea1c29"
+}

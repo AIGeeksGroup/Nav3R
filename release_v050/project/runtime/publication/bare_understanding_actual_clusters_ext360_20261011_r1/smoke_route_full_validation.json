@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "route": {
+    "name": "smoke_old",
+    "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+    "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection_smoke_old.json",
+    "selection_sha256": "2d864098ed177f60177407f5a57d198c5f730e650df5ac88763af907781eea2e",
+    "selection_config_pin": "2d864098ed177f60177407f5a57d198c5f730e650df5ac88763af907781eea2e",
+    "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/smoke_runs/*"
+  },
+  "episodes": 4,
+  "states": 16,
+  "decisions": 24,
+  "m0_checked_decisions": 24,
+  "same_input_exact": true,
+  "native_equals_head_cache": true,
+  "panel_states_without_deployment_row": 0,
+  "point_selected_states": 3,
+  "rolled_back_merges": 0,
+  "policy_dependent": 0,
+  "merge": {
+    "shards": 2,
+    "deployment_rows": 24,
+    "episode_markers": 4,
+    "source_files": {
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/smoke_route_replay_full_r1/shard00/deployment.jsonl": "143d94bafafa4d80a7fc66429538d5730489557c2339e6c6384a1a22cfcf9d18",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/smoke_route_replay_full_r1/shard00/rows_shard00.jsonl": "86d143d268a52fd30876e4f9954c9429f307f71ff777570d32fe14f9da5a8389",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/smoke_route_replay_full_r1/shard01/deployment.jsonl": "b874d1104c698ad4f5d5859f37ed61c10a022daa62494f83c955ba7d67dfb792",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/smoke_route_replay_full_r1/shard01/rows_shard01.jsonl": "479c84d88dd245d70d8cf8332881740b25ef14d3bcfd908d0f3dd676586e54ed"
+    },
+    "deployment_sha256": "4731f3c8d9643993d86e44e338313521ddd6703a9e7fb19304375b668dea9e6c",
+    "rows_sha256": "693b0727cf8c738496493cfa1456a6991db87472c49222d168d7acd0e4ed1790"
+  }
+}

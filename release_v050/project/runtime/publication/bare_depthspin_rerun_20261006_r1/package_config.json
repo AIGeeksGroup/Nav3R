@@ -1,0 +1,367 @@
+{
+  "schema": "nav3r-depthspin-rerun-package-config/v1",
+  "created": "2026-10-06T16:51:03Z",
+  "runtime_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime",
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "provenance": {
+    "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json",
+    "file_sha256": "d4869e82a06a6f93980fc64366f3c26bb158c5c75621e6ed4665f0722eb85185",
+    "reference_frame": "bare_mtu3d",
+    "shared_task_adapter_sha256": null,
+    "synthetic_fixture": false,
+    "pipeline_smoke_only": false,
+    "selected_seed": 777,
+    "adapter_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+    "adapter_report_sha256": "09c0bc20c6f2047e6f57446efb0d2fc59c36ddb0f2e63401b0e750c5948139c4",
+    "adapter_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+    "adapter_checkpoint_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6",
+    "aggregate_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+    "aggregate_report_sha256": "ad798199d9e0fb8e5be7c935e2ccabd71ce31fd37189a011aafa6079da3e785a",
+    "mechanism_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+    "mechanism_report_sha256": "4ff73eb0395ad423b6aed7a74ad94ed7e04e539a7a0ba266c7adaf2cdab91b28",
+    "source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+    "teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+    "mechanism_evidence_source": "e4_offline_gate_evaluation",
+    "exploratory": true,
+    "confirmatory": false,
+    "selected_by": "exploratory_best_seed",
+    "preregistered_median_seed": 42,
+    "decision_change_gate_mode": "descriptive"
+  },
+  "point_pipeline_note": "v182b seed-777 provenance is used only to instantiate the point pipeline; its layer3->4 write is disabled (WriteControl), so the point branch output equals the frozen baseline before the F3 head",
+  "stop_flags": [
+    "--object-stop-rule",
+    "geometric",
+    "--object-stop-radius-m",
+    "1.25",
+    "--object-stop-min-logit",
+    "-1.2908495664596558",
+    "--object-confirmation-min-logit",
+    "-3.1944684982299805"
+  ],
+  "selection_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/selection1000.json",
+  "split": "val",
+  "navfix_navmesh_settings": {
+    "agent_height": 1.41,
+    "agent_radius": 0.17,
+    "agent_max_climb": 0.1,
+    "cell_height": 0.05
+  },
+  "navfix_expected_fp": {
+    "4ok3usBNeis": {
+      "area": 55.241,
+      "n_vert": 756,
+      "sha": "2f2c8ec1f319056d"
+    },
+    "5cdEh9F2hJL": {
+      "area": 58.573,
+      "n_vert": 1104,
+      "sha": "371d27b792bd3ee2"
+    },
+    "6s7QHgap2fW": {
+      "area": 55.676,
+      "n_vert": 1020,
+      "sha": "2453568140513c90"
+    },
+    "7MXmsvcQjpJ": {
+      "area": 68.307,
+      "n_vert": 1797,
+      "sha": "faf5e3708bca1a92"
+    },
+    "BAbdmeyTvMZ": {
+      "area": 50.287,
+      "n_vert": 969,
+      "sha": "9470315685594329"
+    },
+    "CrMo8WxCyVb": {
+      "area": 78.75,
+      "n_vert": 1458,
+      "sha": "c9612f1296552b78"
+    },
+    "DYehNKdT76V": {
+      "area": 41.56,
+      "n_vert": 906,
+      "sha": "d9071596d55c0478"
+    },
+    "Dd4bFSTQ8gi": {
+      "area": 62.492,
+      "n_vert": 1155,
+      "sha": "22a48c2b7458a39a"
+    },
+    "GLAQ4DNUx5U": {
+      "area": 95.98,
+      "n_vert": 1533,
+      "sha": "572e28deaf6c062f"
+    },
+    "HY1NcmCgn3n": {
+      "area": 136.441,
+      "n_vert": 1335,
+      "sha": "791aa284e705f643"
+    },
+    "LT9Jq6dN3Ea": {
+      "area": 216.276,
+      "n_vert": 2760,
+      "sha": "7fea17c42414f3c0"
+    },
+    "MHPLjHsuG27": {
+      "area": 22.821,
+      "n_vert": 654,
+      "sha": "efa2fb568c8cb2d9"
+    },
+    "Nfvxx8J5NCo": {
+      "area": 54.216,
+      "n_vert": 960,
+      "sha": "d322c973c207ea90"
+    },
+    "QaLdnwvtxbs": {
+      "area": 41.698,
+      "n_vert": 678,
+      "sha": "d8284f78b6f6d877"
+    },
+    "TEEsavR23oF": {
+      "area": 57.995,
+      "n_vert": 948,
+      "sha": "43065be6e71670b5"
+    },
+    "VBzV5z6i1WS": {
+      "area": 44.128,
+      "n_vert": 897,
+      "sha": "17a1e89e60b52a0d"
+    },
+    "XB4GS9ShBRE": {
+      "area": 28.325,
+      "n_vert": 657,
+      "sha": "4fe6542452f18b8e"
+    },
+    "a8BtkwhxdRV": {
+      "area": 39.816,
+      "n_vert": 1035,
+      "sha": "17c5d40baf47f4df"
+    },
+    "bCPU9suPUw9": {
+      "area": 45.72,
+      "n_vert": 999,
+      "sha": "21c70120dd5a98a5"
+    },
+    "bxsVRursffK": {
+      "area": 45.578,
+      "n_vert": 837,
+      "sha": "88df18c19e4d6fdd"
+    },
+    "cvZr5TUy5C5": {
+      "area": 156.821,
+      "n_vert": 2268,
+      "sha": "fee4b39ce3df4066"
+    },
+    "eF36g7L6Z9M": {
+      "area": 201.047,
+      "n_vert": 2418,
+      "sha": "1ed2d9bf0bedea48"
+    },
+    "h1zeeAwLh9Z": {
+      "area": 83.027,
+      "n_vert": 1200,
+      "sha": "d92c973ee488d0b5"
+    },
+    "k1cupFYWXJ6": {
+      "area": 171.523,
+      "n_vert": 1662,
+      "sha": "83bfd675e233fe9d"
+    },
+    "mL8ThkuaVTM": {
+      "area": 34.101,
+      "n_vert": 666,
+      "sha": "4a3575fc20398fb3"
+    },
+    "mv2HUxq3B53": {
+      "area": 113.322,
+      "n_vert": 1599,
+      "sha": "6cc8d16e8a73af8c"
+    },
+    "p53SfW6mjZe": {
+      "area": 159.983,
+      "n_vert": 2145,
+      "sha": "2418534a95c07097"
+    },
+    "q3zU7Yy5E5s": {
+      "area": 28.076,
+      "n_vert": 675,
+      "sha": "6d1b09a9ef4c027a"
+    },
+    "q5QZSEeHe5g": {
+      "area": 99.018,
+      "n_vert": 1998,
+      "sha": "8b3f9af9d5053421"
+    },
+    "qyAac8rV8Zk": {
+      "area": 60.12,
+      "n_vert": 843,
+      "sha": "8dacab4a70e03c36"
+    },
+    "svBbv1Pavdk": {
+      "area": 62.189,
+      "n_vert": 957,
+      "sha": "40fa3f24bbdaefe6"
+    },
+    "wcojb4TFT35": {
+      "area": 105.107,
+      "n_vert": 1422,
+      "sha": "8bcbb444a5d6c463"
+    },
+    "y9hTuugGdiq": {
+      "area": 116.425,
+      "n_vert": 1680,
+      "sha": "5bb6e6769c810712"
+    },
+    "yr17PDCnDDW": {
+      "area": 224.397,
+      "n_vert": 2586,
+      "sha": "c5668d7a4f9b3ac5"
+    },
+    "ziup5kvtCCR": {
+      "area": 47.637,
+      "n_vert": 951,
+      "sha": "57a206b02d9ac554"
+    },
+    "zt1RVoi7PcG": {
+      "area": 98.808,
+      "n_vert": 1578,
+      "sha": "6d80d8b66fbbb724"
+    }
+  },
+  "mh_policy_patch_sha256": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+  "arms": {
+    "E1": {
+      "runs": true,
+      "policy": "mtu3d_baseline",
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "worker_entry": "e1_worker_entry_navfix.py",
+      "stop_flags": [],
+      "description": "E1 bare MTU3D: no head, no rule D, no M1/M2 (paper-protocol stop); depth clip-plane fix + per-decision 12x30 spin re-run (navmesh fix kept)"
+    },
+    "head_q_dec": {
+      "runs": true,
+      "policy": "mtu3d_baseline",
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+      "head_inputs": "qfeat+logit",
+      "head_hidden": 256,
+      "decision_override_theta": -54.21,
+      "description": "bare pipeline + identity-label q head + rule D (theta -54.21) + M1/M2, identical spec to bare_p1_point_proposals_half0_20260920_r1 head_q_dec; depth clip-plane fix + per-decision 12x30 spin re-run (navmesh fix kept)",
+      "worker_entry": "f3_worker_entry_bare.py"
+    },
+    "p3mh_M5t09": {
+      "runs": true,
+      "policy": "nav3r_zplusm_mtu3d",
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "recon_fix": "aspect",
+      "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+      "head_inputs": "qfeat+logit",
+      "head_hidden": 256,
+      "decision_override_theta": -54.21,
+      "p1": {
+        "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_pointsem.pt",
+        "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/verifier_mlp_hand_ptv3.pt",
+        "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/calibration.json",
+        "tau": 0.5,
+        "minpts": 30,
+        "theta_q": 0.8,
+        "max_proposals": 16,
+        "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_backbone.pt"
+      },
+      "description": "P3 (p3_q_dec) + memory-horizon policy M5t09 {\"kind\": \"protect\", \"cap\": 131072, \"tau_keep\": 0.9, \"budget\": 16384} (PREREG_MEMHORIZON_ZH.md); depth clip-plane fix + per-decision 12x30 spin re-run (navmesh fix kept) (deployed method)",
+      "memory_evict": "lru",
+      "ptv3_conf_percentile": "5.0",
+      "ptv3_overcap": "uniform",
+      "memory_policy": {
+        "kind": "protect",
+        "cap": 131072,
+        "tau_keep": 0.9,
+        "budget": 16384,
+        "name": "M5t09"
+      },
+      "worker_entry": "p1_worker_entry.py"
+    }
+  },
+  "allowed_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "max_point_jobs_per_gpu": {
+    "4": 10,
+    "5": 0,
+    "6": 10,
+    "7": 10
+  },
+  "min_free_mib": 8192,
+  "job_mib": {
+    "E1": 5000,
+    "head_q_dec": 4800,
+    "p3mh_M5t09": 11800
+  },
+  "depthspin": {
+    "depth_clip_planes": "habitat_sim_default",
+    "mapper_depth": ">5m -> 5.0",
+    "per_decision_spin": 12
+  },
+  "code_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+    "scripts/run_mtu3d_objectnav_ab.py": "6fdfde07483bd2ab698c0b3e8168fa630e92140785bc188e27fae1d138982065",
+    "scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+    "nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+    "p1_worker_entry.py": "16621de2b8a800ddaa137a2199f8f73fb3494f2c0e69e5da67e9edb25aada2b9",
+    "f3_worker_entry_bare.py": "a3bf15d7127e77f7947be0e1ba721b65b9d4db398998d4390f1f305a7089a618",
+    "e1_worker_entry_navfix.py": "3beb2fd59e8f5f5a4d36c679c9e522674c0c4726be1492f2936d3312e83eeaa0",
+    "p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+    "f3_head_infer.py": "352eff5a486b18dc747fdfbefe02291c1597bc4dea60b6d505178dc0fb048411",
+    "writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+    "mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+    "depthspin_runner_entry_v1.py": "44edba8eca2e0f6d143ef3eec5ed0f5ab3ce2ec1cc27496d9f5b69fb1bd36503",
+    "selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+    "navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+    "run_depthspin_v1.py": "9ef402606faf78e8787f8f99a3c3098ef4251afa30c4ea6f62cf343ff8b7a1f6",
+    "head:head_q_dec": "5438dfc725d53319787214d004f43a1516c0e755a55a8a6585c2e518020c58b7",
+    "head:p3mh_M5t09": "5438dfc725d53319787214d004f43a1516c0e755a55a8a6585c2e518020c58b7",
+    "p1:p3mh_M5t09:pointsem_checkpoint": "828a85907370a826612e24d175dcea86d5fcf1ad490d78f456df2d333eca8a27",
+    "p1:p3mh_M5t09:verifier_checkpoint": "ee4b3147342a28ffebdc15670da530c23d5823363bc65327b45aa37897f72937",
+    "p1:p3mh_M5t09:calibration_json": "99c5b8065875fad0d4911e50b1f11b6298a6d3d67d8480fbfaec9ea96d81085f",
+    "p1:p3mh_M5t09:backbone_state": "4d7f1ab9a3ddbf6b486b4fd9b1aa1be3c9446cbcba195295d2157eafa1b2c849",
+    "run_depthspin_v2.py": "5dd2e189d500060c388bf649ee499ee7d5241fc4be85a9c16d29a444d0e14432"
+  },
+  "config_history": [
+    {
+      "t": "2026-10-06T16:54:02Z",
+      "note": "GPU 5 cap -> 0: smoke E1 on GPU 5 died with SIGABRT (-6, no traceback), the known GPU-5 habitat failure (memory h100-1-gpu-allowance; navfix/memhorizon excluded GPU 5 too)"
+    },
+    {
+      "t": "2026-10-06T17:15:44Z",
+      "note": "scheduler v2 (operational): 6 shards OOM-died under v1 (other user swings 0.5-62 GB/card); budget = total - 3 GB - other user peak over 2 h - accounted job_mib (E1 6000 / hqd 6000 / p3mh 13000, measured peaks 5.3 / 4.3 / 11.6 GB); OOM failures re-queued for missing indices only (max 3 retries); seeded other-user history with the 62 GB/card peak observed ~16:25 UTC"
+    },
+    {
+      "t": "2026-10-06T18:47:17Z",
+      "note": "job_mib tightened to measured peaks + margin (18:46 UTC sample: E1 4.5, hqd 4.3-4.8, p3mh 10.8-11.5 GB; earlier max 5.3 / 4.8 / 11.65): E1 5500 / hqd 5000 / p3mh 12000; GPU 6/7 had ~20 GB unused under the 6000/6000/13000 accounting"
+    },
+    {
+      "t": "2026-10-06T19:17:39Z",
+      "note": "job_mib E1 5000 / hqd 4800 / p3mh 11800, margin 2560: 18:52-19:16 UTC GPU 6/7 actual use 57-72 GB while accounting was full (12-15 GB slack); OOM re-queue covers transient overlaps"
+    }
+  ],
+  "margin_mib": 2560,
+  "other_window_s": 7200,
+  "max_retries": 3,
+  "other_floor_mib": {
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  }
+}

@@ -1,0 +1,24 @@
+--- /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/replay_abl_v1_1.py	2026-10-19 21:32:31.446098830 +0000
++++ /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/replay_abl_v1_2.py	2026-10-19 21:39:05.629125391 +0000
+@@ -1,4 +1,7 @@
+-"""EXT360 fixed-trajectory understanding ablations - EVERY arm read-out v1.1 (2026-10-19): = replay_abl.py (sha b45702e3...) with the
++"""v1.2 (2026-10-19): = replay_abl_v1_1.py + every_pairs() restricted to the episodes validated in each run's newest every_validation
++record (rows of an OOM-interrupted, re-captured episode are ignored).
++--- v1.1 docstring ---
++EXT360 fixed-trajectory understanding ablations - EVERY arm read-out v1.1 (2026-10-19): = replay_abl.py (sha b45702e3...) with the
+ patches of build/build_readout_every_v1_1.py: only --arm every; the every-branch comparison of the re-capture natives with the
+ original head cache is a recorded diagnostic (every_natives_v1_1.diagnose, row field every_native_diag), never an error (lead
+ decision after und_every_chunk0004_g7: the read-out feeds the ORIGINAL natives to P1 and the rows, so native agreement is diagnostic
+@@ -78,8 +81,12 @@
+         if not vs or json.loads(vs[-1].read_text()).get('validated') is not True:  # newest validation of the run decides
+             continue
+         VALIDATORS[str(d)] = dict(file=vs[-1].name, validator=(json.loads(vs[-1].read_text()).get('every') or {}).get('validator', 'every_v1'), sha256=A.sha(vs[-1]))
++        valid_ids = {i for i, v in ((json.loads(vs[-1].read_text()).get('every') or {}).get('per_episode') or {}).items() if v.get('validated') is True}
++        VALIDATORS[str(d)]['validated_identities'] = len(valid_ids)
+         for row in A.jsonl(d / 'rollout/paired_evaluation.jsonl'):
+             k = (row['pair']['episode_identity_sha256'], int(row['pair']['decision_index']))
++            if k[0] not in valid_ids:
++                continue  # v1.2: unfinished / unvalidated episode of this run (re-captured elsewhere after an OOM)
+             assert k not in out, ('duplicate every pair', k)
+             out[k] = row['pair']; runs[k[0]] = str(d)
+     return out, runs

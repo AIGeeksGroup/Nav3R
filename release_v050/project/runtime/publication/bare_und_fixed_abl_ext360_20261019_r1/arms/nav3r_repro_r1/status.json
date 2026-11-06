@@ -1,0 +1,48 @@
+{
+  "stage": "complete",
+  "arm": "nav3r_repro",
+  "pid": 1491335,
+  "started": 1792440079.712286,
+  "smoke": false,
+  "child_pids": [
+    1491442,
+    1491443,
+    1491444,
+    1491445,
+    1491446,
+    1491447,
+    1491448,
+    1491449
+  ],
+  "episodes": 359,
+  "shards": 8,
+  "gpu5_free_at_start": 50901,
+  "validation": {
+    "passed": true,
+    "arm": "nav3r_repro",
+    "kind": "deployed",
+    "relaxations": [],
+    "episodes": 359,
+    "states": 2040,
+    "decisions": 2931,
+    "m0_checked_decisions": 3048,
+    "same_input_exact": true,
+    "native_equals_head_cache": true,
+    "panel_states_without_deployment_row": 0,
+    "point_selected_states": 318,
+    "arm_encode_failed_rows": 0,
+    "p1_reasons": {
+      "no_points_above_tau": 1429,
+      "persistence_pending": 366,
+      "proposal_wins": 579,
+      "below_theta_q": 536,
+      "no_cluster": 17,
+      "mtu3d_more_confident": 4
+    },
+    "every_native_max_abs_diff": null,
+    "coord_nn_dmax": null,
+    "rolled_back_merges": 4,
+    "policy_dependent": 0
+  },
+  "finished": 1792443319.223146
+}

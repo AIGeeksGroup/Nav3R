@@ -1,0 +1,607 @@
+{
+ "partial": true,
+ "runs": "runs/smoke_*",
+ "components": {
+  "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/components.json",
+  "sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+  "status": "PRODUCTION",
+  "placeholder": false,
+  "confirm_rule": {
+   "name": "C0"
+  },
+  "stop_flags_head_arms": [
+   "--object-stop-rule",
+   "geometric",
+   "--object-stop-radius-m",
+   "1.0",
+   "--object-stop-min-logit",
+   "-2.837299108505249",
+   "--object-confirmation-min-logit",
+   "-2.837299108505249"
+  ],
+  "expected_stop_rule": {
+   "object_stop_rule": "geometric",
+   "object_stop_radius_m": 1.0,
+   "object_stop_min_logit": -2.837299108505249,
+   "object_confirmation_min_logit": -2.837299108505249
+  },
+  "theta_D": -2.452245521545417,
+  "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt",
+  "theta_q": 0.3,
+  "platt": {
+   "a": 0.3573775190704389,
+   "b": -1.1643000513971726
+  },
+  "memory_policy": {
+   "kind": "protect",
+   "cap": 131072,
+   "tau_keep": 0.9,
+   "budget": 16384,
+   "name": "M5t09"
+  },
+  "p1_files": {
+   "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt",
+   "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt",
+   "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt",
+   "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json"
+  }
+ },
+ "components_status": "PRODUCTION",
+ "analysis_sha_matches_setup": true,
+ "n_done": {
+  "E1": 2,
+  "head_q_dec": 2,
+  "p3mh": 2
+ },
+ "n_common": 2,
+ "success_field_mismatches": 0,
+ "skipped_runs_other_components": [
+  "smoke_E1_g6_1791372778",
+  "smoke_head_q_dec_g4_1791372876",
+  "smoke_p3mh_g7_1791372968"
+ ],
+ "arms": {
+  "all": {
+   "E1": {
+    "n": 2,
+    "std": 100.0,
+    "stop025": 100.0,
+    "mtu3d025": 100.0,
+    "spl": 48.77,
+    "softspl": 48.2,
+    "dtg_median": 0.039,
+    "steps_mean": 126.0,
+    "decisions_mean": 6.0,
+    "spins_mean": 5.0
+   },
+   "head_q_dec": {
+    "n": 2,
+    "std": 100.0,
+    "stop025": 100.0,
+    "mtu3d025": 100.0,
+    "spl": 53.82,
+    "softspl": 53.16,
+    "dtg_median": 0.042,
+    "steps_mean": 109.5,
+    "decisions_mean": 5.0,
+    "spins_mean": 4.0
+   },
+   "p3mh": {
+    "n": 2,
+    "std": 100.0,
+    "stop025": 100.0,
+    "mtu3d025": 100.0,
+    "spl": 53.82,
+    "softspl": 53.16,
+    "dtg_median": 0.042,
+    "steps_mean": 109.5,
+    "decisions_mean": 5.0,
+    "spins_mean": 4.0
+   }
+  },
+  "half1": {
+   "E1": {
+    "n": 2,
+    "std": 100.0,
+    "stop025": 100.0,
+    "mtu3d025": 100.0,
+    "spl": 48.77,
+    "softspl": 48.2,
+    "dtg_median": 0.039,
+    "steps_mean": 126.0,
+    "decisions_mean": 6.0,
+    "spins_mean": 5.0
+   },
+   "head_q_dec": {
+    "n": 2,
+    "std": 100.0,
+    "stop025": 100.0,
+    "mtu3d025": 100.0,
+    "spl": 53.82,
+    "softspl": 53.16,
+    "dtg_median": 0.042,
+    "steps_mean": 109.5,
+    "decisions_mean": 5.0,
+    "spins_mean": 4.0
+   },
+   "p3mh": {
+    "n": 2,
+    "std": 100.0,
+    "stop025": 100.0,
+    "mtu3d025": 100.0,
+    "spl": 53.82,
+    "softspl": 53.16,
+    "dtg_median": 0.042,
+    "steps_mean": 109.5,
+    "decisions_mean": 5.0,
+    "spins_mean": 4.0
+   }
+  }
+ },
+ "pairs": {
+  "all": {
+   "p3mh-head_q_dec": {
+    "std": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "stop025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "spl": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "mtu3d025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    }
+   },
+   "head_q_dec-E1": {
+    "std": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "stop025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "spl": {
+     "boot": [
+      5.05,
+      1.16,
+      8.94
+     ],
+     "signflip_p": 0.49955
+    },
+    "mtu3d025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    }
+   },
+   "p3mh-E1": {
+    "std": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "stop025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "spl": {
+     "boot": [
+      5.05,
+      1.16,
+      8.94
+     ],
+     "signflip_p": 0.49955
+    },
+    "mtu3d025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    }
+   }
+  },
+  "half1": {
+   "p3mh-head_q_dec": {
+    "std": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "stop025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "spl": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "mtu3d025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    }
+   },
+   "head_q_dec-E1": {
+    "std": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "stop025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "spl": {
+     "boot": [
+      5.05,
+      1.16,
+      8.94
+     ],
+     "signflip_p": 0.49955
+    },
+    "mtu3d025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    }
+   },
+   "p3mh-E1": {
+    "std": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "stop025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    },
+    "spl": {
+     "boot": [
+      5.05,
+      1.16,
+      8.94
+     ],
+     "signflip_p": 0.49955
+    },
+    "mtu3d025": {
+     "boot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "signflip_p": 1.0
+    }
+   }
+  }
+ },
+ "primary": {
+  "p3mh-head_q_dec": {
+   "metric": "std SR@0.10",
+   "boot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "signflip_p": 1.0
+  },
+  "head_q_dec-E1": {
+   "metric": "std SR@0.10",
+   "boot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "signflip_p": 1.0
+  }
+ },
+ "old_vs_new": {
+  "E1": {
+   "old_arm": "E1",
+   "n": 2,
+   "std": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "stop025": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mtu3d025": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "spl": {
+    "old_depthspin": 48.77,
+    "new": 48.77,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "steps_old": 126.0,
+   "steps_new": 126.0,
+   "decisions_old": 6.0,
+   "decisions_new": 6.0
+  },
+  "head_q_dec": {
+   "old_arm": "head_q_dec",
+   "n": 2,
+   "std": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "stop025": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mtu3d025": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "spl": {
+    "old_depthspin": 56.24,
+    "new": 53.82,
+    "delta": [
+     -2.42,
+     -3.61,
+     -1.24
+    ]
+   },
+   "steps_old": 106.0,
+   "steps_new": 109.5,
+   "decisions_old": 5.0,
+   "decisions_new": 5.0
+  },
+  "p3mh": {
+   "old_arm": "p3mh_M5t09",
+   "n": 2,
+   "std": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "stop025": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mtu3d025": {
+    "old_depthspin": 100.0,
+    "new": 100.0,
+    "delta": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "spl": {
+    "old_depthspin": 56.24,
+    "new": 53.82,
+    "delta": [
+     -2.42,
+     -3.61,
+     -1.24
+    ]
+   },
+   "steps_old": 106.0,
+   "steps_new": 109.5,
+   "decisions_old": 5.0,
+   "decisions_new": 5.0
+  }
+ },
+ "per_category": {
+  "E1": {
+   "sofa": {
+    "n": 1,
+    "std": 100.0,
+    "std_old": 100.0
+   },
+   "tv_monitor": {
+    "n": 1,
+    "std": 100.0,
+    "std_old": 100.0
+   }
+  },
+  "head_q_dec": {
+   "sofa": {
+    "n": 1,
+    "std": 100.0,
+    "std_old": 100.0
+   },
+   "tv_monitor": {
+    "n": 1,
+    "std": 100.0,
+    "std_old": 100.0
+   }
+  },
+  "p3mh": {
+   "sofa": {
+    "n": 1,
+    "std": 100.0,
+    "std_old": 100.0
+   },
+   "tv_monitor": {
+    "n": 1,
+    "std": 100.0,
+    "std_old": 100.0
+   }
+  }
+ },
+ "notes": [
+  "half0/half1 = seed-20260919 scene halves kept for continuity; all redo parameters were selected on TRAIN, so neither half is a selection or dev half",
+  "primary: p3mh - head_q_dec and head_q_dec - E1 on std SR@0.10 over all common episodes; everything else secondary / descriptive"
+ ],
+ "validation": {
+  "ok": true,
+  "records": {
+   "E1": 2,
+   "head_q_dec": 2,
+   "p3mh": 2
+  },
+  "diag": {
+   "E1": {
+    "clauses": {
+     "None": 2,
+     "C0": 2
+    },
+    "near_checked": 4,
+    "near_true": 2,
+    "recovery_true": 0,
+    "f4_decisions": 0,
+    "f4_native_dtype": {},
+    "f4_max_abs_diff": 0.0,
+    "f4_argmax_flips": 0,
+    "f4_override_flips": 0,
+    "rule_d_fired": 0,
+    "p1_inserted": 0
+   },
+   "head_q_dec": {
+    "clauses": {
+     "None": 2
+    },
+    "near_checked": 2,
+    "near_true": 0,
+    "recovery_true": 0,
+    "f4_decisions": 10,
+    "f4_native_dtype": {
+     "torch.float32": 10
+    },
+    "f4_max_abs_diff": 0.005218505859375,
+    "f4_argmax_flips": 0,
+    "f4_override_flips": 0,
+    "rule_d_fired": 6,
+    "p1_inserted": 0
+   },
+   "p3mh": {
+    "clauses": {
+     "None": 2
+    },
+    "near_checked": 2,
+    "near_true": 0,
+    "recovery_true": 0,
+    "f4_decisions": 10,
+    "f4_native_dtype": {
+     "torch.float32": 10
+    },
+    "f4_max_abs_diff": 0.005298614501953125,
+    "f4_argmax_flips": 0,
+    "f4_override_flips": 0,
+    "rule_d_fired": 6,
+    "p1_inserted": 0
+   }
+  }
+ }
+}

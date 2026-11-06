@@ -1,0 +1,94 @@
+{
+ "pattern": "runs/*_chunk*",
+ "smoke": false,
+ "validator_sha_matches_setup": true,
+ "components": {
+  "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_e1p1_20261008_r1/components_e1p1.json",
+  "sha256": "ac26da2ebcdf864c182aa800c9d9fa1732449fdf1f01312e3c39a0cdf7ab327b",
+  "status": "PRODUCTION",
+  "placeholder": false,
+  "confirm_rule": {
+   "name": "C0"
+  },
+  "stop_flags": [],
+  "theta_q_e1p1": 0.6,
+  "persist": 2,
+  "persist_radius_m": 1.0,
+  "platt": {
+   "a": 0.3573775190704389,
+   "b": -1.1643000513971726
+  },
+  "memory_policy": {
+   "kind": "protect",
+   "cap": 131072,
+   "tau_keep": 0.9,
+   "budget": 16384,
+   "name": "M5t09"
+  },
+  "p1_files": {
+   "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt",
+   "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt",
+   "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt",
+   "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json"
+  }
+ },
+ "errors": [
+  {
+   "errors": [
+    "783 unique complete e1p1 records, 217 selection episodes missing"
+   ]
+  },
+  {
+   "errors": [
+    "main E1 control: 1 errors (see main_e1)"
+   ]
+  }
+ ],
+ "records": 783,
+ "decisions": 6348,
+ "spin": {
+  "decisions": 6348,
+  "spins": 5565,
+  "spin_actions": 67045
+ },
+ "navmesh_rows": 793,
+ "depth_rows": 790,
+ "audit_rows": 6380,
+ "run_dirs": 207,
+ "unique": 783,
+ "main_e1": {
+  "records": 761,
+  "unique": 761,
+  "errors": [
+   {
+    "errors": [
+     "main E1: 761 unique complete records, 239 selection episodes missing"
+    ]
+   }
+  ],
+  "n_errors": 1,
+  "main_components_sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+  "main_validator_sha256": "85ff50a8728876234c75454c89913587fd435a60aecb60091d8d35c14f9fa472",
+  "near_checked": 1712,
+  "ok": false
+ },
+ "depth_pool": {
+  "frames": 200894,
+  "frames_gt5": 78254,
+  "frames_lt05": 35714
+ },
+ "diag": {
+  "clauses": {
+   "None": 1012,
+   "C0": 706
+  },
+  "near_checked": 1794,
+  "near_true": 809,
+  "recovery_true": 76,
+  "p1_inserted": 999,
+  "qualifying": 1739,
+  "persistence_pending": 740,
+  "inserted_on_first_qualifying": 0
+ },
+ "ok": false
+}

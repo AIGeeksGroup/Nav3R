@@ -1,0 +1,170 @@
+{
+ "summary": {
+  "episodes": 6,
+  "totals": {
+   "ok": 12,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": 0,
+   "rollbacks": 0,
+   "points": 870858
+  },
+  "clouds_by_partition": {
+   "selection": 4,
+   "confirmation": 2,
+   "training": 6
+  },
+  "label_hist_unlab_then_7cls": [
+   1154,
+   129768,
+   318576,
+   158726,
+   94266,
+   84345,
+   43790,
+   40233
+  ],
+  "bytes_out": 47891375,
+  "mb_per_cloud": 3.81,
+  "seconds": 4,
+  "label_source": "SYNTHETIC_STUB",
+  "deployed_prep": {
+   "grid_size_m": 0.02,
+   "max_points": 131072,
+   "min_points": 128,
+   "min_confidence": 1e-05,
+   "confidence_percentile": 5.0,
+   "max_range_m": 12.0
+  },
+  "deployed_env": {
+   "NAV3R_PTV3_OVERCAP": "uniform",
+   "NAV3R_PTV3_CONF_PERCENTILE": "5.0",
+   "NAV3R_MEMORY_EVICT": "lru",
+   "NAV3R_RECON_FIX": "aspect"
+  },
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "errors": []
+ },
+ "episodes": [
+  {
+   "identity": "1c8ea6dd305083af71764674ff70350c2089eab6672560c91387ce0ae3f8e5b7",
+   "scene": "bdp1XNEdvmW",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    84,
+    19657,
+    33658,
+    9870,
+    14518,
+    9792,
+    4854,
+    4761
+   ],
+   "n_points": 97194,
+   "rollbacks": 0
+  },
+  {
+   "identity": "1917a9bff8c25b34bcbce66dc9926052c2fbb9f25a34a28790d52321c2d0ce16",
+   "scene": "TSJmdttd2GV",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    180,
+    29743,
+    40299,
+    32626,
+    5014,
+    7552,
+    0,
+    2498
+   ],
+   "n_points": 117912,
+   "rollbacks": 0
+  },
+  {
+   "identity": "0a6ed8aba7b492967d5baa7dacb4367c70089433427bd3c313defc06d6706981",
+   "scene": "YmWinf3mhb5",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    146,
+    33117,
+    21931,
+    32964,
+    32705,
+    22449,
+    11130,
+    11019
+   ],
+   "n_points": 165461,
+   "rollbacks": 0
+  },
+  {
+   "identity": "097d70691f5a71f5ff8ba7ba1a100bd534b663bace11c444f2bb6c69cdad4043",
+   "scene": "HkseAnWCgqk",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    355,
+    11430,
+    91966,
+    0,
+    23010,
+    11664,
+    11767,
+    11805
+   ],
+   "n_points": 161997,
+   "rollbacks": 0
+  },
+  {
+   "identity": "0fe789f69dbd98be9731d7d713f2aa8b0ca0dd991a781cff81584ca6f5f15882",
+   "scene": "iLDo95ZbDJq",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    238,
+    20713,
+    47783,
+    55423,
+    7015,
+    20669,
+    6832,
+    7037
+   ],
+   "n_points": 165710,
+   "rollbacks": 0
+  },
+  {
+   "identity": "1064ec2cac94a6d6727ec8ccd9de94b0df043dd2c8d3add0eb1a4522316dc42c",
+   "scene": "L5QEsaVqwrY",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    151,
+    15108,
+    82939,
+    27843,
+    12004,
+    12219,
+    9207,
+    3113
+   ],
+   "n_points": 162584,
+   "rollbacks": 0
+  }
+ ]
+}

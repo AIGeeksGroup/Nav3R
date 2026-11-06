@@ -1,0 +1,64 @@
+EXT360 fixed-trajectory understanding ablations - PRODUCTION COMMANDS (built 2026-10-19; NOT launched by the builder)
+Prereg: und_abl_prereg_20261019/PREREG_UND_ABLATIONS_ZH.md (sections 2, 3, 5, 7).  Launch only after the lead has frozen the
+prereg addendum with the sha256 of build/BUILD_MANIFEST_20261019.json.
+
+PUB=/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication
+MPY=$PUB/../physbench_envs/envs/physbench-objectnav-mtu3d/bin/python      # PTv3 read-out (GPU 5 only)
+HPY=$PUB/../physbench_envs/envs/physbench-objectnav-habitat39/bin/python  # habitat (GPU 4/6/7 only)
+F=$PUB/bare_und_fixed_abl_ext360_20261019_r1      # read-out + analysis
+E=$PUB/bare_und_route_ext360_every_20261019_r1    # EVERY re-capture
+R=$PUB/bare_und_ext360_rawframes_20261019_r1      # RAW frames
+Remote shell is zsh: quote globs, wrap loops in bash -c.  Detach with (setsid nohup CMD > LOG 2>&1 </dev/null &).
+
+STEP 0 (CPU, minutes) - re-verify the frozen build
+  cd $F && CUDA_VISIBLE_DEVICES= $MPY -B tests/test_cpu_abl.py $F/build/cpu_tests_prod.json --full-capture        # must print ALL PASSED
+  cd $F && $MPY -B analyze_und_abl_fixed_v1.py --out $F/build/analysis_self_test_prod --self-test                 # +2.66 [+1.88,+3.49], p=0.0
+  python3 $F/make_build_manifest_v1.py $F/build/BUILD_MANIFEST_prod_check.json   # compare file sha256 with the frozen BUILD_MANIFEST
+
+STEP 1 (habitat GPU 4/6/7, ~10-20 min wall, ~1 GPU-job-h) - RAW frames, standalone re-render + per-frame key verification
+  cd $R && (setsid nohup $HPY -B run_rawframes_v1.py run --gpus 4,6,7 --jobs-per-gpu 2 > $R/logs/run_frames_r1.log 2>&1 </dev/null &)
+  -> $R/frames_r1/<id>.npz/.json + summary.json (key_match_rate, frames_recovered, frames_unrecovered, not_validated).
+  Checks >= 14 GiB free before every launch.  Disk ~7.5 GB (transient; deleted in STEP 7).
+  Expected: almost all episodes validated (sample: 26/27 episodes key-exact on every frame); an episode with an unverifiable
+  frame is NOT validated (hard error) and is covered by the EVERY extraction in STEP 2 (run STEP 1 BEFORE STEP 2 so the
+  extraction skips the episodes already verified here).
+
+STEP 2 (habitat GPU 4/6/7, ~60-70 GPU-job-h; ~4-6 h wall with 12-18 jobs) - EVERY re-capture (every_observation)
+  cd $E && $HPY -B run_every_capture_v1.py plan                  # 90 chunks x 4 (selection360 order; 360 incl. the 1 GT-excluded id)
+  # optional: raise caps to the original 6/GPU if memory allows:  $HPY -B run_every_capture_v1.py setup --arms-json build/arms_every.json --caps 6,0,6,6
+  cd $E && (setsid nohup $HPY -B run_every_capture_v1.py schedule --arms und_every > $E/scheduler_every.log 2>&1 </dev/null &)
+  -> $E/runs/und_every_chunkNNNN_gG/: records, inflow/inflowtx/head caches, manifests, every_validation_<ts>.json (route ==
+  original, frame keys == original, natives within tolerance), RAW fallback frames extracted into $R/frames_every_r1 for
+  episodes not verified in STEP 1, then observed_frames/ + semantic_support/ deleted (deletion manifests).
+  ~12.5 GiB per job; caps 4,0,4,4 by default; >= 14 GiB free checked at each launch; STOP_REQUEST file stops launching.
+  Disk kept ~9-12 GB (inflow 2.6-3.7x merges, ~1.5x bytes in smoke); transient <= ~0.6 GB per running chunk.
+  If a chunk fails validation the scheduler stops launching (needs_diagnosis): inspect every_validation_*.json.
+  Summary afterwards:  cd $R && python3 -B run_rawframes_v1.py summary --dir $R/frames_every_r1
+
+STEP 3 (GPU 5 PTv3, ~35 shard-h; 2 arms x 8 shards concurrently ~ 2.5-3.5 h wall) - offline read-out arms
+  Run two arms at a time (each 8 shards ~2.1 GiB peak; pipeline asserts >= 4200 MiB x 8 free on GPU 5 at start):
+  cd $F && (setsid nohup bash -c "$MPY -B run_abl_pipeline.py --arm nav3r_repro --nshards 8; $MPY -B run_abl_pipeline.py --arm nogate --nshards 8; $MPY -B run_abl_pipeline.py --arm ptv3z --nshards 8; $MPY -B run_abl_pipeline.py --arm fshuf --nshards 8" > $F/build/prod_chain_a.log 2>&1 </dev/null &)
+  cd $F && (setsid nohup bash -c "$MPY -B run_abl_pipeline.py --arm coord --nshards 8; $MPY -B run_abl_pipeline.py --arm ws1 --nshards 8; $MPY -B run_abl_pipeline.py --arm ws2 --nshards 8; $MPY -B run_abl_pipeline.py --arm ws3 --nshards 8" > $F/build/prod_chain_b.log 2>&1 </dev/null &)
+  Estimated summed shard-hours (published replay 2.3 h x smoke cost ratio): nav3r_repro 2.3-3.5, ptv3z ~2.5, nogate ~3.3,
+  fshuf ~3.3, coord ~4.6, ws1/ws2/ws3 ~4.6 each.  Each arm: arms/<arm>_r1/{freeze.json, replay/, validation.json, scores/, status.json}.
+
+STEP 4 (GPU 5, ~7-9 shard-h, ~1 h wall) - RAW read-out, after STEP 1 (and STEP 2 if any episode needed the fallback)
+  cd $F && (setsid nohup $MPY -B run_abl_pipeline.py --arm raw --nshards 8 --rawframes $R/frames_r1,$R/frames_every_r1 > $F/build/prod_raw.log 2>&1 </dev/null &)
+  Refuses an episode without a validated frames record in either source (hard error, listed in replay/shardKK.log).
+
+STEP 5 (GPU 5, ~4.5 shard-h, ~40 min wall) - EVERY read-out, after STEP 2 (all 90 chunks validated)
+  cd $F && (setsid nohup $MPY -B run_abl_pipeline.py --arm every --nshards 8 --every-runs "$E/runs/*_chunk*" > $F/build/prod_every.log 2>&1 </dev/null &)
+
+STEP 6 (CPU, ~10 min) - analysis (all 10 arm score dirs must exist; refuses otherwise)
+  cd $F && $MPY -B analyze_und_abl_fixed_v1.py --out $F/analysis_r1
+  -> analysis_r1/analysis.json: per arm Nav3R - X / X - MTU3D (category overlap @0.1, bootstrap rng 42 x 10000, sign-flip
+  200000 / seed 20261007), WS = mean of 3 donors, Holm over RAW, WS, COORD, NOGATE, PTV3Z, FSHUF, EVERY, secondaries,
+  point_selected counts, nav3r_repro agreement with the published run.
+
+STEP 7 (CPU) - delete the transient RAW frames after the RAW read-out validated (deletion manifests kept)
+  cd $R && python3 -B run_rawframes_v1.py cleanup --readout-validation $F/arms/raw_r1/validation.json
+  cd $R && python3 -B run_rawframes_v1.py cleanup --readout-validation $F/arms/raw_r1/validation.json --dir $R/frames_every_r1
+
+Totals: habitat ~61-71 GPU-job-h (GPU 4/6/7), PTv3 ~47-52 GPU5 shard-h; wall ~6-8 h if STEP 1/2 and STEP 3 overlap
+(STEP 3 does not depend on STEP 1/2).  Disk kept after STEP 7 ~10-13 GB (EVERY capture ~9-12 GB, read-outs ~0.5 GB);
+peak ~20 GB (frames_r1 ~7.5 GB transient).

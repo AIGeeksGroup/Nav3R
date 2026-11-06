@@ -1,0 +1,73 @@
+{
+  "controller_selftest": {
+    "passed": true,
+    "checks": 38,
+    "jobs": 840
+  },
+  "chunk_pipeline": {
+    "passed": true,
+    "checks": 13
+  },
+  "recorder_tests": {
+    "geometry_axis": true,
+    "majority_boundary": true,
+    "syntax": true
+  },
+  "same_input_tests": {
+    "same_input": {
+      "same_input_exact": true,
+      "persistence_unchanged": true,
+      "early_return_reset": true,
+      "nogate_compare_dropped": true,
+      "reasons": {
+        "gated_low_praw": [
+          "persistence_pending",
+          "proposal_wins"
+        ],
+        "gated_high_praw": [
+          "mtu3d_more_confident",
+          "mtu3d_more_confident"
+        ],
+        "nogate_high_praw": [
+          "proposal_wins",
+          "proposal_wins"
+        ]
+      }
+    },
+    "blocker": {
+      "original_propose_reason": "mtu3d_more_confident",
+      "ablation_propose_reason": "proposal_wins",
+      "blocker_fixed": true
+    }
+  },
+  "scorer_tests": {
+    "passed": true
+  },
+  "worker_control_tests": {
+    "passed": true,
+    "worker_sha256": "1d8e9ec145925649b804c550c3a7dd49fe21fcaa6a79e7b7e08ae38b713f6cac",
+    "feature_shuffle": {
+      "permuted": true,
+      "rows_intact": true,
+      "deterministic_per_identity_decision": true,
+      "fixed_points": 1
+    },
+    "ptv3_zero": {
+      "zeroed": true
+    },
+    "none": {
+      "identity": true
+    },
+    "nogate": {
+      "identity": true
+    },
+    "wrong_scene": {
+      "episodes": 360,
+      "donor_assignments": 1080,
+      "all_donor_scenes_differ": true,
+      "distinct_ranks": true,
+      "donor_files_referenced": 1212,
+      "donor_files_present": true
+    }
+  }
+}

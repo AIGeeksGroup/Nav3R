@@ -1,0 +1,13 @@
+{
+  "code_sha256": "a1f7c1871d2de3d70d3a09531e3b9d0a6aa2aebe1a48f296dacf0d8ec4a4ce3a",
+  "plan_sha256": "4d6f3a688c653caa5a9db11f768e502804a6fb85ff1ad577ee6e806228009abe",
+  "plan_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_ext360_20261011_r1/PREREG_ACTIVE_EXT360_ZH.md",
+  "data_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_ext360_20261011_r1",
+  "selection_sha256": "09c7c92ff7501a31de237f7720108cf4810305ec57083b1f20f180b3656a0c10",
+  "bootstrap": "scene-cluster paired bootstrap: scenes resampled with replacement, 10000 draws, numpy default_rng(42); statistic = paired difference of scene-pooled means; 1 episode/scene == original row bootstrap",
+  "tests": {
+    "passed": true,
+    "checks": 6
+  },
+  "results_not_read_for_rule": true
+}

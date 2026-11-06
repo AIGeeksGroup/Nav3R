@@ -1,0 +1,25 @@
+2026-10-19T19:17:26Z lead: prereg pinned (FINAL_B 691a037d, freeze 6c08cc41); production launched: run --caps 4=6,6=6,7=6 --order interleaved --priority abl_raw,abl_ws1,abl_nogate,abl_fshuf,abl_everyobs,abl_ws2,abl_ws3
+2026-10-19T20:28:13Z lead: created controller_caps.json 4/4/4 (was CLI 6/6/6) to give the EXT360 EVERY re-capture GPU room; restore 6/6/6 when it completes.
+2026-10-19T21:21:38Z lead: EXT360 EVERY capture ended (status failure_draining_inflight); caps restored to 6/6/6.
+2026-10-19T22:17:59Z lead: caps 4/4/4 while the EXT360 EVERY v1_1 capture resumes.
+2026-10-20T07:20:40Z lead: controller had ended 'blocked' after shard failure abl_fshuf chunk_099 (worker exited before ready at init, gpu peak 4200 MiB, flagged oom; infra, not outcome-related). Resume with caps 4/4/4 (EVERY capture still running); failed indices 99-101 re-queued by resume.
+2026-10-20T09:51:20Z lead: EVERY v1_1 ended (complete); caps restored 6/6/6 (caps watcher).
+2026-10-21T03:10:26Z lead-supervisor: start (max 20 resumes; only zero-decision worker-init failures are auto-resumed)
+2026-10-21T03:12:26Z lead-supervisor: resume #1 after init-only failures [["abl_everyobs", "chunk_111_r1", true]]
+2026-10-21T09:08:38Z lead: shared FS free fell to ~186-191 GiB (other users) -> disk guard min_fs_free 300 blocked all launches since ~03:55; set controller_disk.json min_fs_free_gib 80, max_pending_frame_gib 40 (our transient peak ~10 GB, retained ~5 GB).
+2026-10-21T10:32:49Z lead: supervisor v1 (pid 3856301) replaced by v2 (also auto-resumes zero-decision CUDA OOM at worker start; abl_raw chunk_135_r1 OOM'd at init when GPU 4 had 4.6 MiB free).
+2026-10-21T10:32:49Z lead-supervisor: v2 start (max 20 resumes; only zero-decision worker-init / CUDA-OOM failures are auto-resumed)
+2026-10-21T10:34:50Z lead-supervisor: resume #1 after init-only failures [["abl_raw", "chunk_135_r1", true], ["abl_nogate", "chunk_135_r1", true]]
+2026-10-21T11:31:58Z lead-supervisor: resume #2 after init-only failures [["abl_ws2", "chunk_138_r1", true]]
+2026-10-21T14:19:25Z lead-supervisor: resume #3 after init-only failures [["abl_everyobs", "chunk_165_r1", true]]
+2026-10-21T18:39:07Z lead-supervisor: resume #4 after init-only failures [["abl_ws2", "chunk_201_r1", true]]
+2026-10-21T19:56:20Z lead-supervisor: resume #5 after init-only failures [["abl_ws1", "chunk_213_r1", true]]
+2026-10-22T00:42:05Z lead-supervisor: resume #6 after init-only failures [["abl_ws3", "chunk_219_r1", true]]
+2026-10-22T01:59:18Z lead-supervisor: blocked with non-init failure(s) [["abl_fshuf", "chunk_225_r2", false], ["abl_ws3", "chunk_228_r1", true]] -> supervisor ends; lead must diagnose
+2026-10-22T02:09:41Z lead: supervisor v2 ended on abl_fshuf chunk_225_r2 (SIGABRT, habitat-sim GL framebuffer assertion at render init, 0 decisions, GPU full = infra). Supervisor v3 adds that pattern; launching v3 (it resumes the controller).
+2026-10-22T02:09:41Z lead-supervisor: v3 start (max 40 resumes; only zero-decision worker-init / CUDA-OOM / GL-framebuffer failures are auto-resumed)
+2026-10-22T02:11:41Z lead-supervisor: resume #1 after init-only failures [["abl_fshuf", "chunk_225_r2", true], ["abl_ws3", "chunk_228_r1", true]]
+2026-10-22T03:00:50Z lead-supervisor: resume #2 after init-only failures [["abl_ws2", "chunk_234_r1", true]]
+2026-10-22T04:02:00Z lead-supervisor: resume #3 after init-only failures [["abl_raw", "chunk_243_r2", true]]
+2026-10-22T13:00:32Z lead-supervisor: controller not running, stage 'routes_scored_frames_deleted_ready_analysis' -> supervisor ends
+2026-10-22T13:01:27Z lead: all 2520 routes scored + frames deleted; running the single prereg analysis.

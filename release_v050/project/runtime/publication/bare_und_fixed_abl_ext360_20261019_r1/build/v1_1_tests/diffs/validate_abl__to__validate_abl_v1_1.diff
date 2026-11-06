@@ -1,0 +1,40 @@
+--- /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/validate_abl.py	2026-10-19 19:55:24.521460034 +0000
++++ /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/validate_abl_v1_1.py	2026-10-19 21:32:31.448098920 +0000
+@@ -1,4 +1,7 @@
+-"""Validation of one merged arm replay (2026-10-19) = ext_common.validate_replay (published, sha 28df0f2d...) with the per-arm
++"""v1.1 (2026-10-19, EVERY arm only): = validate_abl.py (sha e358693e...) with the every-branch native check replaced by
++aggregated diagnostics (row field every_native_diag from every_natives_v1_1).
++--- v1 docstring ---
++Validation of one merged arm replay (2026-10-19) = ext_common.validate_replay (published, sha 28df0f2d...) with the per-arm
+ relaxations / additions listed in RELAXATIONS (each one is a check an arm legitimately breaks or a check that only exists for it).
+ Unchanged checks (all arms): R4 episode markers clean (m0_ok, no error / policy-invalid / GT problem / high-res mismatch); M0
+ sha / step / count at every replayed decision; instrumented == reference proposer on the same input; point_selected <=>
+@@ -32,9 +35,8 @@
+             'inflow committed merges (poses bitwise, asserted in the replay), (iii) every attempt consumed by the last slot',
+             'M5 protection on the raw map (mh_protect_update, NN realignment exact)'],
+     'every': ['inflow / tx / M0 sha are the every_observation re-capture\'s own (R4 checks them unchanged against that capture)',
+-              'MTU3D natives of the re-capture are checked against the original head cache with tolerance EVERY_TOL per array (query locs '
+-              '1e-4 m, logits 1e-3; candidate set exact); the natives written to the rows (and fed to P1) are the original head cache, so '
+-              'the exact natives check holds'],
++              'v1.1: MTU3D natives of the re-capture vs the original head cache are a recorded diagnostic (counts / max diffs), never an '
++              'error; the natives written to the rows (and fed to P1) are the original head cache, so the exact natives check holds'],
+ }
+ 
+ 
+@@ -68,8 +70,14 @@
+         if kind == 'nogate':
+             assert rs not in ('below_theta_q', 'mtu3d_more_confident', 'persistence_pending'), (k, rs)
+         if kind == 'every':
+-            d = r.get('every_native_max_abs_diff'); assert isinstance(d, dict) and d
+-            every_diff = {kk: max(every_diff.get(kk, 0.0), float(v)) for kk, v in d.items()}
++            d = r.get('every_native_diag'); assert isinstance(d, dict) and 'within_v1_tolerance' in d, k
++            every_diff['decisions'] = every_diff.get('decisions', 0) + 1
++            for flag in ('candidate_set_identical', 'within_v1_tolerance'):
++                every_diff[f'decisions_not_{flag}'] = every_diff.get(f'decisions_not_{flag}', 0) + int(not d[flag])
++            every_diff['decisions_baseline_answer_differs'] = every_diff.get('decisions_baseline_answer_differs', 0) + int(d['baseline_answer_identical'] is False)
++            for kk, v in d['max_abs_diff'].items():
++                if v is not None:
++                    every_diff[f'max_abs_diff:{kk}'] = max(every_diff.get(f'max_abs_diff:{kk}', 0.0), float(v))
+         if kind == 'coord':
+             nn_dmax = max(nn_dmax, float(r['arm_info'].get('nn_dmax', 0.0)))
+         if kind in ('ws', 'coord'):

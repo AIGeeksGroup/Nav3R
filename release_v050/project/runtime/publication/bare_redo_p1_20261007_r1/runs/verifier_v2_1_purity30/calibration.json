@@ -1,0 +1,94 @@
+{
+ "mtu3d_platt": {
+  "a": 0.3573775190704389,
+  "b": -1.1643000513971726,
+  "n_candidates": 382243,
+  "n_positive": 3041,
+  "n_decisions": 3703,
+  "auroc": 0.8909811206694376,
+  "reliability": [
+   {
+    "lo": 0,
+    "hi": 0.1,
+    "n": 377838,
+    "mean_p": 0.00489136730880345,
+    "frac_pos": 0.004454289933781145
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 1779,
+    "mean_p": 0.14396078780734198,
+    "frac_pos": 0.26812816188870153
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 1183,
+    "mean_p": 0.24589911006047888,
+    "frac_pos": 0.2967032967032967
+   },
+   {
+    "lo": 0.3,
+    "hi": 0.4,
+    "n": 616,
+    "mean_p": 0.343410431341512,
+    "frac_pos": 0.4074675324675325
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.5,
+    "n": 398,
+    "mean_p": 0.448872700712865,
+    "frac_pos": 0.3391959798994975
+   },
+   {
+    "lo": 0.5,
+    "hi": 0.6,
+    "n": 249,
+    "mean_p": 0.5464951857271793,
+    "frac_pos": 0.2931726907630522
+   },
+   {
+    "lo": 0.6,
+    "hi": 0.7,
+    "n": 139,
+    "mean_p": 0.643540462559711,
+    "frac_pos": 0.3597122302158273
+   },
+   {
+    "lo": 0.7,
+    "hi": 0.8,
+    "n": 41,
+    "mean_p": 0.7348557056965119,
+    "frac_pos": 0.5121951219512195
+   }
+  ],
+  "logit_quantiles": {
+   "0.05": -17.825118,
+   "0.25": -15.420784999999999,
+   "0.5": -13.48626,
+   "0.75": -11.365475,
+   "0.95": -7.7281690000000065
+  },
+  "partition": "training",
+  "alignment_checks": {
+   "step_mismatch": 0,
+   "positive_not_real": 0,
+   "no_label": 0
+  },
+  "rows": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/rows_m5t09_v2_1",
+  "labels": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_gt_train_20261007_r1/out",
+  "rows_run_ids": [
+   "004943e8b0a14623",
+   "03309b82a28e451d",
+   "13aa0b4bd8884834",
+   "e86824e6700f44f9"
+  ],
+  "label_stub": [
+   false
+  ],
+  "script_sha256": "8ebae84882c63ed68366c632405b8b033abea00e0780d7f3d056b8eb3c24e0fb"
+ },
+ "note": "v2_1: training-partition decisions with a point cloud (M5t09 replay rows) + label v2 positives; alignment errors are fatal"
+}

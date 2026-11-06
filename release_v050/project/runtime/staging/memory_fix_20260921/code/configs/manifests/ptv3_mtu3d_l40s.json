@@ -1,0 +1,90 @@
+{
+  "schema": "nav3r-ptv3-mtu3d-manifest/v1",
+  "created_date": "2026-08-04",
+  "source_code": {
+    "point_transformer_v3": {
+      "repository": "https://github.com/Pointcept/PointTransformerV3",
+      "commit": "3229e9b7de1770c8ad17c316f8e349982de509f8"
+    },
+    "sonata": {
+      "repository": "https://github.com/facebookresearch/sonata",
+      "commit": "18c09ff8d713494f78a8213792262b910977a65d"
+    },
+    "mtu3d": {
+      "repository": "https://github.com/MTU3D/MTU3D",
+      "commit": "c10335ce8effd881e481a5f669add7d040aec947",
+      "source_archive_sha256": "ee545a9b624f1e00914ba7bd6d3e78429dca35ffe98a54d001740044442a9327"
+    }
+  },
+  "weights": {
+    "navigation_stage2_pretrain": {
+      "repository": "bigai/MTU3D",
+      "path": "stage2-pretrain-all/pytorch_model.bin",
+      "size_bytes": 715591853,
+      "sha256": "0bd24d081257ecba1b58df4203ecaa657763a6c2928e59fb3a0efe8aef3fc791",
+      "remote_existing_path": "${NAV3R_ROOT}/Nav-R1/model_archive/extracted_7z/Nav-R1/pytorch_model.bin"
+    },
+    "stage1_pretrain": {
+      "repository": "bigai/MTU3D",
+      "path": "stage1-pretrain-all/pytorch_model.bin",
+      "size_bytes": 348120545,
+      "sha256": "8d064237059b673eb0d93594fcc9d1f927afa4e8bd4fbb9ec0199c87bef42de0"
+    },
+    "point_encoder": {
+      "repository": "facebook/sonata",
+      "checkpoint": "sonata",
+      "path": "sonata.pth",
+      "size_bytes": 434008287,
+      "sha256": "c5ced5acdae30d1c469713398073a866e25e6e414e23feed5dc025373657ac50",
+      "license": "CC-BY-NC-4.0"
+    }
+  },
+  "datasets_selected": {
+    "embodied_bench_data.tar.gz": {
+      "size_bytes": 446370337,
+      "sha256": "6d35e16276798affe55daba41fb4d3cdcd40f78b1291e35f19d462c4e4cc4270"
+    },
+    "embodied_vle.tar.gz": {
+      "size_bytes": 1271784204,
+      "sha256": "1786717d4922475dafeee4881df0ea9cd5b1678e5b0b722d924c4528e51d4b36"
+    },
+    "embodied_feat.tar.gz": {
+      "size_bytes": 4761085114,
+      "sha256": "a03030fe99a73ee6d62f83282bfe325538125f6faea0c6641f1627809de7030b"
+    }
+  },
+  "datasets_deferred": {
+    "embodied_base.tar.gz.part*": {
+      "total_size_bytes": 154507514815,
+      "reason": "Stage-1 raw data is not required for the first frozen-backbone adapter experiment"
+    }
+  },
+  "aligned_existing_data": {
+    "path": "${NAV3R_ROOT}/data/processed_hm3d",
+    "size_approx_gb": 3.4,
+    "contents": "HM3D RGB, depth, camera intrinsics and poses",
+    "use": "generate zplusm point clouds for official VLE scenes without downloading the 154.5GB stage-1 raw archive",
+    "leakage_policy": "train annotations intersect processed scans minus every validation and benchmark scene"
+  },
+  "fusion": {
+    "navigation_backend": "MTU3D Query3DVLE",
+    "hidden_size": 768,
+    "point_tokens": 64,
+    "sonata_deepest_dim": 512,
+    "sonata_restored_multiscale_dim": 1088,
+    "sonata_hierarchy_levels_restored": 4,
+    "sonata_valid_tokens_verified": 64,
+    "fusion_gate_mode": "baseline_fused_logit_interpolation",
+    "initial_fusion_scale": 0.01,
+    "method": "append PTv3 tokens to pretrained mv visual cross-attention memory",
+    "coordinate_frame": "current_agent_metric_x_right_y_forward_z_up",
+    "original_checkpoint_strict_coverage_required": true
+  },
+  "preprocessing": {
+    "sonata_grid_size_m": 0.02,
+    "geometry_gate_grid_size_m": 0.05,
+    "verified_real_package_voxels_at_2cm": 286,
+    "verified_real_package_voxels_at_5cm": 105,
+    "minimum_trusted_voxels": 128
+  }
+}

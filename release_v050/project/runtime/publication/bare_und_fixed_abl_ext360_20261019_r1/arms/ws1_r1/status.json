@@ -1,0 +1,9 @@
+{
+  "stage": "blocked",
+  "arm": "ws1",
+  "pid": 3270254,
+  "started": 1792450310.3727245,
+  "smoke": false,
+  "error": "Traceback (most recent call last):\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/run_abl_pipeline.py\", line 60, in main\n    free = gpu5_free(); assert free >= a.min_free_mib_per_shard * nsh, f'GPU5 free {free} MiB < {a.min_free_mib_per_shard * nsh} MiB'\nAssertionError: GPU5 free 23464 MiB < 33600 MiB\n",
+  "finished": 1792450310.6177974
+}

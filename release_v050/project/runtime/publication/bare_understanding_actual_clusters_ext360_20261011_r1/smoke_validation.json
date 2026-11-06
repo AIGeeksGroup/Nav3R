@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "route": {
+    "name": "ext360",
+    "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+    "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection360.json",
+    "selection_sha256": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "selection_config_pin": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/runs/*_chunk*"
+  },
+  "episodes": 3,
+  "states": 14,
+  "decisions": 20,
+  "m0_checked_decisions": 20,
+  "same_input_exact": true,
+  "native_equals_head_cache": true,
+  "panel_states_without_deployment_row": 0,
+  "point_selected_states": 2,
+  "rolled_back_merges": 0,
+  "policy_dependent": 0,
+  "merge": {
+    "shards": 1,
+    "deployment_rows": 20,
+    "episode_markers": 3,
+    "source_files": {
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_smoke_r1/shard00/deployment.jsonl": "ab37908f4eba18ecff460f1869fc64d0da7a1c485666cc1def8c076c746bbbef",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_smoke_r1/shard00/rows_shard00.jsonl": "07b8b9add0e4f7202d113e1ce9019e2f3f4a260aee64b4091b9e23308544db52"
+    },
+    "deployment_sha256": "ab37908f4eba18ecff460f1869fc64d0da7a1c485666cc1def8c076c746bbbef",
+    "rows_sha256": "07b8b9add0e4f7202d113e1ce9019e2f3f4a260aee64b4091b9e23308544db52"
+  }
+}

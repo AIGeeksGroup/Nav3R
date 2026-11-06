@@ -1,0 +1,310 @@
+{
+  "schema": "nav3r-v182b-bare-deployment-provenance/v2",
+  "created": 1789811955.374462,
+  "reference_frame": "bare_mtu3d",
+  "synthetic_fixture": false,
+  "pipeline_smoke_only": false,
+  "exploratory": true,
+  "confirmatory": false,
+  "not_confirmatory_banner": "NOT_CONFIRMATORY: exploratory best-seed deployment (the preregistered median seed failed the offline gate); efficacy gates waived and listed; this provenance and every record produced with it cannot support any claim and exist only to decide whether to continue",
+  "selected_by": "exploratory_best_seed",
+  "preregistered_median_seed": 42,
+  "preregistered_median_seed_source": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_e4b_offline_gate_20260919_r1/R0S2/aggregate.json",
+    "sha256": "e9448986aaa65a7ec61d0529cfcf6a571c06906566c24f65389f9dd49e59a9ea",
+    "rule": "deploy the MEDIAN seed by net rescue (rescue - harm) count on the eligible subset; ties broken by class Ground delta then seed id; lower median for an even count"
+  },
+  "e4_seed_aggregate": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_e4b_offline_gate_20260919_r1/R0S2/aggregate.json",
+    "sha256": "e9448986aaa65a7ec61d0529cfcf6a571c06906566c24f65389f9dd49e59a9ea",
+    "rule": "deploy the MEDIAN seed by net rescue (rescue - harm) count on the eligible subset; ties broken by class Ground delta then seed id; lower median for an even count",
+    "preregistered_median_seed": 42,
+    "preregistered_median_adapter_sha256": "48bfba3442ea6fa74c60dd1e3dfef319955e2fea372e6d8602944bd5e85f93d6",
+    "every_seed_passed_decidable_thresholds": false,
+    "exploratory_seed_row": {
+      "seed": 777,
+      "net_rescue": 23,
+      "rescue": 52,
+      "harm": 29,
+      "net_rescue_ci95_low": -7.0,
+      "class_ground_delta_pp": 0.5673758865248227,
+      "verdict_all_decidable_passed": false
+    }
+  },
+  "exploratory_reason": "E3_DECISIONS r4 (2026-09-19 03:40 UTC): lead-approved exploratory best-seed 66-panel bare_e5x_panel66_20260919_r1 with R0S2 seed 777 (NOT the preregistered median seed 42, which abstained in E4b: +11 [-22, +51]); seed 777 was best on C1 and S2 with a significantly positive object-class net rescue (+27 [+2, +53]) and a negative frontier class; every artifact is labelled exploratory / NOT_CONFIRMATORY and serves only to decide whether to continue investing. E3_DECISIONS r5 (09:10 UTC): Decision-change gate mode descriptive (hard gate = deployed Decision bitwise equal to the bare baseline on every record; the t>=4 point-branch Decision-change rate is a descriptive statistic).",
+  "aggregate_efficacy_checks_failed": [
+    "mean_ground_gain_nonnegative"
+  ],
+  "aggregate_efficacy_checks_waived": [
+    "mean_online_action_gain_strictly_positive",
+    "at_least_two_of_three_online_action_gains_positive",
+    "mean_ground_gain_nonnegative",
+    "no_seed_online_action_below_baseline_by_more_than_half_pp",
+    "aggregate_online_rescue_exceeds_harm"
+  ],
+  "mechanism_efficacy_gates_waived": [
+    "deployed_rule_net_rescue_strictly_positive",
+    "deployed_rule_gain_over_baseline_strictly_positive",
+    "deployed_rule_scene_bootstrap_ci95_low_strictly_positive"
+  ],
+  "v132_anywhere": false,
+  "decision_change_gate_mode": "descriptive",
+  "decision_change_gate_reason": "探索性 provenance 构建在\"t≥4 点云分支 Decision 预测改变率 ≤ 2%\"上停下（种子 777 为 45.4%）。该 2% 沿用自旧 v132 参考系的 v183 机制报告（旧 v182 几乎不改 Decision）。在裸参考系下 R0 以权重 1 训练 Decision CE，点云分支的 Decision 预测本就大量偏离基线，而 v183 的规则正是\"Decision 类别不一致即回退\"；E4b 已逐行核验**部署输出的 Decision 与基线 100% 逐位相等**。澄清：硬门 = 部署 Decision 逐位等于基线（每条记录）；点云分支的 Decision 预测改变率改为描述性统计。该澄清以单独命名的选项实现（默认仍为旧的硬门），仅用于探索性包；确认性路径不变。",
+  "decision_change_gate": {
+    "mode": "descriptive",
+    "statistic": "decision_prediction_change_rate_from_decision_4",
+    "value": 0.45390070921985815,
+    "rows_from_decision_4": 705,
+    "changed_rows_from_decision_4": 320,
+    "preregistered_threshold": 0.02,
+    "would_have_passed_threshold": false,
+    "enforced": false,
+    "hard_gate_enforced_instead": "deployed_decision_exact_baseline_every_record",
+    "deployed_decision_exact_baseline_rate": 1.0,
+    "deployed_decision_exact_baseline_count": 1097,
+    "policy_source": {
+      "document": "publication/bare_frame_program_20260918/E3_DECISIONS_20260918.md",
+      "revision": "r5 (2026-09-19 09:10 UTC)",
+      "section": "部署完整性门的澄清（不是放宽结果阈值）",
+      "sha256": "c556b3b6becf07456714ff24d1c0e9bd4c8abefb83954f3377bf153263a54082"
+    }
+  },
+  "phase_a_source_policy": "per_seed",
+  "selected_seed": 777,
+  "adapter_report": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+    "sha256": "09c0bc20c6f2047e6f57446efb0d2fc59c36ddb0f2e63401b0e750c5948139c4"
+  },
+  "adapter_checkpoint": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+    "sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6"
+  },
+  "source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+  "teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+  "confirmation_scenes": [
+    "1xGrZPxG1Hz",
+    "4vwGX7U38Ux",
+    "5Kw4nGdqYtS",
+    "6YtDG3FhNvx",
+    "6imZUJGRUq4",
+    "92vYG1q49FY",
+    "JNiWU5TZLtt",
+    "NGyoyh91xXJ",
+    "PE6kVEtrxtj",
+    "PPTLa8SkUfo",
+    "SgkmkWjjmDJ",
+    "U3oQjwTuMX8",
+    "YHmAkqgwe2p",
+    "YmWinf3mhb5",
+    "b3WpMbPFB6q",
+    "erXNfWVjqZ8",
+    "fRZhp6vWGw7",
+    "gQgtJ9Stk5s",
+    "iKFn6fzyRqs",
+    "ixTj1aTMup2",
+    "kJxT5qssH4H",
+    "nACV8wLu1u5",
+    "oPj9qMxrDEa",
+    "oStKKWkQ1id"
+  ],
+  "aggregate_report": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+    "sha256": "ad798199d9e0fb8e5be7c935e2ccabd71ce31fd37189a011aafa6079da3e785a"
+  },
+  "mechanism_report": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+    "sha256": "4ff73eb0395ad423b6aed7a74ad94ed7e04e539a7a0ba266c7adaf2cdab91b28",
+    "evidence_source": "e4_offline_gate_evaluation",
+    "evidence_report_sha256": "969fa6daed91f3db0c86bbd8386cd656b2acb1e4a783fe1e7767b42e3408266d"
+  },
+  "per_seed": {
+    "42": {
+      "report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed42_20260919/gate/training_report.json",
+      "report_sha256": "9d512ed9f232421a570720b75ce97bc8043f103a69a84244b20a52068b582aa0",
+      "adapter": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed42_20260919/gate/best_adapter_v182b.pt",
+      "adapter_sha256": "48bfba3442ea6fa74c60dd1e3dfef319955e2fea372e6d8602944bd5e85f93d6"
+    },
+    "123": {
+      "report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed123_20260919/gate/training_report.json",
+      "report_sha256": "476df4c6817d788bbdf1297617d91e3b15011893849ba6a2205a0cee6afc0e5a",
+      "adapter": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed123_20260919/gate/best_adapter_v182b.pt",
+      "adapter_sha256": "4ba5a2d3ee85914517770d655196ca529e01caf66d4cf24e30d29b2d38e1e4a7"
+    },
+    "777": {
+      "report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+      "report_sha256": "09c0bc20c6f2047e6f57446efb0d2fc59c36ddb0f2e63401b0e750c5948139c4",
+      "adapter": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+      "adapter_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6"
+    }
+  },
+  "worker_runtime_acceptance_preview": {
+    "schema": "nav3r-v182b-bare-layer34-quality-runtime-acceptance/v1",
+    "reference_frame": "bare_mtu3d",
+    "pipeline_smoke_only": false,
+    "adapter_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6",
+    "source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+    "teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+    "seed": 777,
+    "fusion_mode": "objectnav_v182b_gate",
+    "training_report_schema": "nav3r-mtu3d-ptv3-layer34-quality-gate-training/v182b",
+    "shared_task_adapter_sha256": null,
+    "v132_anywhere": false,
+    "rollout_policy": "frozen_mtu3d_baseline",
+    "bare_onpolicy_train_only": true,
+    "training_scene_count": 101,
+    "selection_scene_count": 20,
+    "confirmation_scene_count": 24,
+    "confirmation_scenes": [
+      "1xGrZPxG1Hz",
+      "4vwGX7U38Ux",
+      "5Kw4nGdqYtS",
+      "6YtDG3FhNvx",
+      "6imZUJGRUq4",
+      "92vYG1q49FY",
+      "JNiWU5TZLtt",
+      "NGyoyh91xXJ",
+      "PE6kVEtrxtj",
+      "PPTLa8SkUfo",
+      "SgkmkWjjmDJ",
+      "U3oQjwTuMX8",
+      "YHmAkqgwe2p",
+      "YmWinf3mhb5",
+      "b3WpMbPFB6q",
+      "erXNfWVjqZ8",
+      "fRZhp6vWGw7",
+      "gQgtJ9Stk5s",
+      "iKFn6fzyRqs",
+      "ixTj1aTMup2",
+      "kJxT5qssH4H",
+      "nACV8wLu1u5",
+      "oPj9qMxrDEa",
+      "oStKKWkQ1id"
+    ],
+    "confirmation_disjoint_from_training_and_selection": true,
+    "single_insertion_after_layer3_before_layer4": true,
+    "candidate_local_ptv3_source": true,
+    "candidate_reconstruction_quality_gate": true,
+    "post_logit_residual_absent": true,
+    "ptv3_zero_exact_frozen_baseline": true,
+    "paired_objectnav_bare_baseline_eligible": true,
+    "deferred_controls": [
+      "coordinate",
+      "semantic",
+      "wrong_scene"
+    ],
+    "exploratory_best_seed": true,
+    "confirmatory": false,
+    "selected_by": "exploratory_best_seed",
+    "preregistered_median_seed": 42,
+    "exploratory_reason": "E3_DECISIONS r4 (2026-09-19 03:40 UTC): lead-approved exploratory best-seed 66-panel bare_e5x_panel66_20260919_r1 with R0S2 seed 777 (NOT the preregistered median seed 42, which abstained in E4b: +11 [-22, +51]); seed 777 was best on C1 and S2 with a significantly positive object-class net rescue (+27 [+2, +53]) and a negative frontier class; every artifact is labelled exploratory / NOT_CONFIRMATORY and serves only to decide whether to continue investing. E3_DECISIONS r5 (09:10 UTC): Decision-change gate mode descriptive (hard gate = deployed Decision bitwise equal to the bare baseline on every record; the t>=4 point-branch Decision-change rate is a descriptive statistic).",
+    "aggregate_efficacy_checks_failed": [
+      "mean_ground_gain_nonnegative"
+    ],
+    "not_confirmatory_banner": "NOT_CONFIRMATORY: exploratory best-seed deployment (the preregistered median seed failed the offline gate); efficacy gates waived and listed; this provenance and every record produced with it cannot support any claim and exist only to decide whether to continue",
+    "decision_change_gate_mode": "descriptive",
+    "decision_change_gate_reason": "探索性 provenance 构建在\"t≥4 点云分支 Decision 预测改变率 ≤ 2%\"上停下（种子 777 为 45.4%）。该 2% 沿用自旧 v132 参考系的 v183 机制报告（旧 v182 几乎不改 Decision）。在裸参考系下 R0 以权重 1 训练 Decision CE，点云分支的 Decision 预测本就大量偏离基线，而 v183 的规则正是\"Decision 类别不一致即回退\"；E4b 已逐行核验**部署输出的 Decision 与基线 100% 逐位相等**。澄清：硬门 = 部署 Decision 逐位等于基线（每条记录）；点云分支的 Decision 预测改变率改为描述性统计。该澄清以单独命名的选项实现（默认仍为旧的硬门），仅用于探索性包；确认性路径不变。"
+  },
+  "v183_runtime_acceptance_preview": {
+    "schema": "nav3r-v183-active-class-safe-bare-runtime-acceptance/v1",
+    "reference_frame": "bare_mtu3d",
+    "pipeline_smoke_only": false,
+    "gates_waived_for_pipeline_smoke": [],
+    "underlying_early_fusion": "frozen_v182b_bare_layer3_to_layer4",
+    "rule": "abstain_early_object_open_late_frontier_margin_at_least_0.025",
+    "rule_selected_in_bare_frame": false,
+    "formal_hm3d_validation_used_for_rule_selection": false,
+    "bound_adapter_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6",
+    "bound_source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+    "bound_teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+    "mechanism_scenes_subset_of_confirmation": true,
+    "evidence_source": "e4_offline_gate_evaluation",
+    "evidence_report_sha256": "969fa6daed91f3db0c86bbd8386cd656b2acb1e4a783fe1e7767b42e3408266d",
+    "evidence_records_sha256": "e91a4593347733236e87cee815abedee6587d7b9a59a9b68a601eae71cdd12a0",
+    "mechanism_scene_count": 24,
+    "mechanism_record_count": 1097,
+    "first_four_decisions_exact_baseline": true,
+    "late_object_branch_open": true,
+    "late_frontier_minimum_baseline_margin": 0.025,
+    "point_decision_class_change_rejected": true,
+    "decision_logits_exact_frozen_baseline": true,
+    "teacher_labels_used_at_deployment": false,
+    "goal_coordinates_used": false,
+    "mechanism_replay_rescue": 52,
+    "mechanism_replay_harm": 29,
+    "mechanism_replay_gain": 0.020966271649954422,
+    "mechanism_replay_ci95_low": -0.006030150753768844,
+    "decision_prediction_change_rate_from_decision_4": 0.45390070921985815,
+    "preregistered_gates": {
+      "minimum_record_count": 300,
+      "minimum_scene_count": 10,
+      "deployed_rule_net_rescue_strictly_positive": true,
+      "deployed_rule_gain_over_baseline_strictly_positive": true,
+      "deployed_rule_scene_bootstrap_ci95_low_strictly_positive": true,
+      "maximum_decision_prediction_change_rate_from_decision_4": 0.02,
+      "ptv3_zero_exact_baseline_every_record": true
+    },
+    "preregistered_gate_results": {
+      "minimum_record_count": true,
+      "minimum_scene_count": true,
+      "deployed_rule_net_rescue_strictly_positive": true,
+      "deployed_rule_gain_over_baseline_strictly_positive": true,
+      "deployed_rule_scene_bootstrap_ci95_low_strictly_positive": false,
+      "maximum_decision_prediction_change_rate_from_decision_4": false,
+      "ptv3_zero_exact_baseline_every_record": true,
+      "deployed_decision_exact_baseline_every_record": true
+    },
+    "exploratory_best_seed": true,
+    "confirmatory": false,
+    "gates_waived_for_exploratory": [
+      "deployed_rule_net_rescue_strictly_positive",
+      "deployed_rule_gain_over_baseline_strictly_positive",
+      "deployed_rule_scene_bootstrap_ci95_low_strictly_positive"
+    ],
+    "efficacy_gates_failed_informational": [
+      "deployed_rule_scene_bootstrap_ci95_low_strictly_positive"
+    ],
+    "not_confirmatory_banner": "NOT_CONFIRMATORY: exploratory best-seed deployment (the preregistered median seed failed the offline gate); efficacy gates waived and listed; this provenance and every record produced with it cannot support any claim and exist only to decide whether to continue",
+    "decision_change_gate_mode": "descriptive",
+    "decision_change_gate_reason": "探索性 provenance 构建在\"t≥4 点云分支 Decision 预测改变率 ≤ 2%\"上停下（种子 777 为 45.4%）。该 2% 沿用自旧 v132 参考系的 v183 机制报告（旧 v182 几乎不改 Decision）。在裸参考系下 R0 以权重 1 训练 Decision CE，点云分支的 Decision 预测本就大量偏离基线，而 v183 的规则正是\"Decision 类别不一致即回退\"；E4b 已逐行核验**部署输出的 Decision 与基线 100% 逐位相等**。澄清：硬门 = 部署 Decision 逐位等于基线（每条记录）；点云分支的 Decision 预测改变率改为描述性统计。该澄清以单独命名的选项实现（默认仍为旧的硬门），仅用于探索性包；确认性路径不变。",
+    "gates_descriptive_not_enforced": [
+      "maximum_decision_prediction_change_rate_from_decision_4"
+    ],
+    "hard_gate_enforced_instead": "deployed_decision_exact_baseline_every_record",
+    "deployed_decision_exact_baseline_every_record": true,
+    "decision_change_gate": {
+      "mode": "descriptive",
+      "statistic": "decision_prediction_change_rate_from_decision_4",
+      "value": 0.45390070921985815,
+      "preregistered_threshold": 0.02,
+      "would_have_passed_threshold": false,
+      "enforced": false,
+      "hard_gate_enforced_instead": "deployed_decision_exact_baseline_every_record",
+      "deployed_decision_exact_baseline_rate": 1.0,
+      "deployed_decision_exact_baseline_count": 1097,
+      "record_count": 1097
+    },
+    "decision_change_gate_policy_source": {
+      "document": "publication/bare_frame_program_20260918/E3_DECISIONS_20260918.md",
+      "revision": "r5 (2026-09-19 09:10 UTC)",
+      "section": "部署完整性门的澄清（不是放宽结果阈值）",
+      "sha256": "c556b3b6becf07456714ff24d1c0e9bd4c8abefb83954f3377bf153263a54082"
+    }
+  },
+  "launcher_environment": {
+    "OBJECTNAV_V26_TASK_ADAPTER": "",
+    "OBJECTNAV_V182B_BARE_ADAPTER": "1",
+    "OBJECTNAV_V182B_PIPELINE_SMOKE_ONLY": "0",
+    "OBJECTNAV_V182B_EXPLORATORY": "1",
+    "OBJECTNAV_V26_ADAPTER_REPORT": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+    "OBJECTNAV_V182_AGGREGATE_REPORT": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+    "OBJECTNAV_V183_ACTIVE_CLASS_SAFE": "1",
+    "OBJECTNAV_V183_MECHANISM_REPORT": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+    "launcher_positional_adapter": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt"
+  },
+  "forbidden_markers_checked": [
+    "ff3964eac22a0ccc0f845512f50c9f5eb2697968876ba7498f4313879ac3fe45",
+    "objectnav_v132_goal_prompt",
+    "best_objectnav_task_adapter.pt",
+    "frozen_v175_bounded_source_policy"
+  ]
+}

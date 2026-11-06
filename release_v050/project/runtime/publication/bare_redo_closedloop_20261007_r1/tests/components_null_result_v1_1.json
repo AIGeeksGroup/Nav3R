@@ -1,0 +1,89 @@
+{
+ "ok": true,
+ "cases": {
+  "happy_path": {
+   "loaded": true,
+   "expected": true,
+   "pass_": true,
+   "msg": ""
+  },
+  "confirm_adopted_null": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "confirm_rule: source /dev/shm/nav3r_redo_cl_nulltest_o0fr_rr0/confirm_select.json pointer 'choice.adopted' is null (no silent skip; v1_1)"
+  },
+  "confirm_adopted_mismatch": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "confirm_rule {'name': 'radius', 'prm': 2.0} != source {'name': 'box', 'prm': 0.25} ('box(0.25)')"
+  },
+  "confirm_adopted_C0": {
+   "loaded": true,
+   "expected": true,
+   "pass_": true,
+   "msg": ""
+  },
+  "confirm_adopted_radius_inf": {
+   "loaded": true,
+   "expected": true,
+   "pass_": true,
+   "msg": ""
+  },
+  "stop_flags_null": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "stop_flags_head_arms: source /dev/shm/nav3r_redo_cl_nulltest_o0fr_rr0/stop_params.json pointer 'runner_stop_flags' is null (no silent skip; v1_1)"
+  },
+  "stop_params_rule_mismatch": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "stop flags were selected under confirm rule {'name': 'C0', 'prm': None, 'adopted': 'C0'} != closed-loop rule {'name': 'radius', 'prm': 2.0}"
+  },
+  "theta_D_null": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "theta_D: rule_choice.theta is null (the preregistered rule selected no theta) -> rule D off needs explicit USER approval; not loadable"
+  },
+  "theta_q_null": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "p1.theta_q: source /dev/shm/nav3r_redo_cl_nulltest_o0fr_rr0/theta_q.json pointer 'theta_q' is null (no silent skip; v1_1)"
+  },
+  "checkpoint_source_null": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "identity_head.checkpoint_source: source /dev/shm/nav3r_redo_cl_nulltest_o0fr_rr0/strict_median_runs_v2_detail.json pointer 'checkpoint' is null (no silent skip; v1_1)"
+  },
+  "memory_null_with_M5t09": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "adopted_memory_policy is null -> memory policy must be M0/LRU, got {'kind': 'protect', 'cap': 131072, 'tau_keep': 0.9, 'budget': 16384, 'name': 'M5t09'}"
+  },
+  "memory_null_with_M0": {
+   "loaded": true,
+   "expected": true,
+   "pass_": true,
+   "msg": ""
+  },
+  "producer_wrong_name": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "stop flags producer must be select_stop_params_v2_2.py"
+  },
+  "theta_q_wrong_pointer": {
+   "loaded": false,
+   "expected": false,
+   "pass_": true,
+   "msg": "p1.theta_q: PRODUCTION source must be theta_q.json pointer 'theta_q', got /dev/shm/nav3r_redo_cl_nulltest_o0fr_rr0/theta_q.json / 'theta_q_alt'"
+  }
+ }
+}

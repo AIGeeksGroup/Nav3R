@@ -1,0 +1,110 @@
+{
+ "summary": {
+  "episodes": 3,
+  "totals": {
+   "ok": 18,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": 0,
+   "rollbacks": 1,
+   "points": 1892083
+  },
+  "clouds_by_partition": {
+   "training": 6,
+   "selection": 6,
+   "confirmation": 6
+  },
+  "label_hist_unlab_then_7cls": [
+   1962,
+   218159,
+   876515,
+   355421,
+   100572,
+   127189,
+   169429,
+   42836
+  ],
+  "bytes_out": 103494005,
+  "mb_per_cloud": 5.48,
+  "seconds": 10,
+  "label_source": "SYNTHETIC_STUB",
+  "deployed_prep": {
+   "grid_size_m": 0.02,
+   "max_points": 131072,
+   "min_points": 128,
+   "min_confidence": 1e-05,
+   "confidence_percentile": 5.0,
+   "max_range_m": 12.0
+  },
+  "deployed_env": {
+   "NAV3R_PTV3_OVERCAP": "uniform",
+   "NAV3R_PTV3_CONF_PERCENTILE": "5.0",
+   "NAV3R_MEMORY_EVICT": "lru",
+   "NAV3R_RECON_FIX": "aspect"
+  },
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "errors": []
+ },
+ "episodes": [
+  {
+   "identity": "2efecb87d3a46385acf317efc4aff69927c341af7e138c566feb2c4d92a3a0a5",
+   "scene": "S7uMvxjBVZq",
+   "ok": 6,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    697,
+    69535,
+    243552,
+    156379,
+    52407,
+    17379,
+    87358,
+    17571
+   ],
+   "n_points": 644878,
+   "rollbacks": 1
+  },
+  {
+   "identity": "bf8f44719b01622d702100e60f2ec0e933aed98c8460350e908a3ce1d61818e6",
+   "scene": "j6fHrce9pHR",
+   "ok": 6,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    533,
+    63156,
+    395080,
+    47294,
+    0,
+    62278,
+    63054,
+    15863
+   ],
+   "n_points": 647258,
+   "rollbacks": 0
+  },
+  {
+   "identity": "93cc07068f92cf718b37c580c0be0b13b9c0b93c31d55f178ba589f0944f0000",
+   "scene": "92vYG1q49FY",
+   "ok": 6,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    732,
+    85468,
+    237883,
+    151748,
+    48165,
+    47532,
+    19017,
+    9402
+   ],
+   "n_points": 599947,
+   "rollbacks": 0
+  }
+ ]
+}

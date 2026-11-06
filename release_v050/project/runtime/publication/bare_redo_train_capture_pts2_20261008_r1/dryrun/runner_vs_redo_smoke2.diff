@@ -1,0 +1,7 @@
+1172a1173,1174
+>         if args.zplusm_navigation_update_schedule != 'every_observation':
+>             raise RuntimeError("PTS2 capture requires --zplusm-navigation-update-schedule every_observation")
+2322a2325,2327
+>                 "pts2": {"schedule": args.zplusm_navigation_update_schedule, "zplusm_merge_max_depth_m": 10.0,
+>                          "occupancy_mapper_max_depth_m": NAV3R_MAPPER_MAX_DEPTH_M,
+>                          "commit": "every navigation / spin / in-place-turn frame with a new pose is a committed ZPlusM update; quality gates unchanged"},

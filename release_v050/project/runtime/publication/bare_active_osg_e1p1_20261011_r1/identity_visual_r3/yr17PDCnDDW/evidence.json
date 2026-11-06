@@ -1,0 +1,198 @@
+{
+  "scene": "yr17PDCnDDW",
+  "identity": "f449d369c28a5f889f581ed83a9871f7fd551351bdde46fd8134b2eb3e773c79",
+  "decision": 5,
+  "instance_ids": [
+    289,
+    290
+  ],
+  "frame_seq": 48,
+  "frame_sha256": "19b1a3df4bdf7bee51ddc1f0c92439a406bf4f53fe4ae88cbc5ae5305ef5b131",
+  "frame_key": "bfd660872192b90ec1017497d34ad4cae2474a14daccd128ad2b9becf278d0be",
+  "selected_view": "max_visible_projected_mesh_vertices_over_recorded_prefix; no score selection",
+  "mesh_sha256": "b5c5175fcb10ebc2a5135f1b71c6b3a49f41c1b97edaf076fb747a441cba01db",
+  "point_sha256": "2b3d22b1b7ba9c4547eae4e9d7e5a446c8cd81d7cc509c552e85270326a4aded",
+  "geometry_bounds_equal_previous": true,
+  "diagnostics": {
+    "native": {
+      "289": {
+        "category": "chair",
+        "median_inside_matching_box": true,
+        "distance_to_nearest_mesh_vertex_m": 0.1657881172367153,
+        "selected_points_within_10cm_vertex_fraction": 0.4214876033057851
+      },
+      "290": {
+        "category": "chair",
+        "median_inside_matching_box": false,
+        "distance_to_nearest_mesh_vertex_m": 1.8901787939855021,
+        "selected_points_within_10cm_vertex_fraction": 0.0
+      }
+    },
+    "deployed": {
+      "289": {
+        "category": "chair",
+        "median_inside_matching_box": false,
+        "distance_to_nearest_mesh_vertex_m": 2.243946331341741,
+        "selected_points_within_10cm_vertex_fraction": 0.0
+      },
+      "290": {
+        "category": "chair",
+        "median_inside_matching_box": true,
+        "distance_to_nearest_mesh_vertex_m": 0.09164885641702143,
+        "selected_points_within_10cm_vertex_fraction": 0.5251378527408368
+      }
+    }
+  },
+  "original_identity_result": {
+    "arm": "e1p1",
+    "identity": "f449d369c28a5f889f581ed83a9871f7fd551351bdde46fd8134b2eb3e773c79",
+    "scene": "yr17PDCnDDW",
+    "decision": 5,
+    "target_ids": [
+      39,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      123,
+      125,
+      155,
+      239,
+      240,
+      241,
+      278,
+      279,
+      285,
+      290,
+      292,
+      353,
+      358,
+      359,
+      423,
+      424,
+      425,
+      426,
+      475,
+      476,
+      515,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527
+    ],
+    "observed_ids": [
+      125,
+      285,
+      290,
+      292
+    ],
+    "point_selected": true,
+    "points_sha256": "2b3d22b1b7ba9c4547eae4e9d7e5a446c8cd81d7cc509c552e85270326a4aded",
+    "sources": {
+      "native": {
+        "location": [
+          -12.903533935546875,
+          -0.2428373545408249,
+          -8.840473175048828
+        ],
+        "association": {
+          "id": 289,
+          "category": "chair",
+          "reason": "assigned",
+          "distance": 0.0,
+          "normalized_center_distance": 0.7073340152816939,
+          "box_center": [
+            -12.820948600769043,
+            -0.40763749927282333,
+            -8.734931945800781
+          ],
+          "box_size": [
+            0.3538627624511719,
+            1.107889011502266,
+            0.4793071746826172
+          ]
+        },
+        "success": {
+          "0.25": false,
+          "0.5": false,
+          "0.75": false
+        },
+        "n": 121,
+        "geometry": {
+          "success": false,
+          "single_instance_purity": 0.0,
+          "category_purity": 0.0,
+          "unmatched_fraction": 0.0,
+          "prediction_n": 121,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "counts": {
+            "264": 5,
+            "268": 1,
+            "289": 52,
+            "313": 59,
+            "668": 4
+          }
+        }
+      },
+      "deployed": {
+        "location": [
+          -10.508525848388672,
+          -0.3175261616706848,
+          -9.00020980834961
+        ],
+        "association": {
+          "id": 290,
+          "category": "chair",
+          "reason": "assigned",
+          "distance": 0.0,
+          "normalized_center_distance": 0.6613101162618276,
+          "box_center": [
+            -10.716016292572021,
+            -0.4504534937441349,
+            -8.754867553710938
+          ],
+          "box_size": [
+            0.8784570693969727,
+            1.045702986419201,
+            1.2689056396484375
+          ]
+        },
+        "success": {
+          "0.25": true,
+          "0.5": true,
+          "0.75": true
+        },
+        "n": 3083,
+        "geometry": {
+          "success": false,
+          "single_instance_purity": 0.462536490431398,
+          "category_purity": 0.462536490431398,
+          "unmatched_fraction": 0.3577684073953941,
+          "prediction_n": 3083,
+          "precision": 0.44142259414225943,
+          "recall": 0.3936039360393604,
+          "f1": 0.4161440726279881,
+          "counts": {
+            "-1": 1103,
+            "163": 276,
+            "290": 1426,
+            "313": 50,
+            "668": 228
+          }
+        }
+      }
+    }
+  },
+  "notes": "Nearest vertex distance is diagnostic, not exact mesh-surface distance. True mesh vertices sampled only for display; no score recomputation."
+}

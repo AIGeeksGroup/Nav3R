@@ -1,0 +1,233 @@
+{
+ "schema": "nav3r-und-route-ext360-build/v1",
+ "created": "2026-10-11T20:09:18Z",
+ "source_package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_route_20261007_r1",
+ "package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+ "builder": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/build/build_route_pkg.py",
+ "builder_sha256": "782d1ac9f6c85b2dd6b5e79e01f22c9eb32c3cbb03605820982f5c8e55096668",
+ "copies": {
+  "und_runner_entry_v1.py": {
+   "source_sha256": "fb52a4ece7571e05d728fe95344891b076f812869c19784ab22022aeac5c9bf5",
+   "copy_sha256": "fb52a4ece7571e05d728fe95344891b076f812869c19784ab22022aeac5c9bf5",
+   "byte_identical": true
+  },
+  "und_capture_worker_entry_v1.py": {
+   "source_sha256": "e459ba0b6175ca60d18ac6dc9ed14f014479e45d8036d1ae17ab404bac4edaf5",
+   "copy_sha256": "e459ba0b6175ca60d18ac6dc9ed14f014479e45d8036d1ae17ab404bac4edaf5",
+   "byte_identical": true
+  },
+  "und_support.py": {
+   "source_sha256": "08b5eaaf6a79175d55b1216028ae8552b098cee41d623d5a648f5bbe5a14daf6",
+   "copy_sha256": "08b5eaaf6a79175d55b1216028ae8552b098cee41d623d5a648f5bbe5a14daf6",
+   "byte_identical": true
+  },
+  "writeoff_control.py": {
+   "source_sha256": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+   "copy_sha256": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+   "byte_identical": true
+  },
+  "label_v3.py": {
+   "source_sha256": "ac0c1a17646bd64ef89189318a025bc8c66d46e9e0eaa77724896e088a390fe3",
+   "copy_sha256": "ac0c1a17646bd64ef89189318a025bc8c66d46e9e0eaa77724896e088a390fe3",
+   "byte_identical": true
+  },
+  "label_v3_1.py": {
+   "source_sha256": "90817a0f47b326ac0d75d22f420a9a6d4db1df7f553535223942fdc16fa3a0e3",
+   "copy_sha256": "90817a0f47b326ac0d75d22f420a9a6d4db1df7f553535223942fdc16fa3a0e3",
+   "byte_identical": true
+  },
+  "label_v3_2.py": {
+   "source_sha256": "046d4124c658b7ad11d42bdf4702c333f5c2523fc5ad7cf2ad334c263cbf96ea",
+   "copy_sha256": "046d4124c658b7ad11d42bdf4702c333f5c2523fc5ad7cf2ad334c263cbf96ea",
+   "byte_identical": true
+  },
+  "gt_cloud_v2.py": {
+   "source_sha256": "640a840ab96f35159222b141a76be87f3b965e724bf644fd69af373ed4424bed",
+   "copy_sha256": "640a840ab96f35159222b141a76be87f3b965e724bf644fd69af373ed4424bed",
+   "byte_identical": true
+  },
+  "gt_cloud_v2_1.py": {
+   "source_sha256": "e79c818cd5e04bb6658f4929b532b3fc29444b96fd29d6a58779a2c822499527",
+   "copy_sha256": "e79c818cd5e04bb6658f4929b532b3fc29444b96fd29d6a58779a2c822499527",
+   "byte_identical": true
+  },
+  "run_und_capture_v1.py": {
+   "source_sha256": "17fd845ca1fc3fe09674011de1b3bd9bc0277c6f711eca6bad6959f67c0df6d6",
+   "copy_sha256": "17fd845ca1fc3fe09674011de1b3bd9bc0277c6f711eca6bad6959f67c0df6d6",
+   "byte_identical": false,
+   "copy_sha256_after_patch": "436c175974b64997fb5c58c1cb34be3be96fae5e397f71b7721393800e69db0d"
+  },
+  "run_und_capture_v1_1.py": {
+   "source_sha256": "4f09f4c56bc355b98326498f60f0c1453a2cc3d5d56d0b353ebfcfe8822c0a01",
+   "copy_sha256": "4f09f4c56bc355b98326498f60f0c1453a2cc3d5d56d0b353ebfcfe8822c0a01",
+   "byte_identical": false,
+   "copy_sha256_after_patch": "22dcb993b0df2b4fd7580ee58d44642375dfcc0e401fd9b9dceef0cc0b0484d9"
+  },
+  "run_und_capture_v1_2.py": {
+   "source_sha256": "1c9450af5ed51206114d6af7b2b9acad7c3fcc904a3bbdc8f84d69845a38f4d8",
+   "copy_sha256": "1c9450af5ed51206114d6af7b2b9acad7c3fcc904a3bbdc8f84d69845a38f4d8",
+   "byte_identical": false,
+   "copy_sha256_after_patch": "5f99c6a4b17d79997def38581f2d315ce0c76d1919112d87db6479fc759831da"
+  },
+  "arms_und_route.json": {
+   "source_sha256": "06034c2e73168e02cc8fee42acc1914fe65331a4a030139338d9ed99f023d297",
+   "copy_sha256": "06034c2e73168e02cc8fee42acc1914fe65331a4a030139338d9ed99f023d297",
+   "byte_identical": true
+  },
+  "expected_fp_val36.json": {
+   "source_sha256": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+   "copy_sha256": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+   "byte_identical": true
+  }
+ },
+ "patches": {
+  "run_und_capture_v1.py": {
+   "source_sha256": "17fd845ca1fc3fe09674011de1b3bd9bc0277c6f711eca6bad6959f67c0df6d6",
+   "patched_sha256": "436c175974b64997fb5c58c1cb34be3be96fae5e397f71b7721393800e69db0d",
+   "patches": [
+    {
+     "label": "docstring header",
+     "old": "\"\"\"UND route scheduler (2026-10-07, build-und;",
+     "new": "\"\"\"EXT360 COPY (2026-10-11, bare_und_route_ext360_20261011_r1): byte copy of the 2026-10-07 UND route package's run_und_capture_v1.py with the\nstring patches listed in build/build_manifest_route.json (selection file SEL_NAME instead of selection180.json, SHM root).\n--- original docstring ---\nUND route scheduler (2026-10-07, build-und;",
+     "count_before": 1
+    },
+    {
+     "label": "SHM root + SEL_NAME",
+     "old": "SHM = Path('/dev/shm/nav3r_und_route_20261007')\n",
+     "new": "SHM = Path('/dev/shm/nav3r_und_route_ext360_20261011')\nSEL_NAME = 'selection_smoke_old.json' if os.environ.get('NAV3R_EXT360_SMOKE_SELECTION') == '1' else 'selection360.json'  # EXT360: selection file of this package (smoke name only for the old-identity engineering smoke setup)\n",
+     "count_before": 1
+    },
+    {
+     "label": "PKG_FILES selection",
+     "old": "'gt_cloud_v2.py', 'selection180.json', 'expected_fp_val36.json')",
+     "new": "'gt_cloud_v2.py', SEL_NAME, 'expected_fp_val36.json')",
+     "count_before": 1
+    },
+    {
+     "label": "setup selection load",
+     "old": "sel = json.loads((P / 'selection180.json').read_text())",
+     "new": "sel = json.loads((P / SEL_NAME).read_text())",
+     "count_before": 1
+    },
+    {
+     "label": "setup selection_file",
+     "old": "selection_file=str(P / 'selection180.json')",
+     "new": "selection_file=str(P / SEL_NAME)",
+     "count_before": 1
+    },
+    {
+     "label": "setup und.order",
+     "old": "order='manifest (val-36 then E7X-144), no shuffle')",
+     "new": "order='manifest (' + SEL_NAME + ' order), no shuffle')",
+     "count_before": 1
+    }
+   ]
+  },
+  "run_und_capture_v1_1.py": {
+   "source_sha256": "4f09f4c56bc355b98326498f60f0c1453a2cc3d5d56d0b353ebfcfe8822c0a01",
+   "patched_sha256": "22dcb993b0df2b4fd7580ee58d44642375dfcc0e401fd9b9dceef0cc0b0484d9",
+   "patches": [
+    {
+     "label": "docstring header",
+     "old": "\"\"\"UND route scheduler v1.1 (2026-10-07, build-und)",
+     "new": "\"\"\"EXT360 COPY (2026-10-11, bare_und_route_ext360_20261011_r1): byte copy of the 2026-10-07 UND route package's run_und_capture_v1_1.py with the\nstring patches listed in build/build_manifest_route.json (selection file SEL_NAME instead of selection180.json, SHM root).\n--- original docstring ---\nUND route scheduler v1.1 (2026-10-07, build-und)",
+     "count_before": 1
+    },
+    {
+     "label": "SHM root + SEL_NAME",
+     "old": "SHM = Path('/dev/shm/nav3r_und_route_20261007')\n",
+     "new": "SHM = Path('/dev/shm/nav3r_und_route_ext360_20261011')\nSEL_NAME = 'selection_smoke_old.json' if os.environ.get('NAV3R_EXT360_SMOKE_SELECTION') == '1' else 'selection360.json'  # EXT360: selection file of this package (smoke name only for the old-identity engineering smoke setup)\n",
+     "count_before": 1
+    },
+    {
+     "label": "PKG_FILES selection",
+     "old": "'gt_cloud_v2_1.py', 'selection180.json', 'expected_fp_val36.json', 'package_config.json')",
+     "new": "'gt_cloud_v2_1.py', SEL_NAME, 'expected_fp_val36.json', 'package_config.json')",
+     "count_before": 1
+    },
+    {
+     "label": "setup selection load",
+     "old": "sel = json.loads((P / 'selection180.json').read_text())",
+     "new": "sel = json.loads((P / SEL_NAME).read_text())",
+     "count_before": 1
+    },
+    {
+     "label": "setup selection_file",
+     "old": "selection_file=str(P / 'selection180.json')",
+     "new": "selection_file=str(P / SEL_NAME)",
+     "count_before": 1
+    },
+    {
+     "label": "setup und.order",
+     "old": "order='manifest (val-36 then E7X-144), no shuffle')",
+     "new": "order='manifest (' + SEL_NAME + ' order), no shuffle')",
+     "count_before": 1
+    }
+   ]
+  },
+  "run_und_capture_v1_2.py": {
+   "source_sha256": "1c9450af5ed51206114d6af7b2b9acad7c3fcc904a3bbdc8f84d69845a38f4d8",
+   "patched_sha256": "5f99c6a4b17d79997def38581f2d315ce0c76d1919112d87db6479fc759831da",
+   "patches": [
+    {
+     "label": "docstring header",
+     "old": "\"\"\"UND route scheduler v1.2 (2026-10-07, build-und)",
+     "new": "\"\"\"EXT360 COPY (2026-10-11, bare_und_route_ext360_20261011_r1): byte copy of the 2026-10-07 UND route package's run_und_capture_v1_2.py with the\nstring patches listed in build/build_manifest_route.json (selection file SEL_NAME instead of selection180.json, SHM root, other_window_s 1800).\n--- original docstring ---\nUND route scheduler v1.2 (2026-10-07, build-und)",
+     "count_before": 1
+    },
+    {
+     "label": "SHM root + SEL_NAME",
+     "old": "SHM = Path('/dev/shm/nav3r_und_route_20261007')\n",
+     "new": "SHM = Path('/dev/shm/nav3r_und_route_ext360_20261011')\nSEL_NAME = 'selection_smoke_old.json' if os.environ.get('NAV3R_EXT360_SMOKE_SELECTION') == '1' else 'selection360.json'  # EXT360: selection file of this package (smoke name only for the old-identity engineering smoke setup)\n",
+     "count_before": 1
+    },
+    {
+     "label": "PKG_FILES selection",
+     "old": "'selection180.json', 'expected_fp_val36.json', 'package_config.json', 'package_config_v1_1.json')",
+     "new": "SEL_NAME, 'expected_fp_val36.json', 'package_config.json', 'package_config_v1_1.json')",
+     "count_before": 1
+    },
+    {
+     "label": "setup selection load",
+     "old": "sel = json.loads((P / 'selection180.json').read_text())",
+     "new": "sel = json.loads((P / SEL_NAME).read_text())",
+     "count_before": 1
+    },
+    {
+     "label": "setup selection_file",
+     "old": "selection_file=str(P / 'selection180.json')",
+     "new": "selection_file=str(P / SEL_NAME)",
+     "count_before": 1
+    },
+    {
+     "label": "setup und.order",
+     "old": "order='manifest (val-36 then E7X-144), no shuffle')",
+     "new": "order='manifest (' + SEL_NAME + ' order), no shuffle')",
+     "count_before": 1
+    },
+    {
+     "label": "other-user window 7200 -> 1800 s",
+     "old": "margin_mib=2560, other_window_s=7200,",
+     "new": "margin_mib=2560, other_window_s=1800,",
+     "count_before": 1
+    }
+   ]
+  }
+ },
+ "prereg": {
+  "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/und_ext_prereg_20261011/PREREG_UND_FIXEDSTATE_EXT360_ZH.md",
+  "copy": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/prereg/PREREG_UND_FIXEDSTATE_EXT360_ZH.md",
+  "sha256": "9e30fa8a084b17e86a3862542b529664043a1b6c9c4c40543cfd69eaa7258689",
+  "verified": true
+ },
+ "forbidden_literal_check": {
+  "patterns": [
+   "'selection180.json'",
+   "/dev/shm/nav3r_und_route_20261007",
+   "bare_redo_und_route"
+  ],
+  "files_checked": 14,
+  "hits": {}
+ },
+ "seconds": 0.04
+}

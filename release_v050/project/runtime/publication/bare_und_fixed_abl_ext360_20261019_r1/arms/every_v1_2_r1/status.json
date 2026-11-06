@@ -1,0 +1,58 @@
+{
+  "stage": "complete",
+  "arm": "every",
+  "pid": 2829767,
+  "started": 1792574055.2061741,
+  "smoke": false,
+  "child_pids": [
+    2831641,
+    2831642,
+    2831654,
+    2831659,
+    2831660,
+    2831661,
+    2831662
+  ],
+  "episodes": 359,
+  "shards": 7,
+  "gpu5_free_at_start": 31372,
+  "validation": {
+    "passed": true,
+    "arm": "every",
+    "kind": "every",
+    "relaxations": [
+      "inflow / tx / M0 sha are the every_observation re-capture's own (R4 checks them unchanged against that capture)",
+      "v1.1: MTU3D natives of the re-capture vs the original head cache are a recorded diagnostic (counts / max diffs), never an error; the natives written to the rows (and fed to P1) are the original head cache, so the exact natives check holds"
+    ],
+    "episodes": 359,
+    "states": 2040,
+    "decisions": 2931,
+    "m0_checked_decisions": 3048,
+    "same_input_exact": true,
+    "native_equals_head_cache": true,
+    "panel_states_without_deployment_row": 0,
+    "point_selected_states": 374,
+    "arm_encode_failed_rows": 0,
+    "p1_reasons": {
+      "no_points_above_tau": 1205,
+      "persistence_pending": 413,
+      "proposal_wins": 686,
+      "below_theta_q": 608,
+      "no_cluster": 17,
+      "mtu3d_more_confident": 2
+    },
+    "every_native_max_abs_diff": {
+      "decisions": 2931,
+      "decisions_not_candidate_set_identical": 0,
+      "decisions_not_within_v1_tolerance": 219,
+      "decisions_baseline_answer_differs": 3,
+      "max_abs_diff:query_locs_mtu3d": 6.354953765869141,
+      "max_abs_diff:baseline_ground_logits": 16.328155994415283,
+      "max_abs_diff:baseline_decision_logits": 0.0606689453125
+    },
+    "coord_nn_dmax": null,
+    "rolled_back_merges": 4,
+    "policy_dependent": 0
+  },
+  "finished": 1792578306.9411466
+}

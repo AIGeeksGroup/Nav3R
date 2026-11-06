@@ -1,0 +1,7 @@
+6ccf6fc24f099700641550a8b68fbed2755baffa209624b02fa18dfe3bd53619  m5_fill_components_v2_3.py
+2f202303ce70ea36796e59a4b215103b078cf54b831812ae55423960495498bc  components_NEW_TEMPLATE_v2_3.json
+2b8e8f05dd1135d8ec50df8aa535330d7ad2e16017ba11fd8f14625cb0078282  run_m5select_v2_4.sh
+81d1cde13cae94b542a48939fef1f69bbef68287ac422f19f5a5ba9da6c203e1  tests/t_fill_v2_3.py
+9df9e0003051374dc3238f7bc04af99e9adfd9525e7f14fa5b6dd3c044fc0b33  tests/t_fill_v2_3.json
+# m5_replay_v2 needs no change: it reads no P1 rows/verifier through build-p1 loaders (verifier = components path via deployed PointProposer); pins p1v2_common 7776b4a0 / p1_stream_rows_v2 e0d1bdc0 unchanged
+Wed Oct  7 11:55:43 UTC 2026

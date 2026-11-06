@@ -1,0 +1,18 @@
+# Install a CUDA-compatible PyTorch build separately.
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.8
+Pillow>=10
+transformers>=4.40
+omegaconf>=2.3
+timm>=0.9
+addict>=2.4
+huggingface-hub>=0.22
+safetensors>=0.4
+
+# GPU packages are intentionally not pinned here because their wheels must
+# match the local CUDA/PyTorch ABI:
+#   spconv
+#   torch-scatter
+#   flash-attn (optional; the verified path can run with flash disabled)
+

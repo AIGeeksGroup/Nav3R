@@ -1,0 +1,487 @@
+{
+  "scenes": 36,
+  "episodes": 72,
+  "episodes_per_arm": 36,
+  "episodes_per_scene": [
+    1
+  ],
+  "bootstrap": "scene-cluster paired bootstrap: scenes resampled with replacement, 10000 draws, numpy default_rng(42); statistic = paired difference of scene-pooled means; 1 episode/scene == original row bootstrap",
+  "human_primary_status": "not_generated_in_ext360",
+  "automatic_is_geometry_dependent_proxy": true,
+  "main_radius": 0.1,
+  "radii": {
+    "0.05": {
+      "category_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 1
+      },
+      "majority_supported_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 1
+      },
+      "eligible_instance_correct": {
+        "n": 36,
+        "baseline": 0.6944444444444444,
+        "point": 0.7222222222222222,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 1
+      },
+      "semantic_match_fraction": {
+        "n": 36,
+        "baseline": 0.9915999532781448,
+        "point": 0.7429887601057151,
+        "difference": -0.2486111931724299,
+        "ci95": [
+          -0.33922501533301497,
+          -0.16466553168749737
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "unmatched_fraction": {
+        "n": 36,
+        "baseline": 0.007672530895392874,
+        "point": 0.24421466712705003,
+        "difference": 0.23654213623165715,
+        "ci95": [
+          0.15714192899693352,
+          0.31894638755788246
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "target_share_of_all_points": {
+        "n": 36,
+        "baseline": 0.6747871255160685,
+        "point": 0.47782559545302533,
+        "difference": -0.19696153006304304,
+        "ci95": [
+          -0.30021495616383487,
+          -0.08995179155888461
+        ],
+        "rescue": 0,
+        "harm": 1
+      }
+    },
+    "0.1": {
+      "category_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 1
+      },
+      "majority_supported_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 1
+      },
+      "eligible_instance_correct": {
+        "n": 36,
+        "baseline": 0.6944444444444444,
+        "point": 0.7222222222222222,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 1
+      },
+      "semantic_match_fraction": {
+        "n": 36,
+        "baseline": 0.9982718695713069,
+        "point": 0.870388002863474,
+        "difference": -0.12788386670783297,
+        "ci95": [
+          -0.19318282395997108,
+          -0.0726253015356124
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "unmatched_fraction": {
+        "n": 36,
+        "baseline": 0.0009958654523287548,
+        "point": 0.11098999228039635,
+        "difference": 0.10999412682806758,
+        "ci95": [
+          0.06633736242557123,
+          0.1595758446463291
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "target_share_of_all_points": {
+        "n": 36,
+        "baseline": 0.6781902829876554,
+        "point": 0.5693567346590155,
+        "difference": -0.10883354832863988,
+        "ci95": [
+          -0.20212697712886635,
+          -0.012916447586905305
+        ],
+        "rescue": 0,
+        "harm": 1
+      }
+    },
+    "0.15": {
+      "category_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.7222222222222222,
+        "difference": 0.0,
+        "ci95": [
+          -0.1111111111111111,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 2
+      },
+      "majority_supported_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.7222222222222222,
+        "difference": 0.0,
+        "ci95": [
+          -0.1111111111111111,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 2
+      },
+      "eligible_instance_correct": {
+        "n": 36,
+        "baseline": 0.6944444444444444,
+        "point": 0.6944444444444444,
+        "difference": 0.0,
+        "ci95": [
+          -0.1111111111111111,
+          0.1111111111111111
+        ],
+        "rescue": 2,
+        "harm": 2
+      },
+      "semantic_match_fraction": {
+        "n": 36,
+        "baseline": 0.999265714674681,
+        "point": 0.9203320590151489,
+        "difference": -0.07893365565953209,
+        "ci95": [
+          -0.13575973586112827,
+          -0.03547073177613188
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "unmatched_fraction": {
+        "n": 36,
+        "baseline": 2.020348954671451e-06,
+        "point": 0.058802694054661875,
+        "difference": 0.05880067370570721,
+        "ci95": [
+          0.03053515487850396,
+          0.09143330403547983
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "target_share_of_all_points": {
+        "n": 36,
+        "baseline": 0.678216656382175,
+        "point": 0.6022899841455371,
+        "difference": -0.07592667223663785,
+        "ci95": [
+          -0.16687044618137667,
+          0.018572363096424575
+        ],
+        "rescue": 0,
+        "harm": 1
+      }
+    }
+  },
+  "same_state": {
+    "0.05": {
+      "category_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 0
+      },
+      "majority_supported_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 0
+      },
+      "eligible_instance_correct": {
+        "n": 36,
+        "baseline": 0.6944444444444444,
+        "point": 0.7222222222222222,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 0
+      },
+      "semantic_match_fraction": {
+        "n": 36,
+        "baseline": 0.9645135824806632,
+        "point": 0.7429887601057151,
+        "difference": -0.22152482237494825,
+        "ci95": [
+          -0.305895975334205,
+          -0.14136318295053837
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "unmatched_fraction": {
+        "n": 36,
+        "baseline": 0.00886310909271678,
+        "point": 0.24421466712705003,
+        "difference": 0.23535155803433325,
+        "ci95": [
+          0.15616958248845822,
+          0.31786091864606814
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "target_share_of_all_points": {
+        "n": 36,
+        "baseline": 0.6756028014835327,
+        "point": 0.47782559545302533,
+        "difference": -0.19777720603050725,
+        "ci95": [
+          -0.2753740265520317,
+          -0.12227887997158808
+        ],
+        "rescue": 0,
+        "harm": 0
+      }
+    },
+    "0.1": {
+      "category_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 0
+      },
+      "majority_supported_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.75,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 0
+      },
+      "eligible_instance_correct": {
+        "n": 36,
+        "baseline": 0.6944444444444444,
+        "point": 0.7222222222222222,
+        "difference": 0.027777777777777776,
+        "ci95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 0
+      },
+      "semantic_match_fraction": {
+        "n": 36,
+        "baseline": 0.97205813592874,
+        "point": 0.870388002863474,
+        "difference": -0.10167013306526601,
+        "ci95": [
+          -0.15279156494758564,
+          -0.0566045633674901
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "unmatched_fraction": {
+        "n": 36,
+        "baseline": 0.0012757138079078343,
+        "point": 0.11098999228039635,
+        "difference": 0.10971427847248853,
+        "ci95": [
+          0.06599549169114127,
+          0.15928654692997432
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "target_share_of_all_points": {
+        "n": 36,
+        "baseline": 0.6798577815139121,
+        "point": 0.5693567346590155,
+        "difference": -0.11050104685489653,
+        "ci95": [
+          -0.1647958304271143,
+          -0.06189722345970444
+        ],
+        "rescue": 0,
+        "harm": 0
+      }
+    },
+    "0.15": {
+      "category_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.7222222222222222,
+        "difference": 0.0,
+        "ci95": [
+          -0.08333333333333333,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 1
+      },
+      "majority_supported_correct": {
+        "n": 36,
+        "baseline": 0.7222222222222222,
+        "point": 0.7222222222222222,
+        "difference": 0.0,
+        "ci95": [
+          -0.08333333333333333,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 1
+      },
+      "eligible_instance_correct": {
+        "n": 36,
+        "baseline": 0.6944444444444444,
+        "point": 0.6944444444444444,
+        "difference": 0.0,
+        "ci95": [
+          -0.08333333333333333,
+          0.08333333333333333
+        ],
+        "rescue": 1,
+        "harm": 1
+      },
+      "semantic_match_fraction": {
+        "n": 36,
+        "baseline": 0.9732549804073527,
+        "point": 0.9203320590151489,
+        "difference": -0.05292292139220362,
+        "ci95": [
+          -0.08716668269680593,
+          -0.02333852869183642
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "unmatched_fraction": {
+        "n": 36,
+        "baseline": 7.886932929522368e-05,
+        "point": 0.058802694054661875,
+        "difference": 0.05872382472536665,
+        "ci95": [
+          0.03045019808936048,
+          0.09128441718394731
+        ],
+        "rescue": 0,
+        "harm": 0
+      },
+      "target_share_of_all_points": {
+        "n": 36,
+        "baseline": 0.6800339619226506,
+        "point": 0.6022899841455371,
+        "difference": -0.07774397777711345,
+        "ci95": [
+          -0.1230230730443413,
+          -0.03808976032949948
+        ],
+        "rescue": 0,
+        "harm": 0
+      }
+    }
+  },
+  "by_category_0.1_category_correct": {
+    "bed": {
+      "n": 8,
+      "baseline": 8,
+      "point": 8
+    },
+    "chair": {
+      "n": 8,
+      "baseline": 6,
+      "point": 6
+    },
+    "plant": {
+      "n": 8,
+      "baseline": 3,
+      "point": 3
+    },
+    "sofa": {
+      "n": 8,
+      "baseline": 6,
+      "point": 7
+    },
+    "toilet": {
+      "n": 4,
+      "baseline": 3,
+      "point": 3
+    }
+  }
+}

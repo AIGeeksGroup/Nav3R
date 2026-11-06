@@ -1,0 +1,64 @@
+{
+ "inputs": {
+  "published": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/scores_actual_r2",
+  "arm_dirs": {}
+ },
+ "metric": "category overlap @0.10 (visible states, scene ratio estimator)",
+ "published_primary": {
+  "difference": 0.026621755473033193,
+  "ci95": [
+   0.01878867196593829,
+   0.03493332289347929
+  ],
+  "signflip_p": 0.0,
+  "baseline": 0.312468581001352,
+  "point": 0.3390903364743852,
+  "n_states": 1334
+ },
+ "self_test": {
+  "passed": true,
+  "recomputed": {
+   "n_states": 1334,
+   "b": 0.312468581001352,
+   "a": 0.3390903364743852,
+   "difference": 0.026621755473033193,
+   "ci95": [
+    0.01878867196593829,
+    0.03493332289347929
+   ],
+   "scene_equal_weight": [
+    0.3121077971593398,
+    0.33851261600192895
+   ],
+   "signflip_p": 0.0
+  },
+  "summary_json": {
+   "baseline": 0.312468581001352,
+   "point": 0.3390903364743852,
+   "difference": 0.026621755473033193,
+   "ci95": [
+    0.01878867196593829,
+    0.03493332289347929
+   ],
+   "scene_equal_weight": [
+    0.3121077971593398,
+    0.33851261600192895
+   ]
+  },
+  "identity_contrast": {
+   "n_states": 1334,
+   "b": 0.3390903364743852,
+   "a": 0.3390903364743852,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "scene_equal_weight": [
+    0.33851261600192895,
+    0.33851261600192895
+   ],
+   "signflip_p": 1.0
+  }
+ }
+}

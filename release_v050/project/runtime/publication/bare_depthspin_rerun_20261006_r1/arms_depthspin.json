@@ -1,0 +1,59 @@
+{
+ "E1": {
+  "runs": true,
+  "policy": "mtu3d_baseline",
+  "point_control": "none",
+  "v183": false,
+  "write_disabled": true,
+  "worker_entry": "e1_worker_entry_navfix.py",
+  "stop_flags": [],
+  "description": "E1 bare MTU3D: no head, no rule D, no M1/M2 (paper-protocol stop); depth clip-plane fix + per-decision 12x30 spin re-run (navmesh fix kept)"
+ },
+ "head_q_dec": {
+  "runs": true,
+  "policy": "mtu3d_baseline",
+  "point_control": "none",
+  "v183": false,
+  "write_disabled": true,
+  "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+  "head_inputs": "qfeat+logit",
+  "head_hidden": 256,
+  "decision_override_theta": -54.21,
+  "description": "bare pipeline + identity-label q head + rule D (theta -54.21) + M1/M2, identical spec to bare_p1_point_proposals_half0_20260920_r1 head_q_dec; depth clip-plane fix + per-decision 12x30 spin re-run (navmesh fix kept)",
+  "worker_entry": "f3_worker_entry_bare.py"
+ },
+ "p3mh_M5t09": {
+  "runs": true,
+  "policy": "nav3r_zplusm_mtu3d",
+  "point_control": "none",
+  "v183": false,
+  "write_disabled": true,
+  "recon_fix": "aspect",
+  "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+  "head_inputs": "qfeat+logit",
+  "head_hidden": 256,
+  "decision_override_theta": -54.21,
+  "p1": {
+   "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_pointsem.pt",
+   "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/verifier_mlp_hand_ptv3.pt",
+   "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/calibration.json",
+   "tau": 0.5,
+   "minpts": 30,
+   "theta_q": 0.8,
+   "max_proposals": 16,
+   "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_backbone.pt"
+  },
+  "description": "P3 (p3_q_dec) + memory-horizon policy M5t09 {\"kind\": \"protect\", \"cap\": 131072, \"tau_keep\": 0.9, \"budget\": 16384} (PREREG_MEMHORIZON_ZH.md); depth clip-plane fix + per-decision 12x30 spin re-run (navmesh fix kept) (deployed method)",
+  "memory_evict": "lru",
+  "ptv3_conf_percentile": "5.0",
+  "ptv3_overcap": "uniform",
+  "memory_policy": {
+   "kind": "protect",
+   "cap": 131072,
+   "tau_keep": 0.9,
+   "budget": 16384,
+   "name": "M5t09"
+  },
+  "worker_entry": "p1_worker_entry.py"
+ }
+}

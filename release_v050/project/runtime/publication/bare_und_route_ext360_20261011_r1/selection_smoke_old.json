@@ -1,0 +1,58 @@
+{
+ "schema": "nav3r-und-route-selection-smoke/v1",
+ "split": "val",
+ "uses_outcomes": false,
+ "purpose": "EXT360 engineering smoke of the copied route package on 4 ORIGINAL identities (selection180 indices 84-87 = original run und_route_chunk0084_g6); compared with the original outputs; never part of any endpoint",
+ "source_files": {
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_route_20261007_r1/selection180.json": "d99dc34fda4c989735f4b2cf34fb2bee8444e669b125040a49f017f1470a027f"
+ },
+ "source_indices": [
+  84,
+  85,
+  86,
+  87
+ ],
+ "episodes": [
+  {
+   "identity_sha256": "536a593046fe5c04cea2bcdd058867395ae5bd7d425fb653364dd47087a99178",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 22,
+   "episode_id": "2",
+   "object_category": "chair",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "288476fb44c44c159a411f7ccaa144776d94f81babd6f78c817c92eddfa5421a",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 18,
+   "episode_id": "0",
+   "object_category": "sofa",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "fcfc8fe378f29cc3ac93008ad9b015d8c9153bc08b5291819b20992cb2d97bd8",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 27,
+   "episode_id": "1",
+   "object_category": "plant",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  },
+  {
+   "identity_sha256": "22a9c54d8b4836561932488a63e58b096dbe338d0c9c006fee8a5c140b57e419",
+   "scene_id": "7MXmsvcQjpJ",
+   "episode_index": 11,
+   "episode_id": "2",
+   "object_category": "bed",
+   "content_path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/objectnav_hm3d_v2/data/datasets/objectnav_hm3d_v2/val/content/7MXmsvcQjpJ.json.gz",
+   "reused_previous_understanding_identity": false,
+   "subset": "e7x"
+  }
+ ],
+ "selection_sha256": "62d1daf72dc9b2380942f0efd2d81c24873617245b2a9488881f262fb74d87a9"
+}

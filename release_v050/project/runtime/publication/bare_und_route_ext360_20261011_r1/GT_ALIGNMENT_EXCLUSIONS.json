@@ -1,0 +1,9 @@
+{
+ "schema": "nav3r-ext360-gt-alignment-exclusions/v1",
+ "rule": "ADDENDUM_1_GT_ALIGNMENT_ZH.md: an episode whose semantic replay fails the unchanged label_v3_2 depth-alignment gate (>= 0.999 of pixels within tolerance, 2 cm hard cap) is excluded from the understanding panel; outcome-blind (no understanding score of any new episode computed yet)",
+ "excluded": [
+  {"identity_sha256": "22f73198b7d590f8a1cb95067e7fafcf64737fd0e34ccb33db83a9bc75de3da7", "run": "runs/und_route_chunk0320_g6", "selection_index": 320, "scene": "5cdEh9F2hJL", "category": "bed",
+   "failing_frame_sha256": "a152e32763b414fcdf31a37c3b683ca26bb646e8c2234d12c38a988c3147a9c9", "depth_fraction_within_tol": 0.9960850694444444,
+   "depth_pixels_over_hard_cap": 11, "depth_max_abs_delta": 3.591587781906128, "evidence": "runs/und_route_chunk0320_g6/semantic_evaluation_v3_2/alignment_failure.json"}
+ ]
+}

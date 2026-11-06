@@ -1,0 +1,5 @@
+Thu Oct  8 10:54:26 UTC 2026 package_config_v1_1.json: other_window_s 7200 -> 1800 (sha faeb7d90bd7cd03c -> cd0fad54c1b22d91); user request to maximize GPU memory use; OOM risk accepted (OOM requeue of missing indices)
+Thu Oct  8 10:54:26 UTC 2026 PTS2 capture launched in parallel with e1p1 (user: maximize GPU memory use)
+Thu Oct  8 12:50:02 UTC 2026 package_config_v1_1.json caps 10/0/10/10 -> 3/0/3/3 (sha cd0fad54c1b22d91 -> 5805ce07d05b102a); prioritize e1p1 primary loop; restore after e1p1 stops
+Thu Oct  8 14:43:41 UTC 2026 caps 3/0/3/3 -> 1/0/1/1 (sha 5805ce07d05b102a -> 9ca48f70347b4a0c); e1p1 priority
+Fri Oct  9 00:14:33 UTC 2026 caps restored 3/0/3/3 -> 10/0/10/10 (sha 9ca48f70347b4a0c -> 5b9dd55e6e4c7b2f) after e1p1 stopped

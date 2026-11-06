@@ -1,0 +1,263 @@
+{
+ "created": 1792439834.8230903,
+ "packages": {
+  "bare_und_fixed_abl_ext360_20261019_r1": {
+   "files": {
+    "PRODUCTION_COMMANDS.txt": {
+     "sha256": "0c5a13971714d2c0654a015e4aa8e6b9f3bf90d791bd2d2fbf6c1dc56fc04ad5",
+     "bytes": 6307
+    },
+    "abl_common.py": {
+     "sha256": "e33006197cdc4a8f96d69a989105fa075572fff5883b3d05bc13329ae99b459e",
+     "bytes": 17195
+    },
+    "analyze_und_abl_fixed_v1.py": {
+     "sha256": "b3f24e90062aa78c83d443c624c6a36921f62ae9cee899b2376477c352f6d9e8",
+     "bytes": 12288
+    },
+    "build/analysis_code_test_identity.log": {
+     "sha256": "df30a3ba993e3c04d5b2193b468127022b06f3d825f2519ca8259087a3b37d3a",
+     "bytes": 1870
+    },
+    "build/analysis_self_test_final.log": {
+     "sha256": "69bc91358530afad2c3b7924a23c968817cb5e1306d7865f674352b492e0d8a9",
+     "bytes": 831
+    },
+    "build/smoke_logs/coord.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/coord_r2.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/every.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/fshuf.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/launcher.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/nogate.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/ptv3z.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/raw.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/raw_r2.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/ws1.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/ws1_r2.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/ws2.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/ws3.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "ext_common.py": {
+     "sha256": "28df0f2d0cc695ef018c1ce845381bfa3eed6398d5afce701c7bda843ede1e41",
+     "bytes": 11779
+    },
+    "make_build_manifest_v1.py": {
+     "sha256": "6136c37f72f0de46164d130d36270c02e9c50e38571e2258461d193e42c08e4f",
+     "bytes": 2100
+    },
+    "replay_abl.py": {
+     "sha256": "b45702e317b6bd5670f5b50714e10c6e24c97136e1db46141c89e2dcb77e6e26",
+     "bytes": 24748
+    },
+    "run_abl_pipeline.py": {
+     "sha256": "57c7eaa538341941c219d5c35638ef976ea3c7db49316988a4c7e0e8f95e5f75",
+     "bytes": 6078
+    },
+    "score_actual.py": {
+     "sha256": "a789d580b6e1636acadccb35a5872cddacf4eb2d67d69cb242bdd7c5b2a407be",
+     "bytes": 7484
+    },
+    "tests/smoke_compare_v1.py": {
+     "sha256": "95ed42527c0b78b779266845175cf56842b1aeaf5385017928541a40544a2870",
+     "bytes": 3792
+    },
+    "tests/test_cpu_abl.py": {
+     "sha256": "62c1fc8e425f7b6747c1205c72d54bfed1eff114efe84a1127c33ba6261e1d85",
+     "bytes": 11797
+    },
+    "validate_abl.py": {
+     "sha256": "e358693e8bff86ab3c599b9c737593e0c59a09b91f79d32de770be758fa66d86",
+     "bytes": 7834
+    }
+   },
+   "output_bytes": {
+    "arms": 6140932,
+    "build": 91685
+   }
+  },
+  "bare_und_route_ext360_every_20261019_r1": {
+   "files": {
+    "build/arms_every.json": {
+     "sha256": "36813f0452d4147b071cce54baf672db5d4b8ec1746a9a0687c988e01678dde3",
+     "bytes": 1125
+    },
+    "build/build_every_pkg_v1.py": {
+     "sha256": "2655a3a6957edf7c6a2fdb282aa317e95399fe9ecdb1d3cc814b9e3e4c2a02b5",
+     "bytes": 15187
+    },
+    "build/smoke_logs/repost_smoke_every_i19_g4.log": {
+     "sha256": "dc302a0dfc82489bd565f79081f3ae685f4af37fd9f0fc11ac31a4c1727d0fa5",
+     "bytes": 1960
+    },
+    "build/smoke_logs/repost_smoke_every_i50_g6.log": {
+     "sha256": "0ff03104ef67c134d401f6617cbe4271e46dcfd24aafefd61eeec01de3ffa32d",
+     "bytes": 1960
+    },
+    "build/smoke_logs/smoke_i19.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/smoke_i50.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/smoke_i90.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "build/smoke_logs/smoke_i90b.log": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "expected_fp_val36.json": {
+     "sha256": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+     "bytes": 3087
+    },
+    "package_config.json": {
+     "sha256": "65d95ecb96c8c6971ea6c74a6bf92f0c233597a6101558efe3d34493d2d0dcce",
+     "bytes": 12776
+    },
+    "package_config_every_v1.json": {
+     "sha256": "c1c4b18d7444763c9ebdb80af0d0acfc4a1b168c043a3207e90ac7a1fa15a165",
+     "bytes": 13261
+    },
+    "run_every_capture_v1.py": {
+     "sha256": "e94e06e5260207a15181f816831c25fc8bb373ba3096ccdee85ee2943c491c38",
+     "bytes": 44200
+    },
+    "selection360.json": {
+     "sha256": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+     "bytes": 190747
+    },
+    "und_capture_worker_entry_v1.py": {
+     "sha256": "e459ba0b6175ca60d18ac6dc9ed14f014479e45d8036d1ae17ab404bac4edaf5",
+     "bytes": 19435
+    },
+    "und_runner_entry_v1.py": {
+     "sha256": "fb52a4ece7571e05d728fe95344891b076f812869c19784ab22022aeac5c9bf5",
+     "bytes": 38413
+    },
+    "und_support.py": {
+     "sha256": "08b5eaaf6a79175d55b1216028ae8552b098cee41d623d5a648f5bbe5a14daf6",
+     "bytes": 19686
+    },
+    "validate_every_v1.py": {
+     "sha256": "3aa5351a30c60eb0ced4fa8c85da757c2d5512fef58b33b476d0c5a112ce2b05",
+     "bytes": 7746
+    },
+    "writeoff_control.py": {
+     "sha256": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+     "bytes": 3467
+    }
+   },
+   "output_bytes": {
+    "build": 15266,
+    "smoke_runs": 82557013
+   }
+  },
+  "bare_und_ext360_rawframes_20261019_r1": {
+   "files": {
+    "build/diag_cmp_every_v1.py": {
+     "sha256": "ca9db5de2210cd4c7c445522885ad9e0b0bfd62721d5f5ee8fc58af8a7000df1",
+     "bytes": 1933
+    },
+    "build/diag_quat_v1.py": {
+     "sha256": "39dd009aca3ac4dbf365541ebeb16a957628c3f2d58e5dd8a3f4e6df08115855",
+     "bytes": 4768
+    },
+    "build/diag_quat_v2.py": {
+     "sha256": "50827a8e966ad1e9ea513281719a6846416fd281622794d9009ad459fecaf13b",
+     "bytes": 4826
+    },
+    "build/diag_quat_v3.py": {
+     "sha256": "cd2e389ce277f6a81e2c6b6038e48f193b8c142431b8651097a9095159252f07",
+     "bytes": 4933
+    },
+    "build/diag_render_v1.py": {
+     "sha256": "58f6c1e75614816ac5301b3284e7b07f0df350fbdce30b5882c389471acecbb1",
+     "bytes": 4645
+    },
+    "build/diag_render_v2.py": {
+     "sha256": "8779d3ccec35ae5ad14af27256fd7fd8913c469ca0ca148b97d2db915dde4fe2",
+     "bytes": 5071
+    },
+    "extract_every_frames_v1.py": {
+     "sha256": "ce0dd464dd5bbd366ee1e5f4a37611346f36312254fcd2ba983b655713afebef",
+     "bytes": 7466
+    },
+    "render_rawframes_v1.py": {
+     "sha256": "ac36baed7c88b19b895a5c13836b03054cfe81356649d8aac258cdcbf8f0c700",
+     "bytes": 21703
+    },
+    "run_rawframes_v1.py": {
+     "sha256": "9dd9a0408d4af0711519be806ffe7fe4642a875035243c9f7b029fb65774e91f",
+     "bytes": 7083
+    },
+    "smoke_frames_r2/4a669b0bca784e3ea28ef8defda5c2d0f20eccaed8b490265c47092c68ae28d4.json": {
+     "sha256": "00930697ccabd8b36a6e13ed71ec39e34a1585511a9f8cddcc1f0dd8c83fd82f",
+     "bytes": 13283
+    }
+   },
+   "output_bytes": {
+    "build": 150047,
+    "logs": 17602,
+    "sample_frames_r1": 625292,
+    "smoke_frames_every_r1": 10380637,
+    "smoke_frames_r1": 33183519
+   }
+  }
+ },
+ "read_only_sources": {
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_paper_ablations_20261012_r2/e1p1abl_worker_entry_v1.py": "1d8e9ec145925649b804c550c3a7dd49fe21fcaa6a79e7b7e08ae38b713f6cac",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_paper_ablations_20261012_r2/mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_paper_ablations_20261012_r2/p1_proposals_abl.py": "d36c0bec44ca025638148e699d3a7e888b1cc11aaac06bc10cae6937cdbe4a04",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_paper_ablations_20261012_r2/p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_paper_ablations_20261012_r2/ablation_arms.json": "78904087c988e17bf956842f08f79c4961e0348f77ad9a60722b122afcc48560",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code/scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/paper_ws_bank_20261012/ws_catalog.json": "c2eb5af64b0ed0146a05237cca86d8c21437622d2f3c499ecf6f5ec7bfa8d863",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_readout_20261007_r1/r4_proposal_replay_v1_1.py": "8b0d41fa23c08bd5719e758a0d495d713c58cc5197e6582c3d089a4586c0fe79",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_aabb_fix_e1p1_20261009_r1/cluster_diagnosis_r1/replay_clusters.py": "3e78c110b2a142bad9dd1d5d201686742b44104cd9a7ab44cfe5c79ccff41a4b",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/panel.json": "0a6c05717e52b9f0128eb1d64894e60edb52a2405a6b24283910711b6265963c",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_actual.py": "22bfb5f8c1cf7a6877dee06c30ecca1584305cdca586879d83f0eaf3e218388f",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/score_actual.py": "a789d580b6e1636acadccb35a5872cddacf4eb2d67d69cb242bdd7c5b2a407be",
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/ext_common.py": "28df0f2d0cc695ef018c1ce845381bfa3eed6398d5afce701c7bda843ede1e41"
+ }
+}

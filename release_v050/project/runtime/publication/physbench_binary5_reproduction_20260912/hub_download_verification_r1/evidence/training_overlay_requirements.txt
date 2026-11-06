@@ -1,0 +1,7 @@
+# Isolated additions to the already validated Torch 2.5 reconstruction runtime.
+# These pins reconstruct a runnable environment, not a claim of original pip-freeze identity.
+lightning-bolts==0.7.0
+pytorch-lightning==1.9.5
+roma==1.5.4
+accelerate==0.34.2
+h5py==3.11.0

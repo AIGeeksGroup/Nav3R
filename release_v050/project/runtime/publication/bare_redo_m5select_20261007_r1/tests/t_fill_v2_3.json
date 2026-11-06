@@ -1,0 +1,23 @@
+{
+ "ok": {
+  "exit": 0,
+  "written": true,
+  "last": "}"
+ },
+ "sensitivity": {
+  "exit": 1,
+  "written": false,
+  "last": "theta_q source is the rule-D-off sensitivity output / has theta_q null: not selectable"
+ },
+ "other_rule": {
+  "exit": 1,
+  "written": false,
+  "last": "RuntimeError: theta_q was selected with other bare outcomes / another confirmation rule; theta_q expected_confirm_rule / success_key differ from components"
+ },
+ "other_head": {
+  "exit": 1,
+  "written": false,
+  "last": "RuntimeError: rule-D flags were computed with another head checkpoint"
+ },
+ "PASS": true
+}

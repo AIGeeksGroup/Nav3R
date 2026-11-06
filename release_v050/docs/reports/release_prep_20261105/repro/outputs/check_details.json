@@ -1,0 +1,217 @@
+{
+ "summary": {
+  "numpy": "2.0.2",
+  "tex_sha256": "8c68c056e5c013c0fc95ad23d8c141a327f66aa3f4f65a732079749b6f389362",
+  "claims": 61,
+  "claim_numbers": 307,
+  "claims_missing": 0,
+  "logic": 20,
+  "logic_failed": 0,
+  "frozen": 418,
+  "frozen_failed": 0,
+  "coverage_left": 0
+ },
+ "claims_missing": [],
+ "logic": [
+  {
+   "statement": "also improves SR@0.25, Prox and SoftSPL",
+   "ok": true,
+   "evidence": {
+    "sr025": [
+     0.037,
+     0.018924302788844622,
+     0.05858987090367428
+    ],
+    "prox025": [
+     0.028,
+     0.00998003992015968,
+     0.04979809048464361
+    ],
+    "softspl": [
+     0.011479495407929015,
+     0.007001854520184657,
+     0.01652634237814589
+    ]
+   }
+  },
+  {
+   "statement": "collision rate unchanged",
+   "ok": true,
+   "evidence": [
+    6.264860149410843e-05,
+    -0.00015000160708509018,
+    0.0002695188058695987
+   ]
+  },
+  {
+   "statement": "re-running 360 episodes per system reproduced all 720 outcomes",
+   "ok": true,
+   "evidence": {
+    "n": 720,
+    "success_equal": 720,
+    "actions_equal": 713
+   }
+  },
+  {
+   "statement": "gain largest for chairs, absent for plants and sofas",
+   "ok": true,
+   "evidence": {
+    "bed": 3.6363636363636362,
+    "chair": 11.282051282051283,
+    "plant": 0.0,
+    "sofa": 0.0,
+    "toilet": 1.2048192771084338,
+    "tv_monitor": 4.444444444444445
+   }
+  },
+  {
+   "statement": "Raw RGB-D follows the same per-category pattern",
+   "ok": true,
+   "evidence": {
+    "bed": 4.242424242424243,
+    "chair": 14.358974358974358,
+    "plant": -0.6578947368421052,
+    "sofa": 0.53475935828877,
+    "toilet": 1.2048192771084338,
+    "tv_monitor": 2.2222222222222223
+   }
+  },
+  {
+   "statement": "chairs gain most on fixed trajectories",
+   "ok": true,
+   "evidence": {
+    "bed": 0.02667625436844351,
+    "chair": 0.06090842989316708,
+    "plant": 0.001215542829545363,
+    "sofa": 0.029555942081702757,
+    "toilet": -0.0032451337898272703,
+    "tv_monitor": -0.0035703777937605707
+   }
+  },
+  {
+   "statement": "fixed p < 1e-5",
+   "ok": true,
+   "evidence": 0.0
+  },
+  {
+   "statement": "navigation Holm: wrong scene p < 1e-4",
+   "ok": true,
+   "evidence": 0.0
+  },
+  {
+   "statement": "COORD and PTV3Z tie in navigation",
+   "ok": true,
+   "evidence": 0.036
+  },
+  {
+   "statement": "EPISODES WITHOUT AN INSERTION MATCH MTU3D IN EVERY ARM",
+   "ok": true,
+   "evidence": {
+    "NAV3R": 0,
+    "RAW": 0,
+    "EVERY": 0,
+    "NOGATE": 0,
+    "FSHUF": 0,
+    "WS1": 0,
+    "WS2": 0,
+    "WS3": 0,
+    "COORD": 0,
+    "PTV3Z": 0
+   }
+  },
+  {
+   "statement": "understanding: all Holm p < 0.005",
+   "ok": true,
+   "evidence": 0.00434
+  },
+  {
+   "statement": "wrong-scene and shuffled features fall below MTU3D (both protocols)",
+   "ok": true,
+   "evidence": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "statement": "309--315 active pairs with visible goals (Nav3R minus control and control minus MTU3D)",
+   "ok": true,
+   "evidence": {
+    "nav_minus_x": [
+     311,
+     313,
+     314,
+     315
+    ],
+    "x_minus_mtu3d": [
+     309,
+     312,
+     313,
+     314
+    ]
+   }
+  },
+  {
+   "statement": "every-observation understanding gain: both intervals exclude zero",
+   "ok": true,
+   "evidence": [
+    [
+     -0.021127328030042018,
+     -0.007609438149112276
+    ],
+    [
+     -0.03539548467050925,
+     -0.004460764243187234
+    ]
+   ]
+  },
+  {
+   "statement": "Raw and Nav3R level in navigation",
+   "ok": true,
+   "evidence": [
+    -0.004,
+    -0.015984015984015984,
+    0.007944389275074478
+   ]
+  },
+  {
+   "statement": "gate removal: SPL still improves over MTU3D",
+   "ok": true,
+   "evidence": [
+    0.015316812912711053,
+    0.004349793679423212,
+    0.026290716029136563
+   ]
+  },
+  {
+   "statement": "gate removal: gain over MTU3D not significant",
+   "ok": true,
+   "evidence": [
+    0.022,
+    -0.012012312914116521,
+    0.05465587044534413
+   ]
+  },
+  {
+   "statement": "gate removal halves the fixed gain",
+   "ok": true,
+   "evidence": 0.49217367079149144
+  },
+  {
+   "statement": "gate removal eliminates the active gain",
+   "ok": true,
+   "evidence": [
+    -0.03369807917579141,
+    0.026923025903590372
+   ]
+  },
+  {
+   "statement": "the Nav3R re-run reproduces the published fixed result",
+   "ok": true,
+   "evidence": 0.0001361912290131495
+  }
+ ],
+ "frozen_failed": [],
+ "coverage_left": []
+}

@@ -1,0 +1,75 @@
+{
+ "paper_version": "v049",
+ "files": 8193,
+ "bytes": 10021120089,
+ "by_kind_target": {
+  "archive/exclude": {
+   "files": 1,
+   "bytes": 1223709
+  },
+  "code/github": {
+   "files": 803,
+   "bytes": 14341104
+  },
+  "code/private_only": {
+   "files": 508,
+   "bytes": 5962313
+  },
+  "config/github": {
+   "files": 603,
+   "bytes": 43077696
+  },
+  "data/exclude": {
+   "files": 5674,
+   "bytes": 9491681270
+  },
+  "doc/github": {
+   "files": 129,
+   "bytes": 4909888
+  },
+  "ops/private_only": {
+   "files": 261,
+   "bytes": 5085219
+  },
+  "prereg/github": {
+   "files": 123,
+   "bytes": 484473
+  },
+  "prereg/private_only": {
+   "files": 2,
+   "bytes": 35557
+  },
+  "result/results_bundle": {
+   "files": 80,
+   "bytes": 2227058
+  },
+  "weights/hf_or_private": {
+   "files": 9,
+   "bytes": 452091802
+  }
+ },
+ "bulk_dirs": 175,
+ "bulk_bytes": 98515273669,
+ "sha_checks": {
+  "match": 6726,
+  "located_elsewhere": 1884,
+  "MISMATCH": 23,
+  "unresolved": 17,
+  "over_hash_limit": 1
+ },
+ "external_paths": 2993,
+ "external_classes": {
+  "external_dataset": 183,
+  "environment": 5,
+  "run_output": 1482,
+  "not_used_by_paper_arms": 7,
+  "external_weights": 2,
+  "lineage_record": 20,
+  "not_a_path": 1,
+  "package_reference": 4,
+  "wrong_scene_maps": 1212,
+  "no_live_reference": 77
+ },
+ "unclassified_live_references": 0,
+ "runtime_reachable_py": 95
+}

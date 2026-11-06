@@ -1,0 +1,76 @@
+{
+ "created": 1792446195.995318,
+ "frozen_manifest_untouched": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/BUILD_MANIFEST_20261019.json",
+ "frozen_manifest_sha256": "2842b8442036fd8fdc77f51ccee45b5329aa4873e1a69bbf37c1af4f8e7f4726",
+ "new_files_sha256": {
+  "bare_und_route_ext360_every_20261019_r1/validate_every_v1_1.py": "ac8e7cc58429ae22403fc34f55d93a0fcc75c039bf9259493123fc5271fe73f6",
+  "bare_und_route_ext360_every_20261019_r1/run_every_capture_v1_1.py": "c5348a042800524b251ac4703218454cc99790ab431efedd36d9fe0dc88f5ce1",
+  "bare_und_route_ext360_every_20261019_r1/package_config_every_v1_1.json": "4725bfc7a2c3963003997ca086f3b01a3a6afd88f2328caa03045eac92155aac",
+  "bare_und_route_ext360_every_20261019_r1/build/build_every_pkg_v1_1.py": "b4fe90d44f16877dcc7c5d89fca41bd56ac8ad260c3dc25231c0f0e31da62f8b",
+  "bare_und_route_ext360_every_20261019_r1/build/build_manifest_every_v1_1.json": "8d4e68457ffbd01d2233bbc4e8d1bbca0768bb100d0404b767bdea42ae08dba0",
+  "bare_und_route_ext360_every_20261019_r1/build/test_every_v1_1.py": "db2cdd9b0d18b6e862605181dfd1af521275def6fb71a9188c16e7aee99aa199",
+  "bare_und_route_ext360_every_20261019_r1/build/v1_1_tests/test_every_v1_1_r1.json": "803b71f09d711697e65481242ec78044fa3a624a087170998b9ce462a36b47ef",
+  "bare_und_route_ext360_every_20261019_r1/build/v1_1_tests/test_every_v1_1_chunk0008_g6.json": "83522683ac44323fd2ceef719f523bd674da2b6f9be5c9b9f10076a3c7edc594",
+  "bare_und_fixed_abl_ext360_20261019_r1/every_natives_v1_1.py": "8697d2a200e5d87615bfa56e76920a0f331988baeacd29e1f1c24e983e5023b3",
+  "bare_und_fixed_abl_ext360_20261019_r1/replay_abl_v1_1.py": "425bd62a2a486bdfa1e4f0adaa19ceffce2ca66e890489ebd8db39b6f860b6d5",
+  "bare_und_fixed_abl_ext360_20261019_r1/validate_abl_v1_1.py": "215164abc43273ef7b5451e406fab621d6cd0a107e11c37715d991d2b1f58cb6",
+  "bare_und_fixed_abl_ext360_20261019_r1/run_abl_pipeline_v1_1.py": "8217a660696fe622a0a094c065882bd46a11a567db158160444bc482432f678f",
+  "bare_und_fixed_abl_ext360_20261019_r1/replay_abl_v1_2.py": "d32b309e9d05cfb4833f2e6afd421537237c9e75b553d3040e6b3353cfe13df8",
+  "bare_und_fixed_abl_ext360_20261019_r1/run_abl_pipeline_v1_2.py": "9393be3be86fb23592f4ba415e3ac8f3762399224b3084f07164c2eebc9f4732",
+  "bare_und_fixed_abl_ext360_20261019_r1/build/build_readout_every_v1_1.py": "76e2f7d182ab074a26663f23863d4717f47599b874745526d9ee08a990fa729a",
+  "bare_und_fixed_abl_ext360_20261019_r1/build/build_manifest_readout_every_v1_1.json": "073408daaefbe50871aca323c5ae38de7f98ce321539edc694ff7e792a78e70d",
+  "bare_und_fixed_abl_ext360_20261019_r1/build/build_readout_every_v1_2.py": "173db83397ef8f66a9977e12bec588f72e1fb1a57204880c4000aebc5d3ae96c",
+  "bare_und_fixed_abl_ext360_20261019_r1/build/build_manifest_readout_every_v1_2.json": "8d7f46410f79d4d75a7337cae47b05d52f782a8d89a2e6e7fffa8c5d078c9966",
+  "bare_und_fixed_abl_ext360_20261019_r1/tests/test_every_pairs_v1_2.py": "da5041e0834eec604745249c8d8e194240e32687971bf8bc7abd07eb80fa3dd4",
+  "bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/every_pairs_v1_2/result.json": "d8450e5ab13778956aa1f5d78bd293740604f4b087bffe06bb4c098b83bf0643",
+  "bare_und_fixed_abl_ext360_20261019_r1/arms/smoke_every_v1_1_r1/status.json": "1941cd06f17f2b2bdc9e300c3bd618e19efe7de5d3e593820aac966d81ff639e",
+  "bare_und_fixed_abl_ext360_20261019_r1/arms/smoke_every_v1_2_r1/status.json": "0c9895d59dc7d8189bad5ebd049d5a0a8cc76701ea0c8c56ceebed4f2b874b77"
+ },
+ "diffs": {
+  "validate_every_v1.py -> validate_every_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs/validate_every_v1__to__validate_every_v1_1.diff",
+   "diff_sha256": "938b63f394e7f9b459f93e4d68d8bab2ebbcabd3885ab77db47f814b3c79f82b",
+   "changed_lines": 46
+  },
+  "run_every_capture_v1.py -> run_every_capture_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs/run_every_capture_v1__to__run_every_capture_v1_1.diff",
+   "diff_sha256": "0204d91e5d704c5ffd0bd881e5b92c74ad6f8eadd75fa6b9c5663c07195c8199",
+   "changed_lines": 32
+  },
+  "replay_abl.py -> replay_abl_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs/replay_abl__to__replay_abl_v1_1.diff",
+   "diff_sha256": "e2bd45f7f76a3ba12a5b57570623d37e4cbac2fa5ca1e95a0789bf56fe049440",
+   "changed_lines": 697
+  },
+  "replay_abl_v1_1.py -> replay_abl_v1_2.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs/replay_abl_v1_1__to__replay_abl_v1_2.diff",
+   "diff_sha256": "1b7a959a2359683ccccfa67ecd9387143c798ed44d6ee9838847311917611f64",
+   "changed_lines": 9
+  },
+  "validate_abl.py -> validate_abl_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs/validate_abl__to__validate_abl_v1_1.diff",
+   "diff_sha256": "a7f13281653961cebc221668ff63c3da18c760f652a785c4f096cdeae8640b52",
+   "changed_lines": 20
+  },
+  "run_abl_pipeline.py -> run_abl_pipeline_v1_1.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs/run_abl_pipeline__to__run_abl_pipeline_v1_1.diff",
+   "diff_sha256": "a5e03cb973872303d9d4f78f01bd455ef0fdf184632ab38a1fe92738c72597ac",
+   "changed_lines": 189
+  },
+  "run_abl_pipeline_v1_1.py -> run_abl_pipeline_v1_2.py": {
+   "diff_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/build/v1_1_tests/diffs/run_abl_pipeline_v1_1__to__run_abl_pipeline_v1_2.diff",
+   "diff_sha256": "8e9e436b13f7e1a19b9ae93ffaeb2a026b474e2dc017b75c00bf715a3b02642e",
+   "changed_lines": 11
+  }
+ },
+ "summary": {
+  "validate_every_v1_1.py": "natives / candidate sets / baseline answer recorded as diagnostics (counts + per-episode decision lists), never gates; gates = actions, decision steps, decision count, stop+steps, frame keys, schedule every_observation with 0 requests without commit, inflow complete (row per decision, inflow wherever the original had one, tx consistent); validated_v1_rule = what v1 would have said",
+  "run_every_capture_v1_1.py": "post uses validate_every_v1_1 -> every_validation_v1_1_<ts>.json; own config package_config_every_v1_1.json, status scheduler_status_v1_1.json, lock scheduler_v1_1.lock (refuses while v1 scheduler.lock exists; v1 status read only for history/retries); post_run -> completion_post_every_v1_1_<ts>.json; runs_needing_post accepts either version; repair has no GPU-memory wait; cleanup manifest semantic_support_deleted_v1_1_<ts>.json; scheduling / OOM / chunks / post order unchanged",
+  "every_natives_v1_1.py": "diagnose(z, hc): shapes / mask / per-array max diff / baseline-answer identity / within-v1-tolerance; never raises",
+  "replay_abl_v1_1.py": "every arm only; every-branch native check -> every_natives_v1_1.diagnose recorded as row field every_native_diag; original natives still fed to P1 and rows; validation records used are listed in arm_meta (SUPERSEDED by v1_2)",
+  "replay_abl_v1_2.py": "= v1_1 + every_pairs keeps only rows of episodes validated in the run's newest validation record (OOM-interrupted runs hold paired rows of unfinished episodes -> v1/v1_1 would stop on duplicate every pair)",
+  "validate_abl_v1_1.py": "every branch aggregates every_native_diag (decision counts, max diffs) instead of asserting max-diff dicts",
+  "run_abl_pipeline_v1_1.py": "every arm only, replay_abl_v1_1 + validate_abl_v1_1, tag v1_1_r1 (SUPERSEDED by v1_2)",
+  "run_abl_pipeline_v1_2.py": "every arm only, replay_abl_v1_2 + validate_abl_v1_1, tag v1_2_r1 -> arms/every_v1_2_r1"
+ }
+}

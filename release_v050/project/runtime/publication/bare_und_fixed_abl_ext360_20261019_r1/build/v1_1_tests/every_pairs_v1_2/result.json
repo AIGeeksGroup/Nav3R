@@ -1,0 +1,54 @@
+{
+ "v1_1": "AssertionError ('duplicate every pair', ('4a669b0bca784e3ea28ef8defda5c2d0f20eccaed8b490265c47092c68ae28d4', 0))",
+ "v1_2": {
+  "pairs": 6,
+  "runs": {
+   "4a669b0bca": "runB_chunk"
+  },
+  "validators": {
+   "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_every_20261019_r1/runs/und_every_chunk0000_g6": {
+    "file": "every_validation_1792443460.json",
+    "validator": "every_v1",
+    "sha256": "e40c694f1ba0250b7de62a7879f5bd0f2834fc590e16cbd5c82b0194a02bc557",
+    "validated_identities": 4
+   },
+   "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_every_20261019_r1/runs/und_every_chunk0012_g7": {
+    "file": "every_validation_1792444875.json",
+    "validator": "every_v1",
+    "sha256": "f2c86c2da79034210edfbfc4850ef7abed9a00010cf8fb73d520940c7c82295b",
+    "validated_identities": 4
+   },
+   "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_every_20261019_r1/runs/und_every_chunk0016_g6": {
+    "file": "every_validation_1792444776.json",
+    "validator": "every_v1",
+    "sha256": "b66b69adea2837728a637599e91a52d8f87c259a12a4fee6102280577a490088",
+    "validated_identities": 4
+   }
+  }
+ },
+ "production_glob": {
+  "pairs": 75,
+  "episodes": 12,
+  "validators": {
+   "und_every_chunk0000_g6": {
+    "file": "every_validation_1792443460.json",
+    "validator": "every_v1",
+    "sha256": "e40c694f1ba0250b7de62a7879f5bd0f2834fc590e16cbd5c82b0194a02bc557",
+    "validated_identities": 4
+   },
+   "und_every_chunk0012_g7": {
+    "file": "every_validation_1792444875.json",
+    "validator": "every_v1",
+    "sha256": "f2c86c2da79034210edfbfc4850ef7abed9a00010cf8fb73d520940c7c82295b",
+    "validated_identities": 4
+   },
+   "und_every_chunk0016_g6": {
+    "file": "every_validation_1792444776.json",
+    "validator": "every_v1",
+    "sha256": "b66b69adea2837728a637599e91a52d8f87c259a12a4fee6102280577a490088",
+    "validated_identities": 4
+   }
+  }
+ },
+ "passed": true
+}

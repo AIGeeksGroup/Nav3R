@@ -1,0 +1,54 @@
+{
+  "stage": "complete",
+  "arm": "raw",
+  "pid": 17184,
+  "started": 1792567178.2503526,
+  "smoke": false,
+  "child_pids": [
+    17277,
+    17278,
+    17279,
+    17280,
+    17281,
+    17282,
+    17283
+  ],
+  "episodes": 359,
+  "shards": 7,
+  "gpu5_free_at_start": 31372,
+  "validation": {
+    "passed": true,
+    "arm": "raw",
+    "kind": "raw",
+    "relaxations": [
+      "no recorded raw-map sha exists (the nav raw map was never captured): replaced by (i) rawframes sha256(pose+depth) == manifest key for every frame (rawframes package), (ii) per decision the ZPlusM-accepted attempts applied == the inflow committed merges (poses bitwise, asserted in the replay), (iii) every attempt consumed by the last slot",
+      "M5 protection on the raw map (mh_protect_update, NN realignment exact)"
+    ],
+    "episodes": 359,
+    "states": 2040,
+    "decisions": 2931,
+    "m0_checked_decisions": 3048,
+    "same_input_exact": true,
+    "native_equals_head_cache": true,
+    "panel_states_without_deployment_row": 0,
+    "point_selected_states": 349,
+    "arm_encode_failed_rows": 0,
+    "p1_reasons": {
+      "no_points_above_tau": 1290,
+      "persistence_pending": 326,
+      "proposal_wins": 633,
+      "below_theta_q": 659,
+      "no_cluster": 19,
+      "mtu3d_more_confident": 4
+    },
+    "every_native_max_abs_diff": null,
+    "coord_nn_dmax": null,
+    "rolled_back_merges": 4,
+    "policy_dependent": 0,
+    "raw_episode_summaries": 359,
+    "raw_attempts": 35432,
+    "raw_accepted": 35132,
+    "raw_rolled_back": 300
+  },
+  "finished": 1792574054.7865863
+}

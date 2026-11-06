@@ -1,0 +1,38 @@
+--- /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/run_abl_pipeline_v1_1.py	2026-10-19 21:32:31.449098965 +0000
++++ /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/run_abl_pipeline_v1_2.py	2026-10-19 21:39:05.631125483 +0000
+@@ -1,4 +1,7 @@
+-"""v1.1 (2026-10-19): = run_abl_pipeline.py (sha 57c7eaa5...) for the EVERY arm only, with replay_abl_v1_1.py / validate_abl_v1_1.py
++"""v1.2 (2026-10-19): = run_abl_pipeline_v1_1.py running replay_abl_v1_2.py (every_pairs restricted to validated episodes), default
++tag v1_2_r1 (-> arms/every_v1_2_r1).
++--- v1.1 docstring ---
++v1.1 (2026-10-19): = run_abl_pipeline.py (sha 57c7eaa5...) for the EVERY arm only, with replay_abl_v1_1.py / validate_abl_v1_1.py
+ (re-capture natives are a diagnostic), default tag v1_1_r1 (-> arms/every_v1_1_r1).  Other arms: frozen run_abl_pipeline.py.
+ --- v1 docstring ---
+ EXT360 fixed-trajectory understanding ablations (2026-10-19): one arm end to end, in a FRESH output directory per arm.
+@@ -25,7 +28,7 @@
+ import ext_common as EXT  # noqa: E402
+ import validate_abl_v1_1 as V  # noqa: E402  (v1.1)
+ 
+-LOCAL = ('abl_common.py', 'replay_abl_v1_1.py', 'validate_abl_v1_1.py', 'run_abl_pipeline_v1_1.py', 'every_natives_v1_1.py', 'ext_common.py', 'score_actual.py')
++LOCAL = ('abl_common.py', 'replay_abl_v1_2.py', 'validate_abl_v1_1.py', 'run_abl_pipeline_v1_2.py', 'every_natives_v1_1.py', 'ext_common.py', 'score_actual.py')
+ 
+ 
+ def sha(p):
+@@ -38,7 +41,7 @@
+ 
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument('--arm', required=True, choices=['every']); ap.add_argument('--nshards', type=int, default=8)
+-    ap.add_argument('--tag', default='v1_1_r1'); ap.add_argument('--smoke', default=''); ap.add_argument('--min-free-mib-per-shard', type=int, default=4200)
++    ap.add_argument('--tag', default='v1_2_r1'); ap.add_argument('--smoke', default=''); ap.add_argument('--min-free-mib-per-shard', type=int, default=4200)
+     ap.add_argument('--rawframes', default=str(A.RAWFRAMES / 'frames_r1')); ap.add_argument('--every-runs', default=str(A.EVERYPKG / 'runs/*_chunk*'))
+     a = ap.parse_args()
+     base = H / 'arms' / (f'smoke_{a.arm}_{a.tag}' if a.smoke else f'{a.arm}_{a.tag}')
+@@ -67,7 +70,7 @@
+                 assert sha(p) == h, ('pinned file drifted', p)
+         rep = base / 'replay'; rep.mkdir(); kids = []
+         for k in range(nsh):
+-            cmd = [sys.executable, '-B', str(H / 'replay_abl_v1_1.py'), '--arm', a.arm, '--route', 'ext360', '--panel', str(A.PANEL), '--components', str(A.READOUT / 'components.json'),
++            cmd = [sys.executable, '-B', str(H / 'replay_abl_v1_2.py'), '--arm', a.arm, '--route', 'ext360', '--panel', str(A.PANEL), '--components', str(A.READOUT / 'components.json'),
+                    '--out', str(rep / f'shard{k:02d}'), '--episodes', ','.join(ids), '--shard', str(k), '--nshards', str(nsh), '--rawframes', a.rawframes, '--every-runs', a.every_runs]
+             f = (rep / f'shard{k:02d}.log').open('x'); kids.append((subprocess.Popen(cmd, env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL), f))
+         status.update(stage='replay_running', child_pids=[c.pid for c, _ in kids], episodes=len(ids), shards=nsh, gpu5_free_at_start=free); save()

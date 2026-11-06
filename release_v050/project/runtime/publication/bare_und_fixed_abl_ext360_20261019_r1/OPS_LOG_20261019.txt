@@ -1,0 +1,24 @@
+2026-10-19T20:01:12Z lead: prereg FINAL_A 5f7d9d6d (manifest 2842b844, 54/54 code files re-verified, CPU tests ALL PASSED, self-test +2.66 exact). Launch STEP1 raw frames + STEP3 chain a; chain b after GPU5 check.
+2026-10-19T20:02:49Z lead: GPU5 free 33.1 GB < 33.6 GB start check -> chain b queued to start after chain a (pid 1491334) exits.
+2026-10-19T20:24:14Z lead: STEP1 frames finished; STEP2 EVERY schedule launched (default caps 4,0,4,4).
+2026-10-19T22:17:59Z lead: addendum A2 (47b422d4) frozen; repair done; v1_1 scheduler launched.
+2026-10-20T07:24:10Z lead_fixed_chain start (blocked r1 arms: fshuf coord ws1 ws2 ws3 had only a start-check status; never ran)
+2026-10-20T07:24:10Z launch fshuf tag r2 (run_abl_pipeline.py, GPU5 free 62624 MiB)
+2026-10-20T08:34:40Z fshuf tag r2 complete
+2026-10-20T08:34:41Z launch coord tag r2 (run_abl_pipeline.py, GPU5 free 61396 MiB)
+2026-10-20T10:19:05Z coord tag r2 complete
+2026-10-21T03:10:26Z lead: killed lead_fixed_chain_20261020.sh (pid 3927391; waiting since 10:19 for GPU5 >= 36 GB, other user holds ~61 GB; ws1 never launched); replaced by lead_fixed_chain_20261021.sh (adaptive nshards).
+2026-10-21T03:10:26Z lead_fixed_chain_20261021 start (supersedes lead_fixed_chain_20261020.sh, killed while waiting for GPU5 >= 36 GB; ws1 had not launched)
+2026-10-21T03:10:26Z launch ws1 tag r2 (run_abl_pipeline.py, nshards 5, GPU5 free 25915 MiB)
+2026-10-21T04:34:01Z ws1 tag r2 complete
+2026-10-21T04:34:01Z launch ws2 tag r2 (run_abl_pipeline.py, nshards 4, GPU5 free 22095 MiB)
+2026-10-21T06:06:18Z ws2 tag r2 complete
+2026-10-21T06:06:18Z launch ws3 tag r2 (run_abl_pipeline.py, nshards 5, GPU5 free 26533 MiB)
+2026-10-21T07:19:37Z ws3 tag r2 complete
+2026-10-21T07:19:38Z launch raw tag r1 (run_abl_pipeline.py, nshards 7, GPU5 free 31372 MiB)
+2026-10-21T09:14:14Z raw tag r1 complete
+2026-10-21T09:14:15Z launch every tag v1_2_r1 (run_abl_pipeline_v1_2.py, nshards 7, GPU5 free 31372 MiB)
+2026-10-21T10:25:07Z every tag v1_2_r1 complete
+2026-10-21T10:25:07Z lead_fixed_chain_20261021 DONE: all read-outs complete
+2026-10-21T10:33:38Z lead: all 10 arms validated (359 eps, 2040 states each); running the single prereg analysis -> analysis_r1 (r2 dirs for fshuf/coord/ws1-3, every_v1_2_r1 for every).
+2026-10-21T10:35:00Z lead: STEP7 cleanup of transient RAW frames after raw_r1 validation passed (prereg A3.7).

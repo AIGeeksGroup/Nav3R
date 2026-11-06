@@ -1,0 +1,111 @@
+--- /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_every_20261019_r1/run_every_capture_v1.py	2026-10-19 19:46:36.959708081 +0000
++++ /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_every_20261019_r1/run_every_capture_v1_1.py	2026-10-19 21:32:31.331093628 +0000
+@@ -1,4 +1,8 @@
+-"""EVERY re-capture scheduler (2026-10-19, bare_und_route_ext360_every_20261019_r1; prereg und_abl_prereg_20261019 s.2/3 EVERY):
++"""EVERY re-capture scheduler v1.1 (2026-10-19): = run_every_capture_v1.py (sha e94e06e5...) + the patches of
++build/build_every_pkg_v1_1.py (validate_every_v1_1: MTU3D natives are diagnostics; own config / status / lock / post-record names;
++CPU-only repair).  Everything else unchanged.
++--- v1 docstring ---
++EVERY re-capture scheduler (2026-10-19, bare_und_route_ext360_every_20261019_r1; prereg und_abl_prereg_20261019 s.2/3 EVERY):
+ copy of bare_und_route_ext360_20261011_r1/run_und_capture_v1_2.py (sha 5f99c6a4...) with the string patches listed in
+ build/build_manifest_every_v1.json: ZPlusM schedule every_observation (= nav ablation abl_everyobs); same 359+1 EXT360
+ identities, same chunks of 4, same unchanged runner / worker entries (byte copies); NO label / GT step (the original labels,
+@@ -60,9 +64,9 @@
+ CHUNK = 4
+ SHM = Path('/dev/shm/nav3r_und_every_ext360_20261019')
+ SEL_NAME = 'selection_smoke_old.json' if os.environ.get('NAV3R_EXT360_SMOKE_SELECTION') == '1' else 'selection360.json'  # EXT360: selection file of this package (smoke name only for the old-identity engineering smoke setup)
+-PKG_FILES = ('und_runner_entry_v1.py', 'und_capture_worker_entry_v1.py', 'und_support.py', 'writeoff_control.py', 'validate_every_v1.py',
++PKG_FILES = ('und_runner_entry_v1.py', 'und_capture_worker_entry_v1.py', 'und_support.py', 'writeoff_control.py', 'validate_every_v1.py', 'validate_every_v1_1.py',
+              SEL_NAME, 'expected_fp_val36.json', 'package_config.json')
+-CONFIG_NAME = 'package_config_every_v1.json'
++CONFIG_NAME = 'package_config_every_v1_1.json'
+ UPDATE_SCHEDULE = 'every_observation'  # EVERY: nav ablation abl_everyobs (ablation_arms.json update_schedule)
+ MIN_LAUNCH_FREE_MIB = 14336  # EVERY: >= 14 GiB free on the GPU at every launch
+ POST_MIN_FREE_MIB = 14336
+@@ -244,12 +248,12 @@
+     j = dict(post_version='every_v1')
+     try:
+         j['validation'] = validate_run(out, indices, kind=kind, require_post=False)
+-        sys.path.insert(0, str(P)); import validate_every_v1 as VE
++        sys.path.insert(0, str(P)); import validate_every_v1_1 as VE  # v1.1: natives are diagnostics
+         j['every'] = VE.validate_every(out, [episodes()[i]['identity_sha256'] for i in indices], kind=kind)
+         j['validated'] = bool(j['every']['validated'])
+     except Exception as e:  # noqa: BLE001 - recorded; the scheduler stops launching on a failed shard
+         j['validated'] = False; j['validation_error'] = repr(e)[:2000]
+-    vp = out / f'every_validation_{int(time.time())}.json'; assert not vp.exists()  # newest file wins in the read-out; never overwritten
++    vp = out / f'every_validation_v1_1_{int(time.time())}.json'; assert not vp.exists()  # newest file wins in the read-out; never overwritten
+     vp.write_text(json.dumps(dict(validated=j['validated'], validation=j.get('validation'), every=j.get('every'),
+                                   error=j.get('validation_error'), t=time.time()), indent=1, default=str))
+     if j['validated']:
+@@ -288,7 +292,7 @@
+         assert p.parent == out / 'semantic_support', p
+         pruned.append(dict(path=p.name, sha256=hashlib.sha256(p.read_bytes()).hexdigest(), bytes=p.stat().st_size))
+         p.unlink()
+-    (out / 'semantic_support_deleted.json').write_text(json.dumps(dict(rule='EVERY: all supports deleted after the validated every check (original supports reused)', files=pruned), indent=1))
++    (out / f'semantic_support_deleted_v1_1_{int(time.time())}.json').write_text(json.dumps(dict(rule='EVERY: all supports deleted after the validated every check (original supports reused)', files=pruned), indent=1))
+     fr = out / 'observed_frames'
+     n_files = sum(1 for _ in fr.rglob('*.npz')) if fr.exists() else 0
+     n_bytes = sum(f.stat().st_size for f in fr.rglob('*.npz')) if fr.exists() else 0
+@@ -479,7 +483,8 @@
+     """= run_redo_capture_v1.schedule (budget vs. the other users' recent peak, OOM re-queue of missing indices only),
+     manifest-order chunks (no shuffle).  A shard whose label / GT / validation fails is fatal (stop launching)."""
+     c = cfg()
+-    with (P / 'scheduler.lock').open('x') as f:
++    assert not (P / 'scheduler.lock').exists(), 'the v1 scheduler is still running (scheduler.lock): wait until it has exited'
++    with (P / 'scheduler_v1_1.lock').open('x') as f:
+         f.write(str(os.getpid()))
+     eps = episodes(); done = complete(); chs = chunks()
+     target = {a: min(len(eps), int(c['arms'][a].get('limit') or len(eps))) for a in arms}
+@@ -504,7 +509,7 @@
+         pending = []
+     state = dict(status='running', scheduler=Path(__file__).name, pid=os.getpid(), started=time.time(), arms=arms, panel_size=len(eps), panel_target=target,
+                  jobs=[], pending=len(pending), gpu_samples=[], other_hist={}, retries={}, oom_requeued=0)
+-    old = P / 'scheduler_status.json'
++    old = P / 'scheduler_status_v1_1.json' if (P / 'scheduler_status_v1_1.json').exists() else P / 'scheduler_status.json'  # v1 file read only
+     if old.exists():
+         try:
+             o = json.loads(old.read_text())
+@@ -593,13 +598,13 @@
+         done = complete()
+         state['gpu_samples'] = (state['gpu_samples'] + [dict(t=now, cards=[cards[g] for g in caps], ours={str(k): v for k, v in ours.items()})])[-240:]
+         state.update(updated=time.time(), pending=len(pending), active=len(active), completed={a: len(done[a]) for a in arms})
+-        save(P / 'scheduler_status.json', state)
++        save(P / 'scheduler_status_v1_1.json', state)
+         if pending or active:
+             time.sleep(30)
+     done = complete()
+     state.update(status='complete' if all(len(done[a]) >= target[a] for a in arms) and not failed else ('stopped' if (P / 'STOP_REQUEST').exists() else 'needs_diagnosis'),
+                  completed={a: len(done[a]) for a in arms}, finished=time.time())
+-    save(P / 'scheduler_status.json', state); (P / 'scheduler.lock').unlink(missing_ok=True)
++    save(P / 'scheduler_status_v1_1.json', state); (P / 'scheduler_v1_1.lock').unlink(missing_ok=True)
+     return int(state['status'] != 'complete')
+ 
+ 
+@@ -617,7 +622,7 @@
+         j = json.loads(cj.read_text())
+         if j.get('validated') or 'navigation_finished' not in j:
+             continue
+-        if any(json.loads(f.read_text()).get('validated') for f in d.glob('completion_post_v1_2_*.json')):
++        if any(json.loads(f.read_text()).get('validated') for pat in ('completion_post_v1_2_*.json', 'completion_post_every_v1_1_*.json') for f in d.glob(pat)):
+             continue
+         if not complete(d, j['arm'])[j['arm']]:
+             continue
+@@ -638,7 +643,7 @@
+     t0 = time.time()
+     j = post(rd, gpu, lj.get('kind', 'formal'), idx, cleanup_allowed=(rd.parent == P / 'runs'))
+     j.update(run=str(rd), indices=idx, gpu=int(gpu), gpu_free_mib_at_start=free, started=t0, finished=time.time(), scheduler=Path(__file__).name)
+-    save(rd / f'completion_post_v1_2_{int(t0)}.json', j)
++    save(rd / f'completion_post_every_v1_1_{int(t0)}.json', j)
+     return j
+ 
+ 
+@@ -660,8 +665,7 @@
+     if a.mode == 'repair':
+         res = {}
+         for rd in runs_needing_post():
+-            while gpu_free_mib(a.gpu) < POST_MIN_FREE_MIB:
+-                time.sleep(60)
++            pass  # v1.1: the EVERY post is CPU only (no GPU memory wait)
+             res[rd.name] = post_run(rd, a.gpu).get('validated')
+             print(json.dumps({rd.name: res[rd.name]}), flush=True)
+         sys.exit(0 if all(res.values()) else 1)

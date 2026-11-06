@@ -1,0 +1,181 @@
+task_name: train_mvsplat
+tags:
+- train
+- nav3r
+train: true
+test: false
+ckpt_path: null
+seed: 42
+data:
+  data_root: data
+  num_views: 8
+  num_views_val: 10
+  data_module:
+    _target_: stream3r.data.multiview_dust3r_datamodule.MultiViewDUSt3RDataModule
+    train_datasets:
+    - 12000 @ HM3D_Multi(allow_repeat=${data.allow_repeat}, split='train', ROOT="${data.data_root}/processed_hm3d/",
+      aug_crop=16, resolution=${data.resolution}, transform=ColorJitter, num_views=${data.num_views},
+      n_corres=${data.n_corres_train})
+    validation_datasets:
+    - 100 @ Co3d_Multiview(split='test', num_views=${data.num_views_val}, window_degree_range=360,
+      num_samples_per_window=100, ROOT='${data.data_root}/co3d_50_seqs_per_category_subset_processed',
+      resolution=(512, 384), seed=777)
+    - 100 @ MegaDepth_Multiview(split='val', num_views=${data.num_views_val}, window_size=${python_eval:"${data.num_views_val}
+      * 2"}, num_samples_per_window=100, ROOT='${data.data_root}/megadepth_processed',
+      resolution=(512, 336), seed=777)
+    - 100 @ ScanNetpp_Multiview(split='train', num_views=${data.num_views_val}, window_size=${python_eval:"${data.num_views_val}
+      * 2"}, num_samples_per_window=100, ROOT='${data.data_root}/scannetpp_processed',
+      resolution=(512, 384), seed=777)
+    - 100 @ ARKitScenes_Multiview(split='train', num_views=${data.num_views_val},
+      num_samples_per_window=10, ROOT='${data.data_root}/arkitscenes_processed', resolution=(512,
+      384), seed=777)
+    - 100 @ Habitat_Multiview(100_000, split='val', num_views=${data.num_views_val},
+      ROOT='${data.data_root}/habitat_processed', resolution=(512,384), seed=777)
+    batch_size_per_device: 1
+    batch_size_per_device_val: 1
+    num_workers: 8
+    pin_memory: true
+    num_workers_val: 1
+  resolution:
+  - - 518
+    - 392
+  - - 518
+    - 378
+  - - 518
+    - 336
+  - - 518
+    - 294
+  - - 518
+    - 252
+  - - 518
+    - 210
+  - - 518
+    - 140
+  - - 378
+    - 518
+  - - 336
+    - 518
+  - - 294
+    - 518
+  - - 252
+    - 518
+  - - 224
+    - 224
+  allow_repeat: true
+  n_corres_train: 0
+model:
+  _target_: stream3r.models.multiview_dust3r_module.MultiViewDUSt3RLitModule
+  pretrained: weights/nav3r/model_mvsplat_prior.safetensors
+  resume_from_checkpoint: ${ckpt_path}
+  eval_use_pts3d_from_local_head: true
+  train_criterion:
+    _target_: stream3r.loss.losses.CausalLoss
+    gradient_loss: grad
+    is_metric: false
+  validation_criterion:
+    _target_: stream3r.loss.losses.CausalLoss
+    gradient_loss: grad
+    is_metric: false
+  optimizer:
+    _target_: torch.optim.AdamW
+    _partial_: true
+    lr: 1.0e-05
+    betas:
+    - 0.9
+    - 0.95
+    weight_decay: 0.05
+  scheduler:
+    _target_: pl_bolts.optimizers.lr_scheduler.LinearWarmupCosineAnnealingLR
+    _partial_: true
+    warmup_epochs: 1
+    max_epochs: ${trainer.max_epochs}
+    eta_min: 1.0e-06
+    warmup_start_lr: 1.0e-06
+  net:
+    _target_: stream3r.models.stream3r.STream3R
+    in_chans: 5
+    freeze: backbone
+    hint_adapter_init_scale: 0.0
+  compile: false
+  pretrained_hint_gate_override: 0.005
+  use_nav3r: true
+  nav3r_prior_source: mvsplat
+  nav3r_anchor_overlap_min: 0.18
+  nav3r_anchor_overlap_points: 4096
+  nav3r_anchor_eval_candidates: 16
+  nav3r_anchor_indices:
+  - 0
+  - -1
+  nav3r_max_points: 120000
+  nav3r_min_point_weight: 0.2
+  nav3r_point_outlier_quantile: 0.99
+  nav3r_hint_dropout_prob: 0.1
+  anti_forgetting_weight: 0.0
+  nav3r_mvsplat_ckpt: mvsplat/checkpoints/re10k.ckpt
+  nav3r_mvsplat_encoder_cfg: mvsplat/config/model/encoder/costvolume_re10k.yaml
+  nav3r_mvsplat_resolution:
+  - 256
+  - 256
+  nav3r_mvsplat_near: 0.5
+  nav3r_mvsplat_far: 20.0
+callbacks:
+  model_checkpoint:
+    _target_: lightning.pytorch.callbacks.ModelCheckpoint
+    dirpath: ${paths.output_dir}/checkpoints
+    filename: '{epoch:03d}-{step:08d}'
+    monitor: train/loss
+    verbose: false
+    save_last: false
+    save_top_k: 1
+    mode: min
+    auto_insert_metric_name: false
+    save_weights_only: false
+    every_n_train_steps: null
+    train_time_interval: null
+    every_n_epochs: 1
+    save_on_train_epoch_end: null
+  early_stopping: null
+  model_summary: null
+  rich_progress_bar: null
+logger:
+  csv:
+    _target_: lightning.pytorch.loggers.csv_logs.CSVLogger
+    save_dir: ${paths.output_dir}
+    name: csv/
+    prefix: ''
+  wandb:
+    name: ${task_name}_${slurm_job_id}
+    project: nav3r
+trainer:
+  _target_: lightning.pytorch.trainer.Trainer
+  _convert_: partial
+  default_root_dir: ${paths.output_dir}
+  min_epochs: 1
+  max_epochs: 1
+  accelerator: gpu
+  devices: 1
+  check_val_every_n_epoch: 1
+  deterministic: false
+  plugins: null
+  strategy: auto
+  num_nodes: 1
+  sync_batchnorm: true
+  use_distributed_sampler: false
+  accumulate_grad_batches: 1
+  limit_val_batches: 0
+  num_sanity_val_steps: 0
+  precision: bf16-mixed
+  log_every_n_steps: 10
+  limit_train_batches: 100
+paths:
+  root_dir: .
+  data_dir: ${paths.root_dir}/data/
+  log_dir: ${paths.root_dir}/logs/
+  output_dir: ${hydra:runtime.output_dir}
+  work_dir: ${hydra:runtime.cwd}
+  run_folder_name: n050_f020_q099_g005_lr1e5_s100_v8
+extras:
+  ignore_warnings: false
+  enforce_tags: true
+  print_config: true
+slurm_job_id: 2

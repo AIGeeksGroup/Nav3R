@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "route": {
+    "name": "ext360",
+    "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+    "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection360.json",
+    "selection_sha256": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "selection_config_pin": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/runs/*_chunk*"
+  },
+  "episodes": 359,
+  "states": 2040,
+  "decisions": 2931,
+  "m0_checked_decisions": 3048,
+  "same_input_exact": true,
+  "native_equals_head_cache": true,
+  "panel_states_without_deployment_row": 0,
+  "point_selected_states": 318,
+  "rolled_back_merges": 4,
+  "policy_dependent": 0,
+  "merge": {
+    "shards": 8,
+    "deployment_rows": 2931,
+    "episode_markers": 359,
+    "source_files": {
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard00/deployment.jsonl": "01103dee9421d516464060395e99d5e2a70e510d5d815a324160e9c0a0bab93e",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard00/rows_shard00.jsonl": "6d95601eca616ed85683888322f5c2b21b2225ed265a07da4f66907e00ce7742",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard01/deployment.jsonl": "34cd1611dea43d3a2515fc76bc378aec832d2af0f1253262691e4872437ddffa",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard01/rows_shard01.jsonl": "529bad557fd8801021a36f14e3860096dfa96383e24b5286dae5bab256b0f2cb",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard02/deployment.jsonl": "5a9d93cc3834dfc360eed8a406932c7d3afef103450afd3d58c5fb4cb1ed545d",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard02/rows_shard02.jsonl": "7d70ad91a2e73a6942af0a20f234b2257fce70e35632562c802fd1f17a5ba92f",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard03/deployment.jsonl": "fb07578d2835538c363b19a982e08d69707a50f25955cad7db3c9c07699b4f20",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard03/rows_shard03.jsonl": "456048a3c9fdcece2c4392b834575441d6a20e2e5a6d3200ea1b6fd9d3ea447a",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard04/deployment.jsonl": "24c3fd761f7a1ce17caae52e1d5a11a3e50a1a4c73741ddff5a582d5953a92f0",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard04/rows_shard04.jsonl": "2972c89e90a18283686098bc7ea799049644d62e608f182cf79f03b34416fc02",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard05/deployment.jsonl": "382421015636571f3bdf885095a1baa9a211bafcf2de8ff52312a972fa96bd9b",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard05/rows_shard05.jsonl": "0fae1d08ac9ce9d44ee5cb399c07cebaaf54d65b7b6948dc88e7725a2a654f0c",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard06/deployment.jsonl": "aa7dea3cc26f19e360dccc42a3bd3cb9459e5653b290bdb584f664f510799ca1",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard06/rows_shard06.jsonl": "072e7ec7c993f691f94ee6d293777caef52edc666e06b1564d3f1c7750c92a0d",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard07/deployment.jsonl": "b7f47209bbfecc48e15dece35ee001222765f2259b1e644c062ded597e37fa41",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/replay_full_r1/shard07/rows_shard07.jsonl": "7ab452a6d716bfb81519c59e216139dc75b522a764ccee08715a34c97ee3af94"
+    },
+    "deployment_sha256": "48db0168f95870499627ae48e8b8b04f8cbc8998175e7346e4025286b8f5e8c1",
+    "rows_sha256": "133e0d3d15eff4800b9117ba5e8b37221539579d62b1e62ce6623f4039d26040"
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "cap_sup": {
+  "runs": true,
+  "policy": "nav3r_zplusm_mtu3d",
+  "point_control": "none",
+  "v183": false,
+  "write_disabled": true,
+  "capture_global_cloud": true,
+  "capture_local_memory": false,
+  "inflow_dump": true,
+  "head_cache_dump": true,
+  "recon_fix": "aspect",
+  "memory_evict": "lru",
+  "ptv3_conf_percentile": "5.0",
+  "ptv3_overcap": "uniform",
+  "stop_flags": [],
+  "worker_entry": "redo_capture_worker_entry_v1.py",
+  "description": "SUP145: REDO train600 capture: bare-driven trajectory (write-disabled point pipeline, asserted == bare MTU3D) under the fixed protocol + BFIX a+b + C0; per decision inflow (map-merge inputs + map sha) and slim identity-head cache; teacher labels on the re-baked navmesh"
+ }
+}

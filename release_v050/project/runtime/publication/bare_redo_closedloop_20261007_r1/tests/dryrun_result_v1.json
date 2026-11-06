@@ -1,0 +1,166 @@
+{
+ "ok": true,
+ "checks": {
+  "identical:redo_runner_entry_v1.py": {
+   "ok": true,
+   "info": "5ab0be69f676"
+  },
+  "identical:f3_head_infer.py": {
+   "ok": true,
+   "info": "352eff5a486b"
+  },
+  "identical:p1_proposals.py": {
+   "ok": true,
+   "info": "0a40ed5f75ac"
+  },
+  "identical:mh_policy_patch.py": {
+   "ok": true,
+   "info": "61a0593dd54d"
+  },
+  "identical:writeoff_control.py": {
+   "ok": true,
+   "info": "acd893145c52"
+  },
+  "identical:selection1000.json": {
+   "ok": true,
+   "info": "307ec8e44c23"
+  },
+  "identical:navfix_expected_fp.json": {
+   "ok": true,
+   "info": "bacfdeec6b1e"
+  },
+  "identical:depthspin_validate_v1.py": {
+   "ok": true,
+   "info": "9e6f738ee5ac"
+  },
+  "setup:analysis_pinned": {
+   "ok": true,
+   "info": [
+    "PREREG_REDO_CLOSEDLOOP_DRAFT_ZH.md",
+    "depthspin_validate_v1.py",
+    "redo_closedloop_compare_v1.py",
+    "redo_closedloop_validate_v1.py"
+   ]
+  },
+  "compile:components_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:f4_head_patch.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:e1_worker_entry_redo_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:f3_worker_entry_redo_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:p1_worker_entry_redo_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:run_redo_closedloop_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:redo_closedloop_validate_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:redo_closedloop_compare_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:smoke_driver_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:status_line_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:tests/test_dryrun_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:tests/test_f4_cpu_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:depthspin_validate_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "components:derive_arms==package_config": {
+   "ok": true,
+   "info": null
+  },
+  "components:maps==package_config": {
+   "ok": true,
+   "info": null
+  },
+  "f4:anchors_once": {
+   "ok": true,
+   "info": {
+    "        qfeat = baseline['mtu3d_query_features'][0": 1,
+    "        audit = dict(schema='nav3r-f3-head-fusion-": 1,
+    "                     decision_logits_exact_baselin": 1
+   }
+  },
+  "f4:module": {
+   "ok": true,
+   "info": "cbca04bd759d33de57e157b4741e30c44c034196414712a0d4d350d20b70d5b3"
+  },
+  "runner_dryrun:configured": {
+   "ok": true,
+   "info": "patched runner compiled: /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/tests/dryrun/patched_runner_configured.py 664669a0dfe754afde5ca1a1f6fb9387ce7def9bd95d6447f15a3e71579f1a6c"
+  },
+  "runner_dryrun:radius_inf": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_radius_inf.py c6ac3984678a727c146fe640cb300ee94a3e4b372ca0b18c2fb4744eb51ee03b"
+  },
+  "runner_dryrun:box": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_box.py 60a421852b39f135d67e14a73ec38884158092326157bb3ca2093675e3996dde"
+  },
+  "runner_dryrun:halfdiag": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_halfdiag.py 5f5a41f34d4398cf91a7f3526099a4b2fb1b1b868321aed92251595448931812"
+  },
+  "runner_dryrun:memid": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_memid.py b11bdc3f93fc3e4b1ac7d2316018d7c49a66cc6941ecf1b5908558ff5eb3e439"
+  },
+  "worker_dryrun:E1": {
+   "ok": true,
+   "info": "patched E1 worker compiled: fc0ef74724922067bc2c2246169b138b053ec35f4515e92b0ab918186a2b3691"
+  },
+  "worker_dryrun:head_q_dec": {
+   "ok": true,
+   "info": "patched head_q_dec worker compiled: 855401a5aceaf086e59423c8b069b2935b819851822750007dc6423f4bcc5d13"
+  },
+  "worker_dryrun:p3mh": {
+   "ok": true,
+   "info": "patched p3mh worker compiled: 2c220c01a4d4af35f91e45697ef9c34e58bcbd088515b200929011988e136dfd"
+  },
+  "grep:no_old_component_paths_or_values": {
+   "ok": true,
+   "info": {}
+  },
+  "scheduler:env": {
+   "ok": true,
+   "info": {
+    "E1": true,
+    "head_q_dec": true,
+    "p3mh": true
+   }
+  },
+  "scheduler:gpu5_refused": {
+   "ok": true,
+   "info": null
+  }
+ }
+}

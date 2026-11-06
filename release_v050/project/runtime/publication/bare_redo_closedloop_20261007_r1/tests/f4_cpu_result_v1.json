@@ -1,0 +1,59 @@
+{
+ "pack": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/packed/pack_00.pt",
+ "rows": 200,
+ "load_s": 3.1,
+ "torch": "2.5.0",
+ "device": "cpu",
+ "heads": [
+  {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+   "sha256": "5438dfc725d53319787214d004f43a1516c0e755a55a8a6585c2e518020c58b7",
+   "label": "components (package_config)",
+   "inputs": "qfeat+logit",
+   "theta_D": -54.21,
+   "rows": 200,
+   "real_candidates": 16866,
+   "old_minus_f4_max_abs": 0.011083602905273438,
+   "old_minus_f4_p99": 0.010591278076171873,
+   "old_minus_f4_median": 0.00475311279296875,
+   "train_minus_f4_max_abs": 0.0,
+   "f4_diag_minus_measured_max": 0.0,
+   "argmax_flips": 0,
+   "rule_d_override_flips": 0,
+   "rule_d_overrides_f4": 60,
+   "pass_train_equals_f4": true,
+   "pass_change_le_0p02": true,
+   "pass_diag_exact": true
+  },
+  {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/smoke/runs_strict/s_q_mlp_s42/best_head.pt",
+   "sha256": "b1861ed7e12a4bcff0e90e3668ecb8628224e31bd19dd78f03eec22c0ce5193f",
+   "label": "extra",
+   "inputs": "qfeat+logit",
+   "theta_D": null,
+   "rows": 200,
+   "real_candidates": 16866,
+   "old_minus_f4_max_abs": 5.7220458984375e-06,
+   "old_minus_f4_p99": 4.76837158203125e-06,
+   "old_minus_f4_median": 3.814697265625e-06,
+   "train_minus_f4_max_abs": 0.0,
+   "f4_diag_minus_measured_max": 0.0,
+   "argmax_flips": 0,
+   "rule_d_override_flips": 0,
+   "rule_d_overrides_f4": 0,
+   "pass_train_equals_f4": true,
+   "pass_change_le_0p02": true,
+   "pass_diag_exact": true
+  }
+ ],
+ "g0": {
+  "max": 0.00039386749267578125,
+  "median": 3.0994415283203125e-05,
+  "note": "frozen CPU forward (deployed code root) vs logits cached by the old GPU capture"
+ },
+ "native_dtype": [
+  "torch.float32"
+ ],
+ "forward_s": 12.9,
+ "ok": true
+}

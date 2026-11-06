@@ -1,0 +1,119 @@
+{
+ "schema": "nav3r-redo-closedloop-components/v1",
+ "status": "TEMPLATE",
+ "placeholder": false,
+ "HOWTO": [
+  "copy to components.json, fill every <...>, set status PRODUCTION (placeholder false), then: components_v1.py check components.json --deep; run_redo_closedloop_v1.py setup --components components.json --caps 10,0,10,10",
+  "every 'source' is REQUIRED for PRODUCTION: the value must equal the value stored at 'pointer' (dotted path) in that train-side artifact; its sha256 is pinned and re-checked at setup and by every shard",
+  "the confirmation rule is the SAME for all 3 arms (E1 included); stop flags apply to head_q_dec and p3mh only; E1 never gets M1/M2",
+  "constants tau 0.5 / minpts 30 / max_proposals 16, head family qfeat+logit/256, qfeat_rounding fp16 (F4) and point_preprocess are pre-fixed and asserted",
+  "memory_policy.value must equal one entry of mh_policy_patch.POLICY_SPECS plus its name (M5t09 if adopted on the train TA gate, else M0 = LRU 131072)"
+ ],
+ "filled_by": "<who>",
+ "filled_utc": "<YYYY-mm-ddTHH:MM:SSZ>",
+ "notes": "",
+ "confirm_rule": {
+  "value": {
+   "name": "<C0|radius|box|overlap|halfdiag|memid>",
+   "prm": "<number or null; omit for C0/memid>"
+  },
+  "source": {
+   "path": "<ABSOLUTE PATH of the train-side artifact: bare_redo_confirm_select_20261007_r1/stop_params.json (select_stop_params_v2_1 output)>",
+   "sha256": "<sha256 of that file>",
+   "pointer": "confirm_rule"
+  }
+ },
+ "bfix": "a+b",
+ "stop_flags_head_arms": {
+  "value": [
+   "--object-stop-rule",
+   "geometric",
+   "--object-stop-radius-m",
+   "<tau>",
+   "--object-stop-min-logit",
+   "<L, omit pair if none>",
+   "--object-confirmation-min-logit",
+   "<L_v, omit pair if none>"
+  ],
+  "source": {
+   "path": "<ABSOLUTE PATH of the train-side artifact: bare_redo_confirm_select_20261007_r1/stop_params.json>",
+   "sha256": "<sha256 of that file>",
+   "pointer": "runner_stop_flags"
+  }
+ },
+ "identity_head": {
+  "checkpoint": {
+   "path": "<ABSOLUTE PATH: bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s<median seed>/best_head.pt>",
+   "sha256": "<sha256>"
+  },
+  "checkpoint_source": {
+   "path": "<ABSOLUTE PATH of the train-side artifact: bare_redo_head_20261007_r1/strict_median_runs_v2_detail.json (optional)>",
+   "sha256": "<sha256 of that file>",
+   "pointer": "<pointer to the selected checkpoint path or sha>"
+  },
+  "inputs": "qfeat+logit",
+  "hidden": 256,
+  "qfeat_rounding": "fp16",
+  "theta_D": {
+   "value": "<float, full precision, not rounded>",
+   "source": {
+    "path": "<ABSOLUTE PATH of the train-side artifact: bare_redo_head_20261007_r1/dec_override/dec_override_calibration_v2.json>",
+    "sha256": "<sha256 of that file>",
+    "pointer": "<pointer to the chosen theta>"
+   }
+  }
+ },
+ "p1": {
+  "backbone_state": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt>",
+   "sha256": "<sha256>"
+  },
+  "pointsem_checkpoint": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt>",
+   "sha256": "<sha256>"
+  },
+  "verifier_checkpoint": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/verifier_v2_purity30/verifier_mlp_hand_ptv3.pt>",
+   "sha256": "<sha256>"
+  },
+  "calibration_json": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/verifier_v2_purity30/calibration.json>",
+   "sha256": "<sha256>"
+  },
+  "platt": {
+   "a": "<= calibration_json mtu3d_platt.a exactly>",
+   "b": "<= mtu3d_platt.b exactly>"
+  },
+  "theta_q": {
+   "value": "<float>",
+   "source": {
+    "path": "<ABSOLUTE PATH of the train-side artifact: bare_redo_p1_20261007_r1/runs/verifier_v2_purity30/theta_q.json>",
+    "sha256": "<sha256 of that file>",
+    "pointer": "theta_q"
+   }
+  },
+  "tau": 0.5,
+  "minpts": 30,
+  "max_proposals": 16
+ },
+ "memory_policy": {
+  "value": {
+   "name": "<M5t09 or M0>",
+   "kind": "<protect|lru>",
+   "cap": 131072,
+   "tau_keep": "<M5t09: 0.9>",
+   "budget": "<M5t09: 16384>"
+  },
+  "source": {
+   "path": "<ABSOLUTE PATH of the train-side artifact: bare_redo_m5select_20261007_r1/<adoption result json>>",
+   "sha256": "<sha256 of that file>",
+   "pointer": "<pointer to the adopted policy name or spec>"
+  }
+ },
+ "point_preprocess": {
+  "memory_evict": "lru",
+  "ptv3_conf_percentile": "5.0",
+  "ptv3_overcap": "uniform",
+  "recon_fix": "aspect"
+ }
+}

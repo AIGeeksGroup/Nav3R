@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "arm": "ws2",
+  "kind": "ws",
+  "relaxations": [
+    "no M5 protection update (nav skips it for wrong_scene); donor recorded per row",
+    "cache-reuse rule check as coord"
+  ],
+  "route": {
+    "name": "ext360",
+    "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+    "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection360.json",
+    "selection_sha256": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "selection_config_pin": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+    "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/runs/*_chunk*"
+  },
+  "episodes": 359,
+  "states": 2040,
+  "decisions": 2931,
+  "m0_checked_decisions": 3048,
+  "same_input_exact": true,
+  "native_equals_head_cache": true,
+  "panel_states_without_deployment_row": 0,
+  "point_selected_states": 42,
+  "arm_encode_failed_rows": 0,
+  "p1_reasons": {
+    "below_theta_q": 821,
+    "persistence_pending": 643,
+    "no_points_above_tau": 1317,
+    "no_cluster": 25,
+    "proposal_wins": 123,
+    "mtu3d_more_confident": 2
+  },
+  "every_native_max_abs_diff": null,
+  "coord_nn_dmax": null,
+  "rolled_back_merges": 4,
+  "policy_dependent": 0,
+  "merge": {
+    "shards": 4,
+    "deployment_rows": 2931,
+    "episode_markers": 359,
+    "source_files": {
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard00/deployment.jsonl": "afaddf12502ae79d17b54154274d64d275d78bb6eec410a79334758bc21be747",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard00/rows_shard00.jsonl": "45e1f9757c7b179444b215e4c3a58a5d1dcf5d5345d7054deab298bd57fbed2c",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard01/deployment.jsonl": "d0c87f5dc2a958fd0df1f55b936decc4480763ee7491443380ac204c772a2139",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard01/rows_shard01.jsonl": "f98cc261bf35e9f33031967f88a1729a2a41e3402f059c3cb548ea8843494971",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard02/deployment.jsonl": "fafbbeb62eb3504514b5a7e31e8a442c92ae3eaab61f14e2ec4f499edf1cc096",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard02/rows_shard02.jsonl": "31a5270c5beec0b7c86b12ac1d4f9ab050965b0c5877f207eac7182b22173687",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard03/deployment.jsonl": "0a3c9eeb96d90286b462040e5a1bc9dc8942139592f4e48e1dd261594a033055",
+      "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/arms/ws2_r2/replay/shard03/rows_shard03.jsonl": "09d63301b14804fbd332a1dc9f9b2a250369926f9ad6904d625fdf98a4024f5c"
+    },
+    "deployment_sha256": "6826e94edb11ffd0e31e0440b914be21d137139d3e3083d8e7a967479e13f571",
+    "rows_sha256": "6ca582cd87cbc9ef9d6038487c3c23928e04baabd88286f748898a322ae78927",
+    "arm_episodes": {
+      "rows": 359,
+      "sha256": "1ec5f7699f6787065f8369deef5f6454b5afb965f4f5c6ff867535260073eb9b"
+    }
+  }
+}

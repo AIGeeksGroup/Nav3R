@@ -1,0 +1,844 @@
+{
+  "schema": "nav3r-redo-train-capture-package-config/v1",
+  "created": "2026-10-07T10:46:14Z",
+  "runtime_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime",
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "provenance": {
+    "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json",
+    "file_sha256": "d4869e82a06a6f93980fc64366f3c26bb158c5c75621e6ed4665f0722eb85185",
+    "reference_frame": "bare_mtu3d",
+    "shared_task_adapter_sha256": null,
+    "synthetic_fixture": false,
+    "pipeline_smoke_only": false,
+    "selected_seed": 777,
+    "adapter_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+    "adapter_report_sha256": "09c0bc20c6f2047e6f57446efb0d2fc59c36ddb0f2e63401b0e750c5948139c4",
+    "adapter_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+    "adapter_checkpoint_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6",
+    "aggregate_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+    "aggregate_report_sha256": "ad798199d9e0fb8e5be7c935e2ccabd71ce31fd37189a011aafa6079da3e785a",
+    "mechanism_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+    "mechanism_report_sha256": "4ff73eb0395ad423b6aed7a74ad94ed7e04e539a7a0ba266c7adaf2cdab91b28",
+    "source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+    "teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+    "mechanism_evidence_source": "e4_offline_gate_evaluation",
+    "exploratory": true,
+    "confirmatory": false,
+    "selected_by": "exploratory_best_seed",
+    "preregistered_median_seed": 42,
+    "decision_change_gate_mode": "descriptive"
+  },
+  "point_pipeline_note": "v182b seed-777 provenance is used only to instantiate the point pipeline; its layer3->4 write is disabled (WriteControl), so the point branch output equals the frozen baseline before the F3 head",
+  "stop_flags": [],
+  "selection_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_train_capture_sup_20261007_r1/selection_sup145.json",
+  "split": "train",
+  "navfix_navmesh_settings": {
+    "agent_height": 1.41,
+    "agent_radius": 0.17,
+    "agent_max_climb": 0.1,
+    "cell_height": 0.05
+  },
+  "navfix_expected_fp": {
+    "1S7LAXRdDqK": {
+      "area": 60.652,
+      "n_vert": 1041,
+      "sha": "6e074be10dcb5608"
+    },
+    "1UnKg1rAb8A": {
+      "area": 41.191,
+      "n_vert": 603,
+      "sha": "90052d97e73a4bbb"
+    },
+    "1xGrZPxG1Hz": {
+      "area": 49.972,
+      "n_vert": 738,
+      "sha": "4e8b0ef6fdb00db9"
+    },
+    "226REUyJh2K": {
+      "area": 136.65,
+      "n_vert": 2001,
+      "sha": "af3bc9794aafb1f5"
+    },
+    "2Pc8W48bu21": {
+      "area": 138.113,
+      "n_vert": 2277,
+      "sha": "a0eb1b747c556579"
+    },
+    "3CBBjsNkhqW": {
+      "area": 140.172,
+      "n_vert": 2130,
+      "sha": "7b5c1ee82178d166"
+    },
+    "3XYAD64HpDr": {
+      "area": 34.124,
+      "n_vert": 783,
+      "sha": "05be0cebf6eb2118"
+    },
+    "4vwGX7U38Ux": {
+      "area": 44.508,
+      "n_vert": 879,
+      "sha": "d5601ac0fc028a54"
+    },
+    "5Kw4nGdqYtS": {
+      "area": 31.87,
+      "n_vert": 882,
+      "sha": "c563e14b9a192f42"
+    },
+    "5biL7VEkByM": {
+      "area": 203.688,
+      "n_vert": 2304,
+      "sha": "6d0a5e540328c490"
+    },
+    "6HRFAUDqpTb": {
+      "area": 64.986,
+      "n_vert": 1407,
+      "sha": "42f52e2f69ca0a65"
+    },
+    "6YtDG3FhNvx": {
+      "area": 36.813,
+      "n_vert": 711,
+      "sha": "78596155eb1861c6"
+    },
+    "6imZUJGRUq4": {
+      "area": 148.28,
+      "n_vert": 1434,
+      "sha": "4613bd0861c05dd2"
+    },
+    "741Fdj7NLF9": {
+      "area": 46.698,
+      "n_vert": 768,
+      "sha": "19fee7404ea34664"
+    },
+    "77mMEyxhs44": {
+      "area": 96.15,
+      "n_vert": 1755,
+      "sha": "f8219dbd47cd0c05"
+    },
+    "8B43pG641ff": {
+      "area": 113.049,
+      "n_vert": 2193,
+      "sha": "99318eea4f0a1df7"
+    },
+    "8wJuSPJ9FXG": {
+      "area": 31.093,
+      "n_vert": 843,
+      "sha": "452a54b916030516"
+    },
+    "92vYG1q49FY": {
+      "area": 80.914,
+      "n_vert": 1626,
+      "sha": "3c66cea1c5d88c53"
+    },
+    "9h5JJxM6E5S": {
+      "area": 50.381,
+      "n_vert": 1206,
+      "sha": "53a8e44588fe409e"
+    },
+    "ACZZiU6BXLz": {
+      "area": 38.14,
+      "n_vert": 861,
+      "sha": "e1d26be6640add2b"
+    },
+    "CQWES1bawee": {
+      "area": 83.242,
+      "n_vert": 1608,
+      "sha": "16b57f915ff2ed08"
+    },
+    "CthA7sQNTPK": {
+      "area": 55.008,
+      "n_vert": 999,
+      "sha": "0a9791a108495574"
+    },
+    "DBBESbk4Y3k": {
+      "area": 164.593,
+      "n_vert": 1491,
+      "sha": "52368a77fc2191bc"
+    },
+    "DNWbUAJYsPy": {
+      "area": 35.391,
+      "n_vert": 627,
+      "sha": "de3be2f6fda9dc94"
+    },
+    "DoSbsoo4EAg": {
+      "area": 43.559,
+      "n_vert": 765,
+      "sha": "8f996a764928c8e0"
+    },
+    "DqJKU7YU7dA": {
+      "area": 102.196,
+      "n_vert": 1911,
+      "sha": "3cfa8dcb79e021ce"
+    },
+    "DsEJeNPcZtE": {
+      "area": 95.593,
+      "n_vert": 1338,
+      "sha": "ca7b7363537bdbfa"
+    },
+    "E1NrAhMoqvB": {
+      "area": 120.063,
+      "n_vert": 1869,
+      "sha": "705f52bc8de84e6c"
+    },
+    "ENiCjXWB6aQ": {
+      "area": 87.148,
+      "n_vert": 1422,
+      "sha": "cccb2d9f3d660431"
+    },
+    "FRQ75PjD278": {
+      "area": 31.0,
+      "n_vert": 687,
+      "sha": "08a198fcc00c163e"
+    },
+    "FnDDfrBZPhh": {
+      "area": 60.027,
+      "n_vert": 1167,
+      "sha": "5c36c5d47c860563"
+    },
+    "GGBvSFddQgs": {
+      "area": 86.02,
+      "n_vert": 1725,
+      "sha": "3a3b3cdf5cc67180"
+    },
+    "GPyDUnjwZQy": {
+      "area": 41.257,
+      "n_vert": 744,
+      "sha": "43a5d2bc7bfc7ceb"
+    },
+    "GTV2Y73Sn5t": {
+      "area": 53.696,
+      "n_vert": 1038,
+      "sha": "fe21b04359e2a827"
+    },
+    "GsQBY83r3hb": {
+      "area": 63.335,
+      "n_vert": 846,
+      "sha": "3ca063edd7aeb4f3"
+    },
+    "GtM3JtRvvvR": {
+      "area": 74.268,
+      "n_vert": 1137,
+      "sha": "93d5e13b5ba2cdeb"
+    },
+    "H8rQCnvBgo6": {
+      "area": 48.097,
+      "n_vert": 744,
+      "sha": "29981378282bb1b7"
+    },
+    "HZ2iMMBsBQ9": {
+      "area": 52.006,
+      "n_vert": 1017,
+      "sha": "fd2c2f4bbe2e365c"
+    },
+    "HeSYRw7eMtG": {
+      "area": 97.128,
+      "n_vert": 1485,
+      "sha": "7e78a700e1bf34d2"
+    },
+    "HfMobPm86Xn": {
+      "area": 138.216,
+      "n_vert": 2229,
+      "sha": "b26f7609890241d2"
+    },
+    "HkseAnWCgqk": {
+      "area": 65.133,
+      "n_vert": 1050,
+      "sha": "abecf52e780f723d"
+    },
+    "HxmXPBbFCkH": {
+      "area": 47.783,
+      "n_vert": 1002,
+      "sha": "44f964e09e842540"
+    },
+    "JNiWU5TZLtt": {
+      "area": 90.247,
+      "n_vert": 1779,
+      "sha": "f5bdba96ad908d57"
+    },
+    "Jfyvj3xn2aJ": {
+      "area": 47.354,
+      "n_vert": 1125,
+      "sha": "bfc679ec14feb772"
+    },
+    "JptJPosx1Z6": {
+      "area": 186.274,
+      "n_vert": 2712,
+      "sha": "d7cd7b5374c7b863"
+    },
+    "KjZrPggnHm8": {
+      "area": 111.657,
+      "n_vert": 1980,
+      "sha": "e28524461cccaeaf"
+    },
+    "L5QEsaVqwrY": {
+      "area": 212.457,
+      "n_vert": 2913,
+      "sha": "60ee4f41eb1d955e"
+    },
+    "LVgQNuK8vtv": {
+      "area": 68.289,
+      "n_vert": 1560,
+      "sha": "f49d0e9902a92e15"
+    },
+    "LcAd9dhvVwh": {
+      "area": 181.824,
+      "n_vert": 2076,
+      "sha": "6a6bd9b1d29dcd8a"
+    },
+    "MVVzj944atG": {
+      "area": 29.801,
+      "n_vert": 663,
+      "sha": "9536c32df6e0cb29"
+    },
+    "NEVASPhcrxR": {
+      "area": 111.02,
+      "n_vert": 2148,
+      "sha": "03b51b722795edaf"
+    },
+    "NGyoyh91xXJ": {
+      "area": 47.159,
+      "n_vert": 1047,
+      "sha": "c675286986215158"
+    },
+    "NPHxDe6VeCc": {
+      "area": 92.265,
+      "n_vert": 1716,
+      "sha": "319d195beae72556"
+    },
+    "NtnvZSMK3en": {
+      "area": 48.894,
+      "n_vert": 1077,
+      "sha": "c89797935eb4460c"
+    },
+    "PE6kVEtrxtj": {
+      "area": 47.394,
+      "n_vert": 897,
+      "sha": "d948847a49ffc943"
+    },
+    "PPTLa8SkUfo": {
+      "area": 166.339,
+      "n_vert": 2382,
+      "sha": "fe05c22a27c2f336"
+    },
+    "QN2dRqwd84J": {
+      "area": 55.364,
+      "n_vert": 1248,
+      "sha": "f571998e23894293"
+    },
+    "QVAA6zecMHu": {
+      "area": 26.156,
+      "n_vert": 621,
+      "sha": "609d7272220d451c"
+    },
+    "R9fYpvCUkV7": {
+      "area": 133.071,
+      "n_vert": 1404,
+      "sha": "17e637f337054b2d"
+    },
+    "RTV2n6fXB2w": {
+      "area": 28.991,
+      "n_vert": 714,
+      "sha": "20f3807158f3152a"
+    },
+    "RaYrxWt5pR1": {
+      "area": 35.461,
+      "n_vert": 585,
+      "sha": "eb42eab1965992cd"
+    },
+    "S7uMvxjBVZq": {
+      "area": 65.936,
+      "n_vert": 1248,
+      "sha": "1d8f85d1b18c1846"
+    },
+    "SgkmkWjjmDJ": {
+      "area": 62.738,
+      "n_vert": 1191,
+      "sha": "60fbae9b5a4c66ea"
+    },
+    "TSJmdttd2GV": {
+      "area": 55.865,
+      "n_vert": 1392,
+      "sha": "efc45b7d325b7965"
+    },
+    "TYDavTf8oyy": {
+      "area": 110.17,
+      "n_vert": 1659,
+      "sha": "b752909fda2fd5fa"
+    },
+    "U3oQjwTuMX8": {
+      "area": 137.744,
+      "n_vert": 2136,
+      "sha": "0a4640467125a59b"
+    },
+    "URjpCob8MGw": {
+      "area": 114.463,
+      "n_vert": 1707,
+      "sha": "0ae4aedcd2185952"
+    },
+    "UuwwmrTsfBN": {
+      "area": 189.764,
+      "n_vert": 2727,
+      "sha": "a70d0c1d102fcc48"
+    },
+    "VSxVP19Cdyw": {
+      "area": 59.391,
+      "n_vert": 990,
+      "sha": "d288914fe2e2ebfa"
+    },
+    "VoVGtfYrpuQ": {
+      "area": 69.548,
+      "n_vert": 1308,
+      "sha": "dad4e4e6b422c3f1"
+    },
+    "W16Bm4ysK8v": {
+      "area": 71.418,
+      "n_vert": 1287,
+      "sha": "b77847950b32071a"
+    },
+    "W9YAR9qcuvN": {
+      "area": 28.414,
+      "n_vert": 549,
+      "sha": "44bfcc2c4c659247"
+    },
+    "WhNyDTnd9g5": {
+      "area": 66.746,
+      "n_vert": 1200,
+      "sha": "0a43f8beffcd8494"
+    },
+    "Wo6kuutE9i7": {
+      "area": 35.613,
+      "n_vert": 780,
+      "sha": "5927d98e0f9a8fb7"
+    },
+    "X6Pct1msZv5": {
+      "area": 33.319,
+      "n_vert": 666,
+      "sha": "06717bcd2721cf14"
+    },
+    "XVSZJAtHKdi": {
+      "area": 191.144,
+      "n_vert": 2373,
+      "sha": "b4a8a5aac1caaa2c"
+    },
+    "XYyR54sxe6b": {
+      "area": 32.462,
+      "n_vert": 741,
+      "sha": "8d850952ba979c51"
+    },
+    "XfUxBGTFQQb": {
+      "area": 25.626,
+      "n_vert": 618,
+      "sha": "f35bec81aba43c9a"
+    },
+    "XiJhRLvpKpX": {
+      "area": 291.727,
+      "n_vert": 5268,
+      "sha": "2781d1d638222f59"
+    },
+    "YHmAkqgwe2p": {
+      "area": 27.127,
+      "n_vert": 582,
+      "sha": "a2e0de68d375eeb3"
+    },
+    "YJDUB7hWg9h": {
+      "area": 55.835,
+      "n_vert": 702,
+      "sha": "b0390d60e53bb273"
+    },
+    "YMNvYDhK8mB": {
+      "area": 70.521,
+      "n_vert": 1407,
+      "sha": "b79dd14930828f9c"
+    },
+    "YY8rqV6L6rf": {
+      "area": 38.41,
+      "n_vert": 708,
+      "sha": "4fe848e7762b6b64"
+    },
+    "YmWinf3mhb5": {
+      "area": 22.693,
+      "n_vert": 507,
+      "sha": "2ed386f90baa830f"
+    },
+    "Z2DQddYp1fn": {
+      "area": 96.276,
+      "n_vert": 1701,
+      "sha": "0cf175b733d02568"
+    },
+    "ZNanfzgCdm3": {
+      "area": 41.782,
+      "n_vert": 594,
+      "sha": "817239faa228ed28"
+    },
+    "aRKASs4e8j1": {
+      "area": 79.697,
+      "n_vert": 822,
+      "sha": "3c57014d7acec525"
+    },
+    "b3WpMbPFB6q": {
+      "area": 113.854,
+      "n_vert": 2097,
+      "sha": "e35a3234a3c48161"
+    },
+    "bB6nKqfsb1z": {
+      "area": 194.17,
+      "n_vert": 2103,
+      "sha": "691d6dba81c1c3cc"
+    },
+    "bHKTDQFJxTw": {
+      "area": 207.012,
+      "n_vert": 1797,
+      "sha": "b13344108d210f7b"
+    },
+    "bdp1XNEdvmW": {
+      "area": 43.16,
+      "n_vert": 735,
+      "sha": "064b82e525250574"
+    },
+    "ceJTwFNjqCt": {
+      "area": 60.308,
+      "n_vert": 1071,
+      "sha": "564c5ce830b793a7"
+    },
+    "dQrLTxHvLXU": {
+      "area": 51.715,
+      "n_vert": 1167,
+      "sha": "c2277e59de1a7919"
+    },
+    "erXNfWVjqZ8": {
+      "area": 97.442,
+      "n_vert": 1278,
+      "sha": "7ebda0bb8843f13c"
+    },
+    "fK2vEV32Lag": {
+      "area": 23.785,
+      "n_vert": 657,
+      "sha": "980dbe8425d65a32"
+    },
+    "fRZhp6vWGw7": {
+      "area": 97.545,
+      "n_vert": 1728,
+      "sha": "fe1c54d53ffb7692"
+    },
+    "fxbzYAGkrtm": {
+      "area": 116.653,
+      "n_vert": 1632,
+      "sha": "2e24ee6730cf82e5"
+    },
+    "g7hUFVNac26": {
+      "area": 184.706,
+      "n_vert": 3102,
+      "sha": "c3229fbe50f113b7"
+    },
+    "g8Xrdbe9fir": {
+      "area": 69.016,
+      "n_vert": 693,
+      "sha": "32aeb7fc5909e7c7"
+    },
+    "gQ3xxshDiCz": {
+      "area": 34.732,
+      "n_vert": 717,
+      "sha": "199cee629b958da4"
+    },
+    "gQgtJ9Stk5s": {
+      "area": 74.825,
+      "n_vert": 1986,
+      "sha": "8d357bb9e249fd42"
+    },
+    "ggNAcMh8JPT": {
+      "area": 91.746,
+      "n_vert": 1347,
+      "sha": "a1e6a6340c3aa69b"
+    },
+    "gjhYih4upQ9": {
+      "area": 105.612,
+      "n_vert": 1074,
+      "sha": "291b09f9e2b39c55"
+    },
+    "gmuS7Wgsbrx": {
+      "area": 262.452,
+      "n_vert": 2739,
+      "sha": "2873eb83b46c98cd"
+    },
+    "h6nwVLpAKQz": {
+      "area": 31.949,
+      "n_vert": 699,
+      "sha": "001f90e2666df693"
+    },
+    "hWDDQnSDMXb": {
+      "area": 145.005,
+      "n_vert": 2160,
+      "sha": "2092298e765442ac"
+    },
+    "iKFn6fzyRqs": {
+      "area": 67.436,
+      "n_vert": 1281,
+      "sha": "3722883facb6fd66"
+    },
+    "iLDo95ZbDJq": {
+      "area": 84.901,
+      "n_vert": 1308,
+      "sha": "e16ff5f176a06b73"
+    },
+    "iePHCSf119p": {
+      "area": 60.263,
+      "n_vert": 1005,
+      "sha": "1e4147108a4c52c6"
+    },
+    "iigzG1rtanx": {
+      "area": 225.065,
+      "n_vert": 2319,
+      "sha": "0d753ad37cecc24f"
+    },
+    "ixTj1aTMup2": {
+      "area": 76.518,
+      "n_vert": 1527,
+      "sha": "744c965e21504a7d"
+    },
+    "j2EJhFEQGCL": {
+      "area": 203.637,
+      "n_vert": 2835,
+      "sha": "142c896eb47b785a"
+    },
+    "j6fHrce9pHR": {
+      "area": 216.977,
+      "n_vert": 2331,
+      "sha": "2629683e5f4959fa"
+    },
+    "kA2nG18hCAr": {
+      "area": 151.209,
+      "n_vert": 1704,
+      "sha": "2b230331655b38a9"
+    },
+    "kJxT5qssH4H": {
+      "area": 39.066,
+      "n_vert": 759,
+      "sha": "dcd653725106c051"
+    },
+    "mt9H8KcxRKD": {
+      "area": 153.529,
+      "n_vert": 2598,
+      "sha": "a1c71ce78c5734c2"
+    },
+    "nACV8wLu1u5": {
+      "area": 69.154,
+      "n_vert": 1218,
+      "sha": "1bf10133854199bd"
+    },
+    "nGhNxKrgBPb": {
+      "area": 146.847,
+      "n_vert": 1773,
+      "sha": "3bfd3b249a3ea003"
+    },
+    "nS8T59Aw3sf": {
+      "area": 39.732,
+      "n_vert": 915,
+      "sha": "f6f3036e1ad4f1ea"
+    },
+    "oEPjPNSPmzL": {
+      "area": 30.304,
+      "n_vert": 552,
+      "sha": "2d242025a4a8934e"
+    },
+    "oPj9qMxrDEa": {
+      "area": 60.376,
+      "n_vert": 867,
+      "sha": "deb0676d0f5de800"
+    },
+    "oStKKWkQ1id": {
+      "area": 64.631,
+      "n_vert": 1020,
+      "sha": "4239225560f63734"
+    },
+    "oahi4u45xMf": {
+      "area": 54.41,
+      "n_vert": 894,
+      "sha": "aeebb2685951ef39"
+    },
+    "ooq3SnvC79d": {
+      "area": 70.388,
+      "n_vert": 1365,
+      "sha": "3c923dba66119a73"
+    },
+    "pcpn6mFqFCg": {
+      "area": 43.512,
+      "n_vert": 972,
+      "sha": "efc2f8e9eaf88a4a"
+    },
+    "qZ4B7U6XE5Y": {
+      "area": 51.732,
+      "n_vert": 1023,
+      "sha": "5f75a64f2d3b8720"
+    },
+    "qgZhhx1MpTi": {
+      "area": 50.677,
+      "n_vert": 1005,
+      "sha": "e9592be10fb8638a"
+    },
+    "qk9eeNeR4vw": {
+      "area": 69.061,
+      "n_vert": 1059,
+      "sha": "bff72bdb067dc772"
+    },
+    "qz3829g1Lzf": {
+      "area": 49.901,
+      "n_vert": 1119,
+      "sha": "d1841805949f2987"
+    },
+    "sX9xad6ULKc": {
+      "area": 86.24,
+      "n_vert": 1311,
+      "sha": "3606371805a63b7c"
+    },
+    "u5atqC7vRCY": {
+      "area": 79.696,
+      "n_vert": 1548,
+      "sha": "8ff17d28ff14bffc"
+    },
+    "u9rPN5cHWBg": {
+      "area": 75.569,
+      "n_vert": 1521,
+      "sha": "452792fe89c7a819"
+    },
+    "v7DzfFFEpsD": {
+      "area": 104.21,
+      "n_vert": 1686,
+      "sha": "4ebc5fe46f631412"
+    },
+    "vDfkYo5VqEQ": {
+      "area": 46.299,
+      "n_vert": 840,
+      "sha": "26f744ca649a814b"
+    },
+    "vLpv2VX547B": {
+      "area": 73.659,
+      "n_vert": 1587,
+      "sha": "d250cc18d0ae6344"
+    },
+    "w8GiikYuFRk": {
+      "area": 66.614,
+      "n_vert": 1032,
+      "sha": "5fdef9de9e529e4c"
+    },
+    "wPLokgvCnuk": {
+      "area": 38.553,
+      "n_vert": 813,
+      "sha": "cd89e578c5599b73"
+    },
+    "wsAYBFtQaL7": {
+      "area": 96.19,
+      "n_vert": 1503,
+      "sha": "28388de9e0078fc3"
+    },
+    "xAHnY3QzFUN": {
+      "area": 71.779,
+      "n_vert": 1137,
+      "sha": "f7dcd5717cf47082"
+    },
+    "xWvSkKiWQpC": {
+      "area": 67.081,
+      "n_vert": 1560,
+      "sha": "6d941ad3bfdc27aa"
+    },
+    "xgLmjqzoAzF": {
+      "area": 107.14,
+      "n_vert": 1992,
+      "sha": "9fae18ded5fef6fa"
+    },
+    "yHLr6bvWsVm": {
+      "area": 41.631,
+      "n_vert": 789,
+      "sha": "03a272a4969da320"
+    },
+    "yX5efd48dLf": {
+      "area": 49.176,
+      "n_vert": 990,
+      "sha": "f94d7682b9fb82d1"
+    },
+    "zUG6FL9TYeR": {
+      "area": 123.961,
+      "n_vert": 1743,
+      "sha": "e3849acef67c97ff"
+    },
+    "zepmXAdrpjR": {
+      "area": 67.818,
+      "n_vert": 1164,
+      "sha": "49045daf12f0ccd6"
+    }
+  },
+  "arms": {
+    "cap_sup": {
+      "runs": true,
+      "policy": "nav3r_zplusm_mtu3d",
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "capture_global_cloud": true,
+      "capture_local_memory": false,
+      "inflow_dump": true,
+      "head_cache_dump": true,
+      "recon_fix": "aspect",
+      "memory_evict": "lru",
+      "ptv3_conf_percentile": "5.0",
+      "ptv3_overcap": "uniform",
+      "stop_flags": [],
+      "worker_entry": "redo_capture_worker_entry_v1.py",
+      "description": "SUP145: REDO train600 capture: bare-driven trajectory (write-disabled point pipeline, asserted == bare MTU3D) under the fixed protocol + BFIX a+b + C0; per decision inflow (map-merge inputs + map sha) and slim identity-head cache; teacher labels on the re-baked navmesh"
+    }
+  },
+  "allowed_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "max_point_jobs_per_gpu": {
+    "4": 10,
+    "5": 0,
+    "6": 10,
+    "7": 10
+  },
+  "min_free_mib": 8192,
+  "job_mib": {
+    "cap_sup": 12500,
+    "cap_train": 12500
+  },
+  "margin_mib": 2560,
+  "other_window_s": 7200,
+  "other_floor_mib": {
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "max_retries": 3,
+  "depthspin": {
+    "depth_clip_planes": "habitat_sim_default",
+    "mapper_depth": ">5m -> 5.0",
+    "per_decision_spin": 12
+  },
+  "redo": {
+    "confirm_rule": {
+      "name": "C0"
+    },
+    "bfix": "a+b",
+    "teacher": "object<=1.0m geodesic to any viewpoint (snap<=1.0m) else nearest reachable frontier",
+    "head_cache": "qfeat fp16 + logits + query_locs + mask",
+    "inflow": true
+  },
+  "code_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+    "scripts/run_mtu3d_objectnav_ab.py": "6fdfde07483bd2ab698c0b3e8168fa630e92140785bc188e27fae1d138982065",
+    "scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+    "nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+    "nav3r/navigation/mtu3d_objectnav.py": "ec19ad1e1c77927118293f668d690342860695577a69d69f88b32a775b463454",
+    "third_party/MTU3D/hm3d-online/data_utils.py": "d8fdb788d5aed26f7db4b91b66d6f41c554dae25d2dd5275bcc2cdbe7da145d8",
+    "redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+    "redo_capture_worker_entry_v1.py": "8f8be23292094a445cc901a54e064fa931d895c9ca0c7debde8496ed541c60df",
+    "writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+    "selection_sup145.json": "cb0c4102b22443102d88ead01863b698f636ca0ec370ffdbfe7da99d3e1b975f",
+    "expected_fp_sup145.json": "bb13fbc501c295f4ec530ae50e9faffb3f0b6b01dcf10a3b93fa7e7d75814beb",
+    "PREREG_SUP_CAPTURE_ZH.md": "b29373fca15198f994896ae9c8a02d0ef2ff51662fe6a04be8afd9303c34f60a",
+    "run_redo_capture_sup_v1.py": "a6b9ac5d4798335bf7bc5d50b33712198215f4eca877d64240e9b5bd234c2d8e"
+  }
+}

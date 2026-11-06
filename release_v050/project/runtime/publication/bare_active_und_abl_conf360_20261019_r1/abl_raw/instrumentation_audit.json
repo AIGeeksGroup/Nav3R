@@ -1,0 +1,12 @@
+{
+  "compiled": true,
+  "ablation_worker_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_paper_ablations_20261012_r2/e1p1abl_worker_entry_v1.py",
+  "ablation_worker_sha256": "1d8e9ec145925649b804c550c3a7dd49fe21fcaa6a79e7b7e08ae38b713f6cac",
+  "wrapper_sha256": "9e1306e87d6011393e63af86735864b9031a24e29798c8f2f79d7a64431979aa",
+  "ablation_worker_text_sha256": "9a621c5c9ac6baf71833f6fc694b38d1dc760ebad8d9aa9c8c54ed53d5cb6099",
+  "patched_worker_text_sha256": "bb9b7e2c093b797354b75f4a86ed0fb0a77dd54972a5d511ed5c37a18d48d1bc",
+  "patched_equals_ablation_text_plus_recorder_hook": true,
+  "p1_control": "none",
+  "point_control": "raw_rgbd_ptv3",
+  "update_schedule": "defer_commit_until_translation"
+}

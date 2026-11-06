@@ -1,0 +1,21 @@
+{
+ "und_route": {
+  "runs": true,
+  "policy": "nav3r_zplusm_mtu3d",
+  "point_control": "none",
+  "v183": false,
+  "write_disabled": true,
+  "capture_global_cloud": true,
+  "capture_local_memory": false,
+  "inflow_dump": true,
+  "head_cache_dump": true,
+  "und_exports": true,
+  "recon_fix": "aspect",
+  "memory_evict": "lru",
+  "ptv3_conf_percentile": "5.0",
+  "ptv3_overcap": "uniform",
+  "stop_flags": [],
+  "worker_entry": "und_capture_worker_entry_v1.py",
+  "description": "UND route (val 180 = val-36 + E7X-144): bare-driven trajectory (write-disabled point pipeline, asserted == bare MTU3D) under the fixed protocol + BFIX a+b + C0; per decision inflow (committed merges) + transaction sidecar, slim identity-head cache, same-state pair, MTU3D support export, every observed frame (+ manifest); v2 long-history row; no teacher"
+ }
+}

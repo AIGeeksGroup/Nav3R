@@ -1,0 +1,43 @@
+{
+ "verifier": {
+  "rc": 0,
+  "tail": "{\"args\": {\"rows\": \"tests/stream_v2_1\", \"out\": \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publica"
+ },
+ "calibrate": {
+  "rc": 0,
+  "tail": "{\"a\": 0.35512611596872223, \"b\": -2.36602645602877, \"n\": 1121, \"pos\": 6, \"decisions\": 12, \"auroc\": 0.9632286995515695, \"checks\": {\"step_mismatch\": 0, \"positive_not_real\": 0, \"no_label\": 0}}"
+ },
+ "calibrate_bad_positive_must_fail": {
+  "rc": 1,
+  "ok": true
+ },
+ "rule_d": {
+  "rc": 0,
+  "tail": "{\"schema\": \"nav3r-p1v2_1-rule-d-flags/v1\", \"head_checkpoint\": \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt\", \"head_checkpoint_sha256\": \"5438dfc725d533197872"
+ },
+ "theta_q_production": {
+  "rc": 0,
+  "tail": [
+   "coverage exclusions {'training': (0, 2), 'selection': (0, 2), 'confirmation': (0, 1)}",
+   "theta_q = 0.95"
+  ],
+  "theta_q": 0.95,
+  "coverage_exclusions": {
+   "training": 0,
+   "selection": 0,
+   "confirmation": 0
+  },
+  "vetoed_rule_d_at_0_3": 5,
+  "truncated_by_C": 1,
+  "truncated_identity_partition": "confirmation"
+ },
+ "negative_cases_ok": {
+  "wrong_confirm_rule": true,
+  "identity_missing_from_outcomes": true,
+  "rule_d_row_missing": true,
+  "neither_rule_d_flag": true,
+  "both_rule_d_flags": true,
+  "sensitivity_theta_null": true
+ },
+ "PASS": true
+}

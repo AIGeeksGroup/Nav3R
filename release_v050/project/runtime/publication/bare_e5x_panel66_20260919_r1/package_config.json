@@ -1,0 +1,201 @@
+{
+  "schema": "nav3r-bare-frame-nav-package-config/v1",
+  "experiment": "e5",
+  "program": "bare_frame_program_20260918",
+  "generated": 1789812003.906838,
+  "role": "exploratory_best_seed_panel",
+  "exploratory": true,
+  "confirmatory": false,
+  "not_confirmatory_banner": "NOT_CONFIRMATORY: exploratory best-seed deployment (the preregistered median seed failed the offline gate); efficacy gates waived and listed; this provenance and every record produced with it cannot support any claim and exist only to decide whether to continue",
+  "exploratory_reason": "E3_DECISIONS r4 (2026-09-19 03:40 UTC): lead-approved exploratory best-seed 66-panel bare_e5x_panel66_20260919_r1 with R0S2 seed 777 (NOT the preregistered median seed 42, which abstained in E4b: +11 [-22, +51]); seed 777 was best on C1 and S2 with a significantly positive object-class net rescue (+27 [+2, +53]) and a negative frontier class; every artifact is labelled exploratory / NOT_CONFIRMATORY and serves only to decide whether to continue investing. E3_DECISIONS r5 (09:10 UTC): Decision-change gate mode descriptive (hard gate = deployed Decision bitwise equal to the bare baseline on every record; the t>=4 point-branch Decision-change rate is a descriptive statistic).",
+  "preregistered_median_seed": 42,
+  "aggregate_efficacy_checks_failed": [
+    "mean_ground_gain_nonnegative"
+  ],
+  "mechanism_efficacy_gates_waived": [
+    "deployed_rule_net_rescue_strictly_positive",
+    "deployed_rule_gain_over_baseline_strictly_positive",
+    "deployed_rule_scene_bootstrap_ci95_low_strictly_positive"
+  ],
+  "decision_change_gate_mode": "descriptive",
+  "decision_change_gate_reason": "\u63a2\u7d22\u6027 provenance \u6784\u5efa\u5728\"t\u22654 \u70b9\u4e91\u5206\u652f Decision \u9884\u6d4b\u6539\u53d8\u7387 \u2264 2%\"\u4e0a\u505c\u4e0b\uff08\u79cd\u5b50 777 \u4e3a 45.4%\uff09\u3002\u8be5 2% \u6cbf\u7528\u81ea\u65e7 v132 \u53c2\u8003\u7cfb\u7684 v183 \u673a\u5236\u62a5\u544a\uff08\u65e7 v182 \u51e0\u4e4e\u4e0d\u6539 Decision\uff09\u3002\u5728\u88f8\u53c2\u8003\u7cfb\u4e0b R0 \u4ee5\u6743\u91cd 1 \u8bad\u7ec3 Decision CE\uff0c\u70b9\u4e91\u5206\u652f\u7684 Decision \u9884\u6d4b\u672c\u5c31\u5927\u91cf\u504f\u79bb\u57fa\u7ebf\uff0c\u800c v183 \u7684\u89c4\u5219\u6b63\u662f\"Decision \u7c7b\u522b\u4e0d\u4e00\u81f4\u5373\u56de\u9000\"\uff1bE4b \u5df2\u9010\u884c\u6838\u9a8c**\u90e8\u7f72\u8f93\u51fa\u7684 Decision \u4e0e\u57fa\u7ebf 100% \u9010\u4f4d\u76f8\u7b49**\u3002\u6f84\u6e05\uff1a\u786c\u95e8 = \u90e8\u7f72 Decision \u9010\u4f4d\u7b49\u4e8e\u57fa\u7ebf\uff08\u6bcf\u6761\u8bb0\u5f55\uff09\uff1b\u70b9\u4e91\u5206\u652f\u7684 Decision \u9884\u6d4b\u6539\u53d8\u7387\u6539\u4e3a\u63cf\u8ff0\u6027\u7edf\u8ba1\u3002\u8be5\u6f84\u6e05\u4ee5\u5355\u72ec\u547d\u540d\u7684\u9009\u9879\u5b9e\u73b0\uff08\u9ed8\u8ba4\u4ecd\u4e3a\u65e7\u7684\u786c\u95e8\uff09\uff0c\u4ec5\u7528\u4e8e\u63a2\u7d22\u6027\u5305\uff1b\u786e\u8ba4\u6027\u8def\u5f84\u4e0d\u53d8\u3002",
+  "runtime_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime",
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/bare_frame_20260918/code",
+  "code_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "a069b5ddbaacbdbb49d678d13c9abc1d4ab703ee75ac6b3af054faa817d90d8b",
+    "scripts/run_mtu3d_objectnav_ab.py": "1147ae36e800af1e6ce8ff07be01040359e32f69b87591767cc6a737ed91e29a",
+    "scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+    "nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+    "nav3r/integration/mtu3d_ptv3_active_class_safe_v183.py": "e0255f40d9a328f069212f160e74b59fcf7d08411f05a05e0da0e71b72b8f011",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af"
+  },
+  "allowed_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "max_point_jobs_per_gpu": {
+    "4": 1,
+    "5": 2,
+    "6": 2,
+    "7": 2
+  },
+  "min_free_mib": 24576,
+  "chunk_size": 4,
+  "selection_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/objectnav_v187_v189_v191_cpl_20260901/selections/v187_cpl_val36_balanced66.json",
+  "selection_file": "selection66.json",
+  "selection_sha256": "7d0c5eae3ada3fd5a983a6cc202fedc66ec851e1e2e52b6cd1a810e4c5f11c44",
+  "episode_count": 66,
+  "scene_count": 36,
+  "arm_order": [
+    "bare",
+    "nav3r_new",
+    "writeoff_new",
+    "ptv3_zero_new"
+  ],
+  "arms": {
+    "bare": {
+      "runs": false,
+      "policy": "mtu3d_baseline",
+      "point_control": "none",
+      "v183": false,
+      "shared_audit": false,
+      "write_disabled": false,
+      "expect_exact_bare": true,
+      "description": "bare frozen MTU3D, E1 records reused (no task adapter, no point branch, no arbitration)",
+      "source": {
+        "records_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e1_full983_20260918_r1",
+        "records_glob": "runs/*/rollout/records_*.jsonl",
+        "experiment": "E1",
+        "preregistration": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e1_full983_20260918_r1/preregistration.json"
+      },
+      "exploratory": true
+    },
+    "nav3r_new": {
+      "runs": true,
+      "policy": "nav3r_zplusm_mtu3d",
+      "point_control": "none",
+      "v183": true,
+      "shared_audit": true,
+      "write_disabled": false,
+      "expect_exact_bare": false,
+      "description": "Nav3R-new: v182b bare adapter (layer3->4 candidate-local PTv3, quality gate) + v183 arbitration on the native bare baseline; no task adapter",
+      "exploratory": true
+    },
+    "writeoff_new": {
+      "runs": true,
+      "policy": "nav3r_zplusm_mtu3d",
+      "point_control": "none",
+      "v183": true,
+      "shared_audit": true,
+      "write_disabled": true,
+      "expect_exact_bare": true,
+      "description": "matched control: full Nav3R-new chain but the layer3->4 write is forced to zero (WriteControl); must equal bare",
+      "exploratory": true
+    },
+    "ptv3_zero_new": {
+      "runs": true,
+      "policy": "nav3r_zplusm_mtu3d",
+      "point_control": "ptv3_backbone_zero",
+      "v183": true,
+      "shared_audit": false,
+      "write_disabled": false,
+      "expect_exact_bare": true,
+      "description": "candidate-local control ptv3_backbone_zero (+v183); must equal bare",
+      "exploratory": true
+    }
+  },
+  "provenance": {
+    "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json",
+    "file_sha256": "d4869e82a06a6f93980fc64366f3c26bb158c5c75621e6ed4665f0722eb85185",
+    "reference_frame": "bare_mtu3d",
+    "shared_task_adapter_sha256": null,
+    "synthetic_fixture": false,
+    "pipeline_smoke_only": false,
+    "selected_seed": 777,
+    "adapter_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+    "adapter_report_sha256": "09c0bc20c6f2047e6f57446efb0d2fc59c36ddb0f2e63401b0e750c5948139c4",
+    "adapter_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+    "adapter_checkpoint_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6",
+    "aggregate_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+    "aggregate_report_sha256": "ad798199d9e0fb8e5be7c935e2ccabd71ce31fd37189a011aafa6079da3e785a",
+    "mechanism_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+    "mechanism_report_sha256": "4ff73eb0395ad423b6aed7a74ad94ed7e04e539a7a0ba266c7adaf2cdab91b28",
+    "source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+    "teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+    "mechanism_evidence_source": "e4_offline_gate_evaluation",
+    "exploratory": true,
+    "confirmatory": false,
+    "selected_by": "exploratory_best_seed",
+    "preregistered_median_seed": 42,
+    "decision_change_gate_mode": "descriptive"
+  },
+  "allow_synthetic_provenance": false,
+  "pipeline_smoke_only": false,
+  "e5": {
+    "bootstrap_replicates": 100000,
+    "bootstrap_seed": 20260918,
+    "hard_gates": {
+      "exact_bare_arms": [
+        "writeoff_new",
+        "ptv3_zero_new"
+      ],
+      "exact_bare_primary": "per-decision bitwise equality with the native bare MTU3D output inside the E5 process (audit rows final_ground_exact_native and final_decision_exact_native all true; audit coverage 100 %)",
+      "exact_bare_stopsr_tolerance_pp": 1.5152,
+      "exact_bare_stopsr_tolerance_basis": "one_of_66_episodes; E1 bare records; measured cross-process agreement re-checked at E1 completion",
+      "decision_change_gate_mode": "descriptive",
+      "decision_disagreement_arms": [
+        "nav3r_new"
+      ],
+      "max_decision_disagreement_rate_from_4": 0.02,
+      "decision_disagreement_enforced": false,
+      "decision_exact_native_arms": [
+        "nav3r_new",
+        "writeoff_new",
+        "ptv3_zero_new"
+      ],
+      "decision_exact_native_rule": "final_decision_exact_native == 100 % of audited decisions (every audit row of every v183 arm; audit rows per identity == decision_count)",
+      "decision_disagreement_descriptive": {
+        "arms": [
+          "nav3r_new"
+        ],
+        "statistic": "point_decision_argmax_changed rate at decision index >= 4 with the point branch active (audit rows)",
+        "preregistered_threshold_not_enforced": 0.02,
+        "enforced": false,
+        "offline_reference": {
+          "source": "v182b_bare_mechanism_report.json decision_change_gate (E4 evidence, selected seed)",
+          "mechanism_report_sha256": "4ff73eb0395ad423b6aed7a74ad94ed7e04e539a7a0ba266c7adaf2cdab91b28",
+          "value": 0.45390070921985815,
+          "rows_from_decision_4": 705,
+          "changed_rows_from_decision_4": 320,
+          "by_candidate_class_from_decision_4": {
+            "object": {
+              "rows": 392,
+              "changed": 138,
+              "rate": 0.3520408163265306
+            },
+            "frontier": {
+              "rows": 313,
+              "changed": 182,
+              "rate": 0.5814696485623003
+            }
+          },
+          "deployed_decision_exact_baseline_rate": 1.0,
+          "preregistered_threshold": 0.02,
+          "would_have_passed_threshold": false
+        },
+        "policy_source": "E3_DECISIONS_20260918.md r5 (2026-09-19 09:10 UTC): hard gate = deployed Decision bitwise equal to the baseline on every record; point-branch Decision-change rate descriptive"
+      }
+    },
+    "screening_rule": {
+      "rule": "nav3r_new - bare StopSR@0.25 point estimate <= -3 pp -> stop, do not enter E6; otherwise enter E6; an E5 positive result is never a claim (66 episodes, MDE ~ 4.6 pp)",
+      "binding": false,
+      "arm": "nav3r_new",
+      "comparator": "bare",
+      "statistic": "StopSR025_delta_pp",
+      "stop_at_or_below_pp": -3.0,
+      "note": "E5X: recorded for the continue/stop discussion only; NON-binding; the panel supports no claim in either direction"
+    }
+  }
+}
