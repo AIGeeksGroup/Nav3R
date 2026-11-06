@@ -1,0 +1,282 @@
+{
+ "schema": "nav3r-und-actual-clusters-ext360-build/v1",
+ "created": "2026-10-11T20:16:07Z",
+ "source_package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_20261011_r1",
+ "package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1",
+ "builder": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/build/build_clusters_pkg.py",
+ "builder_sha256": "257fb756f7a792883a72cafd0541978c22dbb24de12be0a7f9209bc061484266",
+ "run_pipeline_main_file_sha256": "7c178de4b191a80ec9b79de087851375f0c6f9136268714d7797de8ea9edb0de",
+ "copies": {
+  "replay_actual.py": {
+   "source_sha256": "b6c0f1cc8ef49eb4986503e6b33bf426a80911275c96329c54d11fa2ac11c5b8",
+   "copy_sha256": "b6c0f1cc8ef49eb4986503e6b33bf426a80911275c96329c54d11fa2ac11c5b8",
+   "byte_identical": false,
+   "copy_sha256_after_patch": "22bfb5f8c1cf7a6877dee06c30ecca1584305cdca586879d83f0eaf3e218388f"
+  },
+  "run_pipeline.py": {
+   "source_sha256": "11be23d7ddbc17a17b9e0980114a89be9c66e670ddd04a9aa44ecb0cfebdb804",
+   "copy_sha256": "11be23d7ddbc17a17b9e0980114a89be9c66e670ddd04a9aa44ecb0cfebdb804",
+   "byte_identical": false,
+   "copy_sha256_after_patch": "252f29812e309daee60a93f8fd74153d75bd9f7a050497efc0a6801715075232"
+  },
+  "score_actual.py": {
+   "source_sha256": "2b73d077e24c76c1a1aba042f9e3e5c950782e568644c9807e4664269d845a69",
+   "copy_sha256": "2b73d077e24c76c1a1aba042f9e3e5c950782e568644c9807e4664269d845a69",
+   "byte_identical": false,
+   "copy_sha256_after_patch": "c9a6ad5a5d23f6629b1d5254da10bcf52459e63978a9330f5de30b168b0d07c0"
+  },
+  "audit_and_render.py": {
+   "source_sha256": "c691e2fb98245e1d0da5740e38a4ece222d079157caae64721eb3b03b7b2b865",
+   "copy_sha256": "c691e2fb98245e1d0da5740e38a4ece222d079157caae64721eb3b03b7b2b865",
+   "byte_identical": false,
+   "copy_sha256_after_patch": "a4c1d272105db679dc4d1f74439d5425dcc17e39a0a58f894a15cbdc526b6578"
+  }
+ },
+ "patches": {
+  "replay_actual.py": {
+   "source_sha256": "b6c0f1cc8ef49eb4986503e6b33bf426a80911275c96329c54d11fa2ac11c5b8",
+   "patched_sha256": "22bfb5f8c1cf7a6877dee06c30ecca1584305cdca586879d83f0eaf3e218388f",
+   "patches": [
+    {
+     "label": "docstring",
+     "old": "\"\"\"SHA-pinned original deployment with cluster membership export only.\"\"\"",
+     "new": "\"\"\"EXT360 copy (2026-10-11) of the original 2026-10-11 actual-clusters package file replay_actual.py; string patches listed in build/build_manifest_clusters.json.\nRoute / selection via ext_common.use_route (--route), panel via --panel, shardable (--shard/--nshards pass through to R4,\none --out per shard).  SHA-pinned original deployment with cluster membership export only.\"\"\"",
+     "count_before": 1
+    },
+    {
+     "label": "import ext_common",
+     "old": "H=Path(__file__).resolve().parent;P=H.parent\n",
+     "new": "H=Path(__file__).resolve().parent;P=H.parent\nsys.path.insert(0,str(H));import ext_common as EXT\n",
+     "count_before": 1
+    },
+    {
+     "label": "args: route / panel; R4 argv with --runs of the route",
+     "old": "ap=argparse.ArgumentParser(add_help=False);ap.add_argument('--out',required=True);args,_=ap.parse_known_args()",
+     "new": "ap=argparse.ArgumentParser(add_help=False);ap.add_argument('--out',required=True);ap.add_argument('--route',required=True,choices=sorted(EXT.ROUTES));ap.add_argument('--panel',required=True);args,rest=ap.parse_known_args()\n    route=EXT.use_route(args.route);assert '--runs' not in rest and '--out' not in rest;sys.argv=[sys.argv[0],'--out',args.out,'--runs',route['runs']]+rest",
+     "count_before": 1
+    },
+    {
+     "label": "output inside this package",
+     "old": "out=Path(args.out);assert not out.exists();out.mkdir(parents=True);(out/'clusters').mkdir()",
+     "new": "out=Path(args.out).resolve();assert H in out.parents,'outputs only inside this package';assert not out.exists();out.mkdir(parents=True);(out/'clusters').mkdir()",
+     "count_before": 1
+    },
+    {
+     "label": "panel path",
+     "old": "panel=json.loads((H/'panel.json').read_text())",
+     "new": "panel=json.loads(Path(args.panel).read_text())",
+     "count_before": 1
+    }
+   ],
+   "forbidden_absent": [
+    "(H/'panel.json')",
+    "bare_understanding_actual_clusters_20261011_r1"
+   ]
+  },
+  "run_pipeline.py": {
+   "source_sha256": "11be23d7ddbc17a17b9e0980114a89be9c66e670ddd04a9aa44ecb0cfebdb804",
+   "patched_sha256": "252f29812e309daee60a93f8fd74153d75bd9f7a050497efc0a6801715075232",
+   "patches": [
+    {
+     "label": "docstring",
+     "old": "\"\"\"Single-GPU smoke then full replay and point-level scoring; frozen output dirs.\"\"\"",
+     "new": "\"\"\"EXT360 copy (2026-10-11) of the original 2026-10-11 actual-clusters package file run_pipeline.py; string patches listed in build/build_manifest_clusters.json.\nGPU5 smoke then SHARDED full replay (one --out per shard, merged), internal validation, point-level scoring; frozen output dirs.\"\"\"",
+     "count_before": 1
+    },
+    {
+     "label": "import argparse",
+     "old": "import hashlib,json,os,subprocess,sys,time,traceback\n",
+     "new": "import argparse,hashlib,json,os,subprocess,sys,time,traceback\n",
+     "count_before": 1
+    },
+    {
+     "label": "old panel / sidecar source -> ext_common",
+     "old": "S=P/'bare_understanding_aabb_fix_e1p1_20261009_r1/paired_scoring_r2'\n",
+     "new": "sys.path.insert(0,str(H));import ext_common as EXT\n",
+     "count_before": 1
+    },
+    {
+     "label": "main: sharded replay + internal validation",
+     "old": "def main():\n    assert not (H/'status.json').exists();status=dict(stage='initializing',pid=os.getpid(),started=time.time())\n    def save(): (H/'status.json').write_text(json.dumps(status,indent=2))\n    save()\n    try:\n        for name,target in [('panel.json',S/'panel.json'),('old_deployment.jsonl',S/'replay_full_r1/deployment_shard00.jsonl')]:\n            (H/name).symlink_to(target)\n        panel=json.loads((H/'panel.json').read_text());allids=sorted({p['identity'] for p in panel});assert len(allids)==180\n        smoke=sorted({min(p['identity'] for p in panel if p['category']==cat) for cat in ['chair','bed','sofa']});assert len(smoke)==3\n        old={(r['identity'],r['decision']):r for r in rows(H/'old_deployment.jsonl')}\n        oldmarkers={r['identity']:r for r in rows(S/'replay_full_r1/rows_shard00.jsonl') if r.get('kind')=='episode'}\n        pins={str(p):sha(p) for p in [*H.glob('*.py'),H/'EXPERIMENT_PLAN_ZH.md',SRC/'components.json',SRC/'r4_proposal_replay_v1_1.py',P/'bare_understanding_aabb_fix_e1p1_20261009_r1/cluster_diagnosis_r1/replay_clusters.py',P/'bare_understanding_point_overlap_20261011_r1/score_points.py']}\n        (H/'freeze.json').write_text(json.dumps(dict(pins=pins,panel_sha=sha(H/'panel.json'),old_sidecar_sha=sha(H/'old_deployment.jsonl'),smoke_ids=smoke,gpu=5),indent=2))\n        env=dict(os.environ,CUDA_VISIBLE_DEVICES='5',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4')\n        for phase,ids in [('smoke',smoke),('full',allids)]:\n            for p,h in pins.items():assert sha(Path(p))==h\n            free=int(subprocess.check_output(['nvidia-smi','--id=5','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip());assert free>=4200\n            out=H/f'replay_{phase}_r1';cmd=[sys.executable,'-B',str(H/'replay_actual.py'),'--components',str(SRC/'components.json'),'--out',str(out),'--episodes',','.join(ids)]\n            with (H/f'{phase}.log').open('x') as f:\n                child=subprocess.Popen(cmd,env=env,stdout=f,stderr=subprocess.STDOUT);status.update(stage=f'{phase}_running',child_pid=child.pid,episodes=len(ids),gpu=5);save();rc=child.wait()\n            assert rc==0,f'{phase} replay failed: {rc}'\n            rr=rows(out/'rows_shard00.jsonl');ee=[r for r in rr if r.get('kind')=='episode'];assert len(ee)==len(ids) and {e['identity'] for e in ee}==set(ids)\n            for e in ee:\n                assert e['m0_ok'] and not e['error'] and not e['invalid'] and not e['gt_problems'] and not e['highres_mismatch'],e\n                assert e['rolled_back_merges']==oldmarkers[e['identity']]['rolled_back_merges'],'new replay rollback difference'\n            side=rows(out/'deployment.jsonl');by={(r['identity'],r['decision']):r for r in side};assert len(by)==len(side)\n            for k,r in by.items():\n                assert r['same_input_equal']\n                if k in old:\n                    for key in ['native_query_locs_mtu3d','native_real_obj_mask','native_ground_logits','native_decision_logits']:assert r[key]==old[k][key],(k,key)\n            slots=[p for p in panel if p['identity'] in ids]\n            for p in slots:\n                k=p['identity'],p['decision']\n                if k not in by:assert not old[k]['readout_point_selected'],'missing selected state'\n                elif by[k]['point_selected']:assert Path(by[k]['cluster_path']).exists()\n            validation=dict(passed=True,episodes=len(ee),states=len(slots),decisions=len(side),same_input_exact=True,native_exact=True,original_rollbacks_preserved=True,selection_differences=sum(by[k]['point_selected']!=old[k]['readout_point_selected'] for k in by if k in old))\n            (H/f'{phase}_validation.json').write_text(json.dumps(validation,indent=2));status.update(stage=f'{phase}_validated',validation=validation);save()\n        status.update(stage='cpu_scoring');save()\n        with (H/'scoring.log').open('x') as f:subprocess.run([sys.executable,'-B',str(H/'score_actual.py'),'--replay',str(H/'replay_full_r1'),'--out',str(H/'scores_actual_r1')],stdout=f,stderr=subprocess.STDOUT,check=True)\n        status.update(stage='complete_ready_report_visualization',finished=time.time());save()\n    except Exception:\n        status.update(stage='blocked',error=traceback.format_exc(),finished=time.time());save();raise\n",
+     "new": "def main():\n    # EXT360: panel from the route itself (make_panel.py) -> GPU5 smoke (3 ids, 1 shard) -> SHARDED full replay (one --out per\n    # shard, merged) -> internal validation (ext_common.validate_replay; replaces the old-sidecar checks) -> CPU scoring.\n    ap=argparse.ArgumentParser();ap.add_argument('--route',required=True,choices=['ext360','smoke_old']);ap.add_argument('--prefix',default='')\n    ap.add_argument('--nshards',type=int,default=8);ap.add_argument('--no-smoke',action='store_true');ap.add_argument('--smoke-only',action='store_true')\n    ap.add_argument('--expect-scenes',type=int,default=EXT.N_SCENES);a=ap.parse_args();pre=a.prefix\n    assert a.nshards>=1 and not (a.no_smoke and a.smoke_only)\n    st=H/f'{pre}status.json';assert not st.exists();status=dict(stage='initializing',pid=os.getpid(),started=time.time(),route=a.route,prefix=pre,nshards=a.nshards)\n    def save(): st.write_text(json.dumps(status,indent=2))\n    save()\n    try:\n        route=EXT.use_route(a.route);panel_path=H/f'{pre}panel.json'\n        with (H/f'{pre}make_panel.log').open('x') as f:subprocess.run([sys.executable,'-B',str(H/'make_panel.py'),'--route',a.route,'--out',str(panel_path)],stdout=f,stderr=subprocess.STDOUT,check=True)\n        panel=json.loads(panel_path.read_text());allids=sorted({p['identity'] for p in panel});assert allids,'empty panel'\n        assert len({p['scene'] for p in panel})==a.expect_scenes,('scene count',len({p['scene'] for p in panel}))\n        meta=json.loads((H/f'{pre}panel_meta.json').read_text());status.update(panel=dict(states=len(panel),episodes=len(allids),missing=len(meta['missing_identities'])));save()\n        smoke=sorted({min(p['identity'] for p in panel if p['category']==cat) for cat in ['chair','bed','sofa'] if any(p['category']==cat for p in panel)})\n        pins={str(p):sha(p) for p in [*H.glob('*.py'),SRC/'components.json',SRC/'r4_proposal_replay_v1_1.py',SRC/'und_readout_common.py',SRC/'und_readout_common_v1_1.py',P/'bare_understanding_aabb_fix_e1p1_20261009_r1/cluster_diagnosis_r1/replay_clusters.py',P/'bare_understanding_point_overlap_20261011_r1/score_points.py',Path(route['selection'])]}\n        with (H/f'{pre}freeze.json').open('x') as f:f.write(json.dumps(dict(pins=pins,panel_sha=sha(panel_path),panel_states=len(panel),panel_episodes=len(allids),route=route,smoke_ids=smoke,gpu=5,nshards=a.nshards),indent=2))\n        env=dict(os.environ,CUDA_VISIBLE_DEVICES='5',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4')\n        phases=([] if a.no_smoke else [('smoke',smoke,1)])+([] if a.smoke_only else [('full',allids,a.nshards)])\n        for phase,ids,nsh in phases:\n            for p,h in pins.items():assert sha(Path(p))==h,('pinned file drifted',p)\n            free=int(subprocess.check_output(['nvidia-smi','--id=5','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip());assert free>=4200*nsh,f'GPU5 free {free} MiB < {4200*nsh} MiB'\n            base=H/f'{pre}replay_{phase}_r1';base.mkdir()\n            kids=[]\n            for k in range(nsh):\n                cmd=[sys.executable,'-B',str(H/'replay_actual.py'),'--route',a.route,'--panel',str(panel_path),'--components',str(SRC/'components.json'),'--out',str(base/f'shard{k:02d}'),'--episodes',','.join(ids),'--shard',str(k),'--nshards',str(nsh)]\n                f=(base/f'shard{k:02d}.log').open('x');kids.append((subprocess.Popen(cmd,env=env,stdout=f,stderr=subprocess.STDOUT),f))\n            status.update(stage=f'{phase}_running',child_pids=[c.pid for c,_ in kids],episodes=len(ids),shards=nsh,gpu=5);save()\n            rcs=[c.wait() for c,_ in kids]\n            for _,f in kids:f.close()\n            assert all(rc==0 for rc in rcs),f'{phase} replay failed: {rcs}'\n            merge=EXT.merge_replay(base,nsh)\n            validation=EXT.validate_replay(base/'merged',panel,ids,a.route)\n            with (H/f'{pre}{phase}_validation.json').open('x') as f:f.write(json.dumps(dict(validation,merge=merge),indent=2))\n            status.update(stage=f'{phase}_validated',validation=validation);save()\n        if not a.smoke_only:\n            status.update(stage='cpu_scoring');save()\n            with (H/f'{pre}scoring.log').open('x') as f:subprocess.run([sys.executable,'-B',str(H/'score_actual.py'),'--route',a.route,'--panel',str(panel_path),'--replay',str(H/f'{pre}replay_full_r1/merged'),'--out',str(H/f'{pre}scores_actual_r1'),'--expect-scenes',str(a.expect_scenes)],stdout=f,stderr=subprocess.STDOUT,check=True)\n        status.update(stage='smoke_validated' if a.smoke_only else 'complete_ready_report_visualization',finished=time.time());save()\n    except Exception:\n        status.update(stage='blocked',error=traceback.format_exc(),finished=time.time());save();raise\n",
+     "count_before": 1
+    }
+   ],
+   "forbidden_absent": [
+    "old_deployment",
+    "paired_scoring_r2",
+    "==180",
+    "1010",
+    "bare_understanding_actual_clusters_20261011_r1"
+   ]
+  },
+  "score_actual.py": {
+   "source_sha256": "2b73d077e24c76c1a1aba042f9e3e5c950782e568644c9807e4664269d845a69",
+   "patched_sha256": "c9a6ad5a5d23f6629b1d5254da10bcf52459e63978a9330f5de30b168b0d07c0",
+   "patches": [
+    {
+     "label": "docstring",
+     "old": "\"\"\"Compare actual native support masks vs actual original selected clusters.\"\"\"",
+     "new": "\"\"\"EXT360 copy (2026-10-11) of the original 2026-10-11 actual-clusters package file score_actual.py; string patches listed in build/build_manifest_clusters.json.\nRoute / selection / panel via ext_common (--route/--panel); old-sidecar checks replaced by natives == head cache; counts from the data;\n--skip-point-sets for validation.  Metric definitions and bootstrap unchanged.\nCompare actual native support masks vs actual original selected clusters.\"\"\"",
+     "count_before": 1
+    },
+    {
+     "label": "import ext_common",
+     "old": "import und_readout_common_v1_1 as U\n",
+     "new": "import und_readout_common_v1_1 as U\nsys.path.insert(0,str(H));import ext_common as EXT\n",
+     "count_before": 1
+    },
+    {
+     "label": "args",
+     "old": "ap.add_argument('--out',required=True);a=ap.parse_args()",
+     "new": "ap.add_argument('--out',required=True);ap.add_argument('--route',required=True,choices=sorted(EXT.ROUTES));ap.add_argument('--panel',required=True);ap.add_argument('--expect-scenes',type=int,default=EXT.N_SCENES);ap.add_argument('--skip-point-sets',action='store_true');a=ap.parse_args()",
+     "count_before": 1
+    },
+    {
+     "label": "output inside this package",
+     "old": "out=Path(a.out);assert not out.exists();out.mkdir();(out/'point_sets').mkdir()",
+     "new": "out=Path(a.out).resolve();assert H in out.parents,'outputs only inside this package';assert not out.exists();out.mkdir();(out/'point_sets').mkdir()",
+     "count_before": 1
+    },
+    {
+     "label": "route / selection / panel",
+     "old": "panel=json.loads((H/'panel.json').read_text());sel,_=U.load_selection();idx=U.route_index(sorted(glob.glob(str(U.ROUTE/'runs/*_chunk*'))),sel)",
+     "new": "route=EXT.use_route(a.route);panel=json.loads(Path(a.panel).read_text());sel,_=U.load_selection();idx=U.route_index(sorted(glob.glob(route['runs'])),sel)",
+     "count_before": 1
+    },
+    {
+     "label": "no old sidecar",
+     "old": ";old={(r['identity'],r['decision']):r for r in M.loadrows(H/'old_deployment.jsonl')}",
+     "new": ";assert len(side)==len(M.loadrows(replay/'deployment.jsonl')),'duplicate deployment rows'",
+     "count_before": 1
+    },
+    {
+     "label": "fallback / native check via head cache",
+     "old": "        if r is None:\n            assert not old[k]['readout_point_selected'],'missing selected-cluster state'\n            r=dict(native_query_locs_mtu3d=old[k]['native_query_locs_mtu3d'],native_real_obj_mask=old[k]['native_real_obj_mask'],native_ground_logits=old[k]['native_ground_logits'],point_selected=False,winner=None,map_sha=None,package_sha=None)\n",
+     "new": "        hc=EXT.head_natives(e['pairs'][k[1]]['pair'],k[1])\n        if r is None:\n            r=dict(native_query_locs_mtu3d=hc['query_locs_mtu3d'].tolist(),native_real_obj_mask=hc['real_obj_mask'].tolist(),native_ground_logits=hc['baseline_ground_logits'].tolist(),point_selected=False,winner=None,map_sha=None,package_sha=None,native_source='head_cache_no_deployment_row')\n        else:\n            assert EXT.natives_equal(r,hc),('deployed native candidate arrays != head cache of the same decision',k)\n",
+     "count_before": 1
+    },
+    {
+     "label": "optional point sets",
+     "old": "        dest=out/'point_sets'/f'{k[0]}_{k[1]:04d}.npz';np.savez_compressed(dest,",
+     "new": "        dest=None if a.skip_point_sets else out/'point_sets'/f'{k[0]}_{k[1]:04d}.npz'\n        if dest is not None:np.savez_compressed(dest,",
+     "count_before": 1
+    },
+    {
+     "label": "record fields",
+     "old": "point_sets_path=str(dest),point_sets_sha256=M.sha(dest),old_selection_equal=r['point_selected']==old[k]['readout_point_selected'],old_map_equal=r['map_sha']==old[k]['map_sha256'],old_package_equal=r['package_sha']==old[k]['package_sha256'],",
+     "new": "point_sets_path=None if dest is None else str(dest),point_sets_sha256=None if dest is None else M.sha(dest),native_source=r.get('native_source','deployment_replay'),map_sha=r['map_sha'],package_sha=r['package_sha'],",
+     "count_before": 1
+    },
+    {
+     "label": "state count",
+     "old": "assert len(result)==1010 and len({(r['identity'],r['decision']) for r in result})==1010",
+     "new": "assert len(result)==len(panel) and len({(r['identity'],r['decision']) for r in result})==len(panel)",
+     "count_before": 1
+    },
+    {
+     "label": "visible count",
+     "old": "vis=[r for r in result if r['visible']];assert len(vis)==661",
+     "new": "vis=[r for r in result if r['visible']]",
+     "count_before": 1
+    },
+    {
+     "label": "scene count",
+     "old": "    scenes=sorted({r['scene'] for r in result});counts=",
+     "new": "    scenes=sorted({r['scene'] for r in result});assert len(scenes)==a.expect_scenes,(len(scenes),a.expect_scenes);counts=",
+     "count_before": 1
+    },
+    {
+     "label": "summary counts",
+     "old": "summary=dict(states=1010,visible=661,scenes=36,episodes=180,point_selected=sum(r['point_selected'] for r in result),old_selection_differences=sum(not r['old_selection_equal'] for r in result),old_map_differences=sum(not r['old_map_equal'] for r in result),old_package_differences=sum(not r['old_package_equal'] for r in result),radii={})",
+     "new": "summary=dict(states=len(result),visible=len(vis),scenes=len(scenes),episodes=len({r['identity'] for r in result}),point_selected=sum(r['point_selected'] for r in result),native_from_head_cache=sum(r['native_source']!='deployment_replay' for r in result),route=route,panel=str(Path(a.panel).resolve()),panel_sha256=M.sha(Path(a.panel)),radii={})",
+     "count_before": 1
+    },
+    {
+     "label": "no-target count",
+     "old": "dict(states=349,",
+     "new": "dict(states=len(result)-len(vis),",
+     "count_before": 1
+    }
+   ],
+   "forbidden_absent": [
+    "old_deployment",
+    "old[k]",
+    "1010",
+    "661",
+    "349",
+    "states=36",
+    "bare_understanding_actual_clusters_20261011_r1"
+   ]
+  },
+  "audit_and_render.py": {
+   "source_sha256": "c691e2fb98245e1d0da5740e38a4ece222d079157caae64721eb3b03b7b2b865",
+   "patched_sha256": "a4c1d272105db679dc4d1f74439d5425dcc17e39a0a58f894a15cbdc526b6578",
+   "patches": [
+    {
+     "label": "docstring",
+     "old": "\"\"\"Read-only independent score audit and deterministic actual-point figures.\"\"\"",
+     "new": "\"\"\"EXT360 copy (2026-10-11) of the original 2026-10-11 actual-clusters package file audit_and_render.py; string patches listed in build/build_manifest_clusters.json.\nPaths via --scores/--replay/--out, counts from the data.  Read-only independent score audit and deterministic actual-point figures.\"\"\"",
+     "count_before": 1
+    },
+    {
+     "label": "args / paths",
+     "old": "def main():\n    assert not O.exists();O.mkdir();(O/'figures').mkdir()",
+     "new": "def main():\n    global S,O\n    import argparse;ap=argparse.ArgumentParser();ap.add_argument('--scores',default=str(S));ap.add_argument('--replay',required=True);ap.add_argument('--out',default=str(O));ap.add_argument('--expect-scenes',type=int,default=36);a=ap.parse_args()\n    S=Path(a.scores);O=Path(a.out).resolve();assert H in O.parents,'outputs only inside this package'\n    assert not O.exists();O.mkdir();(O/'figures').mkdir()",
+     "count_before": 1
+    },
+    {
+     "label": "state count",
+     "old": "read_text());assert len(rows)==1010",
+     "new": "read_text());assert len(rows)==summary['states']",
+     "count_before": 1
+    },
+    {
+     "label": "replay path",
+     "old": "(H/'replay_full_r1/deployment.jsonl')",
+     "new": "(Path(a.replay)/'deployment.jsonl')",
+     "count_before": 1
+    },
+    {
+     "label": "scene count",
+     "old": "assert len(scenes)==36",
+     "new": "assert len(scenes)==a.expect_scenes",
+     "count_before": 1
+    },
+    {
+     "label": "bootstrap size from data",
+     "old": "w=rng.multinomial(36,np.ones(36)/36,size=10000)",
+     "new": "w=rng.multinomial(len(scenes),np.ones(len(scenes))/len(scenes),size=10000)",
+     "count_before": 1
+    },
+    {
+     "label": "audit state count",
+     "old": "audit={'states':1010,",
+     "new": "audit={'states':len(rows),",
+     "count_before": 1
+    },
+    {
+     "label": "no old map sha",
+     "old": "'map_sha_different':sum(not r['old_map_equal'] for r in rows),'map_sha_different_and_point_selected':sum(not r['old_map_equal'] and r['point_selected'] for r in rows),",
+     "new": "'native_from_head_cache':sum(r.get('native_source','deployment_replay')!='deployment_replay' for r in rows),",
+     "count_before": 1
+    },
+    {
+     "label": "contact sheets",
+     "old": "    for k in range(6):",
+     "new": "    for k in range((len(index)+5)//6):",
+     "count_before": 1
+    }
+   ],
+   "forbidden_absent": [
+    "1010",
+    "old_map_equal",
+    "multinomial(36",
+    "range(6)",
+    "H/'replay_full_r1",
+    "bare_understanding_actual_clusters_20261011_r1"
+   ]
+  }
+ },
+ "seconds": 0.01
+}

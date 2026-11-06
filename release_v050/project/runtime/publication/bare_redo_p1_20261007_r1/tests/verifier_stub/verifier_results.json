@@ -1,0 +1,60 @@
+{
+ "args": {
+  "rows": "tests/stream_stub_full",
+  "out": "tests/verifier_stub",
+  "seeds": "42,123,777",
+  "purity": 0.3,
+  "allow_missing_gt": false
+ },
+ "per_seed": [
+  {
+   "seed": 42,
+   "sel_auroc": 0.6083333333333333,
+   "epoch": 0
+  },
+  {
+   "seed": 123,
+   "sel_auroc": 0.5,
+   "epoch": 0
+  },
+  {
+   "seed": 777,
+   "sel_auroc": 0.5,
+   "epoch": 0
+  }
+ ],
+ "chosen": {
+  "seed": 42,
+  "epoch": 0,
+  "sel_auroc": 0.6083333333333333
+ },
+ "readouts": {
+  "training": {
+   "auroc": 0.9423076923076923,
+   "n": 30,
+   "pos": 26,
+   "prec_at_r50": [
+    1.0,
+    0.500187873840332
+   ]
+  },
+  "selection": {
+   "auroc": 0.6083333333333333,
+   "n": 19,
+   "pos": 15,
+   "prec_at_r50": [
+    0.8888888888888888,
+    0.0
+   ]
+  },
+  "confirmation": {
+   "auroc": 0.5833333333333334,
+   "n": 16,
+   "pos": 10,
+   "prec_at_r50": [
+    0.8333333333333334,
+    0.49604329466819763
+   ]
+  }
+ }
+}

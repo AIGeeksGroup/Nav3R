@@ -1,0 +1,178 @@
+{
+ "ok": true,
+ "checks": {
+  "identical:redo_runner_entry_v1.py": {
+   "ok": true,
+   "info": "5ab0be69f676"
+  },
+  "identical:f3_head_infer.py": {
+   "ok": true,
+   "info": "352eff5a486b"
+  },
+  "identical:p1_proposals.py": {
+   "ok": true,
+   "info": "0a40ed5f75ac"
+  },
+  "identical:mh_policy_patch.py": {
+   "ok": true,
+   "info": "61a0593dd54d"
+  },
+  "identical:writeoff_control.py": {
+   "ok": true,
+   "info": "acd893145c52"
+  },
+  "identical:selection1000.json": {
+   "ok": true,
+   "info": "307ec8e44c23"
+  },
+  "identical:navfix_expected_fp.json": {
+   "ok": true,
+   "info": "bacfdeec6b1e"
+  },
+  "identical:depthspin_validate_v1.py": {
+   "ok": true,
+   "info": "9e6f738ee5ac"
+  },
+  "setup:analysis_pinned": {
+   "ok": true,
+   "info": [
+    "PREREG_REDO_CLOSEDLOOP_DRAFT_ZH.md",
+    "depthspin_validate_v1.py",
+    "redo_closedloop_compare_v1.py",
+    "redo_closedloop_validate_v1_1.py"
+   ]
+  },
+  "compile:components_v1_1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:f4_head_patch.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:e1_worker_entry_redo_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:f3_worker_entry_redo_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:p1_worker_entry_redo_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:run_redo_closedloop_v1_1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:redo_closedloop_validate_v1_1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:redo_closedloop_compare_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:smoke_driver_v1_1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:status_line_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:tests/test_dryrun_v1_1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:tests/test_f4_cpu_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:tests/test_components_null_v1_1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:depthspin_validate_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "components:derive_arms==package_config": {
+   "ok": true,
+   "info": null
+  },
+  "components:maps==package_config": {
+   "ok": true,
+   "info": null
+  },
+  "f4:anchors_once": {
+   "ok": true,
+   "info": {
+    "        qfeat = baseline['mtu3d_query_features'][0": 1,
+    "        audit = dict(schema='nav3r-f3-head-fusion-": 1,
+    "                     decision_logits_exact_baselin": 1
+   }
+  },
+  "f4:module": {
+   "ok": true,
+   "info": "cbca04bd759d33de57e157b4741e30c44c034196414712a0d4d350d20b70d5b3"
+  },
+  "runner_dryrun:configured": {
+   "ok": true,
+   "info": "patched runner compiled: /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/tests/dryrun/patched_runner_configured.py 4157df796cb601292f3451fd8d15f9354308da0f3da54eb0c98f557e25a36a4a"
+  },
+  "runner_dryrun:radius_inf": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_radius_inf.py 6b142cde89fd1a10fe6744808092539e725886bf7894dad2b93190e537e94b00"
+  },
+  "runner_dryrun:box": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_box.py c6de3fc0a5934a796f940ba95f70f23cd5a10171ec5907cca13cd2021d30fc96"
+  },
+  "runner_dryrun:halfdiag": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_halfdiag.py 3b61201279b0beedca2cbdc2bc768716bf23308f06a6147ca581914b36954669"
+  },
+  "runner_dryrun:memid": {
+   "ok": true,
+   "info": "patched runner compiled: /dev/shm/nav3r_redo_cl_dryrun_runner_memid.py 6b044831f352acd00973fe116a8b50a4ad7812ea5d91d9a58d461c253866300a"
+  },
+  "worker_dryrun:E1": {
+   "ok": true,
+   "info": "patched E1 worker compiled: fc0ef74724922067bc2c2246169b138b053ec35f4515e92b0ab918186a2b3691"
+  },
+  "worker_dryrun:head_q_dec": {
+   "ok": true,
+   "info": "patched head_q_dec worker compiled: 855401a5aceaf086e59423c8b069b2935b819851822750007dc6423f4bcc5d13"
+  },
+  "worker_dryrun:p3mh": {
+   "ok": true,
+   "info": "patched p3mh worker compiled: 2c220c01a4d4af35f91e45697ef9c34e58bcbd088515b200929011988e136dfd"
+  },
+  "grep:no_old_component_paths_or_values": {
+   "ok": true,
+   "info": {}
+  },
+  "scheduler:env": {
+   "ok": true,
+   "info": {
+    "E1": true,
+    "head_q_dec": true,
+    "p3mh": true
+   }
+  },
+  "scheduler:config_written_by_v1_1": {
+   "ok": true,
+   "info": "run_redo_closedloop_v1_1.py"
+  },
+  "components_v1_1:null_source_tests": {
+   "ok": true,
+   "info": " \"theta_D_null\": {\n   \"loaded\": false,\n   \"expected\": false,\n   \"pass_\": true,\n   \"msg\": \"theta_D: rule_choice.theta is null (the preregistered rule selected no theta) -> rule D off needs explicit USER approval; not loadable\"\n  },\n  \"theta_q_null\": {\n   \"loaded\": false,\n   \"expected\": false,\n   \"pass_\": true,\n   \"msg\": \"p1.theta_q: source /dev/shm/nav3r_redo_cl_nulltest_f8up_qi0/theta_q.json pointer 'theta_q' is null (no silent skip; v1_1)\"\n  },\n  \"checkpoint_source_null\": {\n   \"loaded\": false,\n   \"expected\": false,\n   \"pass_\": true,\n   \"msg\": \"identity_head.checkpoint_source: source /dev/shm/nav3r_redo_cl_nulltest_f8up_qi0/strict_median_runs_v2_detail.json pointer 'checkpoint' is null (no silent skip; v1_1)\"\n  },\n  \"memory_null_with_M5t09\": {\n   \"loaded\": false,\n   \"expected\": false,\n   \"pass_\": true,\n   \"msg\": \"adopted_memory_policy is null -> memory policy must be M0/LRU, got {'kind': 'protect', 'cap': 131072, 'tau_keep': 0.9, 'budget': 16384, 'name': 'M5t09'}\"\n  },\n  \"memory_null_with_M0\": {\n   \"loaded\": true,\n   \"expected\": true,\n   \"pass_\": true,\n   \"msg\": \"\"\n  },\n  \"producer_wrong_name\": {\n   \"loaded\": false,\n   \"expected\": false,\n   \"pass_\": true,\n   \"msg\": \"stop flags producer must be select_stop_params_v2_2.py\"\n  },\n  \"theta_q_wrong_pointer\": {\n   \"loaded\": false,\n   \"expected\": false,\n   \"pass_\": true,\n   \"msg\": \"p1.theta_q: PRODUCTION source must be theta_q.json pointer 'theta_q', got /dev/shm/nav3r_redo_cl_nulltest_f8up_qi0/theta_q.json / 'theta_q_alt'\"\n  }\n }\n}\n"
+  },
+  "scheduler:gpu5_refused": {
+   "ok": true,
+   "info": null
+  }
+ }
+}

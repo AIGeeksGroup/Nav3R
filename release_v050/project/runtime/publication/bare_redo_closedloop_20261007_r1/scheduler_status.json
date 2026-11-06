@@ -1,0 +1,9125 @@
+{
+  "status": "stopped",
+  "scheduler": "run_redo_closedloop_v1_1.py",
+  "pid": 1193018,
+  "started": 1791440222.838349,
+  "arms": [
+    "E1",
+    "head_q_dec",
+    "p3mh"
+  ],
+  "panel_size": 1000,
+  "panel_target": {
+    "E1": 1000,
+    "head_q_dec": 1000,
+    "p3mh": 1000
+  },
+  "jobs": [
+    {
+      "tag": "p3mh_chunk0210_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        210,
+        394,
+        963,
+        243
+      ],
+      "pid": 1193365,
+      "started": 1791440227.3822594,
+      "exit_code": 0,
+      "finished": 1791442405.587287
+    },
+    {
+      "tag": "p3mh_chunk0067_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        67,
+        804,
+        844,
+        596
+      ],
+      "pid": 1193567,
+      "started": 1791440230.3910623,
+      "exit_code": 0,
+      "finished": 1791442405.587386
+    },
+    {
+      "tag": "p3mh_chunk0290_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        290,
+        881,
+        426,
+        646
+      ],
+      "pid": 1193840,
+      "started": 1791440233.3995445,
+      "exit_code": 0,
+      "finished": 1791441340.4884455
+    },
+    {
+      "tag": "E1_chunk0724_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        724,
+        977,
+        820,
+        316
+      ],
+      "pid": 1194111,
+      "started": 1791440236.4075685,
+      "exit_code": 0,
+      "finished": 1791441106.0999901
+    },
+    {
+      "tag": "head_q_dec_chunk0724_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        724,
+        977,
+        820,
+        316
+      ],
+      "pid": 1194466,
+      "started": 1791440239.4164433,
+      "exit_code": 0,
+      "finished": 1791441242.8907828
+    },
+    {
+      "tag": "p3mh_chunk0724_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        724,
+        977,
+        820,
+        316
+      ],
+      "pid": 1194787,
+      "started": 1791440242.425642,
+      "exit_code": 0,
+      "finished": 1791442087.351353
+    },
+    {
+      "tag": "E1_chunk0284_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        284,
+        584,
+        620,
+        372
+      ],
+      "pid": 1195542,
+      "started": 1791440245.4334435,
+      "exit_code": 0,
+      "finished": 1791441340.4885333
+    },
+    {
+      "tag": "head_q_dec_chunk0284_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        284,
+        584,
+        620,
+        372
+      ],
+      "pid": 1196071,
+      "started": 1791440248.4426432,
+      "exit_code": 1,
+      "finished": 1791440416.0113447,
+      "requeued_oom": [
+        284,
+        584,
+        620,
+        372
+      ]
+    },
+    {
+      "tag": "p3mh_chunk0284_g7",
+      "arm": "p3mh",
+      "gpu": 7,
+      "indices": [
+        284,
+        584,
+        620,
+        372
+      ],
+      "pid": 1196449,
+      "started": 1791440251.4521923,
+      "exit_code": 1,
+      "finished": 1791440323.6819298,
+      "requeued_oom": [
+        284,
+        584,
+        620,
+        372
+      ]
+    },
+    {
+      "tag": "E1_chunk0208_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        208,
+        216,
+        640,
+        424
+      ],
+      "pid": 1196749,
+      "started": 1791440254.4616933,
+      "exit_code": 0,
+      "finished": 1791441058.4706173
+    },
+    {
+      "tag": "head_q_dec_chunk0208_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        208,
+        216,
+        640,
+        424
+      ],
+      "pid": 1196958,
+      "started": 1791440257.4711907,
+      "exit_code": 0,
+      "finished": 1791440923.5974092
+    },
+    {
+      "tag": "p3mh_chunk0208_g7",
+      "arm": "p3mh",
+      "gpu": 7,
+      "indices": [
+        208,
+        216,
+        640,
+        424
+      ],
+      "pid": 1197296,
+      "started": 1791440260.4808376,
+      "exit_code": 0,
+      "finished": 1791442358.579401
+    },
+    {
+      "tag": "E1_chunk0118_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        118,
+        821,
+        9,
+        401
+      ],
+      "pid": 1197538,
+      "started": 1791440263.4907734,
+      "exit_code": 0,
+      "finished": 1791440833.93037
+    },
+    {
+      "tag": "head_q_dec_chunk0118_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        118,
+        821,
+        9,
+        401
+      ],
+      "pid": 1198001,
+      "started": 1791440266.5000548,
+      "exit_code": 0,
+      "finished": 1791441242.890943
+    },
+    {
+      "tag": "p3mh_chunk0118_g7",
+      "arm": "p3mh",
+      "gpu": 7,
+      "indices": [
+        118,
+        821,
+        9,
+        401
+      ],
+      "pid": 1198999,
+      "started": 1791440269.5098855,
+      "exit_code": 0,
+      "finished": 1791441389.2933621
+    },
+    {
+      "tag": "E1_chunk0413_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        413,
+        165,
+        604,
+        513
+      ],
+      "pid": 1200171,
+      "started": 1791440272.5194855,
+      "exit_code": 0,
+      "finished": 1791441389.2934105
+    },
+    {
+      "tag": "head_q_dec_chunk0413_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        413,
+        165,
+        604,
+        513
+      ],
+      "pid": 1201285,
+      "started": 1791440275.5292318,
+      "exit_code": 0,
+      "finished": 1791441620.3423724
+    },
+    {
+      "tag": "p3mh_chunk0413_g4",
+      "arm": "p3mh",
+      "gpu": 4,
+      "indices": [
+        413,
+        165,
+        604,
+        513
+      ],
+      "pid": 1202945,
+      "started": 1791440278.5406356,
+      "exit_code": 0,
+      "finished": 1791444016.8804994
+    },
+    {
+      "tag": "E1_chunk0738_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        738,
+        667,
+        608,
+        666
+      ],
+      "pid": 1204479,
+      "started": 1791440281.5502636,
+      "exit_code": 0,
+      "finished": 1791441764.3666341
+    },
+    {
+      "tag": "head_q_dec_chunk0738_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        738,
+        667,
+        608,
+        666
+      ],
+      "pid": 1205511,
+      "started": 1791440284.5608208,
+      "exit_code": 0,
+      "finished": 1791441292.5797703
+    },
+    {
+      "tag": "p3mh_chunk0738_g4",
+      "arm": "p3mh",
+      "gpu": 4,
+      "indices": [
+        738,
+        667,
+        608,
+        666
+      ],
+      "pid": 1206999,
+      "started": 1791440287.5711105,
+      "exit_code": 0,
+      "finished": 1791443307.4894533
+    },
+    {
+      "tag": "E1_chunk0024_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        24,
+        796,
+        777,
+        349
+      ],
+      "pid": 1209517,
+      "started": 1791440290.5821111,
+      "exit_code": 0,
+      "finished": 1791441620.342434
+    },
+    {
+      "tag": "head_q_dec_chunk0284_g7_1791441073",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        284,
+        584,
+        620,
+        372
+      ],
+      "pid": 2086112,
+      "started": 1791441073.0269573,
+      "exit_code": 0,
+      "finished": 1791441575.9728842
+    },
+    {
+      "tag": "head_q_dec_chunk0024_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        24,
+        796,
+        777,
+        349
+      ],
+      "pid": 2148163,
+      "started": 1791441120.2171757,
+      "exit_code": 0,
+      "finished": 1791441944.4757843
+    },
+    {
+      "tag": "E1_chunk0124_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        124,
+        633,
+        282,
+        535
+      ],
+      "pid": 2246795,
+      "started": 1791441256.502563,
+      "exit_code": 0,
+      "finished": 1791441715.069305
+    },
+    {
+      "tag": "head_q_dec_chunk0124_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        124,
+        633,
+        282,
+        535
+      ],
+      "pid": 2248831,
+      "started": 1791441259.5122848,
+      "exit_code": 0,
+      "finished": 1791442311.3536074
+    },
+    {
+      "tag": "E1_chunk0613_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        613,
+        108,
+        603,
+        225
+      ],
+      "pid": 2286541,
+      "started": 1791441307.4199743,
+      "exit_code": 0,
+      "finished": 1791441992.2311099
+    },
+    {
+      "tag": "p3mh_chunk0284_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        284,
+        584,
+        620,
+        372
+      ],
+      "pid": 2327162,
+      "started": 1791441353.182155,
+      "exit_code": 0,
+      "finished": 1791443081.3505359
+    },
+    {
+      "tag": "head_q_dec_chunk0613_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        613,
+        108,
+        603,
+        225
+      ],
+      "pid": 2329118,
+      "started": 1791441356.1916037,
+      "exit_code": 0,
+      "finished": 1791441715.0694187
+    },
+    {
+      "tag": "p3mh_chunk0024_g7",
+      "arm": "p3mh",
+      "gpu": 7,
+      "indices": [
+        24,
+        796,
+        777,
+        349
+      ],
+      "pid": 2367709,
+      "started": 1791441403.1373193,
+      "exit_code": 0,
+      "finished": 1791442816.0564165
+    },
+    {
+      "tag": "E1_chunk0257_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        257,
+        949,
+        384,
+        909
+      ],
+      "pid": 2370387,
+      "started": 1791441406.1474943,
+      "exit_code": 0,
+      "finished": 1791442039.31746
+    },
+    {
+      "tag": "head_q_dec_chunk0257_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        257,
+        949,
+        384,
+        909
+      ],
+      "pid": 2804311,
+      "started": 1791441633.9482875,
+      "exit_code": 0,
+      "finished": 1791442457.009843
+    },
+    {
+      "tag": "E1_chunk0123_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        123,
+        990,
+        400,
+        294
+      ],
+      "pid": 2807909,
+      "started": 1791441636.9616446,
+      "exit_code": 0,
+      "finished": 1791442220.362022
+    },
+    {
+      "tag": "head_q_dec_chunk0123_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        123,
+        990,
+        400,
+        294
+      ],
+      "pid": 2917437,
+      "started": 1791441728.2954786,
+      "exit_code": 0,
+      "finished": 1791442087.3514953
+    },
+    {
+      "tag": "E1_chunk0423_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        423,
+        488,
+        47,
+        824
+      ],
+      "pid": 2920743,
+      "started": 1791441731.3042917,
+      "exit_code": 0,
+      "finished": 1791442039.3175766
+    },
+    {
+      "tag": "head_q_dec_chunk0423_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        423,
+        488,
+        47,
+        824
+      ],
+      "pid": 2981871,
+      "started": 1791441778.0779397,
+      "exit_code": 0,
+      "finished": 1791442265.871561
+    },
+    {
+      "tag": "E1_chunk0836_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        836,
+        658,
+        564,
+        447
+      ],
+      "pid": 3424008,
+      "started": 1791441959.1469657,
+      "exit_code": 0,
+      "finished": 1791443307.4896605
+    },
+    {
+      "tag": "head_q_dec_chunk0836_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        836,
+        658,
+        564,
+        447
+      ],
+      "pid": 3552645,
+      "started": 1791442006.246883,
+      "exit_code": 0,
+      "finished": 1791442594.489531
+    },
+    {
+      "tag": "E1_chunk0412_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        412,
+        153,
+        813,
+        740
+      ],
+      "pid": 3676911,
+      "started": 1791442051.250426,
+      "exit_code": 0,
+      "finished": 1791443081.3508186
+    },
+    {
+      "tag": "head_q_dec_chunk0412_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        412,
+        153,
+        813,
+        740
+      ],
+      "pid": 3684697,
+      "started": 1791442054.2610788,
+      "exit_code": 0,
+      "finished": 1791443213.2172744
+    },
+    {
+      "tag": "E1_chunk0982_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        982,
+        892,
+        289,
+        772
+      ],
+      "pid": 3801536,
+      "started": 1791442100.1568272,
+      "exit_code": 0,
+      "finished": 1791442640.3264716
+    },
+    {
+      "tag": "head_q_dec_chunk0982_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        982,
+        892,
+        289,
+        772
+      ],
+      "pid": 4133255,
+      "started": 1791442232.7976496,
+      "exit_code": 0,
+      "finished": 1791442727.1165848
+    },
+    {
+      "tag": "E1_chunk0511_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        511,
+        605,
+        458,
+        521
+      ],
+      "pid": 60944,
+      "started": 1791442278.2760277,
+      "exit_code": 0,
+      "finished": 1791442907.5217474
+    },
+    {
+      "tag": "head_q_dec_chunk0511_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        511,
+        605,
+        458,
+        521
+      ],
+      "pid": 177314,
+      "started": 1791442325.501487,
+      "exit_code": 1,
+      "finished": 1791442505.5347216,
+      "requeued_oom": [
+        605,
+        458,
+        521
+      ]
+    },
+    {
+      "tag": "E1_chunk0707_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        707,
+        861,
+        537,
+        472
+      ],
+      "pid": 290515,
+      "started": 1791442372.4919186,
+      "exit_code": 0,
+      "finished": 1791443257.921979
+    },
+    {
+      "tag": "p3mh_chunk0124_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        124,
+        633,
+        282,
+        535
+      ],
+      "pid": 398866,
+      "started": 1791442420.9130402,
+      "exit_code": 0,
+      "finished": 1791444442.6875489
+    },
+    {
+      "tag": "p3mh_chunk0613_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        613,
+        108,
+        603,
+        225
+      ],
+      "pid": 405418,
+      "started": 1791442423.9210134,
+      "exit_code": 0,
+      "finished": 1791444158.1315174
+    },
+    {
+      "tag": "head_q_dec_chunk0707_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        707,
+        861,
+        537,
+        472
+      ],
+      "pid": 529434,
+      "started": 1791442472.452796,
+      "exit_code": 0,
+      "finished": 1791443257.9222147
+    },
+    {
+      "tag": "head_q_dec_chunk0605_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        605,
+        458,
+        521
+      ],
+      "pid": 882041,
+      "started": 1791442607.2496896,
+      "exit_code": 0,
+      "finished": 1791444582.4305308
+    },
+    {
+      "tag": "E1_chunk0616_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        616,
+        842,
+        891,
+        682
+      ],
+      "pid": 1248222,
+      "started": 1791442739.761578,
+      "exit_code": 0,
+      "finished": 1791444209.32974
+    },
+    {
+      "tag": "p3mh_chunk0257_g7",
+      "arm": "p3mh",
+      "gpu": 7,
+      "indices": [
+        257,
+        949,
+        384,
+        909
+      ],
+      "pid": 1504149,
+      "started": 1791442830.3372228,
+      "exit_code": 0,
+      "finished": 1791444158.1317763
+    },
+    {
+      "tag": "head_q_dec_chunk0616_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        616,
+        842,
+        891,
+        682
+      ],
+      "pid": 1750375,
+      "started": 1791442919.9721212,
+      "exit_code": 0,
+      "finished": 1791443257.9223351
+    },
+    {
+      "tag": "E1_chunk0221_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        221,
+        443,
+        481,
+        546
+      ],
+      "pid": 2204956,
+      "started": 1791443092.6112154,
+      "exit_code": 0,
+      "finished": 1791443570.631778
+    },
+    {
+      "tag": "head_q_dec_chunk0221_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        221,
+        443,
+        481,
+        546
+      ],
+      "pid": 2212770,
+      "started": 1791443095.61961,
+      "exit_code": 0,
+      "finished": 1791443661.0684297
+    },
+    {
+      "tag": "E1_chunk0418_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        418,
+        809,
+        74,
+        390
+      ],
+      "pid": 2541681,
+      "started": 1791443224.8717752,
+      "exit_code": 1,
+      "finished": 1791443707.1444325,
+      "requeued_oom": [
+        74,
+        390
+      ]
+    },
+    {
+      "tag": "head_q_dec_chunk0418_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        418,
+        809,
+        74,
+        390
+      ],
+      "pid": 2654422,
+      "started": 1791443268.3735406,
+      "exit_code": 0,
+      "finished": 1791443750.1094332
+    },
+    {
+      "tag": "E1_chunk0516_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        516,
+        562,
+        714,
+        498
+      ],
+      "pid": 2663085,
+      "started": 1791443271.3832595,
+      "exit_code": 0,
+      "finished": 1791444348.864612
+    },
+    {
+      "tag": "head_q_dec_chunk0516_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        516,
+        562,
+        714,
+        498
+      ],
+      "pid": 2671544,
+      "started": 1791443274.39337,
+      "exit_code": 0,
+      "finished": 1791445487.0054147
+    },
+    {
+      "tag": "p3mh_chunk0123_g4",
+      "arm": "p3mh",
+      "gpu": 4,
+      "indices": [
+        123,
+        990,
+        400,
+        294
+      ],
+      "pid": 2778474,
+      "started": 1791443318.3174071,
+      "exit_code": 0,
+      "finished": 1791446045.6364639
+    },
+    {
+      "tag": "E1_chunk0957_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        957,
+        205,
+        440,
+        563
+      ],
+      "pid": 2786507,
+      "started": 1791443321.32498,
+      "exit_code": 0,
+      "finished": 1791445902.8554196
+    },
+    {
+      "tag": "head_q_dec_chunk0957_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        957,
+        205,
+        440,
+        563
+      ],
+      "pid": 3468884,
+      "started": 1791443582.1284251,
+      "exit_code": 0,
+      "finished": 1791444675.6735384
+    },
+    {
+      "tag": "head_q_dec_chunk0256_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        256,
+        52,
+        773,
+        259
+      ],
+      "pid": 3477263,
+      "started": 1791443585.136539,
+      "exit_code": 0,
+      "finished": 1791443837.8440387
+    },
+    {
+      "tag": "E1_chunk0256_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        256,
+        52,
+        773,
+        259
+      ],
+      "pid": 3713501,
+      "started": 1791443674.0646107,
+      "exit_code": 0,
+      "finished": 1791444110.4365158
+    },
+    {
+      "tag": "E1_chunk0074_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        74,
+        390
+      ],
+      "pid": 3930972,
+      "started": 1791443761.7571082,
+      "exit_code": 0,
+      "finished": 1791443970.688513
+    },
+    {
+      "tag": "head_q_dec_chunk0961_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        961,
+        479,
+        58,
+        964
+      ],
+      "pid": 4159213,
+      "started": 1791443849.6596925,
+      "exit_code": 0,
+      "finished": 1791444816.171389
+    },
+    {
+      "tag": "E1_chunk0961_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        961,
+        479,
+        58,
+        964
+      ],
+      "pid": 326780,
+      "started": 1791443983.8097177,
+      "exit_code": 0,
+      "finished": 1791444535.2386405
+    },
+    {
+      "tag": "p3mh_chunk0423_g4",
+      "arm": "p3mh",
+      "gpu": 4,
+      "indices": [
+        423,
+        488,
+        47,
+        824
+      ],
+      "pid": 460374,
+      "started": 1791444032.246897,
+      "exit_code": 0,
+      "finished": 1791445675.4364855
+    },
+    {
+      "tag": "E1_chunk0940_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        940,
+        277,
+        251,
+        421
+      ],
+      "pid": 717488,
+      "started": 1791444125.053651,
+      "exit_code": 0,
+      "finished": 1791444723.2703943
+    },
+    {
+      "tag": "p3mh_chunk0836_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        836,
+        658,
+        564,
+        447
+      ],
+      "pid": 830559,
+      "started": 1791444170.2134595,
+      "exit_code": 0,
+      "finished": 1791445583.5903907
+    },
+    {
+      "tag": "head_q_dec_chunk0940_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        940,
+        277,
+        251,
+        421
+      ],
+      "pid": 837931,
+      "started": 1791444173.2216594,
+      "exit_code": 0,
+      "finished": 1791445950.6393495
+    },
+    {
+      "tag": "E1_chunk0671_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        671,
+        651,
+        451,
+        16
+      ],
+      "pid": 843844,
+      "started": 1791444176.2307549,
+      "exit_code": 0,
+      "finished": 1791445060.2838898
+    },
+    {
+      "tag": "head_q_dec_chunk0671_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        671,
+        651,
+        451,
+        16
+      ],
+      "pid": 972987,
+      "started": 1791444224.0214906,
+      "exit_code": 0,
+      "finished": 1791446282.1109354
+    },
+    {
+      "tag": "E1_chunk0196_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        196,
+        287,
+        402,
+        314
+      ],
+      "pid": 1372037,
+      "started": 1791444363.4232793,
+      "exit_code": 0,
+      "finished": 1791445013.1424937
+    },
+    {
+      "tag": "p3mh_chunk0412_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        412,
+        153,
+        813,
+        740
+      ],
+      "pid": 1642504,
+      "started": 1791444457.2333422,
+      "exit_code": 0,
+      "finished": 1791446332.9885106
+    },
+    {
+      "tag": "head_q_dec_chunk0196_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        196,
+        287,
+        402,
+        314
+      ],
+      "pid": 1898119,
+      "started": 1791444549.3509362,
+      "exit_code": 0,
+      "finished": 1791445157.3695216
+    },
+    {
+      "tag": "E1_chunk0219_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        219,
+        96,
+        968,
+        717
+      ],
+      "pid": 2035376,
+      "started": 1791444596.4807982,
+      "exit_code": 0,
+      "finished": 1791445487.0055819
+    },
+    {
+      "tag": "head_q_dec_chunk0219_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        219,
+        96,
+        968,
+        717
+      ],
+      "pid": 2300990,
+      "started": 1791444690.1859016,
+      "exit_code": 0,
+      "finished": 1791446282.1110792
+    },
+    {
+      "tag": "E1_chunk0308_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        308,
+        229,
+        914,
+        853
+      ],
+      "pid": 2431270,
+      "started": 1791444738.1503854,
+      "exit_code": 0,
+      "finished": 1791446472.219998
+    },
+    {
+      "tag": "head_q_dec_chunk0308_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        308,
+        229,
+        914,
+        853
+      ],
+      "pid": 2721730,
+      "started": 1791444834.7157893,
+      "exit_code": 0,
+      "finished": 1791446521.7768872
+    },
+    {
+      "tag": "E1_chunk0338_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        338,
+        576,
+        186,
+        507
+      ],
+      "pid": 3399063,
+      "started": 1791445027.2026057,
+      "exit_code": 0,
+      "finished": 1791445720.7668054
+    },
+    {
+      "tag": "head_q_dec_chunk0338_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        338,
+        576,
+        186,
+        507
+      ],
+      "pid": 3540972,
+      "started": 1791445078.1278803,
+      "exit_code": 0,
+      "finished": 1791446521.77698
+    },
+    {
+      "tag": "E1_chunk0248_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        248,
+        60,
+        179,
+        107
+      ],
+      "pid": 3781295,
+      "started": 1791445174.262042,
+      "exit_code": 0,
+      "finished": 1791446093.788604
+    },
+    {
+      "tag": "head_q_dec_chunk0248_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        248,
+        60,
+        179,
+        107
+      ],
+      "pid": 462027,
+      "started": 1791445501.3355322,
+      "exit_code": 0,
+      "finished": 1791446472.2201283
+    },
+    {
+      "tag": "E1_chunk0782_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        782,
+        560,
+        499,
+        305
+      ],
+      "pid": 468490,
+      "started": 1791445504.3422968,
+      "exit_code": 0,
+      "finished": 1791447471.0404475
+    },
+    {
+      "tag": "p3mh_chunk0982_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        982,
+        892,
+        289,
+        772
+      ],
+      "pid": 711163,
+      "started": 1791445597.91418,
+      "exit_code": 0,
+      "finished": 1791446889.4044702
+    },
+    {
+      "tag": "head_q_dec_chunk0782_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        782,
+        560,
+        499,
+        305
+      ],
+      "pid": 1077536,
+      "started": 1791445735.0743217,
+      "exit_code": 0,
+      "finished": 1791446187.7864304
+    },
+    {
+      "tag": "E1_chunk0433_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        433,
+        469,
+        733,
+        160
+      ],
+      "pid": 1510898,
+      "started": 1791445917.5590281,
+      "exit_code": 0,
+      "finished": 1791446938.9262543
+    },
+    {
+      "tag": "head_q_dec_chunk0433_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        433,
+        469,
+        733,
+        160
+      ],
+      "pid": 1541604,
+      "started": 1791445966.0588741,
+      "exit_code": 0,
+      "finished": 1791447514.9407551
+    },
+    {
+      "tag": "p3mh_chunk0511_g4",
+      "arm": "p3mh",
+      "gpu": 4,
+      "indices": [
+        511,
+        605,
+        458,
+        521
+      ],
+      "pid": 1617638,
+      "started": 1791446060.710423,
+      "exit_code": -15,
+      "finished": 1791448152.608604,
+      "fatal": true
+    },
+    {
+      "tag": "E1_chunk0325_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        325,
+        214,
+        802,
+        661
+      ],
+      "pid": 1654604,
+      "started": 1791446108.827197,
+      "exit_code": 0,
+      "finished": 1791446938.9263666
+    },
+    {
+      "tag": "head_q_dec_chunk0325_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        325,
+        214,
+        802,
+        661
+      ],
+      "pid": 1747055,
+      "started": 1791446203.0278933,
+      "exit_code": 0,
+      "finished": 1791446840.4395485
+    },
+    {
+      "tag": "E1_chunk0274_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        274,
+        391,
+        20,
+        194
+      ],
+      "pid": 1829617,
+      "started": 1791446296.896415,
+      "exit_code": 1,
+      "finished": 1791446938.9264355,
+      "requeued_oom": [
+        20,
+        194
+      ]
+    },
+    {
+      "tag": "head_q_dec_chunk0274_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        274,
+        391,
+        20,
+        194
+      ],
+      "pid": 1834283,
+      "started": 1791446299.9051702,
+      "exit_code": 0,
+      "finished": 1791447029.704279
+    },
+    {
+      "tag": "p3mh_chunk0707_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        707,
+        861,
+        537,
+        472
+      ],
+      "pid": 1873892,
+      "started": 1791446348.473433,
+      "exit_code": 0,
+      "finished": 1791447471.0405548
+    },
+    {
+      "tag": "E1_chunk0307_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        307,
+        798,
+        12,
+        684
+      ],
+      "pid": 2024992,
+      "started": 1791446485.68784,
+      "exit_code": -15,
+      "finished": 1791448152.6090117,
+      "fatal": true
+    },
+    {
+      "tag": "head_q_dec_chunk0307_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        307,
+        798,
+        12,
+        684
+      ],
+      "pid": 2028668,
+      "started": 1791446488.697645,
+      "exit_code": 0,
+      "finished": 1791446889.4046345
+    },
+    {
+      "tag": "E1_chunk0863_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        863,
+        29,
+        168,
+        493
+      ],
+      "pid": 2083050,
+      "started": 1791446535.1226115,
+      "exit_code": 0,
+      "finished": 1791446840.43974
+    },
+    {
+      "tag": "head_q_dec_chunk0863_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        863,
+        29,
+        168,
+        493
+      ],
+      "pid": 2086761,
+      "started": 1791446538.134206,
+      "exit_code": 0,
+      "finished": 1791447118.5544133
+    },
+    {
+      "tag": "E1_chunk0956_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        956,
+        938,
+        818,
+        838
+      ],
+      "pid": 2422221,
+      "started": 1791446853.3007355,
+      "exit_code": 0,
+      "finished": 1791447207.500372
+    },
+    {
+      "tag": "head_q_dec_chunk0956_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        956,
+        938,
+        818,
+        838
+      ],
+      "pid": 2425383,
+      "started": 1791446856.3105042,
+      "exit_code": 0,
+      "finished": 1791447729.4465148
+    },
+    {
+      "tag": "p3mh_chunk0616_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        616,
+        842,
+        891,
+        682
+      ],
+      "pid": 2469276,
+      "started": 1791446902.8090513,
+      "exit_code": -15,
+      "finished": 1791448152.609287,
+      "fatal": true
+    },
+    {
+      "tag": "E1_chunk0311_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        311,
+        501,
+        25,
+        133
+      ],
+      "pid": 2472667,
+      "started": 1791446905.8188345,
+      "exit_code": 0,
+      "finished": 1791447601.3385212
+    },
+    {
+      "tag": "E1_chunk0020_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        20,
+        194
+      ],
+      "pid": 2520540,
+      "started": 1791446952.207144,
+      "exit_code": 0,
+      "finished": 1791447942.0634441
+    },
+    {
+      "tag": "head_q_dec_chunk0311_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        311,
+        501,
+        25,
+        133
+      ],
+      "pid": 2629685,
+      "started": 1791447042.702953,
+      "exit_code": 0,
+      "finished": 1791447253.8111184
+    },
+    {
+      "tag": "head_q_dec_chunk0883_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        883,
+        86,
+        490,
+        862
+      ],
+      "pid": 2729634,
+      "started": 1791447130.9377851,
+      "exit_code": 0,
+      "finished": 1791448028.624153
+    },
+    {
+      "tag": "E1_chunk0883_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        883,
+        86,
+        490,
+        862
+      ],
+      "pid": 2822125,
+      "started": 1791447220.729389,
+      "exit_code": 0,
+      "finished": 1791447557.7485282
+    },
+    {
+      "tag": "head_q_dec_chunk0478_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        478,
+        597,
+        946,
+        169
+      ],
+      "pid": 2865113,
+      "started": 1791447266.5045505,
+      "exit_code": 0,
+      "finished": 1791447644.9336572
+    },
+    {
+      "tag": "p3mh_chunk0221_g6",
+      "arm": "p3mh",
+      "gpu": 6,
+      "indices": [
+        221,
+        443,
+        481,
+        546
+      ],
+      "pid": 3049075,
+      "started": 1791447481.8551676,
+      "exit_code": -15,
+      "finished": 1791448152.609553,
+      "fatal": true
+    },
+    {
+      "tag": "E1_chunk0478_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        478,
+        597,
+        946,
+        169
+      ],
+      "pid": 3074649,
+      "started": 1791447524.6678667,
+      "exit_code": 0,
+      "finished": 1791447814.28355
+    },
+    {
+      "tag": "E1_chunk0781_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        781,
+        701,
+        679,
+        352
+      ],
+      "pid": 3104261,
+      "started": 1791447568.2595305,
+      "exit_code": 1,
+      "finished": 1791447898.1865997,
+      "requeued_oom": [
+        701,
+        679,
+        352
+      ]
+    },
+    {
+      "tag": "head_q_dec_chunk0781_g4",
+      "arm": "head_q_dec",
+      "gpu": 4,
+      "indices": [
+        781,
+        701,
+        679,
+        352
+      ],
+      "pid": 3139036,
+      "started": 1791447611.835758,
+      "exit_code": 0,
+      "finished": 1791447898.187113
+    },
+    {
+      "tag": "head_q_dec_chunk0729_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        729,
+        147,
+        65,
+        454
+      ],
+      "pid": 3168921,
+      "started": 1791447655.2810707,
+      "exit_code": 0,
+      "finished": 1791447942.063555
+    },
+    {
+      "tag": "E1_chunk0729_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        729,
+        147,
+        65,
+        454
+      ],
+      "pid": 3233011,
+      "started": 1791447739.811714,
+      "exit_code": -15,
+      "finished": 1791448152.609819,
+      "fatal": true
+    },
+    {
+      "tag": "E1_chunk0726_g7",
+      "arm": "E1",
+      "gpu": 7,
+      "indices": [
+        726,
+        898,
+        698,
+        587
+      ],
+      "pid": 3291629,
+      "started": 1791447824.471049,
+      "exit_code": -15,
+      "finished": 1791448152.610068,
+      "fatal": true
+    },
+    {
+      "tag": "E1_chunk0701_g4",
+      "arm": "E1",
+      "gpu": 4,
+      "indices": [
+        701,
+        679,
+        352
+      ],
+      "pid": 3349655,
+      "started": 1791447905.9668994,
+      "exit_code": -15,
+      "finished": 1791448152.610316,
+      "fatal": true
+    },
+    {
+      "tag": "head_q_dec_chunk0726_g7",
+      "arm": "head_q_dec",
+      "gpu": 7,
+      "indices": [
+        726,
+        898,
+        698,
+        587
+      ],
+      "pid": 3351303,
+      "started": 1791447908.9771316,
+      "exit_code": -15,
+      "finished": 1791448152.6105475,
+      "fatal": true
+    },
+    {
+      "tag": "E1_chunk0258_g6",
+      "arm": "E1",
+      "gpu": 6,
+      "indices": [
+        258,
+        142,
+        373,
+        392
+      ],
+      "pid": 3381408,
+      "started": 1791447951.7041194,
+      "exit_code": -15,
+      "finished": 1791448152.6108115,
+      "fatal": true
+    },
+    {
+      "tag": "head_q_dec_chunk0258_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        258,
+        142,
+        373,
+        392
+      ],
+      "pid": 3384564,
+      "started": 1791447954.7135696,
+      "exit_code": -15,
+      "finished": 1791448152.6110559,
+      "fatal": true
+    },
+    {
+      "tag": "head_q_dec_chunk0958_g6",
+      "arm": "head_q_dec",
+      "gpu": 6,
+      "indices": [
+        958,
+        680,
+        357,
+        269
+      ],
+      "pid": 3451433,
+      "started": 1791448037.9987695,
+      "exit_code": -15,
+      "finished": 1791448152.6112938,
+      "fatal": true
+    }
+  ],
+  "pending": 196,
+  "gpu_samples": [
+    {
+      "t": 1791440227.3760056,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 57623,
+          "used": 23457,
+          "total": 81559,
+          "util": 97
+        },
+        {
+          "gpu": 6,
+          "free": 75969,
+          "used": 5111,
+          "total": 81559,
+          "util": 23
+        },
+        {
+          "gpu": 7,
+          "free": 81079,
+          "used": 0,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {}
+    },
+    {
+      "t": 1791440339.977465,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 19425,
+          "used": 61655,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 17634,
+          "used": 63446,
+          "total": 81559,
+          "util": 89
+        },
+        {
+          "gpu": 7,
+          "free": 8152,
+          "used": 72928,
+          "total": 81559,
+          "util": 96
+        }
+      ],
+      "ours": {
+        "4": 36234,
+        "6": 55088,
+        "7": 40898
+      }
+    },
+    {
+      "t": 1791440385.9672873,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10374,
+          "used": 70706,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 16844,
+          "used": 64236,
+          "total": 81559,
+          "util": 78
+        },
+        {
+          "gpu": 7,
+          "free": 536,
+          "used": 80544,
+          "total": 81559,
+          "util": 90
+        }
+      ],
+      "ours": {
+        "4": 43860,
+        "6": 54648,
+        "7": 39454
+      }
+    },
+    {
+      "t": 1791440432.4072356,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7010,
+          "used": 74070,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 14158,
+          "used": 66922,
+          "total": 81559,
+          "util": 41
+        },
+        {
+          "gpu": 7,
+          "free": 8178,
+          "used": 72902,
+          "total": 81559,
+          "util": 61
+        }
+      ],
+      "ours": {
+        "4": 47252,
+        "6": 57082,
+        "7": 39740
+      }
+    },
+    {
+      "t": 1791440478.7447445,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7188,
+          "used": 73892,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 14282,
+          "used": 66798,
+          "total": 81559,
+          "util": 38
+        },
+        {
+          "gpu": 7,
+          "free": 7726,
+          "used": 73354,
+          "total": 81559,
+          "util": 79
+        }
+      ],
+      "ours": {
+        "4": 47074,
+        "6": 58146,
+        "7": 39382
+      }
+    },
+    {
+      "t": 1791440525.5236123,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 3118,
+          "used": 77962,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 16638,
+          "used": 64442,
+          "total": 81559,
+          "util": 97
+        },
+        {
+          "gpu": 7,
+          "free": 7674,
+          "used": 73406,
+          "total": 81559,
+          "util": 70
+        }
+      ],
+      "ours": {
+        "4": 51144,
+        "6": 55790,
+        "7": 39148
+      }
+    },
+    {
+      "t": 1791440571.650652,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9186,
+          "used": 71894,
+          "total": 81559,
+          "util": 16
+        },
+        {
+          "gpu": 6,
+          "free": 15278,
+          "used": 65802,
+          "total": 81559,
+          "util": 24
+        },
+        {
+          "gpu": 7,
+          "free": 7076,
+          "used": 74004,
+          "total": 81559,
+          "util": 28
+        }
+      ],
+      "ours": {
+        "4": 46960,
+        "6": 56994,
+        "7": 40162
+      }
+    },
+    {
+      "t": 1791440617.3151257,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 31038,
+          "used": 50042,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 15040,
+          "used": 66040,
+          "total": 81559,
+          "util": 22
+        },
+        {
+          "gpu": 7,
+          "free": 7090,
+          "used": 73990,
+          "total": 81559,
+          "util": 52
+        }
+      ],
+      "ours": {
+        "4": 46636,
+        "6": 57198,
+        "7": 40148
+      }
+    },
+    {
+      "t": 1791440663.2194836,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7700,
+          "used": 73380,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 14198,
+          "used": 66882,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 7,
+          "free": 28944,
+          "used": 52136,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 46520,
+        "6": 58226,
+        "7": 39760
+      }
+    },
+    {
+      "t": 1791440710.4792519,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7042,
+          "used": 74038,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 14006,
+          "used": 67074,
+          "total": 81559,
+          "util": 23
+        },
+        {
+          "gpu": 7,
+          "free": 10807,
+          "used": 70273,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 47178,
+        "6": 58418,
+        "7": 39580
+      }
+    },
+    {
+      "t": 1791440757.366645,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 8738,
+          "used": 72342,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 14346,
+          "used": 66734,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 14467,
+          "used": 66613,
+          "total": 81559,
+          "util": 97
+        }
+      ],
+      "ours": {
+        "4": 45482,
+        "6": 58540,
+        "7": 40428
+      }
+    },
+    {
+      "t": 1791440803.867888,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10630,
+          "used": 70450,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 15554,
+          "used": 65526,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 8584,
+          "used": 72495,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 43590,
+        "6": 57428,
+        "7": 40732
+      }
+    },
+    {
+      "t": 1791440848.8502846,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9778,
+          "used": 71302,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 15348,
+          "used": 65732,
+          "total": 81559,
+          "util": 51
+        },
+        {
+          "gpu": 7,
+          "free": 30652,
+          "used": 50428,
+          "total": 81559,
+          "util": 20
+        }
+      ],
+      "ours": {
+        "4": 44442,
+        "6": 57634,
+        "7": 37506
+      }
+    },
+    {
+      "t": 1791440893.5278566,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10654,
+          "used": 70426,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 15982,
+          "used": 65098,
+          "total": 81559,
+          "util": 72
+        },
+        {
+          "gpu": 7,
+          "free": 32894,
+          "used": 48186,
+          "total": 81559,
+          "util": 3
+        }
+      ],
+      "ours": {
+        "4": 42942,
+        "6": 57156,
+        "7": 35318
+      }
+    },
+    {
+      "t": 1791440937.7270827,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 5418,
+          "used": 75662,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21756,
+          "used": 59324,
+          "total": 81559,
+          "util": 57
+        },
+        {
+          "gpu": 7,
+          "free": 22752,
+          "used": 58328,
+          "total": 81559,
+          "util": 97
+        }
+      ],
+      "ours": {
+        "4": 48188,
+        "6": 56494,
+        "7": 31780
+      }
+    },
+    {
+      "t": 1791440983.2265382,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 6066,
+          "used": 75014,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 18128,
+          "used": 62952,
+          "total": 81559,
+          "util": 7
+        },
+        {
+          "gpu": 7,
+          "free": 17926,
+          "used": 63154,
+          "total": 81559,
+          "util": 45
+        }
+      ],
+      "ours": {
+        "4": 47852,
+        "6": 58582,
+        "7": 30834
+      }
+    },
+    {
+      "t": 1791441028.4037435,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 8898,
+          "used": 72182,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20358,
+          "used": 60722,
+          "total": 81559,
+          "util": 63
+        },
+        {
+          "gpu": 7,
+          "free": 37482,
+          "used": 43598,
+          "total": 81559,
+          "util": 66
+        }
+      ],
+      "ours": {
+        "4": 45020,
+        "6": 57818,
+        "7": 31214
+      }
+    },
+    {
+      "t": 1791441073.0201495,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 6990,
+          "used": 74090,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 22048,
+          "used": 59032,
+          "total": 81559,
+          "util": 4
+        },
+        {
+          "gpu": 7,
+          "free": 28080,
+          "used": 52999,
+          "total": 81559,
+          "util": 94
+        }
+      ],
+      "ours": {
+        "4": 46552,
+        "6": 56600,
+        "7": 27054
+      }
+    },
+    {
+      "t": 1791441120.210281,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7882,
+          "used": 73198,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 25534,
+          "used": 55546,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 7,
+          "free": 38256,
+          "used": 42824,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 45618,
+        "6": 53402,
+        "7": 29624
+      }
+    },
+    {
+      "t": 1791441167.9527555,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9108,
+          "used": 71972,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21710,
+          "used": 59370,
+          "total": 81559,
+          "util": 56
+        },
+        {
+          "gpu": 7,
+          "free": 25248,
+          "used": 55832,
+          "total": 81559,
+          "util": 36
+        }
+      ],
+      "ours": {
+        "4": 44392,
+        "6": 56916,
+        "7": 30216
+      }
+    },
+    {
+      "t": 1791441212.8234644,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12218,
+          "used": 68862,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20342,
+          "used": 60738,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 7,
+          "free": 16988,
+          "used": 64092,
+          "total": 81559,
+          "util": 83
+        }
+      ],
+      "ours": {
+        "4": 41806,
+        "6": 58362,
+        "7": 26392
+      }
+    },
+    {
+      "t": 1791441256.4957848,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9050,
+          "used": 72030,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 26090,
+          "used": 54990,
+          "total": 81559,
+          "util": 86
+        },
+        {
+          "gpu": 7,
+          "free": 35848,
+          "used": 45231,
+          "total": 81559,
+          "util": 33
+        }
+      ],
+      "ours": {
+        "4": 45210,
+        "6": 51492,
+        "7": 27548
+      }
+    },
+    {
+      "t": 1791441307.4132855,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 16732,
+          "used": 64348,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 6,
+          "free": 20356,
+          "used": 60724,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 17508,
+          "used": 63572,
+          "total": 81559,
+          "util": 84
+        }
+      ],
+      "ours": {
+        "4": 37836,
+        "6": 57998,
+        "7": 30172
+      }
+    },
+    {
+      "t": 1791441353.1761205,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 8264,
+          "used": 72816,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 36424,
+          "used": 44656,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 39606,
+          "used": 41474,
+          "total": 81559,
+          "util": 34
+        }
+      ],
+      "ours": {
+        "4": 44398,
+        "6": 42500,
+        "7": 19102
+      }
+    },
+    {
+      "t": 1791441403.1321483,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15468,
+          "used": 65612,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 16532,
+          "used": 64548,
+          "total": 81559,
+          "util": 44
+        },
+        {
+          "gpu": 7,
+          "free": 35217,
+          "used": 45863,
+          "total": 81559,
+          "util": 42
+        }
+      ],
+      "ours": {
+        "4": 38676,
+        "6": 52348,
+        "7": 19248
+      }
+    },
+    {
+      "t": 1791441454.5777462,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13588,
+          "used": 67492,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9923,
+          "used": 71157,
+          "total": 81559,
+          "util": 43
+        },
+        {
+          "gpu": 7,
+          "free": 32108,
+          "used": 48972,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 40704,
+        "6": 56862,
+        "7": 26910
+      }
+    },
+    {
+      "t": 1791441500.67815,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9445,
+          "used": 71634,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 11279,
+          "used": 69801,
+          "total": 81559,
+          "util": 60
+        },
+        {
+          "gpu": 7,
+          "free": 15392,
+          "used": 65688,
+          "total": 81559,
+          "util": 71
+        }
+      ],
+      "ours": {
+        "4": 45038,
+        "6": 56270,
+        "7": 28960
+      }
+    },
+    {
+      "t": 1791441545.9054835,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12081,
+          "used": 68998,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 11365,
+          "used": 69715,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 5788,
+          "used": 75292,
+          "total": 81559,
+          "util": 80
+        }
+      ],
+      "ours": {
+        "4": 42394,
+        "6": 55126,
+        "7": 29190
+      }
+    },
+    {
+      "t": 1791441590.2692027,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10947,
+          "used": 70133,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 8005,
+          "used": 73075,
+          "total": 81559,
+          "util": 86
+        },
+        {
+          "gpu": 7,
+          "free": 31960,
+          "used": 49120,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 43266,
+        "6": 58484,
+        "7": 25184
+      }
+    },
+    {
+      "t": 1791441633.940557,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 18448,
+          "used": 62632,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 8311,
+          "used": 72769,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 31236,
+          "used": 49844,
+          "total": 81559,
+          "util": 44
+        }
+      ],
+      "ours": {
+        "4": 36792,
+        "6": 58334,
+        "7": 24796
+      }
+    },
+    {
+      "t": 1791441685.0177922,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11510,
+          "used": 69570,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 8249,
+          "used": 72831,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 14570,
+          "used": 66510,
+          "total": 81559,
+          "util": 43
+        }
+      ],
+      "ours": {
+        "4": 43482,
+        "6": 58396,
+        "7": 26276
+      }
+    },
+    {
+      "t": 1791441728.2891252,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7644,
+          "used": 73436,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 13725,
+          "used": 67355,
+          "total": 81559,
+          "util": 96
+        },
+        {
+          "gpu": 7,
+          "free": 9460,
+          "used": 71620,
+          "total": 81559,
+          "util": 39
+        }
+      ],
+      "ours": {
+        "4": 47728,
+        "6": 52210,
+        "7": 21250
+      }
+    },
+    {
+      "t": 1791441778.0725727,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12770,
+          "used": 68310,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 10517,
+          "used": 70563,
+          "total": 81559,
+          "util": 43
+        },
+        {
+          "gpu": 7,
+          "free": 29624,
+          "used": 51456,
+          "total": 81559,
+          "util": 62
+        }
+      ],
+      "ours": {
+        "4": 41164,
+        "6": 55416,
+        "7": 26534
+      }
+    },
+    {
+      "t": 1791441825.4887974,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12265,
+          "used": 68815,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9145,
+          "used": 71935,
+          "total": 81559,
+          "util": 20
+        },
+        {
+          "gpu": 7,
+          "free": 30812,
+          "used": 50268,
+          "total": 81559,
+          "util": 13
+        }
+      ],
+      "ours": {
+        "4": 42128,
+        "6": 56546,
+        "7": 26398
+      }
+    },
+    {
+      "t": 1791441870.105765,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9601,
+          "used": 71479,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 7301,
+          "used": 73779,
+          "total": 81559,
+          "util": 8
+        },
+        {
+          "gpu": 7,
+          "free": 30218,
+          "used": 50862,
+          "total": 81559,
+          "util": 69
+        }
+      ],
+      "ours": {
+        "4": 43828,
+        "6": 58364,
+        "7": 26964
+      }
+    },
+    {
+      "t": 1791441914.4109309,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 32589,
+          "used": 48491,
+          "total": 81559,
+          "util": 11
+        },
+        {
+          "gpu": 6,
+          "free": 9883,
+          "used": 71197,
+          "total": 81559,
+          "util": 55
+        },
+        {
+          "gpu": 7,
+          "free": 30054,
+          "used": 51026,
+          "total": 81559,
+          "util": 91
+        }
+      ],
+      "ours": {
+        "4": 44882,
+        "6": 56016,
+        "7": 26702
+      }
+    },
+    {
+      "t": 1791441959.1411808,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10847,
+          "used": 70233,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 6,
+          "free": 13177,
+          "used": 67903,
+          "total": 81559,
+          "util": 21
+        },
+        {
+          "gpu": 7,
+          "free": 17380,
+          "used": 63700,
+          "total": 81559,
+          "util": 97
+        }
+      ],
+      "ours": {
+        "4": 43272,
+        "6": 52522,
+        "7": 26202
+      }
+    },
+    {
+      "t": 1791442006.2397547,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14033,
+          "used": 67046,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9155,
+          "used": 71925,
+          "total": 81559,
+          "util": 12
+        },
+        {
+          "gpu": 7,
+          "free": 7862,
+          "used": 73218,
+          "total": 81559,
+          "util": 54
+        }
+      ],
+      "ours": {
+        "4": 40508,
+        "6": 56470,
+        "7": 26840
+      }
+    },
+    {
+      "t": 1791442051.2443655,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14682,
+          "used": 66398,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 7857,
+          "used": 73223,
+          "total": 81559,
+          "util": 59
+        },
+        {
+          "gpu": 7,
+          "free": 37404,
+          "used": 43676,
+          "total": 81559,
+          "util": 24
+        }
+      ],
+      "ours": {
+        "4": 41604,
+        "6": 46636,
+        "7": 20652
+      }
+    },
+    {
+      "t": 1791442100.1512032,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9238,
+          "used": 71842,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 25171,
+          "used": 55909,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 844,
+          "used": 80236,
+          "total": 81559,
+          "util": 86
+        }
+      ],
+      "ours": {
+        "4": 43882,
+        "6": 41890,
+        "7": 26118
+      }
+    },
+    {
+      "t": 1791442147.654634,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 6664,
+          "used": 74416,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 18557,
+          "used": 62523,
+          "total": 81559,
+          "util": 49
+        },
+        {
+          "gpu": 7,
+          "free": 29289,
+          "used": 51791,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 47390,
+        "6": 47844,
+        "7": 27472
+      }
+    },
+    {
+      "t": 1791442190.2938116,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9073,
+          "used": 72007,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20661,
+          "used": 60419,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 42868,
+          "used": 38212,
+          "total": 81559,
+          "util": 2
+        }
+      ],
+      "ours": {
+        "4": 45266,
+        "6": 46602,
+        "7": 25858
+      }
+    },
+    {
+      "t": 1791442232.7915776,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12900,
+          "used": 68180,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 19325,
+          "used": 61755,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 6568,
+          "used": 74512,
+          "total": 81559,
+          "util": 45
+        }
+      ],
+      "ours": {
+        "4": 41590,
+        "6": 47902,
+        "7": 26594
+      }
+    },
+    {
+      "t": 1791442278.2702224,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13650,
+          "used": 67430,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20379,
+          "used": 60701,
+          "total": 81559,
+          "util": 92
+        },
+        {
+          "gpu": 7,
+          "free": 2278,
+          "used": 78802,
+          "total": 81559,
+          "util": 42
+        }
+      ],
+      "ours": {
+        "4": 41082,
+        "6": 41342,
+        "7": 27212
+      }
+    },
+    {
+      "t": 1791442325.4964738,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7504,
+          "used": 73576,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 25935,
+          "used": 55145,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 7,
+          "free": 16854,
+          "used": 64226,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 46880,
+        "6": 41362,
+        "7": 26182
+      }
+    },
+    {
+      "t": 1791442372.4859118,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10232,
+          "used": 70848,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21973,
+          "used": 59107,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 15116,
+          "used": 65964,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 43848,
+        "6": 44798,
+        "7": 16956
+      }
+    },
+    {
+      "t": 1791442420.9074702,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10229,
+          "used": 70850,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 39976,
+          "used": 41104,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 25280,
+          "used": 55800,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 43430,
+        "6": 24148,
+        "7": 19606
+      }
+    },
+    {
+      "t": 1791442472.447229,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14340,
+          "used": 66740,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 7446,
+          "used": 73634,
+          "total": 81559,
+          "util": 88
+        },
+        {
+          "gpu": 7,
+          "free": 10296,
+          "used": 70784,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 39748,
+        "6": 39132,
+        "7": 20578
+      }
+    },
+    {
+      "t": 1791442519.7270288,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11415,
+          "used": 69665,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 4483,
+          "used": 76597,
+          "total": 81559,
+          "util": 39
+        },
+        {
+          "gpu": 7,
+          "free": 47100,
+          "used": 33980,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 44090,
+        "6": 41006,
+        "7": 20414
+      }
+    },
+    {
+      "t": 1791442564.42544,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11519,
+          "used": 69561,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 4367,
+          "used": 76713,
+          "total": 81559,
+          "util": 36
+        },
+        {
+          "gpu": 7,
+          "free": 33468,
+          "used": 47611,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 43016,
+        "6": 40360,
+        "7": 20192
+      }
+    },
+    {
+      "t": 1791442607.2450569,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14878,
+          "used": 66202,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 3577,
+          "used": 77503,
+          "total": 81559,
+          "util": 11
+        },
+        {
+          "gpu": 7,
+          "free": 25180,
+          "used": 55899,
+          "total": 81559,
+          "util": 96
+        }
+      ],
+      "ours": {
+        "4": 39774,
+        "6": 36786,
+        "7": 20372
+      }
+    },
+    {
+      "t": 1791442653.6250644,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9701,
+          "used": 71378,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9113,
+          "used": 71967,
+          "total": 81559,
+          "util": 10
+        },
+        {
+          "gpu": 7,
+          "free": 37506,
+          "used": 43573,
+          "total": 81559,
+          "util": 96
+        }
+      ],
+      "ours": {
+        "4": 44970,
+        "6": 36316,
+        "7": 20232
+      }
+    },
+    {
+      "t": 1791442697.0519826,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 8771,
+          "used": 72308,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 7371,
+          "used": 73709,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 25172,
+          "used": 55907,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 44836,
+        "6": 36746,
+        "7": 20808
+      }
+    },
+    {
+      "t": 1791442739.7540138,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15047,
+          "used": 66032,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 8469,
+          "used": 72611,
+          "total": 81559,
+          "util": 95
+        },
+        {
+          "gpu": 7,
+          "free": 47636,
+          "used": 33444,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 38814,
+        "6": 36848,
+        "7": 20556
+      }
+    },
+    {
+      "t": 1791442785.987865,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9617,
+          "used": 71463,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 6,
+          "free": 8603,
+          "used": 72477,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 7,
+          "free": 8178,
+          "used": 72901,
+          "total": 81559,
+          "util": 56
+        }
+      ],
+      "ours": {
+        "4": 43712,
+        "6": 37322,
+        "7": 19808
+      }
+    },
+    {
+      "t": 1791442830.328876,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9185,
+          "used": 71895,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 10953,
+          "used": 70127,
+          "total": 81559,
+          "util": 87
+        },
+        {
+          "gpu": 7,
+          "free": 59538,
+          "used": 21542,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 45050,
+        "6": 35116,
+        "7": 8850
+      }
+    },
+    {
+      "t": 1791442877.4407277,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 33657,
+          "used": 47423,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 6921,
+          "used": 74159,
+          "total": 81559,
+          "util": 81
+        },
+        {
+          "gpu": 7,
+          "free": 25196,
+          "used": 55884,
+          "total": 81559,
+          "util": 97
+        }
+      ],
+      "ours": {
+        "4": 43500,
+        "6": 37208,
+        "7": 16238
+      }
+    },
+    {
+      "t": 1791442919.9652877,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15513,
+          "used": 65566,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 8677,
+          "used": 72403,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 49000,
+          "used": 32080,
+          "total": 81559,
+          "util": 48
+        }
+      ],
+      "ours": {
+        "4": 40256,
+        "6": 35692,
+        "7": 19084
+      }
+    },
+    {
+      "t": 1791442965.7497413,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12625,
+          "used": 68455,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21139,
+          "used": 59941,
+          "total": 81559,
+          "util": 63
+        },
+        {
+          "gpu": 7,
+          "free": 38613,
+          "used": 42467,
+          "total": 81559,
+          "util": 30
+        }
+      ],
+      "ours": {
+        "4": 43272,
+        "6": 34936,
+        "7": 18666
+      }
+    },
+    {
+      "t": 1791443008.8457582,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12669,
+          "used": 68411,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 19207,
+          "used": 61873,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 27121,
+          "used": 53959,
+          "total": 81559,
+          "util": 41
+        }
+      ],
+      "ours": {
+        "4": 43060,
+        "6": 36772,
+        "7": 20034
+      }
+    },
+    {
+      "t": 1791443051.2858117,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12667,
+          "used": 68413,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20485,
+          "used": 60595,
+          "total": 81559,
+          "util": 26
+        },
+        {
+          "gpu": 7,
+          "free": 48192,
+          "used": 32888,
+          "total": 81559,
+          "util": 30
+        }
+      ],
+      "ours": {
+        "4": 43266,
+        "6": 36322,
+        "7": 19614
+      }
+    },
+    {
+      "t": 1791443092.6054003,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 18533,
+          "used": 62546,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 42698,
+          "used": 38382,
+          "total": 81559,
+          "util": 15
+        },
+        {
+          "gpu": 7,
+          "free": 32991,
+          "used": 48089,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 37984,
+        "6": 25800,
+        "7": 20540
+      }
+    },
+    {
+      "t": 1791443140.525712,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11041,
+          "used": 70039,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 30080,
+          "used": 51000,
+          "total": 81559,
+          "util": 21
+        },
+        {
+          "gpu": 7,
+          "free": 48196,
+          "used": 32884,
+          "total": 81559,
+          "util": 22
+        }
+      ],
+      "ours": {
+        "4": 44958,
+        "6": 29920,
+        "7": 19332
+      }
+    },
+    {
+      "t": 1791443183.1400862,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 8061,
+          "used": 73019,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 27532,
+          "used": 53548,
+          "total": 81559,
+          "util": 37
+        },
+        {
+          "gpu": 7,
+          "free": 34669,
+          "used": 46410,
+          "total": 81559,
+          "util": 45
+        }
+      ],
+      "ours": {
+        "4": 47960,
+        "6": 30004,
+        "7": 19332
+      }
+    },
+    {
+      "t": 1791443224.8629737,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7145,
+          "used": 73935,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 25766,
+          "used": 55314,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 33921,
+          "used": 47159,
+          "total": 81559,
+          "util": 94
+        }
+      ],
+      "ours": {
+        "4": 49154,
+        "6": 30882,
+        "7": 10872
+      }
+    },
+    {
+      "t": 1791443268.3685086,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 22570,
+          "used": 58510,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 27722,
+          "used": 53358,
+          "total": 81559,
+          "util": 34
+        },
+        {
+          "gpu": 7,
+          "free": 46187,
+          "used": 34893,
+          "total": 81559,
+          "util": 53
+        }
+      ],
+      "ours": {
+        "4": 34726,
+        "6": 27160,
+        "7": 14824
+      }
+    },
+    {
+      "t": 1791443318.3111286,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 26488,
+          "used": 54592,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 31476,
+          "used": 49604,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 48148,
+          "used": 32932,
+          "total": 81559,
+          "util": 37
+        }
+      ],
+      "ours": {
+        "4": 30394,
+        "6": 26182,
+        "7": 19992
+      }
+    },
+    {
+      "t": 1791443366.9230855,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13782,
+          "used": 67298,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 28606,
+          "used": 52474,
+          "total": 81559,
+          "util": 5
+        },
+        {
+          "gpu": 7,
+          "free": 4261,
+          "used": 76819,
+          "total": 81559,
+          "util": 40
+        }
+      ],
+      "ours": {
+        "4": 43114,
+        "6": 29262,
+        "7": 19598
+      }
+    },
+    {
+      "t": 1791443409.4912076,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11516,
+          "used": 69564,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 28124,
+          "used": 52956,
+          "total": 81559,
+          "util": 9
+        },
+        {
+          "gpu": 7,
+          "free": 3077,
+          "used": 78003,
+          "total": 81559,
+          "util": 65
+        }
+      ],
+      "ours": {
+        "4": 44576,
+        "6": 29062,
+        "7": 19640
+      }
+    },
+    {
+      "t": 1791443453.9492066,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14442,
+          "used": 66638,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 27132,
+          "used": 53948,
+          "total": 81559,
+          "util": 64
+        },
+        {
+          "gpu": 7,
+          "free": 26140,
+          "used": 54940,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 42120,
+        "6": 30434,
+        "7": 19714
+      }
+    },
+    {
+      "t": 1791443498.3324034,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12500,
+          "used": 68580,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 24392,
+          "used": 56688,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 15024,
+          "used": 66056,
+          "total": 81559,
+          "util": 96
+        }
+      ],
+      "ours": {
+        "4": 43836,
+        "6": 32290,
+        "7": 19854
+      }
+    },
+    {
+      "t": 1791443540.5881634,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11674,
+          "used": 69406,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 25614,
+          "used": 55466,
+          "total": 81559,
+          "util": 57
+        },
+        {
+          "gpu": 7,
+          "free": 45648,
+          "used": 35432,
+          "total": 81559,
+          "util": 25
+        }
+      ],
+      "ours": {
+        "4": 44650,
+        "6": 31116,
+        "7": 21528
+      }
+    },
+    {
+      "t": 1791443582.1224828,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11716,
+          "used": 69364,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 29852,
+          "used": 51228,
+          "total": 81559,
+          "util": 70
+        },
+        {
+          "gpu": 7,
+          "free": 48240,
+          "used": 32840,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 44106,
+        "6": 26932,
+        "7": 20120
+      }
+    },
+    {
+      "t": 1791443630.9999368,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12737,
+          "used": 68342,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20146,
+          "used": 60934,
+          "total": 81559,
+          "util": 5
+        },
+        {
+          "gpu": 7,
+          "free": 49472,
+          "used": 31608,
+          "total": 81559,
+          "util": 13
+        }
+      ],
+      "ours": {
+        "4": 42120,
+        "6": 36160,
+        "7": 17988
+      }
+    },
+    {
+      "t": 1791443674.0579162,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 17250,
+          "used": 63830,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20208,
+          "used": 60872,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 7937,
+          "used": 73143,
+          "total": 81559,
+          "util": 59
+        }
+      ],
+      "ours": {
+        "4": 39286,
+        "6": 35748,
+        "7": 18752
+      }
+    },
+    {
+      "t": 1791443720.028313,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13875,
+          "used": 67204,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20570,
+          "used": 60510,
+          "total": 81559,
+          "util": 85
+        },
+        {
+          "gpu": 7,
+          "free": 5809,
+          "used": 75271,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 42128,
+        "6": 35632,
+        "7": 15216
+      }
+    },
+    {
+      "t": 1791443761.751058,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 16326,
+          "used": 64754,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20176,
+          "used": 60904,
+          "total": 81559,
+          "util": 97
+        },
+        {
+          "gpu": 7,
+          "free": 11479,
+          "used": 69601,
+          "total": 81559,
+          "util": 84
+        }
+      ],
+      "ours": {
+        "4": 39918,
+        "6": 36948,
+        "7": 15380
+      }
+    },
+    {
+      "t": 1791443807.7657483,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12710,
+          "used": 68370,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 18838,
+          "used": 62242,
+          "total": 81559,
+          "util": 92
+        },
+        {
+          "gpu": 7,
+          "free": 2853,
+          "used": 78227,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 43364,
+        "6": 37106,
+        "7": 15326
+      }
+    },
+    {
+      "t": 1791443849.653449,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13394,
+          "used": 67686,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 26206,
+          "used": 54874,
+          "total": 81559,
+          "util": 38
+        },
+        {
+          "gpu": 7,
+          "free": 1881,
+          "used": 79199,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 42566,
+        "6": 30760,
+        "7": 15994
+      }
+    },
+    {
+      "t": 1791443896.528787,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12114,
+          "used": 68966,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 22384,
+          "used": 58696,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 2649,
+          "used": 78431,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 44000,
+        "6": 34728,
+        "7": 15150
+      }
+    },
+    {
+      "t": 1791443940.619718,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11972,
+          "used": 69108,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20370,
+          "used": 60710,
+          "total": 81559,
+          "util": 85
+        },
+        {
+          "gpu": 7,
+          "free": 17511,
+          "used": 63569,
+          "total": 81559,
+          "util": 59
+        }
+      ],
+      "ours": {
+        "4": 44346,
+        "6": 35584,
+        "7": 15136
+      }
+    },
+    {
+      "t": 1791443983.8034973,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 17370,
+          "used": 63710,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21494,
+          "used": 59586,
+          "total": 81559,
+          "util": 48
+        },
+        {
+          "gpu": 7,
+          "free": 53456,
+          "used": 27623,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 39192,
+        "6": 34704,
+        "7": 14992
+      }
+    },
+    {
+      "t": 1791444032.2402859,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 23644,
+          "used": 57436,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21694,
+          "used": 59386,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 27558,
+          "used": 53522,
+          "total": 81559,
+          "util": 100
+        }
+      ],
+      "ours": {
+        "4": 32310,
+        "6": 34858,
+        "7": 15268
+      }
+    },
+    {
+      "t": 1791444080.3697305,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 17972,
+          "used": 63108,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20502,
+          "used": 60578,
+          "total": 81559,
+          "util": 15
+        },
+        {
+          "gpu": 7,
+          "free": 16134,
+          "used": 64946,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 38824,
+        "6": 35222,
+        "7": 15192
+      }
+    },
+    {
+      "t": 1791444125.0477037,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15666,
+          "used": 65414,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 22432,
+          "used": 58648,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 12237,
+          "used": 68843,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 40868,
+        "6": 34264,
+        "7": 15252
+      }
+    },
+    {
+      "t": 1791444170.207665,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11304,
+          "used": 69776,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 45528,
+          "used": 35552,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 16857,
+          "used": 64223,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 42858,
+        "6": 23910,
+        "7": 4010
+      }
+    },
+    {
+      "t": 1791444224.0141463,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 16872,
+          "used": 64208,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 19407,
+          "used": 61673,
+          "total": 81559,
+          "util": 89
+        },
+        {
+          "gpu": 7,
+          "free": 57302,
+          "used": 23778,
+          "total": 81559,
+          "util": 5
+        }
+      ],
+      "ours": {
+        "4": 39454,
+        "6": 31310,
+        "7": 11680
+      }
+    },
+    {
+      "t": 1791444273.0973618,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 8576,
+          "used": 72504,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 10686,
+          "used": 70394,
+          "total": 81559,
+          "util": 3
+        },
+        {
+          "gpu": 7,
+          "free": 36095,
+          "used": 44985,
+          "total": 81559,
+          "util": 87
+        }
+      ],
+      "ours": {
+        "4": 47482,
+        "6": 35128,
+        "7": 14002
+      }
+    },
+    {
+      "t": 1791444318.795536,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15210,
+          "used": 65870,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9690,
+          "used": 71390,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 32735,
+          "used": 48345,
+          "total": 81559,
+          "util": 19
+        }
+      ],
+      "ours": {
+        "4": 45338,
+        "6": 35218,
+        "7": 14322
+      }
+    },
+    {
+      "t": 1791444363.4164953,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13628,
+          "used": 67452,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9882,
+          "used": 71198,
+          "total": 81559,
+          "util": 66
+        },
+        {
+          "gpu": 7,
+          "free": 54074,
+          "used": 27006,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 41274,
+        "6": 34734,
+        "7": 14348
+      }
+    },
+    {
+      "t": 1791444412.6129832,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9456,
+          "used": 71624,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9154,
+          "used": 71926,
+          "total": 81559,
+          "util": 73
+        },
+        {
+          "gpu": 7,
+          "free": 54622,
+          "used": 26458,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 45490,
+        "6": 35476,
+        "7": 14022
+      }
+    },
+    {
+      "t": 1791444457.2277677,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11488,
+          "used": 69592,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20000,
+          "used": 61080,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 36729,
+          "used": 44351,
+          "total": 81559,
+          "util": 86
+        }
+      ],
+      "ours": {
+        "4": 43234,
+        "6": 25172,
+        "7": 13778
+      }
+    },
+    {
+      "t": 1791444505.1658638,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7666,
+          "used": 73414,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 13952,
+          "used": 67128,
+          "total": 81559,
+          "util": 85
+        },
+        {
+          "gpu": 7,
+          "free": 20251,
+          "used": 60829,
+          "total": 81559,
+          "util": 62
+        }
+      ],
+      "ours": {
+        "4": 46666,
+        "6": 32526,
+        "7": 13586
+      }
+    },
+    {
+      "t": 1791444549.3447354,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13856,
+          "used": 67224,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 11323,
+          "used": 69757,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 55310,
+          "used": 25770,
+          "total": 81559,
+          "util": 52
+        }
+      ],
+      "ours": {
+        "4": 41550,
+        "6": 38164,
+        "7": 14794
+      }
+    },
+    {
+      "t": 1791444596.4740512,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13858,
+          "used": 67222,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 8190,
+          "used": 72890,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 54460,
+          "used": 26620,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 41686,
+        "6": 36246,
+        "7": 13478
+      }
+    },
+    {
+      "t": 1791444645.6027472,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 12550,
+          "used": 68530,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 7424,
+          "used": 73656,
+          "total": 81559,
+          "util": 39
+        },
+        {
+          "gpu": 7,
+          "free": 26560,
+          "used": 54520,
+          "total": 81559,
+          "util": 87
+        }
+      ],
+      "ours": {
+        "4": 42282,
+        "6": 36130,
+        "7": 13830
+      }
+    },
+    {
+      "t": 1791444690.1795137,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10656,
+          "used": 70424,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 14456,
+          "used": 66624,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 7,
+          "free": 18689,
+          "used": 62391,
+          "total": 81559,
+          "util": 46
+        }
+      ],
+      "ours": {
+        "4": 43878,
+        "6": 31008,
+        "7": 13970
+      }
+    },
+    {
+      "t": 1791444738.144587,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11706,
+          "used": 69374,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 10093,
+          "used": 70986,
+          "total": 81559,
+          "util": 45
+        },
+        {
+          "gpu": 7,
+          "free": 54356,
+          "used": 26724,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 43422,
+        "6": 37016,
+        "7": 13364
+      }
+    },
+    {
+      "t": 1791444786.0947742,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9318,
+          "used": 71762,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 8707,
+          "used": 72372,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 36467,
+          "used": 44613,
+          "total": 81559,
+          "util": 86
+        }
+      ],
+      "ours": {
+        "4": 43898,
+        "6": 36122,
+        "7": 12882
+      }
+    },
+    {
+      "t": 1791444834.6973124,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 8178,
+          "used": 72902,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 12518,
+          "used": 68562,
+          "total": 81559,
+          "util": 18
+        },
+        {
+          "gpu": 7,
+          "free": 54370,
+          "used": 26710,
+          "total": 81559,
+          "util": 28
+        }
+      ],
+      "ours": {
+        "4": 46478,
+        "6": 31088,
+        "7": 13492
+      }
+    },
+    {
+      "t": 1791444886.3299246,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9338,
+          "used": 71742,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 10549,
+          "used": 70530,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 7,
+          "free": 54752,
+          "used": 26328,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 45316,
+        "6": 34206,
+        "7": 14220
+      }
+    },
+    {
+      "t": 1791444936.0865817,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7080,
+          "used": 74000,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9531,
+          "used": 71548,
+          "total": 81559,
+          "util": 59
+        },
+        {
+          "gpu": 7,
+          "free": 54294,
+          "used": 26786,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 47574,
+        "6": 35912,
+        "7": 14400
+      }
+    },
+    {
+      "t": 1791444983.0632627,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11164,
+          "used": 69916,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9387,
+          "used": 71692,
+          "total": 81559,
+          "util": 84
+        },
+        {
+          "gpu": 7,
+          "free": 54578,
+          "used": 26502,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 43820,
+        "6": 35872,
+        "7": 13696
+      }
+    },
+    {
+      "t": 1791445027.1957655,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14512,
+          "used": 66568,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 10555,
+          "used": 70524,
+          "total": 81559,
+          "util": 88
+        },
+        {
+          "gpu": 7,
+          "free": 54658,
+          "used": 26422,
+          "total": 81559,
+          "util": 2
+        }
+      ],
+      "ours": {
+        "4": 40546,
+        "6": 35768,
+        "7": 9584
+      }
+    },
+    {
+      "t": 1791445078.1203754,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9854,
+          "used": 71226,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9263,
+          "used": 71816,
+          "total": 81559,
+          "util": 64
+        },
+        {
+          "gpu": 7,
+          "free": 31418,
+          "used": 49662,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 44876,
+        "6": 36992,
+        "7": 9822
+      }
+    },
+    {
+      "t": 1791445127.2952754,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11552,
+          "used": 69528,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 11609,
+          "used": 69470,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 66840,
+          "used": 14240,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 43242,
+        "6": 35216,
+        "7": 13080
+      }
+    },
+    {
+      "t": 1791445174.2570193,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14936,
+          "used": 66144,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 11095,
+          "used": 69984,
+          "total": 81559,
+          "util": 28
+        },
+        {
+          "gpu": 7,
+          "free": 14929,
+          "used": 66151,
+          "total": 81559,
+          "util": 84
+        }
+      ],
+      "ours": {
+        "4": 41706,
+        "6": 34970,
+        "7": 14072
+      }
+    },
+    {
+      "t": 1791445224.1432698,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9868,
+          "used": 71212,
+          "total": 81559,
+          "util": 96
+        },
+        {
+          "gpu": 6,
+          "free": 11105,
+          "used": 69974,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 7,
+          "free": 7651,
+          "used": 73429,
+          "total": 81559,
+          "util": 56
+        }
+      ],
+      "ours": {
+        "4": 44668,
+        "6": 34892,
+        "7": 14172
+      }
+    },
+    {
+      "t": 1791445274.6847641,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 9776,
+          "used": 71304,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21294,
+          "used": 59786,
+          "total": 81559,
+          "util": 90
+        },
+        {
+          "gpu": 7,
+          "free": 54812,
+          "used": 26268,
+          "total": 81559,
+          "util": 65
+        }
+      ],
+      "ours": {
+        "4": 46248,
+        "6": 36096,
+        "7": 13914
+      }
+    },
+    {
+      "t": 1791445320.1119547,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 6708,
+          "used": 74372,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 22198,
+          "used": 58882,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 55092,
+          "used": 25988,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 47722,
+        "6": 35466,
+        "7": 13518
+      }
+    },
+    {
+      "t": 1791445366.157206,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 29576,
+          "used": 51504,
+          "total": 81559,
+          "util": 93
+        },
+        {
+          "gpu": 6,
+          "free": 24602,
+          "used": 56478,
+          "total": 81559,
+          "util": 53
+        },
+        {
+          "gpu": 7,
+          "free": 37339,
+          "used": 43741,
+          "total": 81559,
+          "util": 85
+        }
+      ],
+      "ours": {
+        "4": 47084,
+        "6": 33434,
+        "7": 13970
+      }
+    },
+    {
+      "t": 1791445411.8185744,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 10692,
+          "used": 70388,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 24120,
+          "used": 56960,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 7,
+          "free": 54386,
+          "used": 26694,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 42442,
+        "6": 33652,
+        "7": 14876
+      }
+    },
+    {
+      "t": 1791445456.926926,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 32516,
+          "used": 48564,
+          "total": 81559,
+          "util": 28
+        },
+        {
+          "gpu": 6,
+          "free": 21844,
+          "used": 59236,
+          "total": 81559,
+          "util": 51
+        },
+        {
+          "gpu": 7,
+          "free": 39959,
+          "used": 41121,
+          "total": 81559,
+          "util": 45
+        }
+      ],
+      "ours": {
+        "4": 42422,
+        "6": 35700,
+        "7": 10540
+      }
+    },
+    {
+      "t": 1791445501.3302774,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 27822,
+          "used": 53258,
+          "total": 81559,
+          "util": 91
+        },
+        {
+          "gpu": 6,
+          "free": 21020,
+          "used": 60060,
+          "total": 81559,
+          "util": 35
+        },
+        {
+          "gpu": 7,
+          "free": 58583,
+          "used": 22497,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 39080,
+        "6": 35712,
+        "7": 10350
+      }
+    },
+    {
+      "t": 1791445553.5435307,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 25722,
+          "used": 55358,
+          "total": 81559,
+          "util": 5
+        },
+        {
+          "gpu": 6,
+          "free": 21110,
+          "used": 59970,
+          "total": 81559,
+          "util": 57
+        },
+        {
+          "gpu": 7,
+          "free": 47239,
+          "used": 33841,
+          "total": 81559,
+          "util": 59
+        }
+      ],
+      "ours": {
+        "4": 43520,
+        "6": 35114,
+        "7": 15890
+      }
+    },
+    {
+      "t": 1791445597.9080684,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 24526,
+          "used": 56554,
+          "total": 81559,
+          "util": 21
+        },
+        {
+          "gpu": 6,
+          "free": 33612,
+          "used": 47468,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 54978,
+          "used": 26101,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 44714,
+        "6": 23956,
+        "7": 14550
+      }
+    },
+    {
+      "t": 1791445645.3496935,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 31773,
+          "used": 49307,
+          "total": 81559,
+          "util": 81
+        },
+        {
+          "gpu": 6,
+          "free": 25309,
+          "used": 55771,
+          "total": 81559,
+          "util": 4
+        },
+        {
+          "gpu": 7,
+          "free": 54442,
+          "used": 26637,
+          "total": 81559,
+          "util": 1
+        }
+      ],
+      "ours": {
+        "4": 46150,
+        "6": 34374,
+        "7": 13904
+      }
+    },
+    {
+      "t": 1791445690.686167,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 6878,
+          "used": 74202,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20540,
+          "used": 60540,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 7,
+          "free": 36941,
+          "used": 44139,
+          "total": 81559,
+          "util": 38
+        }
+      ],
+      "ours": {
+        "4": 32604,
+        "6": 35398,
+        "7": 14094
+      }
+    },
+    {
+      "t": 1791445735.0684342,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 36518,
+          "used": 44562,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 6,
+          "free": 19696,
+          "used": 61384,
+          "total": 81559,
+          "util": 49
+        },
+        {
+          "gpu": 7,
+          "free": 35341,
+          "used": 45739,
+          "total": 81559,
+          "util": 90
+        }
+      ],
+      "ours": {
+        "4": 28168,
+        "6": 35530,
+        "7": 14902
+      }
+    },
+    {
+      "t": 1791445782.8289697,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 31792,
+          "used": 49288,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 6,
+          "free": 17268,
+          "used": 63812,
+          "total": 81559,
+          "util": 67
+        },
+        {
+          "gpu": 7,
+          "free": 33663,
+          "used": 47417,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 32426,
+        "6": 37506,
+        "7": 14032
+      }
+    },
+    {
+      "t": 1791445827.4692135,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 44631,
+          "used": 36449,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 19894,
+          "used": 61186,
+          "total": 81559,
+          "util": 38
+        },
+        {
+          "gpu": 7,
+          "free": 33355,
+          "used": 47725,
+          "total": 81559,
+          "util": 62
+        }
+      ],
+      "ours": {
+        "4": 33420,
+        "6": 36266,
+        "7": 13692
+      }
+    },
+    {
+      "t": 1791445872.7614453,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 43261,
+          "used": 37819,
+          "total": 81559,
+          "util": 83
+        },
+        {
+          "gpu": 6,
+          "free": 19408,
+          "used": 61672,
+          "total": 81559,
+          "util": 59
+        },
+        {
+          "gpu": 7,
+          "free": 34201,
+          "used": 46879,
+          "total": 81559,
+          "util": 86
+        }
+      ],
+      "ours": {
+        "4": 34722,
+        "6": 36220,
+        "7": 13568
+      }
+    },
+    {
+      "t": 1791445917.5529122,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 46467,
+          "used": 34613,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 6,
+          "free": 26162,
+          "used": 54918,
+          "total": 81559,
+          "util": 71
+        },
+        {
+          "gpu": 7,
+          "free": 32051,
+          "used": 49029,
+          "total": 81559,
+          "util": 40
+        }
+      ],
+      "ours": {
+        "4": 31384,
+        "6": 30104,
+        "7": 9652
+      }
+    },
+    {
+      "t": 1791445966.0505316,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 37546,
+          "used": 43534,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21268,
+          "used": 59812,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 38073,
+          "used": 43007,
+          "total": 81559,
+          "util": 38
+        }
+      ],
+      "ours": {
+        "4": 31484,
+        "6": 34876,
+        "7": 9652
+      }
+    },
+    {
+      "t": 1791446015.5495906,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 23932,
+          "used": 57148,
+          "total": 81559,
+          "util": 76
+        },
+        {
+          "gpu": 6,
+          "free": 20884,
+          "used": 60196,
+          "total": 81559,
+          "util": 58
+        },
+        {
+          "gpu": 7,
+          "free": 33227,
+          "used": 47853,
+          "total": 81559,
+          "util": 39
+        }
+      ],
+      "ours": {
+        "4": 34398,
+        "6": 35448,
+        "7": 14666
+      }
+    },
+    {
+      "t": 1791446060.703204,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 45604,
+          "used": 35476,
+          "total": 81559,
+          "util": 7
+        },
+        {
+          "gpu": 6,
+          "free": 18970,
+          "used": 62110,
+          "total": 81559,
+          "util": 53
+        },
+        {
+          "gpu": 7,
+          "free": 32691,
+          "used": 48389,
+          "total": 81559,
+          "util": 37
+        }
+      ],
+      "ours": {
+        "4": 22512,
+        "6": 36068,
+        "7": 13502
+      }
+    },
+    {
+      "t": 1791446108.816643,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 44651,
+          "used": 36429,
+          "total": 81559,
+          "util": 41
+        },
+        {
+          "gpu": 6,
+          "free": 20960,
+          "used": 60120,
+          "total": 81559,
+          "util": 48
+        },
+        {
+          "gpu": 7,
+          "free": 34403,
+          "used": 46677,
+          "total": 81559,
+          "util": 98
+        }
+      ],
+      "ours": {
+        "4": 25294,
+        "6": 34384,
+        "7": 12812
+      }
+    },
+    {
+      "t": 1791446157.7045732,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 34498,
+          "used": 46582,
+          "total": 81559,
+          "util": 8
+        },
+        {
+          "gpu": 6,
+          "free": 21522,
+          "used": 59558,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 7,
+          "free": 33547,
+          "used": 47533,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 35026,
+        "6": 35446,
+        "7": 12800
+      }
+    },
+    {
+      "t": 1791446203.0189292,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 50458,
+          "used": 30622,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 19376,
+          "used": 61704,
+          "total": 81559,
+          "util": 60
+        },
+        {
+          "gpu": 7,
+          "free": 32533,
+          "used": 48547,
+          "total": 81559,
+          "util": 37
+        }
+      ],
+      "ours": {
+        "4": 27508,
+        "6": 36438,
+        "7": 13814
+      }
+    },
+    {
+      "t": 1791446252.0159833,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 27356,
+          "used": 53724,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 6,
+          "free": 21482,
+          "used": 59598,
+          "total": 81559,
+          "util": 67
+        },
+        {
+          "gpu": 7,
+          "free": 33641,
+          "used": 47439,
+          "total": 81559,
+          "util": 39
+        }
+      ],
+      "ours": {
+        "4": 33852,
+        "6": 35014,
+        "7": 13814
+      }
+    },
+    {
+      "t": 1791446296.8894255,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 40646,
+          "used": 40434,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 27144,
+          "used": 53936,
+          "total": 81559,
+          "util": 41
+        },
+        {
+          "gpu": 7,
+          "free": 33757,
+          "used": 47323,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 30832,
+        "6": 29662,
+        "7": 12948
+      }
+    },
+    {
+      "t": 1791446348.464598,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 28596,
+          "used": 52484,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 6,
+          "free": 32282,
+          "used": 48798,
+          "total": 81559,
+          "util": 68
+        },
+        {
+          "gpu": 7,
+          "free": 33019,
+          "used": 48061,
+          "total": 81559,
+          "util": 37
+        }
+      ],
+      "ours": {
+        "4": 32414,
+        "6": 23620,
+        "7": 13686
+      }
+    },
+    {
+      "t": 1791446396.7011044,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 28554,
+          "used": 52526,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 16120,
+          "used": 64960,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 7,
+          "free": 34951,
+          "used": 46129,
+          "total": 81559,
+          "util": 37
+        }
+      ],
+      "ours": {
+        "4": 32456,
+        "6": 30958,
+        "7": 12314
+      }
+    },
+    {
+      "t": 1791446442.1639068,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 37720,
+          "used": 43360,
+          "total": 81559,
+          "util": 99
+        },
+        {
+          "gpu": 6,
+          "free": 12666,
+          "used": 68414,
+          "total": 81559,
+          "util": 93
+        },
+        {
+          "gpu": 7,
+          "free": 33945,
+          "used": 47135,
+          "total": 81559,
+          "util": 38
+        }
+      ],
+      "ours": {
+        "4": 32394,
+        "6": 35006,
+        "7": 13190
+      }
+    },
+    {
+      "t": 1791446485.6811788,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 32494,
+          "used": 48586,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 9062,
+          "used": 72018,
+          "total": 81559,
+          "util": 33
+        },
+        {
+          "gpu": 7,
+          "free": 61945,
+          "used": 19135,
+          "total": 81559,
+          "util": 2
+        }
+      ],
+      "ours": {
+        "4": 29032,
+        "6": 35516,
+        "7": 9328
+      }
+    },
+    {
+      "t": 1791446535.115205,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 32352,
+          "used": 48728,
+          "total": 81559,
+          "util": 57
+        },
+        {
+          "gpu": 6,
+          "free": 15248,
+          "used": 65832,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 58939,
+          "used": 22141,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 32264,
+        "6": 29920,
+        "7": 10130
+      }
+    },
+    {
+      "t": 1791446586.5754836,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 33216,
+          "used": 47864,
+          "total": 81559,
+          "util": 3
+        },
+        {
+          "gpu": 6,
+          "free": 9681,
+          "used": 71399,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 28877,
+          "used": 52203,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 31598,
+        "6": 35980,
+        "7": 12910
+      }
+    },
+    {
+      "t": 1791446632.244805,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 46890,
+          "used": 34190,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 11837,
+          "used": 69243,
+          "total": 81559,
+          "util": 87
+        },
+        {
+          "gpu": 7,
+          "free": 20429,
+          "used": 60651,
+          "total": 81559,
+          "util": 67
+        }
+      ],
+      "ours": {
+        "4": 31814,
+        "6": 33050,
+        "7": 12894
+      }
+    },
+    {
+      "t": 1791446676.6693313,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 7356,
+          "used": 73724,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20921,
+          "used": 60159,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 13431,
+          "used": 67649,
+          "total": 81559,
+          "util": 69
+        }
+      ],
+      "ours": {
+        "4": 33660,
+        "6": 35522,
+        "7": 12818
+      }
+    },
+    {
+      "t": 1791446721.192839,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 26296,
+          "used": 54784,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 20847,
+          "used": 60233,
+          "total": 81559,
+          "util": 29
+        },
+        {
+          "gpu": 7,
+          "free": 51265,
+          "used": 29815,
+          "total": 81559,
+          "util": 52
+        }
+      ],
+      "ours": {
+        "4": 33550,
+        "6": 35880,
+        "7": 12654
+      }
+    },
+    {
+      "t": 1791446765.9352546,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 26548,
+          "used": 54532,
+          "total": 81559,
+          "util": 39
+        },
+        {
+          "gpu": 6,
+          "free": 22077,
+          "used": 59003,
+          "total": 81559,
+          "util": 74
+        },
+        {
+          "gpu": 7,
+          "free": 55229,
+          "used": 25851,
+          "total": 81559,
+          "util": 35
+        }
+      ],
+      "ours": {
+        "4": 33316,
+        "6": 34832,
+        "7": 13322
+      }
+    },
+    {
+      "t": 1791446810.3650177,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 27156,
+          "used": 53924,
+          "total": 81559,
+          "util": 5
+        },
+        {
+          "gpu": 6,
+          "free": 21861,
+          "used": 59219,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 54719,
+          "used": 26361,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 32946,
+        "6": 36058,
+        "7": 13408
+      }
+    },
+    {
+      "t": 1791446853.2889016,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 50124,
+          "used": 30956,
+          "total": 81559,
+          "util": 10
+        },
+        {
+          "gpu": 6,
+          "free": 21035,
+          "used": 60045,
+          "total": 81559,
+          "util": 31
+        },
+        {
+          "gpu": 7,
+          "free": 23453,
+          "used": 57627,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 24596,
+        "6": 36144,
+        "7": 9620
+      }
+    },
+    {
+      "t": 1791446902.8024955,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 34382,
+          "used": 46698,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 26130,
+          "used": 54950,
+          "total": 81559,
+          "util": 57
+        },
+        {
+          "gpu": 7,
+          "free": 53953,
+          "used": 27127,
+          "total": 81559,
+          "util": 12
+        }
+      ],
+      "ours": {
+        "4": 26856,
+        "6": 19698,
+        "7": 14532
+      }
+    },
+    {
+      "t": 1791446952.201043,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 2236,
+          "used": 78843,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 19410,
+          "used": 61670,
+          "total": 81559,
+          "util": 80
+        },
+        {
+          "gpu": 7,
+          "free": 48167,
+          "used": 32913,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 23556,
+        "6": 27628,
+        "7": 13600
+      }
+    },
+    {
+      "t": 1791446999.619932,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 1054,
+          "used": 80025,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 12577,
+          "used": 68503,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 50113,
+          "used": 30967,
+          "total": 81559,
+          "util": 1
+        }
+      ],
+      "ours": {
+        "4": 24738,
+        "6": 38006,
+        "7": 15010
+      }
+    },
+    {
+      "t": 1791447042.6959746,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 2179,
+          "used": 78901,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 15212,
+          "used": 65868,
+          "total": 81559,
+          "util": 3
+        },
+        {
+          "gpu": 7,
+          "free": 54168,
+          "used": 26911,
+          "total": 81559,
+          "util": 16
+        }
+      ],
+      "ours": {
+        "4": 23614,
+        "6": 30874,
+        "7": 13652
+      }
+    },
+    {
+      "t": 1791447088.4806638,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 55984,
+          "used": 25096,
+          "total": 81559,
+          "util": 53
+        },
+        {
+          "gpu": 6,
+          "free": 12003,
+          "used": 69076,
+          "total": 81559,
+          "util": 95
+        },
+        {
+          "gpu": 7,
+          "free": 54914,
+          "used": 26165,
+          "total": 81559,
+          "util": 13
+        }
+      ],
+      "ours": {
+        "4": 23614,
+        "6": 33936,
+        "7": 12858
+      }
+    },
+    {
+      "t": 1791447130.9289517,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 54806,
+          "used": 26274,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 6,
+          "free": 14126,
+          "used": 66954,
+          "total": 81559,
+          "util": 97
+        },
+        {
+          "gpu": 7,
+          "free": 54034,
+          "used": 27045,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 24106,
+        "6": 32414,
+        "7": 13372
+      }
+    },
+    {
+      "t": 1791447177.416885,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 54412,
+          "used": 26668,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 6,
+          "free": 12576,
+          "used": 68504,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 34815,
+          "used": 46265,
+          "total": 81559,
+          "util": 41
+        }
+      ],
+      "ours": {
+        "4": 24194,
+        "6": 33256,
+        "7": 12820
+      }
+    },
+    {
+      "t": 1791447220.7215807,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 38851,
+          "used": 42229,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 10814,
+          "used": 70266,
+          "total": 81559,
+          "util": 51
+        },
+        {
+          "gpu": 7,
+          "free": 36015,
+          "used": 45065,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 24270,
+        "6": 34828,
+        "7": 9142
+      }
+    },
+    {
+      "t": 1791447266.4984212,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 35899,
+          "used": 45181,
+          "total": 81559,
+          "util": 88
+        },
+        {
+          "gpu": 6,
+          "free": 16736,
+          "used": 64344,
+          "total": 81559,
+          "util": 62
+        },
+        {
+          "gpu": 7,
+          "free": 31623,
+          "used": 49457,
+          "total": 81559,
+          "util": 99
+        }
+      ],
+      "ours": {
+        "4": 24208,
+        "6": 28538,
+        "7": 13186
+      }
+    },
+    {
+      "t": 1791447312.6878371,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 13159,
+          "used": 67921,
+          "total": 81559,
+          "util": 9
+        },
+        {
+          "gpu": 6,
+          "free": 11968,
+          "used": 69112,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 29261,
+          "used": 51819,
+          "total": 81559,
+          "util": 57
+        }
+      ],
+      "ours": {
+        "4": 24160,
+        "6": 32880,
+        "7": 13426
+      }
+    },
+    {
+      "t": 1791447355.1495583,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 54378,
+          "used": 26702,
+          "total": 81559,
+          "util": 1
+        },
+        {
+          "gpu": 6,
+          "free": 9266,
+          "used": 71814,
+          "total": 81559,
+          "util": 33
+        },
+        {
+          "gpu": 7,
+          "free": 31565,
+          "used": 49515,
+          "total": 81559,
+          "util": 86
+        }
+      ],
+      "ours": {
+        "4": 24330,
+        "6": 36264,
+        "7": 12876
+      }
+    },
+    {
+      "t": 1791447398.1072512,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 39837,
+          "used": 41243,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 6,
+          "free": 10873,
+          "used": 70206,
+          "total": 81559,
+          "util": 37
+        },
+        {
+          "gpu": 7,
+          "free": 30583,
+          "used": 50497,
+          "total": 81559,
+          "util": 60
+        }
+      ],
+      "ours": {
+        "4": 23426,
+        "6": 34800,
+        "7": 14008
+      }
+    },
+    {
+      "t": 1791447440.9651754,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 11013,
+          "used": 70067,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 10219,
+          "used": 70860,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 30761,
+          "used": 50319,
+          "total": 81559,
+          "util": 92
+        }
+      ],
+      "ours": {
+        "4": 23784,
+        "6": 34876,
+        "7": 13896
+      }
+    },
+    {
+      "t": 1791447481.8487728,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15505,
+          "used": 65575,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 20814,
+          "used": 60266,
+          "total": 81559,
+          "util": 17
+        },
+        {
+          "gpu": 7,
+          "free": 27987,
+          "used": 53093,
+          "total": 81559,
+          "util": 78
+        }
+      ],
+      "ours": {
+        "4": 20312,
+        "6": 24778,
+        "7": 14534
+      }
+    },
+    {
+      "t": 1791447524.6616533,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14809,
+          "used": 66271,
+          "total": 81559,
+          "util": 79
+        },
+        {
+          "gpu": 6,
+          "free": 24394,
+          "used": 56686,
+          "total": 81559,
+          "util": 2
+        },
+        {
+          "gpu": 7,
+          "free": 36159,
+          "used": 44921,
+          "total": 81559,
+          "util": 40
+        }
+      ],
+      "ours": {
+        "4": 18092,
+        "6": 31502,
+        "7": 4306
+      }
+    },
+    {
+      "t": 1791447568.2522657,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 16859,
+          "used": 64221,
+          "total": 81559,
+          "util": 78
+        },
+        {
+          "gpu": 6,
+          "free": 21103,
+          "used": 59977,
+          "total": 81559,
+          "util": 84
+        },
+        {
+          "gpu": 7,
+          "free": 36061,
+          "used": 45019,
+          "total": 81559,
+          "util": 63
+        }
+      ],
+      "ours": {
+        "4": 18922,
+        "6": 33790,
+        "7": 8108
+      }
+    },
+    {
+      "t": 1791447611.8282022,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 21911,
+          "used": 59169,
+          "total": 81559,
+          "util": 71
+        },
+        {
+          "gpu": 6,
+          "free": 19674,
+          "used": 61406,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 7,
+          "free": 31467,
+          "used": 49613,
+          "total": 81559,
+          "util": 38
+        }
+      ],
+      "ours": {
+        "4": 15322,
+        "6": 35536,
+        "7": 12424
+      }
+    },
+    {
+      "t": 1791447655.2749264,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15783,
+          "used": 65297,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 26284,
+          "used": 54796,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 55913,
+          "used": 25167,
+          "total": 81559,
+          "util": 32
+        }
+      ],
+      "ours": {
+        "4": 20076,
+        "6": 29614,
+        "7": 12672
+      }
+    },
+    {
+      "t": 1791447699.3877962,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 17291,
+          "used": 63789,
+          "total": 81559,
+          "util": 76
+        },
+        {
+          "gpu": 6,
+          "free": 20858,
+          "used": 60222,
+          "total": 81559,
+          "util": 59
+        },
+        {
+          "gpu": 7,
+          "free": 20609,
+          "used": 60471,
+          "total": 81559,
+          "util": 84
+        }
+      ],
+      "ours": {
+        "4": 18746,
+        "6": 36828,
+        "7": 12550
+      }
+    },
+    {
+      "t": 1791447739.805422,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 20677,
+          "used": 60403,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21086,
+          "used": 59994,
+          "total": 81559,
+          "util": 86
+        },
+        {
+          "gpu": 7,
+          "free": 55181,
+          "used": 25899,
+          "total": 81559,
+          "util": 53
+        }
+      ],
+      "ours": {
+        "4": 15256,
+        "6": 34956,
+        "7": 13316
+      }
+    },
+    {
+      "t": 1791447784.1898963,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15233,
+          "used": 65847,
+          "total": 81559,
+          "util": 88
+        },
+        {
+          "gpu": 6,
+          "free": 22332,
+          "used": 58748,
+          "total": 81559,
+          "util": 44
+        },
+        {
+          "gpu": 7,
+          "free": 49331,
+          "used": 31749,
+          "total": 81559,
+          "util": 35
+        }
+      ],
+      "ours": {
+        "4": 20236,
+        "6": 33792,
+        "7": 13100
+      }
+    },
+    {
+      "t": 1791447824.4649508,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15813,
+          "used": 65267,
+          "total": 81559,
+          "util": 93
+        },
+        {
+          "gpu": 6,
+          "free": 17192,
+          "used": 63888,
+          "total": 81559,
+          "util": 33
+        },
+        {
+          "gpu": 7,
+          "free": 71289,
+          "used": 9791,
+          "total": 81559,
+          "util": 0
+        }
+      ],
+      "ours": {
+        "4": 20086,
+        "6": 35578,
+        "7": 8708
+      }
+    },
+    {
+      "t": 1791447868.1079369,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 17255,
+          "used": 63825,
+          "total": 81559,
+          "util": 86
+        },
+        {
+          "gpu": 6,
+          "free": 21368,
+          "used": 59712,
+          "total": 81559,
+          "util": 0
+        },
+        {
+          "gpu": 7,
+          "free": 9820,
+          "used": 71260,
+          "total": 81559,
+          "util": 8
+        }
+      ],
+      "ours": {
+        "4": 19412,
+        "6": 35238,
+        "7": 8576
+      }
+    },
+    {
+      "t": 1791447905.959327,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 20395,
+          "used": 60685,
+          "total": 81559,
+          "util": 94
+        },
+        {
+          "gpu": 6,
+          "free": 33440,
+          "used": 47640,
+          "total": 81559,
+          "util": 58
+        },
+        {
+          "gpu": 7,
+          "free": 60807,
+          "used": 20273,
+          "total": 81559,
+          "util": 62
+        }
+      ],
+      "ours": {
+        "4": 15806,
+        "6": 30018,
+        "7": 8048
+      }
+    },
+    {
+      "t": 1791447951.6980193,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 14383,
+          "used": 66697,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 33832,
+          "used": 47248,
+          "total": 81559,
+          "util": 67
+        },
+        {
+          "gpu": 7,
+          "free": 54961,
+          "used": 26119,
+          "total": 81559,
+          "util": 53
+        }
+      ],
+      "ours": {
+        "4": 21318,
+        "6": 27108,
+        "7": 13058
+      }
+    },
+    {
+      "t": 1791447998.5666306,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 15887,
+          "used": 65193,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 21412,
+          "used": 59668,
+          "total": 81559,
+          "util": 64
+        },
+        {
+          "gpu": 7,
+          "free": 31471,
+          "used": 49609,
+          "total": 81559,
+          "util": 41
+        }
+      ],
+      "ours": {
+        "4": 21770,
+        "6": 35220,
+        "7": 15028
+      }
+    },
+    {
+      "t": 1791448037.9923027,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 16457,
+          "used": 64623,
+          "total": 81559,
+          "util": 100
+        },
+        {
+          "gpu": 6,
+          "free": 24730,
+          "used": 56350,
+          "total": 81559,
+          "util": 17
+        },
+        {
+          "gpu": 7,
+          "free": 55235,
+          "used": 25845,
+          "total": 81559,
+          "util": 1
+        }
+      ],
+      "ours": {
+        "4": 19502,
+        "6": 31542,
+        "7": 12370
+      }
+    },
+    {
+      "t": 1791448082.2956266,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 16831,
+          "used": 64249,
+          "total": 81559,
+          "util": 95
+        },
+        {
+          "gpu": 6,
+          "free": 19094,
+          "used": 61986,
+          "total": 81559,
+          "util": 85
+        },
+        {
+          "gpu": 7,
+          "free": 47733,
+          "used": 33347,
+          "total": 81559,
+          "util": 92
+        }
+      ],
+      "ours": {
+        "4": 19390,
+        "6": 34478,
+        "7": 15670
+      }
+    },
+    {
+      "t": 1791448122.5263627,
+      "cards": [
+        {
+          "gpu": 4,
+          "free": 17551,
+          "used": 63529,
+          "total": 81559,
+          "util": 76
+        },
+        {
+          "gpu": 6,
+          "free": 21240,
+          "used": 59840,
+          "total": 81559,
+          "util": 87
+        },
+        {
+          "gpu": 7,
+          "free": 54297,
+          "used": 26783,
+          "total": 81559,
+          "util": 2
+        }
+      ],
+      "ours": {
+        "4": 18686,
+        "6": 36448,
+        "7": 13284
+      }
+    }
+  ],
+  "other_hist": {
+    "4": [
+      [
+        1791440983.2265382,
+        27162
+      ],
+      [
+        1791441028.4037435,
+        27162
+      ],
+      [
+        1791441073.0201495,
+        27538
+      ],
+      [
+        1791441120.210281,
+        27580
+      ],
+      [
+        1791441167.9527555,
+        27580
+      ],
+      [
+        1791441212.8234644,
+        27056
+      ],
+      [
+        1791441256.4957848,
+        26820
+      ],
+      [
+        1791441307.4132855,
+        26512
+      ],
+      [
+        1791441353.1761205,
+        28418
+      ],
+      [
+        1791441403.1321483,
+        26936
+      ],
+      [
+        1791441454.5777462,
+        26788
+      ],
+      [
+        1791441500.67815,
+        26596
+      ],
+      [
+        1791441545.9054835,
+        26604
+      ],
+      [
+        1791441590.2692027,
+        26867
+      ],
+      [
+        1791441633.940557,
+        25840
+      ],
+      [
+        1791441685.0177922,
+        26088
+      ],
+      [
+        1791441728.2891252,
+        25708
+      ],
+      [
+        1791441778.0725727,
+        27146
+      ],
+      [
+        1791441825.4887974,
+        26687
+      ],
+      [
+        1791441870.105765,
+        27651
+      ],
+      [
+        1791441914.4109309,
+        3609
+      ],
+      [
+        1791441959.1411808,
+        26961
+      ],
+      [
+        1791442006.2397547,
+        26538
+      ],
+      [
+        1791442051.2443655,
+        24794
+      ],
+      [
+        1791442100.1512032,
+        27960
+      ],
+      [
+        1791442147.654634,
+        27026
+      ],
+      [
+        1791442190.2938116,
+        26741
+      ],
+      [
+        1791442232.7915776,
+        26590
+      ],
+      [
+        1791442278.2702224,
+        26348
+      ],
+      [
+        1791442325.4964738,
+        26696
+      ],
+      [
+        1791442372.4859118,
+        27000
+      ],
+      [
+        1791442420.9074702,
+        27420
+      ],
+      [
+        1791442472.447229,
+        26992
+      ],
+      [
+        1791442519.7270288,
+        25575
+      ],
+      [
+        1791442564.42544,
+        26545
+      ],
+      [
+        1791442607.2450569,
+        26428
+      ],
+      [
+        1791442653.6250644,
+        26408
+      ],
+      [
+        1791442697.0519826,
+        27472
+      ],
+      [
+        1791442739.7540138,
+        27218
+      ],
+      [
+        1791442785.987865,
+        27751
+      ],
+      [
+        1791442830.328876,
+        26845
+      ],
+      [
+        1791442877.4407277,
+        3923
+      ],
+      [
+        1791442919.9652877,
+        25310
+      ],
+      [
+        1791442965.7497413,
+        25183
+      ],
+      [
+        1791443008.8457582,
+        25351
+      ],
+      [
+        1791443051.2858117,
+        25147
+      ],
+      [
+        1791443092.6054003,
+        24562
+      ],
+      [
+        1791443140.525712,
+        25081
+      ],
+      [
+        1791443183.1400862,
+        25059
+      ],
+      [
+        1791443224.8629737,
+        24781
+      ],
+      [
+        1791443268.3685086,
+        23784
+      ],
+      [
+        1791443318.3111286,
+        24198
+      ],
+      [
+        1791443366.9230855,
+        24184
+      ],
+      [
+        1791443409.4912076,
+        24988
+      ],
+      [
+        1791443453.9492066,
+        24518
+      ],
+      [
+        1791443498.3324034,
+        24744
+      ],
+      [
+        1791443540.5881634,
+        24756
+      ],
+      [
+        1791443582.1224828,
+        25258
+      ],
+      [
+        1791443630.9999368,
+        26222
+      ],
+      [
+        1791443674.0579162,
+        24544
+      ],
+      [
+        1791443720.028313,
+        25076
+      ],
+      [
+        1791443761.751058,
+        24836
+      ],
+      [
+        1791443807.7657483,
+        25006
+      ],
+      [
+        1791443849.653449,
+        25120
+      ],
+      [
+        1791443896.528787,
+        24966
+      ],
+      [
+        1791443940.619718,
+        24762
+      ],
+      [
+        1791443983.8034973,
+        24518
+      ],
+      [
+        1791444032.2402859,
+        25126
+      ],
+      [
+        1791444080.3697305,
+        24284
+      ],
+      [
+        1791444125.0477037,
+        24546
+      ],
+      [
+        1791444170.207665,
+        26918
+      ],
+      [
+        1791444224.0141463,
+        24754
+      ],
+      [
+        1791444273.0973618,
+        25022
+      ],
+      [
+        1791444318.795536,
+        20532
+      ],
+      [
+        1791444363.4164953,
+        26178
+      ],
+      [
+        1791444412.6129832,
+        26134
+      ],
+      [
+        1791444457.2277677,
+        26358
+      ],
+      [
+        1791444505.1658638,
+        26748
+      ],
+      [
+        1791444549.3447354,
+        25674
+      ],
+      [
+        1791444596.4740512,
+        25536
+      ],
+      [
+        1791444645.6027472,
+        26248
+      ],
+      [
+        1791444690.1795137,
+        26546
+      ],
+      [
+        1791444738.144587,
+        25952
+      ],
+      [
+        1791444786.0947742,
+        27864
+      ],
+      [
+        1791444834.6973124,
+        26424
+      ],
+      [
+        1791444886.3299246,
+        26426
+      ],
+      [
+        1791444936.0865817,
+        26426
+      ],
+      [
+        1791444983.0632627,
+        26096
+      ],
+      [
+        1791445027.1957655,
+        26022
+      ],
+      [
+        1791445078.1203754,
+        26350
+      ],
+      [
+        1791445127.2952754,
+        26286
+      ],
+      [
+        1791445174.2570193,
+        24438
+      ],
+      [
+        1791445224.1432698,
+        26544
+      ],
+      [
+        1791445274.6847641,
+        25056
+      ],
+      [
+        1791445320.1119547,
+        26650
+      ],
+      [
+        1791445366.157206,
+        4420
+      ],
+      [
+        1791445411.8185744,
+        27946
+      ],
+      [
+        1791445456.926926,
+        6142
+      ],
+      [
+        1791445501.3302774,
+        14178
+      ],
+      [
+        1791445553.5435307,
+        11838
+      ],
+      [
+        1791445597.9080684,
+        11840
+      ],
+      [
+        1791445645.3496935,
+        3157
+      ],
+      [
+        1791445690.686167,
+        41598
+      ],
+      [
+        1791445735.0684342,
+        16394
+      ],
+      [
+        1791445782.8289697,
+        16862
+      ],
+      [
+        1791445827.4692135,
+        3029
+      ],
+      [
+        1791445872.7614453,
+        3097
+      ],
+      [
+        1791445917.5529122,
+        3229
+      ],
+      [
+        1791445966.0505316,
+        12050
+      ],
+      [
+        1791446015.5495906,
+        22750
+      ],
+      [
+        1791446060.703204,
+        12964
+      ],
+      [
+        1791446108.816643,
+        11135
+      ],
+      [
+        1791446157.7045732,
+        11556
+      ],
+      [
+        1791446203.0189292,
+        3114
+      ],
+      [
+        1791446252.0159833,
+        19872
+      ],
+      [
+        1791446296.8894255,
+        9602
+      ],
+      [
+        1791446348.464598,
+        20070
+      ],
+      [
+        1791446396.7011044,
+        20070
+      ],
+      [
+        1791446442.1639068,
+        10966
+      ],
+      [
+        1791446485.6811788,
+        19554
+      ],
+      [
+        1791446535.115205,
+        16464
+      ],
+      [
+        1791446586.5754836,
+        16266
+      ],
+      [
+        1791446632.244805,
+        2376
+      ],
+      [
+        1791446676.6693313,
+        40064
+      ],
+      [
+        1791446721.192839,
+        21234
+      ],
+      [
+        1791446765.9352546,
+        21216
+      ],
+      [
+        1791446810.3650177,
+        20978
+      ],
+      [
+        1791446853.2889016,
+        6360
+      ],
+      [
+        1791446902.8024955,
+        19842
+      ],
+      [
+        1791446952.201043,
+        55287
+      ],
+      [
+        1791446999.619932,
+        55287
+      ],
+      [
+        1791447042.6959746,
+        55287
+      ],
+      [
+        1791447088.4806638,
+        1482
+      ],
+      [
+        1791447130.9289517,
+        2168
+      ],
+      [
+        1791447177.416885,
+        2474
+      ],
+      [
+        1791447220.7215807,
+        17959
+      ],
+      [
+        1791447266.4984212,
+        20973
+      ],
+      [
+        1791447312.6878371,
+        43761
+      ],
+      [
+        1791447355.1495583,
+        2372
+      ],
+      [
+        1791447398.1072512,
+        17817
+      ],
+      [
+        1791447440.9651754,
+        46283
+      ],
+      [
+        1791447481.8487728,
+        45263
+      ],
+      [
+        1791447524.6616533,
+        48179
+      ],
+      [
+        1791447568.2522657,
+        45299
+      ],
+      [
+        1791447611.8282022,
+        43847
+      ],
+      [
+        1791447655.2749264,
+        45221
+      ],
+      [
+        1791447699.3877962,
+        45043
+      ],
+      [
+        1791447739.805422,
+        45147
+      ],
+      [
+        1791447784.1898963,
+        45611
+      ],
+      [
+        1791447824.4649508,
+        45181
+      ],
+      [
+        1791447868.1079369,
+        44413
+      ],
+      [
+        1791447905.959327,
+        44879
+      ],
+      [
+        1791447951.6980193,
+        45379
+      ],
+      [
+        1791447998.5666306,
+        43423
+      ],
+      [
+        1791448037.9923027,
+        45121
+      ],
+      [
+        1791448082.2956266,
+        44859
+      ],
+      [
+        1791448122.5263627,
+        44843
+      ],
+      [
+        1791448154.6677194,
+        43920
+      ]
+    ],
+    "5": [
+      [
+        1791440219.9404826,
+        0
+      ]
+    ],
+    "6": [
+      [
+        1791440983.2265382,
+        4370
+      ],
+      [
+        1791441028.4037435,
+        2904
+      ],
+      [
+        1791441073.0201495,
+        2432
+      ],
+      [
+        1791441120.210281,
+        2144
+      ],
+      [
+        1791441167.9527555,
+        2454
+      ],
+      [
+        1791441212.8234644,
+        2376
+      ],
+      [
+        1791441256.4957848,
+        3498
+      ],
+      [
+        1791441307.4132855,
+        2726
+      ],
+      [
+        1791441353.1761205,
+        2156
+      ],
+      [
+        1791441403.1321483,
+        12200
+      ],
+      [
+        1791441454.5777462,
+        14295
+      ],
+      [
+        1791441500.67815,
+        13531
+      ],
+      [
+        1791441545.9054835,
+        14589
+      ],
+      [
+        1791441590.2692027,
+        14591
+      ],
+      [
+        1791441633.940557,
+        14435
+      ],
+      [
+        1791441685.0177922,
+        14435
+      ],
+      [
+        1791441728.2891252,
+        15145
+      ],
+      [
+        1791441778.0725727,
+        15147
+      ],
+      [
+        1791441825.4887974,
+        15389
+      ],
+      [
+        1791441870.105765,
+        15415
+      ],
+      [
+        1791441914.4109309,
+        15181
+      ],
+      [
+        1791441959.1411808,
+        15381
+      ],
+      [
+        1791442006.2397547,
+        15455
+      ],
+      [
+        1791442051.2443655,
+        26587
+      ],
+      [
+        1791442100.1512032,
+        14019
+      ],
+      [
+        1791442147.654634,
+        14679
+      ],
+      [
+        1791442190.2938116,
+        13817
+      ],
+      [
+        1791442232.7915776,
+        13853
+      ],
+      [
+        1791442278.2702224,
+        19359
+      ],
+      [
+        1791442325.4964738,
+        13783
+      ],
+      [
+        1791442372.4859118,
+        14309
+      ],
+      [
+        1791442420.9074702,
+        16956
+      ],
+      [
+        1791442472.447229,
+        34502
+      ],
+      [
+        1791442519.7270288,
+        35591
+      ],
+      [
+        1791442564.42544,
+        36353
+      ],
+      [
+        1791442607.2450569,
+        40717
+      ],
+      [
+        1791442653.6250644,
+        35651
+      ],
+      [
+        1791442697.0519826,
+        36963
+      ],
+      [
+        1791442739.7540138,
+        35763
+      ],
+      [
+        1791442785.987865,
+        35155
+      ],
+      [
+        1791442830.328876,
+        35011
+      ],
+      [
+        1791442877.4407277,
+        36951
+      ],
+      [
+        1791442919.9652877,
+        36711
+      ],
+      [
+        1791442965.7497413,
+        25005
+      ],
+      [
+        1791443008.8457582,
+        25101
+      ],
+      [
+        1791443051.2858117,
+        24273
+      ],
+      [
+        1791443092.6054003,
+        12582
+      ],
+      [
+        1791443140.525712,
+        21080
+      ],
+      [
+        1791443183.1400862,
+        23544
+      ],
+      [
+        1791443224.8629737,
+        24432
+      ],
+      [
+        1791443268.3685086,
+        26198
+      ],
+      [
+        1791443318.3111286,
+        23422
+      ],
+      [
+        1791443366.9230855,
+        23212
+      ],
+      [
+        1791443409.4912076,
+        23894
+      ],
+      [
+        1791443453.9492066,
+        23514
+      ],
+      [
+        1791443498.3324034,
+        24398
+      ],
+      [
+        1791443540.5881634,
+        24350
+      ],
+      [
+        1791443582.1224828,
+        24296
+      ],
+      [
+        1791443630.9999368,
+        24774
+      ],
+      [
+        1791443674.0579162,
+        25124
+      ],
+      [
+        1791443720.028313,
+        24878
+      ],
+      [
+        1791443761.751058,
+        23956
+      ],
+      [
+        1791443807.7657483,
+        25136
+      ],
+      [
+        1791443849.653449,
+        24114
+      ],
+      [
+        1791443896.528787,
+        23968
+      ],
+      [
+        1791443940.619718,
+        25126
+      ],
+      [
+        1791443983.8034973,
+        24882
+      ],
+      [
+        1791444032.2402859,
+        24528
+      ],
+      [
+        1791444080.3697305,
+        25356
+      ],
+      [
+        1791444125.0477037,
+        24384
+      ],
+      [
+        1791444170.207665,
+        11642
+      ],
+      [
+        1791444224.0141463,
+        30363
+      ],
+      [
+        1791444273.0973618,
+        35266
+      ],
+      [
+        1791444318.795536,
+        36172
+      ],
+      [
+        1791444363.4164953,
+        36464
+      ],
+      [
+        1791444412.6129832,
+        36450
+      ],
+      [
+        1791444457.2277677,
+        35908
+      ],
+      [
+        1791444505.1658638,
+        34602
+      ],
+      [
+        1791444549.3447354,
+        31593
+      ],
+      [
+        1791444596.4740512,
+        36644
+      ],
+      [
+        1791444645.6027472,
+        37526
+      ],
+      [
+        1791444690.1795137,
+        35616
+      ],
+      [
+        1791444738.144587,
+        33970
+      ],
+      [
+        1791444786.0947742,
+        36250
+      ],
+      [
+        1791444834.6973124,
+        37474
+      ],
+      [
+        1791444886.3299246,
+        36324
+      ],
+      [
+        1791444936.0865817,
+        35636
+      ],
+      [
+        1791444983.0632627,
+        35820
+      ],
+      [
+        1791445027.1957655,
+        34756
+      ],
+      [
+        1791445078.1203754,
+        34824
+      ],
+      [
+        1791445127.2952754,
+        34254
+      ],
+      [
+        1791445174.2570193,
+        35014
+      ],
+      [
+        1791445224.1432698,
+        35082
+      ],
+      [
+        1791445274.6847641,
+        23690
+      ],
+      [
+        1791445320.1119547,
+        23416
+      ],
+      [
+        1791445366.157206,
+        23044
+      ],
+      [
+        1791445411.8185744,
+        23308
+      ],
+      [
+        1791445456.926926,
+        23536
+      ],
+      [
+        1791445501.3302774,
+        24348
+      ],
+      [
+        1791445553.5435307,
+        24856
+      ],
+      [
+        1791445597.9080684,
+        23512
+      ],
+      [
+        1791445645.3496935,
+        21397
+      ],
+      [
+        1791445690.686167,
+        25142
+      ],
+      [
+        1791445735.0684342,
+        25854
+      ],
+      [
+        1791445782.8289697,
+        26306
+      ],
+      [
+        1791445827.4692135,
+        24920
+      ],
+      [
+        1791445872.7614453,
+        25452
+      ],
+      [
+        1791445917.5529122,
+        24814
+      ],
+      [
+        1791445966.0505316,
+        24936
+      ],
+      [
+        1791446015.5495906,
+        24748
+      ],
+      [
+        1791446060.703204,
+        26042
+      ],
+      [
+        1791446108.816643,
+        25736
+      ],
+      [
+        1791446157.7045732,
+        24112
+      ],
+      [
+        1791446203.0189292,
+        25266
+      ],
+      [
+        1791446252.0159833,
+        24584
+      ],
+      [
+        1791446296.8894255,
+        24274
+      ],
+      [
+        1791446348.464598,
+        25178
+      ],
+      [
+        1791446396.7011044,
+        34002
+      ],
+      [
+        1791446442.1639068,
+        33408
+      ],
+      [
+        1791446485.6811788,
+        36502
+      ],
+      [
+        1791446535.115205,
+        35912
+      ],
+      [
+        1791446586.5754836,
+        35419
+      ],
+      [
+        1791446632.244805,
+        36193
+      ],
+      [
+        1791446676.6693313,
+        24637
+      ],
+      [
+        1791446721.192839,
+        24353
+      ],
+      [
+        1791446765.9352546,
+        24171
+      ],
+      [
+        1791446810.3650177,
+        23161
+      ],
+      [
+        1791446853.2889016,
+        23901
+      ],
+      [
+        1791446902.8024955,
+        35252
+      ],
+      [
+        1791446952.201043,
+        34042
+      ],
+      [
+        1791446999.619932,
+        30497
+      ],
+      [
+        1791447042.6959746,
+        34994
+      ],
+      [
+        1791447088.4806638,
+        35140
+      ],
+      [
+        1791447130.9289517,
+        34540
+      ],
+      [
+        1791447177.416885,
+        35248
+      ],
+      [
+        1791447220.7215807,
+        35438
+      ],
+      [
+        1791447266.4984212,
+        35806
+      ],
+      [
+        1791447312.6878371,
+        36232
+      ],
+      [
+        1791447355.1495583,
+        35550
+      ],
+      [
+        1791447398.1072512,
+        35406
+      ],
+      [
+        1791447440.9651754,
+        35984
+      ],
+      [
+        1791447481.8487728,
+        35488
+      ],
+      [
+        1791447524.6616533,
+        25184
+      ],
+      [
+        1791447568.2522657,
+        26187
+      ],
+      [
+        1791447611.8282022,
+        25870
+      ],
+      [
+        1791447655.2749264,
+        25182
+      ],
+      [
+        1791447699.3877962,
+        23394
+      ],
+      [
+        1791447739.805422,
+        25038
+      ],
+      [
+        1791447784.1898963,
+        24956
+      ],
+      [
+        1791447824.4649508,
+        28310
+      ],
+      [
+        1791447868.1079369,
+        24474
+      ],
+      [
+        1791447905.959327,
+        17622
+      ],
+      [
+        1791447951.6980193,
+        20140
+      ],
+      [
+        1791447998.5666306,
+        24448
+      ],
+      [
+        1791448037.9923027,
+        24808
+      ],
+      [
+        1791448082.2956266,
+        27508
+      ],
+      [
+        1791448122.5263627,
+        23392
+      ],
+      [
+        1791448154.6677194,
+        0
+      ]
+    ],
+    "7": [
+      [
+        1791440983.2265382,
+        32320
+      ],
+      [
+        1791441028.4037435,
+        12384
+      ],
+      [
+        1791441073.0201495,
+        25945
+      ],
+      [
+        1791441120.210281,
+        13200
+      ],
+      [
+        1791441167.9527555,
+        25616
+      ],
+      [
+        1791441212.8234644,
+        37700
+      ],
+      [
+        1791441256.4957848,
+        17683
+      ],
+      [
+        1791441307.4132855,
+        33400
+      ],
+      [
+        1791441353.1761205,
+        22372
+      ],
+      [
+        1791441403.1321483,
+        26615
+      ],
+      [
+        1791441454.5777462,
+        22062
+      ],
+      [
+        1791441500.67815,
+        36728
+      ],
+      [
+        1791441545.9054835,
+        46102
+      ],
+      [
+        1791441590.2692027,
+        23936
+      ],
+      [
+        1791441633.940557,
+        25048
+      ],
+      [
+        1791441685.0177922,
+        40234
+      ],
+      [
+        1791441728.2891252,
+        50370
+      ],
+      [
+        1791441778.0725727,
+        24922
+      ],
+      [
+        1791441825.4887974,
+        23870
+      ],
+      [
+        1791441870.105765,
+        23898
+      ],
+      [
+        1791441914.4109309,
+        24324
+      ],
+      [
+        1791441959.1411808,
+        37498
+      ],
+      [
+        1791442006.2397547,
+        46378
+      ],
+      [
+        1791442051.2443655,
+        23024
+      ],
+      [
+        1791442100.1512032,
+        54118
+      ],
+      [
+        1791442147.654634,
+        24319
+      ],
+      [
+        1791442190.2938116,
+        12354
+      ],
+      [
+        1791442232.7915776,
+        47918
+      ],
+      [
+        1791442278.2702224,
+        51590
+      ],
+      [
+        1791442325.4964738,
+        38044
+      ],
+      [
+        1791442372.4859118,
+        49008
+      ],
+      [
+        1791442420.9074702,
+        36194
+      ],
+      [
+        1791442472.447229,
+        50206
+      ],
+      [
+        1791442519.7270288,
+        13566
+      ],
+      [
+        1791442564.42544,
+        27419
+      ],
+      [
+        1791442607.2450569,
+        35527
+      ],
+      [
+        1791442653.6250644,
+        23341
+      ],
+      [
+        1791442697.0519826,
+        35099
+      ],
+      [
+        1791442739.7540138,
+        12888
+      ],
+      [
+        1791442785.987865,
+        53093
+      ],
+      [
+        1791442830.328876,
+        12692
+      ],
+      [
+        1791442877.4407277,
+        39646
+      ],
+      [
+        1791442919.9652877,
+        12996
+      ],
+      [
+        1791442965.7497413,
+        23801
+      ],
+      [
+        1791443008.8457582,
+        33925
+      ],
+      [
+        1791443051.2858117,
+        13274
+      ],
+      [
+        1791443092.6054003,
+        27549
+      ],
+      [
+        1791443140.525712,
+        13552
+      ],
+      [
+        1791443183.1400862,
+        27078
+      ],
+      [
+        1791443224.8629737,
+        36287
+      ],
+      [
+        1791443268.3685086,
+        20069
+      ],
+      [
+        1791443318.3111286,
+        12940
+      ],
+      [
+        1791443366.9230855,
+        57221
+      ],
+      [
+        1791443409.4912076,
+        58363
+      ],
+      [
+        1791443453.9492066,
+        35226
+      ],
+      [
+        1791443498.3324034,
+        46202
+      ],
+      [
+        1791443540.5881634,
+        13904
+      ],
+      [
+        1791443582.1224828,
+        12720
+      ],
+      [
+        1791443630.9999368,
+        13620
+      ],
+      [
+        1791443674.0579162,
+        54391
+      ],
+      [
+        1791443720.028313,
+        60055
+      ],
+      [
+        1791443761.751058,
+        54221
+      ],
+      [
+        1791443807.7657483,
+        62901
+      ],
+      [
+        1791443849.653449,
+        63205
+      ],
+      [
+        1791443896.528787,
+        63281
+      ],
+      [
+        1791443940.619718,
+        48433
+      ],
+      [
+        1791443983.8034973,
+        12631
+      ],
+      [
+        1791444032.2402859,
+        38254
+      ],
+      [
+        1791444080.3697305,
+        49754
+      ],
+      [
+        1791444125.0477037,
+        53591
+      ],
+      [
+        1791444170.207665,
+        60213
+      ],
+      [
+        1791444224.0141463,
+        12098
+      ],
+      [
+        1791444273.0973618,
+        30983
+      ],
+      [
+        1791444318.795536,
+        34023
+      ],
+      [
+        1791444363.4164953,
+        12658
+      ],
+      [
+        1791444412.6129832,
+        12436
+      ],
+      [
+        1791444457.2277677,
+        30573
+      ],
+      [
+        1791444505.1658638,
+        47243
+      ],
+      [
+        1791444549.3447354,
+        10976
+      ],
+      [
+        1791444596.4740512,
+        13142
+      ],
+      [
+        1791444645.6027472,
+        40690
+      ],
+      [
+        1791444690.1795137,
+        48421
+      ],
+      [
+        1791444738.144587,
+        13360
+      ],
+      [
+        1791444786.0947742,
+        31731
+      ],
+      [
+        1791444834.6973124,
+        13218
+      ],
+      [
+        1791444886.3299246,
+        12108
+      ],
+      [
+        1791444936.0865817,
+        12386
+      ],
+      [
+        1791444983.0632627,
+        12806
+      ],
+      [
+        1791445027.1957655,
+        16838
+      ],
+      [
+        1791445078.1203754,
+        39840
+      ],
+      [
+        1791445127.2952754,
+        1160
+      ],
+      [
+        1791445174.2570193,
+        52079
+      ],
+      [
+        1791445224.1432698,
+        59257
+      ],
+      [
+        1791445274.6847641,
+        12354
+      ],
+      [
+        1791445320.1119547,
+        12470
+      ],
+      [
+        1791445366.157206,
+        29771
+      ],
+      [
+        1791445411.8185744,
+        11818
+      ],
+      [
+        1791445456.926926,
+        30581
+      ],
+      [
+        1791445501.3302774,
+        12147
+      ],
+      [
+        1791445553.5435307,
+        17951
+      ],
+      [
+        1791445597.9080684,
+        11551
+      ],
+      [
+        1791445645.3496935,
+        12733
+      ],
+      [
+        1791445690.686167,
+        30045
+      ],
+      [
+        1791445735.0684342,
+        30837
+      ],
+      [
+        1791445782.8289697,
+        33385
+      ],
+      [
+        1791445827.4692135,
+        34033
+      ],
+      [
+        1791445872.7614453,
+        33311
+      ],
+      [
+        1791445917.5529122,
+        39377
+      ],
+      [
+        1791445966.0505316,
+        33355
+      ],
+      [
+        1791446015.5495906,
+        33187
+      ],
+      [
+        1791446060.703204,
+        34887
+      ],
+      [
+        1791446108.816643,
+        33865
+      ],
+      [
+        1791446157.7045732,
+        34733
+      ],
+      [
+        1791446203.0189292,
+        34733
+      ],
+      [
+        1791446252.0159833,
+        33625
+      ],
+      [
+        1791446296.8894255,
+        34375
+      ],
+      [
+        1791446348.464598,
+        34375
+      ],
+      [
+        1791446396.7011044,
+        33815
+      ],
+      [
+        1791446442.1639068,
+        33945
+      ],
+      [
+        1791446485.6811788,
+        9807
+      ],
+      [
+        1791446535.115205,
+        12011
+      ],
+      [
+        1791446586.5754836,
+        39293
+      ],
+      [
+        1791446632.244805,
+        47757
+      ],
+      [
+        1791446676.6693313,
+        54831
+      ],
+      [
+        1791446721.192839,
+        17161
+      ],
+      [
+        1791446765.9352546,
+        12529
+      ],
+      [
+        1791446810.3650177,
+        12953
+      ],
+      [
+        1791446853.2889016,
+        48007
+      ],
+      [
+        1791446902.8024955,
+        12595
+      ],
+      [
+        1791446952.201043,
+        19313
+      ],
+      [
+        1791446999.619932,
+        15957
+      ],
+      [
+        1791447042.6959746,
+        13259
+      ],
+      [
+        1791447088.4806638,
+        13307
+      ],
+      [
+        1791447130.9289517,
+        13673
+      ],
+      [
+        1791447177.416885,
+        33445
+      ],
+      [
+        1791447220.7215807,
+        35923
+      ],
+      [
+        1791447266.4984212,
+        36271
+      ],
+      [
+        1791447312.6878371,
+        38393
+      ],
+      [
+        1791447355.1495583,
+        36639
+      ],
+      [
+        1791447398.1072512,
+        36489
+      ],
+      [
+        1791447440.9651754,
+        36423
+      ],
+      [
+        1791447481.8487728,
+        38559
+      ],
+      [
+        1791447524.6616533,
+        40615
+      ],
+      [
+        1791447568.2522657,
+        36911
+      ],
+      [
+        1791447611.8282022,
+        37189
+      ],
+      [
+        1791447655.2749264,
+        12495
+      ],
+      [
+        1791447699.3877962,
+        47921
+      ],
+      [
+        1791447739.805422,
+        12583
+      ],
+      [
+        1791447784.1898963,
+        18649
+      ],
+      [
+        1791447824.4649508,
+        1083
+      ],
+      [
+        1791447868.1079369,
+        62684
+      ],
+      [
+        1791447905.959327,
+        12225
+      ],
+      [
+        1791447951.6980193,
+        13061
+      ],
+      [
+        1791447998.5666306,
+        34581
+      ],
+      [
+        1791448037.9923027,
+        13475
+      ],
+      [
+        1791448082.2956266,
+        17677
+      ],
+      [
+        1791448122.5263627,
+        13499
+      ],
+      [
+        1791448154.6677194,
+        0
+      ]
+    ]
+  },
+  "retries": {
+    "head_q_dec:708": 1,
+    "head_q_dec:83": 1,
+    "head_q_dec:582": 1,
+    "head_q_dec:84": 1,
+    "p3mh:708": 1,
+    "p3mh:83": 1,
+    "p3mh:582": 1,
+    "p3mh:84": 1,
+    "p3mh:284": 1,
+    "p3mh:584": 1,
+    "p3mh:620": 1,
+    "p3mh:372": 1,
+    "head_q_dec:284": 1,
+    "head_q_dec:584": 1,
+    "head_q_dec:620": 1,
+    "head_q_dec:372": 1,
+    "head_q_dec:605": 1,
+    "head_q_dec:458": 1,
+    "head_q_dec:521": 1,
+    "E1:74": 1,
+    "E1:390": 1,
+    "E1:20": 1,
+    "E1:194": 1,
+    "E1:701": 1,
+    "E1:679": 1,
+    "E1:352": 1
+  },
+  "oom_requeued": 8,
+  "components_sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+  "audit_rows_ok": true,
+  "budget_mib": {
+    "4": 1912,
+    "6": 82,
+    "7": 918
+  },
+  "updated": 1791448122.5829484,
+  "active": 11,
+  "completed": {
+    "E1": 761,
+    "head_q_dec": 765,
+    "p3mh": 662
+  },
+  "stop_requested": 1791448152.641033,
+  "finished": 1791448154.6934767
+}

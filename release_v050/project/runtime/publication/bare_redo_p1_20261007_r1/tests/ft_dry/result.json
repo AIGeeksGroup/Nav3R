@@ -1,0 +1,181 @@
+{
+ "args": {
+  "prepared_train": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/tests/prep_ft_dry",
+  "prepared_val36": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/tests/empty_val36",
+  "gt_index": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/tests/prep_ft_dry_ident_index",
+  "head_init": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_r2_pointwise_semantics_20260920_r1/runs/pointsem_v2_prelim/best_pointsem.pt",
+  "out": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/tests/ft_dry",
+  "sonata": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/checkpoints/sonata.pth",
+  "epochs": 1.0,
+  "lr_backbone": 2e-05,
+  "lr_head": 0.0003,
+  "accum": 2,
+  "eval_every": 1,
+  "sel_limit": 3,
+  "seed": 42,
+  "limit": 0,
+  "no_amp": false,
+  "backbone_init": ""
+ },
+ "best": {
+  "selection_goal_mIoU": 0.00035850913209809973,
+  "step": 3
+ },
+ "history": [
+  {
+   "step": 0,
+   "sel": 0.0003507922488824556
+  },
+  {
+   "step": 1,
+   "sel": 0.00016344523427970088
+  },
+  {
+   "step": 2,
+   "sel": 0.00019995292154152453
+  },
+  {
+   "step": 3,
+   "sel": 0.00035850913209809973
+  },
+  {
+   "step": 3,
+   "sel": 0.00024247857966693497
+  }
+ ],
+ "selection_baseline": {
+  "bed": {
+   "iou": 0.00019011406844106463,
+   "precision": 0.05714285714285714,
+   "recall": 0.00019071231047964145,
+   "support": 31461
+  },
+  "chair": {
+   "iou": 0.0003657012830020012,
+   "precision": 0.5538461538461539,
+   "recall": 0.00036580904767711256,
+   "support": 196824
+  },
+  "plant": {
+   "iou": 0.00012832577637094704,
+   "precision": 0.07692307692307693,
+   "recall": 0.00012852369120041127,
+   "support": 23342
+  },
+  "sofa": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "toilet": {
+   "iou": 0.00013089861901956933,
+   "precision": 0.3333333333333333,
+   "recall": 0.0001309328968903437,
+   "support": 30550
+  },
+  "tv_monitor": {
+   "iou": 0.0012897137464611514,
+   "precision": 0.08151093439363817,
+   "recall": 0.0013087334014300306,
+   "support": 31328
+  },
+  "other": {
+   "iou": 0.02468034678475644,
+   "precision": 0.024681501348843737,
+   "recall": 0.9981082103670071,
+   "support": 7929
+  },
+  "goal_mIoU": 0.0003507922488824556
+ },
+ "confirmation": {
+  "bed": {
+   "iou": 0.005891497318974452,
+   "precision": 0.1366605696367912,
+   "recall": 0.006119249309683156,
+   "support": 85468
+  },
+  "chair": {
+   "iou": 0.008479852567614684,
+   "precision": 0.40184893784421716,
+   "recall": 0.008588255571016003,
+   "support": 237883
+  },
+  "plant": {
+   "iou": 0.0017168956953099914,
+   "precision": 0.23497757847533632,
+   "recall": 0.0017265466431188549,
+   "support": 151748
+  },
+  "sofa": {
+   "iou": 0.008658978091292503,
+   "precision": 0.0788445199660153,
+   "recall": 0.009633551333956191,
+   "support": 48165
+  },
+  "toilet": {
+   "iou": 6.30609799676287e-05,
+   "precision": 0.06818181818181818,
+   "recall": 6.311537490532694e-05,
+   "support": 47532
+  },
+  "tv_monitor": {
+   "iou": 0.00388457269700333,
+   "precision": 0.03121516164994426,
+   "recall": 0.004417100489036125,
+   "support": 19017
+  },
+  "other": {
+   "iou": 0.015562976606475824,
+   "precision": 0.015572653724191268,
+   "recall": 0.9616039140608381,
+   "support": 9402
+  },
+  "goal_mIoU": 0.0047824762250270976
+ },
+ "val36": {
+  "bed": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "chair": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "plant": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "sofa": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "toilet": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "tv_monitor": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "other": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 0
+  },
+  "goal_mIoU": 0.0
+ }
+}

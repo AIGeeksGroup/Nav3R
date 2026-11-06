@@ -1,0 +1,104 @@
+{
+ "args": {
+  "prepared": "tests/prep_ft_dry",
+  "ident_index": "tests/prep_ft_dry_ident_index",
+  "partition": "confirmation",
+  "backbone": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_backbone.pt",
+  "head": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_pointsem.pt",
+  "out": "tests/eval_ckpt_stub.json",
+  "precision": "both",
+  "limit": 0
+ },
+ "n_clouds": 6,
+ "train_precision": {
+  "bed": {
+   "iou": 0.005123322451940515,
+   "precision": 0.14089775561097256,
+   "recall": 0.005288529040108579,
+   "support": 85468
+  },
+  "chair": {
+   "iou": 0.006287528556032241,
+   "precision": 0.38301647655259824,
+   "recall": 0.00635186204983122,
+   "support": 237883
+  },
+  "plant": {
+   "iou": 0.0018413792651520613,
+   "precision": 0.24735915492957747,
+   "recall": 0.0018517542241083902,
+   "support": 151748
+  },
+  "sofa": {
+   "iou": 0.010511193147720452,
+   "precision": 0.07808700351256417,
+   "recall": 0.012000415239281637,
+   "support": 48165
+  },
+  "toilet": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 47532
+  },
+  "tv_monitor": {
+   "iou": 0.004711689477226834,
+   "precision": 0.031129558256744738,
+   "recall": 0.005521375611295157,
+   "support": 19017
+  },
+  "other": {
+   "iou": 0.015590008613264428,
+   "precision": 0.015599467722029551,
+   "recall": 0.9625611572005957,
+   "support": 9402
+  },
+  "goal_mIoU": 0.004745852149678684
+ },
+ "deployed_precision": {
+  "bed": {
+   "iou": 0.005068889266882123,
+   "precision": 0.14127686472819218,
+   "recall": 0.005230027612673749,
+   "support": 85468
+  },
+  "chair": {
+   "iou": 0.005462727613650568,
+   "precision": 0.38355763604447046,
+   "recall": 0.005511112605776789,
+   "support": 237883
+  },
+  "plant": {
+   "iou": 0.0012930157459125607,
+   "precision": 0.24441687344913152,
+   "recall": 0.001298204918680971,
+   "support": 151748
+  },
+  "sofa": {
+   "iou": 0.01082329828646269,
+   "precision": 0.08036196650459211,
+   "recall": 0.012353368628672272,
+   "support": 48165
+  },
+  "toilet": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "support": 47532
+  },
+  "tv_monitor": {
+   "iou": 0.004707042632357556,
+   "precision": 0.030927835051546393,
+   "recall": 0.005521375611295157,
+   "support": 19017
+  },
+  "other": {
+   "iou": 0.015585626340585756,
+   "precision": 0.015594773401626084,
+   "recall": 0.963731121038077,
+   "support": 9402
+  },
+  "goal_mIoU": 0.00455916225754425
+ },
+ "seconds": 2.9
+}

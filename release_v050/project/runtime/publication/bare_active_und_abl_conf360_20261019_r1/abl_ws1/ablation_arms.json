@@ -1,0 +1,70 @@
+{
+ "schema": "nav3r-paper-ablations/v1",
+ "created": 1791823232.1311224,
+ "arms": {
+  "abl_raw": {
+   "point_control": "raw_rgbd_ptv3",
+   "p1_control": "none",
+   "description": "Raw Habitat RGB-D accumulation (stride 2, 0.5-5 m, unit confidence, 3 cm voxels, cap 131072) through the same P1 interface, memory policy M5t09, weights and thresholds (no learned reconstruction)"
+  },
+  "abl_ws1": {
+   "point_control": "none",
+   "p1_control": "wrong_scene_1",
+   "description": "wrong-scene donor 1: point map replaced by an HM3D-train scene of the same goal category at the matched decision index"
+  },
+  "abl_coord": {
+   "point_control": "pre_ptv3_axis_scramble",
+   "p1_control": "none",
+   "description": "coordinate corruption: independent per-axis derangement of the point coordinates before PTv3 (existing worker control)"
+  },
+  "abl_nogate": {
+   "point_control": "none",
+   "p1_control": "nogate",
+   "p1_override": {
+    "theta_q": 0.0,
+    "persist": 1,
+    "compare_mtu3d": false
+   },
+   "description": "gate removed: the best verified proposal is inserted whenever one exists (no q threshold, no MTU3D comparison, no persistence)"
+  },
+  "abl_ptv3zero": {
+   "point_control": "none",
+   "p1_control": "ptv3_zero",
+   "description": "PTv3 features zeroed at the P1 input (semantic head, verifier, M5 protection)"
+  },
+  "abl_fshuf": {
+   "point_control": "none",
+   "p1_control": "feature_shuffle",
+   "description": "PTv3 features randomly permuted across points (distribution kept, location binding broken)"
+  },
+  "abl_everyobs": {
+   "point_control": "none",
+   "p1_control": "none",
+   "update_schedule": "every_observation",
+   "description": "admission ablation: every observation (incl. rotation-only) is committed to the map"
+  },
+  "abl_ws2": {
+   "point_control": "none",
+   "p1_control": "wrong_scene_2",
+   "description": "wrong-scene donor 2"
+  },
+  "abl_ws3": {
+   "point_control": "none",
+   "p1_control": "wrong_scene_3",
+   "description": "wrong-scene donor 3"
+  }
+ },
+ "priority": [
+  "abl_raw",
+  "abl_ws1",
+  "abl_coord",
+  "abl_nogate",
+  "abl_ptv3zero",
+  "abl_fshuf",
+  "abl_everyobs",
+  "abl_ws2",
+  "abl_ws3"
+ ],
+ "ws_catalog": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/paper_ws_bank_20261012/ws_catalog.json",
+ "ws_catalog_sha256": "c2eb5af64b0ed0146a05237cca86d8c21437622d2f3c499ecf6f5ec7bfa8d863"
+}

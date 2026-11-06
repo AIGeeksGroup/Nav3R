@@ -1,0 +1,10 @@
+{
+  "stage": "blocked",
+  "pid": 2826416,
+  "started": 1791783976.3113408,
+  "route": "ext360",
+  "prefix": "",
+  "nshards": 8,
+  "error": "Traceback (most recent call last):\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/run_pipeline.py\", line 22, in main\n    with (H/f'{pre}make_panel.log').open('x') as f:subprocess.run([sys.executable,'-B',str(H/'make_panel.py'),'--route',a.route,'--out',str(panel_path)],stdout=f,stderr=subprocess.STDOUT,check=True)\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-mtu3d/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-mtu3d/bin/python', '-B', '/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/make_panel.py', '--route', 'ext360', '--out', '/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1/panel.json']' returned non-zero exit status 1.\n",
+  "finished": 1791783990.8215933
+}

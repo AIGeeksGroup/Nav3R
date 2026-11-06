@@ -1,0 +1,19 @@
+{
+  "stage": "complete_ready_report_visualization",
+  "pid": 1768991,
+  "started": 1791709080.4496906,
+  "child_pid": 1793414,
+  "episodes": 180,
+  "gpu": 5,
+  "validation": {
+    "passed": true,
+    "episodes": 180,
+    "states": 1010,
+    "decisions": 1461,
+    "same_input_exact": true,
+    "native_exact": true,
+    "original_rollbacks_preserved": true,
+    "selection_differences": 0
+  },
+  "finished": 1791714954.577085
+}

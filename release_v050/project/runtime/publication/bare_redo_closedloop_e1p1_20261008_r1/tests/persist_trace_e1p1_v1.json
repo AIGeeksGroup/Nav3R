@@ -1,0 +1,154 @@
+{
+ "7f835ba4cebc": {
+  "index_success": true,
+  "steps": 119,
+  "decisions": [
+   {
+    "k": 0,
+    "step": 12,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 1,
+    "step": 30,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 2,
+    "step": 51,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 3,
+    "step": 77,
+    "reason": "persistence_pending",
+    "best_q": 0.965,
+    "p_raw": 0.422,
+    "streak": 1,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 4,
+    "step": 95,
+    "reason": "proposal_wins",
+    "best_q": 0.975,
+    "p_raw": 0.447,
+    "streak": 2,
+    "inserted": true,
+    "target_is_object": true
+   },
+   {
+    "k": 5,
+    "step": 118,
+    "reason": "proposal_wins",
+    "best_q": 0.987,
+    "p_raw": 0.362,
+    "streak": 3,
+    "inserted": true,
+    "target_is_object": true
+   }
+  ]
+ },
+ "87d7cd85e83d": {
+  "index_success": true,
+  "steps": 160,
+  "decisions": [
+   {
+    "k": 0,
+    "step": 12,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 1,
+    "step": 29,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 2,
+    "step": 45,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 3,
+    "step": 68,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 4,
+    "step": 89,
+    "reason": "no_points_above_tau",
+    "best_q": null,
+    "p_raw": null,
+    "streak": null,
+    "inserted": false,
+    "target_is_object": true
+   },
+   {
+    "k": 5,
+    "step": 121,
+    "reason": "persistence_pending",
+    "best_q": 0.926,
+    "p_raw": 0.696,
+    "streak": 1,
+    "inserted": false,
+    "target_is_object": false
+   },
+   {
+    "k": 6,
+    "step": 139,
+    "reason": "proposal_wins",
+    "best_q": 0.921,
+    "p_raw": 0.631,
+    "streak": 2,
+    "inserted": true,
+    "target_is_object": true
+   },
+   {
+    "k": 7,
+    "step": 159,
+    "reason": "proposal_wins",
+    "best_q": 0.941,
+    "p_raw": 0.638,
+    "streak": 3,
+    "inserted": true,
+    "target_is_object": true
+   }
+  ]
+ }
+}

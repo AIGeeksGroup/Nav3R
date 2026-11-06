@@ -1,0 +1,353 @@
+{
+ "schema": "nav3r-und-route-ext360-selection-manifest/v1",
+ "files": {
+  "selection360.json": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection360.json",
+   "sha256": "39aa77b2c5ced3acc9af97de5ad303729f39f1bfd20ea79acddd7dd74af14d3e",
+   "selection_sha256": "865faafd069be39958b4f3117b889ec68af51779dd72c4fea6bddb5b4065cdb3",
+   "episodes": 360,
+   "written": "2026-10-11T20:09:33Z",
+   "generator": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/make_selection360_v1.py",
+   "generator_sha256": "805400765576b903b5881fa18c4dceddca462de712008bcd646533c87499eb65",
+   "kind": "ext360",
+   "e7x_self_test": {
+    "reproduced": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e7x_understanding144_20260929_r1/selection144.json",
+    "episodes": 144,
+    "equal": true
+   },
+   "stats": {
+    "per_scene": {
+     "4ok3usBNeis": 10,
+     "5cdEh9F2hJL": 10,
+     "6s7QHgap2fW": 10,
+     "7MXmsvcQjpJ": 10,
+     "BAbdmeyTvMZ": 10,
+     "CrMo8WxCyVb": 10,
+     "DYehNKdT76V": 10,
+     "Dd4bFSTQ8gi": 10,
+     "GLAQ4DNUx5U": 10,
+     "HY1NcmCgn3n": 10,
+     "LT9Jq6dN3Ea": 10,
+     "MHPLjHsuG27": 10,
+     "Nfvxx8J5NCo": 10,
+     "QaLdnwvtxbs": 10,
+     "TEEsavR23oF": 10,
+     "VBzV5z6i1WS": 10,
+     "XB4GS9ShBRE": 10,
+     "a8BtkwhxdRV": 10,
+     "bCPU9suPUw9": 10,
+     "bxsVRursffK": 10,
+     "cvZr5TUy5C5": 10,
+     "eF36g7L6Z9M": 10,
+     "h1zeeAwLh9Z": 10,
+     "k1cupFYWXJ6": 10,
+     "mL8ThkuaVTM": 10,
+     "mv2HUxq3B53": 10,
+     "p53SfW6mjZe": 10,
+     "q3zU7Yy5E5s": 10,
+     "q5QZSEeHe5g": 10,
+     "qyAac8rV8Zk": 10,
+     "svBbv1Pavdk": 10,
+     "wcojb4TFT35": 10,
+     "y9hTuugGdiq": 10,
+     "yr17PDCnDDW": 10,
+     "ziup5kvtCCR": 10,
+     "zt1RVoi7PcG": 10
+    },
+    "per_category": {
+     "bed": 60,
+     "chair": 72,
+     "plant": 52,
+     "sofa": 66,
+     "toilet": 59,
+     "tv_monitor": 51
+    },
+    "per_scene_category": {
+     "4ok3usBNeis": {
+      "bed": 2,
+      "chair": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "5cdEh9F2hJL": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 1,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "6s7QHgap2fW": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 1
+     },
+     "7MXmsvcQjpJ": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "BAbdmeyTvMZ": {
+      "bed": 2,
+      "chair": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "CrMo8WxCyVb": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "DYehNKdT76V": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "Dd4bFSTQ8gi": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "GLAQ4DNUx5U": {
+      "bed": 2,
+      "chair": 1,
+      "plant": 1,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "HY1NcmCgn3n": {
+      "chair": 3,
+      "plant": 3,
+      "tv_monitor": 4
+     },
+     "LT9Jq6dN3Ea": {
+      "bed": 2,
+      "chair": 1,
+      "plant": 2,
+      "sofa": 1,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "MHPLjHsuG27": {
+      "bed": 1,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 1
+     },
+     "Nfvxx8J5NCo": {
+      "bed": 2,
+      "chair": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "QaLdnwvtxbs": {
+      "bed": 2,
+      "chair": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "TEEsavR23oF": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 1,
+      "toilet": 1,
+      "tv_monitor": 2
+     },
+     "VBzV5z6i1WS": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 2,
+      "toilet": 1,
+      "tv_monitor": 2
+     },
+     "XB4GS9ShBRE": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 1,
+      "tv_monitor": 1
+     },
+     "a8BtkwhxdRV": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 1,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "bCPU9suPUw9": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "bxsVRursffK": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "cvZr5TUy5C5": {
+      "bed": 1,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 1
+     },
+     "eF36g7L6Z9M": {
+      "bed": 1,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 1,
+      "tv_monitor": 2
+     },
+     "h1zeeAwLh9Z": {
+      "bed": 1,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 1
+     },
+     "k1cupFYWXJ6": {
+      "chair": 3,
+      "plant": 4,
+      "sofa": 3
+     },
+     "mL8ThkuaVTM": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "mv2HUxq3B53": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 2,
+      "toilet": 1,
+      "tv_monitor": 2
+     },
+     "p53SfW6mjZe": {
+      "bed": 2,
+      "chair": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "q3zU7Yy5E5s": {
+      "bed": 3,
+      "chair": 3,
+      "sofa": 2,
+      "toilet": 2
+     },
+     "q5QZSEeHe5g": {
+      "bed": 2,
+      "chair": 1,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 1,
+      "tv_monitor": 2
+     },
+     "qyAac8rV8Zk": {
+      "bed": 2,
+      "chair": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "svBbv1Pavdk": {
+      "bed": 1,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 1,
+      "tv_monitor": 2
+     },
+     "wcojb4TFT35": {
+      "bed": 1,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "y9hTuugGdiq": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 1,
+      "toilet": 2,
+      "tv_monitor": 2
+     },
+     "yr17PDCnDDW": {
+      "chair": 2,
+      "plant": 2,
+      "sofa": 3,
+      "tv_monitor": 3
+     },
+     "ziup5kvtCCR": {
+      "bed": 1,
+      "chair": 2,
+      "plant": 2,
+      "sofa": 2,
+      "toilet": 2,
+      "tv_monitor": 1
+     },
+     "zt1RVoi7PcG": {
+      "bed": 2,
+      "chair": 2,
+      "plant": 1,
+      "sofa": 1,
+      "toilet": 2,
+      "tv_monitor": 2
+     }
+    },
+    "remaining_pool": 820,
+    "overlap_with_180": 0,
+    "from_17_not_in_983": 9
+   }
+  },
+  "selection_smoke_old.json": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection_smoke_old.json",
+   "sha256": "2d864098ed177f60177407f5a57d198c5f730e650df5ac88763af907781eea2e",
+   "selection_sha256": "62d1daf72dc9b2380942f0efd2d81c24873617245b2a9488881f262fb74d87a9",
+   "episodes": 4,
+   "written": "2026-10-11T20:09:33Z",
+   "generator": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/make_selection360_v1.py",
+   "generator_sha256": "805400765576b903b5881fa18c4dceddca462de712008bcd646533c87499eb65",
+   "kind": "smoke_old",
+   "e7x_self_test": {
+    "reproduced": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e7x_understanding144_20260929_r1/selection144.json",
+    "episodes": 144,
+    "equal": true
+   }
+  }
+ }
+}

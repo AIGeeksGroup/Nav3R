@@ -1,0 +1,484 @@
+{
+  "schema": "nav3r-ext360-build/v1",
+  "created": 1791749973.8820891,
+  "copies": {
+    "PREREG_ACTIVE_EXT360_ZH.md": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/und_ext_prereg_20261011/PREREG_ACTIVE_EXT360_ZH.md",
+      "sha256": "4d6f3a688c653caa5a9db11f768e502804a6fb85ff1ad577ee6e806228009abe",
+      "byte_identical": true
+    },
+    "active_capture.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/active_capture.py",
+      "sha256": "adce4bb99cf65c7c82be5ebb372ad447083e8d48047aca49d5b55f57e1fffaf5",
+      "byte_identical": true
+    },
+    "source_refs/e1p1_worker_entry_v1.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_e1p1_20261008_r1/e1p1_worker_entry_v1.py",
+      "sha256": "8ae75269c8815686bc6c555ea1651829ae78211161c0eb2fae13b9b159d32df5",
+      "byte_identical": true
+    },
+    "source_refs/e1_worker_entry_redo_v1.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/e1_worker_entry_redo_v1.py",
+      "sha256": "a0250ca0c41700a1ca9ef46e673d14b5c83f12f7c1e6a090babd1ca64f627836",
+      "byte_identical": true
+    },
+    "provenance_original/setup_and_run.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/setup_and_run.py",
+      "sha256": "a70a5422eff1523d4e0080d658d1b90215b1c75a7cab70234ab55244c0c1f3b7",
+      "byte_identical": true
+    },
+    "provenance_original/score_active.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/score_active.py",
+      "sha256": "88e1f8b4311947c6838caffe5d772593eab2519a45f848785ec4edec71588605",
+      "byte_identical": true
+    },
+    "provenance_original/score_controller.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/score_controller.py",
+      "sha256": "be0571e94be808bd085fe6913365a86dd9ae536ed491737b962ca0e7fc843772",
+      "byte_identical": true
+    },
+    "provenance_original/score_identity_r1.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/score_identity_r1.py",
+      "sha256": "1b5812ce3b170c54035b26ea7cb0cb59c2371611ae09998037af3700e59f0fa5",
+      "byte_identical": true
+    },
+    "provenance_original/object_choice_review_r2.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/object_choice_review_r2.py",
+      "sha256": "df76455fad97196f5b82a48184ae41b5f613c707aec6e80d292c6b9c6ae92fe6",
+      "byte_identical": true
+    },
+    "provenance_original/test_metric_revision_r2.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/test_metric_revision_r2.py",
+      "sha256": "3aaca0db4a8379664130bf9022e5f9e0534695936a6b1d3b0ff11b93b8623c34",
+      "byte_identical": true
+    },
+    "provenance_original/EXPERIMENT_PLAN_ZH.md": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/EXPERIMENT_PLAN_ZH.md",
+      "sha256": "ebaf8fc9a6c1deeafe247a534d5bb28acf7fcfc8baa94f76820a0a385e42a927",
+      "byte_identical": true
+    },
+    "provenance_original/METRIC_REVISION_R2_PLAN_ZH.md": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/METRIC_REVISION_R2_PLAN_ZH.md",
+      "sha256": "cf03b7eb167289e9c904328eb65bddd5df6d21291d77bee4a9765e775e050a9f",
+      "byte_identical": true
+    },
+    "provenance_original/IDENTITY_MATCH_PLAN_R1_ZH.md": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/IDENTITY_MATCH_PLAN_R1_ZH.md",
+      "sha256": "bf8ba81f2448d66e6007d3593c8f519b159639d416a599c980b3db194ac9bf98",
+      "byte_identical": true
+    },
+    "provenance_original/freeze.json": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/freeze.json",
+      "sha256": "8a50141e0c8d78081aae45c0995b38881d413322324ee971cb01e32075b4d665",
+      "byte_identical": true
+    },
+    "provenance_original/scoring_freeze.json": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/scoring_freeze.json",
+      "sha256": "3e1d9786bf98fa5d9f4157ba9334bf207cd6ff963e88bbb10e06c5a260de56ed",
+      "byte_identical": true
+    },
+    "provenance_original/selection36.json": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/selection36.json",
+      "sha256": "d9c6608b935b7d551e3db55b5178cf428493061b2ea8a1b60dc61a19911c89ee",
+      "byte_identical": true
+    }
+  },
+  "patched": {
+    "setup_and_run.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/setup_and_run.py",
+      "source_sha256": "a70a5422eff1523d4e0080d658d1b90215b1c75a7cab70234ab55244c0c1f3b7",
+      "final_sha256": "7cb436fda91235dca59d6cc841d4d0a9f7e05fcf336ef273fbd24a7068dd5018",
+      "patches": [
+        {
+          "index": 0,
+          "description": "EXT360 constants/helpers + setup(): ranks 1..10 selection, smoke selection, wrapper build asserted identical to the original, freeze for 360",
+          "old_sha256": "592f526521781dd007e04f763fb02cb0f113d2f04fdfe8733e659f64f1d992ac",
+          "new_sha256": "90658070a3a009e943e4f9ffbf01c15a0c4f2a6719d04ebfce35cc65a72c4b31",
+          "count_old": 1
+        },
+        {
+          "index": 1,
+          "description": "config(): arm directory parameter and new /dev/shm root (production config() unchanged)",
+          "old_sha256": "5b0fa53309dc18673413a91e0fd9d7cb1bcd5f4af9810ed43caaf8d069b9eb9f",
+          "new_sha256": "9cc164b546ca7dece605d79283f35d4dec60846e28f2a67c847197c7b0579d29",
+          "count_old": 1
+        },
+        {
+          "index": 2,
+          "description": "complete_ids/validate_partial + launch() with arm directory and attempt (same command)",
+          "old_sha256": "4d35405609da4df42e4259a9fd783f9c681b937b8f1c2a794875b0c8a0f02df5",
+          "new_sha256": "95a8c3b4c8dfb333ad89159bede6e0286e57c9d85e118ecf891c4899301e7672",
+          "count_old": 1
+        },
+        {
+          "index": 3,
+          "description": "robust 720-route scheduler (caps, per-arm memory gate, OOM re-queue, no orphaning, resume, smoke mode) + CLI",
+          "old_sha256": "82a988afc767b23d689a2765ad340abf738c4d7605795538e0f485e62eaa9608",
+          "new_sha256": "5ce00cf91bda2800220266a252febe402b8f7a2dd5b42aaf2284d500fe0cc612",
+          "count_old": 1
+        }
+      ]
+    },
+    "score_controller.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/score_controller.py",
+      "source_sha256": "be0571e94be808bd085fe6913365a86dd9ae536ed491737b962ca0e7fc843772",
+      "final_sha256": "8ce9a8ed16c5082982404df424db028fe5e7f771a9d64225d4d0ea94efcb764f",
+      "patches": [
+        {
+          "index": 0,
+          "description": "run(): EXT360 scoring controller (no shard-count constant, validated shards, per-GPU scorers, automatic chain)",
+          "old_sha256": "19d4edea480352e1c4f19a1c08b4c9e18eb29e914e5423dbbc3b9ff675a966c1",
+          "new_sha256": "ec07c3359bb8e840d890c73dc1a4ef0773d8ab109ef3264f620e9a7705272863",
+          "count_old": 1
+        }
+      ]
+    },
+    "score_active.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/score_active.py",
+      "source_sha256": "88e1f8b4311947c6838caffe5d772593eab2519a45f848785ec4edec71588605",
+      "final_sha256": "15dc16e26636486853627fee5facabaa97deba44441cfea9cf4b479db1cbeacb",
+      "patches": [
+        {
+          "index": 0,
+          "description": "module globals for data root / selection / output / expected count + shared helpers",
+          "old_sha256": "80cdf026e97be93b50c722a89be0d393d22b0eb36ba65231c908174a45b5286a",
+          "new_sha256": "31b780be392a097d8fc26d363daa72c608c813637183b6fd32d433fd2ec712d1",
+          "count_old": 1
+        },
+        {
+          "index": 1,
+          "description": "records(): skip an unterminated final line of a killed shard (no effect on complete files)",
+          "old_sha256": "6fc8121f2fd754b7b30d411234648b1d770a3bbd6935c969eb675e241d9edc84",
+          "new_sha256": "ccf4eb918ab5fcf8d57887bf3bb11c561848fe559976d4b48a6d0c69d654f609",
+          "count_old": 1
+        },
+        {
+          "index": 2,
+          "description": "evaluate_run(): drop an unterminated final row of a killed shard (identical for complete files)",
+          "old_sha256": "39d935a839275088278c7da0e63be030b4fd1e0b8c51187991e878487f86ea62",
+          "new_sha256": "30c2236b2a1f334419bfce4287a44f49927054fbb96dd411a8cb5ed2603fad5c",
+          "count_old": 1
+        },
+        {
+          "index": 3,
+          "description": "aggregate(): output directory",
+          "old_sha256": "7189db9d1d72eeee37e230180e7de7f3de4816cd3eab12fce7b11e859a5df712",
+          "new_sha256": "d31973ee7a92c3837a9fe74dfe9c7918426351b98cd6d103b37f51f2c737e785",
+          "count_old": 1
+        },
+        {
+          "index": 4,
+          "description": "aggregate(): data root / arm directory",
+          "old_sha256": "344a02ef16e2fef65fadaa1d8b909555c89d7ce1b550ebff6c30a96c6131a29f",
+          "new_sha256": "31c4124dc79979f5c291e9db54b89e980ecd7523df18ae99e7553476ee9965de",
+          "count_old": 1
+        },
+        {
+          "index": 5,
+          "description": "aggregate(): selection file and expected counts (no hard-coded 72; duplicates rejected)",
+          "old_sha256": "dfa56d40cb65d104633f4cac21ae8883d06b07ec5578b6c8ca74808e7ee6a484",
+          "new_sha256": "3cedbf2af72d54cfa7b8a963453dc4a6e86ff1766db859429ddd1ea6cb5e212c",
+          "count_old": 1
+        },
+        {
+          "index": 6,
+          "description": "aggregate(): scene-cluster bootstrap replaces the 36-row bootstrap",
+          "old_sha256": "3d9320142cff0c74bfe033a46a304801d3ab747c3df32c5b66f30a6842a58753",
+          "new_sha256": "5eda977f20ef85c5931edabaef64a47ea572e313182edfcea59968231aea5c4c",
+          "count_old": 1
+        },
+        {
+          "index": 7,
+          "description": "aggregate(): CI from the scene-cluster bootstrap",
+          "old_sha256": "88500451f869767f84e233bf2f242693d28cdddaa48a1a865fe172886daf2180",
+          "new_sha256": "b58e812e7d18846d9ce82d8753d78406d368c668aa87d8b549f71888397c7fa8",
+          "count_old": 1
+        },
+        {
+          "index": 8,
+          "description": "aggregate(): prereg secondary - 231-px gate on the dominant instance itself",
+          "old_sha256": "44d3fa8b5579ffd953334c39c618a03a2039aff35c0f6304207ea6d39ad3a33e",
+          "new_sha256": "08471a76ae712b1f9160a43323e20281debe3f89d11513b78e0a2ce6527f2906",
+          "count_old": 1
+        },
+        {
+          "index": 9,
+          "description": "CLI: --data-root/--selection/--out/--expect/--arm-prefix; outputs only inside this package",
+          "old_sha256": "37651687575d5c78a6f4d562701ac766825a8fb97695dc084ac990b931d6e0d8",
+          "new_sha256": "58998ca08ac95c0851ed83dcd13d7b5b9b99925b3387215a2ad2316e808bcb3b",
+          "count_old": 1
+        }
+      ]
+    },
+    "object_choice_review_r2.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/object_choice_review_r2.py",
+      "source_sha256": "df76455fad97196f5b82a48184ae41b5f613c707aec6e80d292c6b9c6ae92fe6",
+      "final_sha256": "ee5f9694c391cb36931ef216aeb8a8b3cfe7afbbecf167b1247a14102fe43fe3",
+      "patches": [
+        {
+          "index": 0,
+          "description": "module globals for data root / selection / summary / output / counts + shared helpers",
+          "old_sha256": "9914297968504746fada49c67c2d3d15385aedd2ce1cf0f44139dd8a049529aa",
+          "new_sha256": "d5c76c66f011c830a0489ecf9b1362d5a262ec08d768a1e2eeb7ad1ba5b48e26",
+          "count_old": 1
+        },
+        {
+          "index": 1,
+          "description": "compare(): scene-cluster bootstrap",
+          "old_sha256": "55fb8878d41aaf5f22629eac95a8c73a3c28db35a04416582355477b068848f5",
+          "new_sha256": "0c784e1b2ab979f287c60e2f6de7fdeaab4b1c85537e6913b1d90647887390d8",
+          "count_old": 1
+        },
+        {
+          "index": 2,
+          "description": "main(): no card directory",
+          "old_sha256": "e2fd8cfbc48e886204f197a56cd4e4542e72f093930f1248b16ecf0822392143",
+          "new_sha256": "88501514d5cf74bc86b0374f5da954aa6b968f10f752a89e39cec0ef0c5f9a6c",
+          "count_old": 1
+        },
+        {
+          "index": 3,
+          "description": "main(): freeze records the EXT360 prereg and inputs",
+          "old_sha256": "eb2fc5f8be21a157d4d83fd5bbcc99986c3ada4f02dd367012a8838a0099d7ea",
+          "new_sha256": "4d523b010e5fa8ff984500e4dcc1664b93b2a438d4d6c5ecaa9c2eae0b403a2c",
+          "count_old": 1
+        },
+        {
+          "index": 4,
+          "description": "main(): summary source",
+          "old_sha256": "dd14f13e08d53b6423fba13c9b4f0ae6628ea6c1554c28f3b326f480e067223a",
+          "new_sha256": "5a3c7f38f172d5e2ee1ec7dde56ee9fd24fb5b7882722448fc773fa923a2b349",
+          "count_old": 1
+        },
+        {
+          "index": 5,
+          "description": "main(): selection file and expected count; scene of each identity",
+          "old_sha256": "8ded37b0ceb63c4cb2110eb171eb313c06d3b586821349be057adbdffa05af90",
+          "new_sha256": "1cfde0fbcdc58201538440c3f078defb3c464739ba89285661016bd971f8e720",
+          "count_old": 1
+        },
+        {
+          "index": 6,
+          "description": "main(): expected number of final states",
+          "old_sha256": "fc219ac33f0f7f038b966154df07da3f306869dbf5fb03ee8b8aeb7dc1860f63",
+          "new_sha256": "e80159caa205039ca79bad9f3d48b0bcf84445dba004466d2ccd9aa36f50bb2d",
+          "count_old": 1
+        },
+        {
+          "index": 7,
+          "description": "main(): scene count from the CLI (36)",
+          "old_sha256": "17ff7f5072f0ab3f41a0267d6fba70a4400d34ea9302e67a5668791b82ac47ea",
+          "new_sha256": "f63f8f56378b6075a0082e86d5f89d84353c5d0edd1dfb2acd6b9c440f4cf7ec",
+          "count_old": 1
+        },
+        {
+          "index": 8,
+          "description": "main(): decision rows only from validated shards and only for their complete identities",
+          "old_sha256": "ca4c8dc9e8ade312f2a8fe5f2a882b6cd790fd9a3f6c9fecdd6dd6ef128cf825",
+          "new_sha256": "8ca9a6d8752e11d7a9afdf74e3a0522bdc95f58097906556377b89f5be9ca7b5",
+          "count_old": 1
+        },
+        {
+          "index": 9,
+          "description": "main(): summary header without constants",
+          "old_sha256": "33c8d5933c9028998fc61f6ee43b2ca27b344cbcbd2e87ddc6a00ba004ec998e",
+          "new_sha256": "014d0e471f9701fa84e6c1763c18545bcd26bef202a7b24849f7856652f2c38d",
+          "count_old": 1
+        },
+        {
+          "index": 10,
+          "description": "main(): scene-cluster bootstrap in both comparisons",
+          "old_sha256": "9e60b71253160e0834aa1d4b7da29f2172527c5c9743bfb73d9cf3bf5859c78a",
+          "new_sha256": "34655edee5c51f76e090aeca456192269b495d8360bb3b0b0f098338de4d12c8",
+          "count_old": 1
+        },
+        {
+          "index": 11,
+          "description": "main(): descriptive per-category counts of the main automatic metric (prereg secondary)",
+          "old_sha256": "cce9654f1f47ffb7067d100890c4373911be41c69be679cc499513075a25b60d",
+          "new_sha256": "8aab3d07fa6f37650eb363fba951433051943ecf68b48d4e87afa9eee6dcdd4b",
+          "count_old": 1
+        },
+        {
+          "index": 12,
+          "description": "main(): audit counts without constants",
+          "old_sha256": "fad35596ef8849374034552b72d8c719d8377cfb2b913144763bf96450be7976",
+          "new_sha256": "9034141bfca924cd3cb358ac849c8a32161444cdf9c0a2e37be2afa6455f76f2",
+          "count_old": 1
+        },
+        {
+          "index": 13,
+          "description": "main(): human-review card generation removed (EXT360 prereg section 4: automatic part only)",
+          "old_sha256": "1b603f757651e92095bf27ddfd5eeb56146d3e01a3bda2f1d566ba8084724c48",
+          "new_sha256": "2c1f5c22e8b786161d7f9d39aeab0ce20adb5c7ace99e4daef89b38462df5da8",
+          "count_old": 1
+        },
+        {
+          "index": 14,
+          "description": "CLI arguments",
+          "old_sha256": "5e14e8644a28c7db3e84a2fc256ef9f4843f1bdc5563b65070b1b2ab2e0b2801",
+          "new_sha256": "9b7129950910ad04bebbcc9d52eafb9c6127de4e0952537e84c7029f5e0d1309",
+          "count_old": 1
+        }
+      ]
+    },
+    "score_identity_r1.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/score_identity_r1.py",
+      "source_sha256": "1b5812ce3b170c54035b26ea7cb0cb59c2371611ae09998037af3700e59f0fa5",
+      "final_sha256": "a1f7c1871d2de3d70d3a09531e3b9d0a6aa2aebe1a48f296dacf0d8ec4a4ce3a",
+      "patches": [
+        {
+          "index": 0,
+          "description": "module globals + shared helpers",
+          "old_sha256": "844bfa25a31ad1b3a31b5a901c2aff5d7b06cac039376e498016552dc295b629",
+          "new_sha256": "591d194f9ec63dfdecae8785c13f3db9ec184823571c795095cf372c6e981b04",
+          "count_old": 1
+        },
+        {
+          "index": 1,
+          "description": "comparison(): scene-cluster bootstrap",
+          "old_sha256": "432e9ae161e289d335f47a7046a736bd51c744975761a6c56aa2a8cfdac9b433",
+          "new_sha256": "47b67f0a5465c37864ffb16eb72fd768b6639c7d3be6157135ee37cf8dcaeb9e",
+          "count_old": 1
+        },
+        {
+          "index": 2,
+          "description": "main(): output directory",
+          "old_sha256": "7910e598bb1d5d892a05e845cee17182d57799d43cff57713622182e19f27740",
+          "new_sha256": "00be59e8b3a483bfc17d15cb5436ce9008e851eb25e39b7a231d8de702545ae4",
+          "count_old": 1
+        },
+        {
+          "index": 3,
+          "description": "main(): freeze records the EXT360 prereg",
+          "old_sha256": "f4ff7a283fd112df813dfb245572aa59a815d73c607a91eea75101782096020c",
+          "new_sha256": "cb70584f3a1277efbe65711924dcf231d83cadce25069ea23d97ee2c6d4729df",
+          "count_old": 1
+        },
+        {
+          "index": 4,
+          "description": "main(): summary source",
+          "old_sha256": "0c350ac705017c25232236aab24373205520cb32479479182b73daadf24409f4",
+          "new_sha256": "73812f4d9aaead3d4404031178ceb35146dcb822ed56dc62a703fed9f3690f1e",
+          "count_old": 1
+        },
+        {
+          "index": 5,
+          "description": "main(): expected final states",
+          "old_sha256": "10a227da79658ba371d87157c145acbd2f4921e940f4f4624c3a60e3d9e78cae",
+          "new_sha256": "7a1d1ba55640db836e235cb1abc2c6a6c536ad892af6f5c8fcc58aa24ef66a5a",
+          "count_old": 1
+        },
+        {
+          "index": 6,
+          "description": "main(): decision rows only from validated shards and only for their complete identities",
+          "old_sha256": "dfc6c231e5925806eb38bfafe6c86ba99dbe0ca6bea27acf54f2b76becb8a8f3",
+          "new_sha256": "160bb42239337a7220254777d0c2c2cc73ba447dbc25f5615ac6dce131ca4147",
+          "count_old": 1
+        },
+        {
+          "index": 7,
+          "description": "main(): selection file and scenes",
+          "old_sha256": "c0ac9f4cf346eeaec3a5bd67164aaa17ca14caf5d3e9f06d91f12119bce91bb9",
+          "new_sha256": "d64b0e3fc84fa6ef4d0cef0ea38929b080c9309fc8fe643c77b47aee7fd42237",
+          "count_old": 1
+        },
+        {
+          "index": 8,
+          "description": "main(): report header without constants",
+          "old_sha256": "2620821f6aef1e81dcf237a72159ca32779315f528a361a5caa963f1d74ce569",
+          "new_sha256": "59bc462f68f5b97aebee0324a8aa3ed2688278552e448317211f3ef058524e25",
+          "count_old": 1
+        },
+        {
+          "index": 9,
+          "description": "main(): scene-cluster bootstrap in both comparisons",
+          "old_sha256": "8279f6266552fc392f76f397d546104019b7f39f6e92647de99d23f5eed242fb",
+          "new_sha256": "fa5b339bcfe9a4e92cd775609cdd82682d0cc2047a01c383873773e2b26f8412",
+          "count_old": 1
+        },
+        {
+          "index": 10,
+          "description": "CLI arguments",
+          "old_sha256": "5e14e8644a28c7db3e84a2fc256ef9f4843f1bdc5563b65070b1b2ab2e0b2801",
+          "new_sha256": "a990e3f912515bdcdbbd76a3ea6c33633dcd8ef22dc3fbe4f492c37de9c566cf",
+          "count_old": 1
+        }
+      ]
+    },
+    "test_metric_revision_r2.py": {
+      "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/test_metric_revision_r2.py",
+      "source_sha256": "3aaca0db4a8379664130bf9022e5f9e0534695936a6b1d3b0ff11b93b8623c34",
+      "final_sha256": "8f727aad2a252d2baa40ec7ed25eff3950043971979dcfb8d8c557be330e8170",
+      "patches": [
+        {
+          "index": 0,
+          "description": "globals: output dir / selection / counts",
+          "old_sha256": "943ea2f521289f60a4e280c4e4db03d819fa7964ab9d52bda5c457df54563df2",
+          "new_sha256": "23062d313079b93edaf01eb001811be361eea9ece3318285dab2d9f40f254dbc",
+          "count_old": 1
+        },
+        {
+          "index": 1,
+          "description": "counts from the CLI",
+          "old_sha256": "1a202bdc708f5ca708b898f823e0cae0bf6dd6d99e28f2fd2dcddbdb99383649",
+          "new_sha256": "f28664e35c0fb86cce1247327be0142b289b30f025409f3fca927ad8f15b5dfe",
+          "count_old": 1
+        },
+        {
+          "index": 2,
+          "description": "selection order and scene membership",
+          "old_sha256": "6d78ce86114b5186ed5fc2edba642484553b92c2292686ba63343067cf2202f9",
+          "new_sha256": "5701b1cbb3d832fb87c03824eeb275a312c30ddda82b1985681ca1b88cd592b3",
+          "count_old": 1
+        },
+        {
+          "index": 3,
+          "description": "scene draws",
+          "old_sha256": "25770cb3db4d62739be013d9b8a317a63b2293bdf49305fed06c2211539bafbd",
+          "new_sha256": "ce9323285189574ba17b32b4508b803b1ce11e9ede44a2ca3ea4a72a6a762987",
+          "count_old": 1
+        },
+        {
+          "index": 4,
+          "description": "independent scene-cluster replicate (integer scene sums / episode counts; identical to the original for 1 episode per scene)",
+          "old_sha256": "e35cf1a4f8ed766964c1cf45eb14ac31ae2a1a3f24c7e54d97353477b3815bf9",
+          "new_sha256": "b9211a04464fc81e259546a8abbaa89e76ac45f9bedf36b30e97e13daebaec25",
+          "count_old": 1
+        },
+        {
+          "index": 5,
+          "description": "means without constants",
+          "old_sha256": "c52b7eccdfb200f2b71bd18cb07702e18a3dbe8876d9ef237937e9f9af00d5ac",
+          "new_sha256": "b09e97bbfb7a59d286205741f06aae422a73695729fd9b8bc040013d50c1693d",
+          "count_old": 1
+        },
+        {
+          "index": 6,
+          "description": "tolerance for the pooled-vs-scene-mean float path (exact for 1 episode per scene)",
+          "old_sha256": "0661cd723759d27b0400f1b19d2c8f3d7ebd4e75240da759cfd12bbd292b26fe",
+          "new_sha256": "31a3d125d13f749c9ac8d6b6fd2d482d146882f77295aa1f2f66b59d90d23370",
+          "count_old": 1
+        },
+        {
+          "index": 7,
+          "description": "CLI arguments",
+          "old_sha256": "5e14e8644a28c7db3e84a2fc256ef9f4843f1bdc5563b65070b1b2ab2e0b2801",
+          "new_sha256": "11c20cca9d21c43867da500ee15f8d5eecfa0d5852182652b8947f075fa7978a",
+          "count_old": 1
+        }
+      ]
+    }
+  },
+  "new_files": {
+    "build_ext360.py": "ceabbfcc94eaf6d78afb91c66068e54919cc22f57aa6389f1d1fdc2a33c34174",
+    "ext360_patches.json": "90d2a95175c075ab9e2435d3b17d58e57358b1a35895bf4a7e34bdcc82309edb",
+    "ext360_common.py": "cbc71cc20e0979fb73388307803eca0bb0b85159f4a3a526ad36e575277e63d7",
+    "validate_orig36.py": "666e7569eb3c7f25758a1676da6c8f27dd95f591f676445954d354a52ee270a9",
+    "smoke_pipeline.py": "7d23410d8540f427356387bd02390ea1428128add5bfa769177822ff19eb7a7f"
+  },
+  "ext360_common_tests": {
+    "passed": true,
+    "checks": 4
+  }
+}

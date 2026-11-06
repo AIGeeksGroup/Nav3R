@@ -1,0 +1,826 @@
+{
+ "passed": true,
+ "checked": 1792437140.5004194,
+ "arms": {
+  "abl_raw": {
+   "run": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_abl_raw/runs/chunk_000",
+   "completion": {
+    "exit_code": 0,
+    "decision": "ok",
+    "decisions": 6,
+    "gpu": 4,
+    "gpu_mib_peak": 7128,
+    "arm_audit": {
+     "decisions": 6,
+     "inserted": 0,
+     "point_selected": 0,
+     "ws_substitutions": 0
+    }
+   },
+   "minutes": 13.2,
+   "recorder": {
+    "decisions": 6,
+    "frames": 182,
+    "frame_bytes": 134085070,
+    "point_selected": 0,
+    "selected_points_files": 6
+   },
+   "p1": [
+    {
+     "decision": 0,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 1,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 2,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 3,
+     "reason": "below_theta_q",
+     "best_q": 0.4907788336277008,
+     "p_raw": 0.13491846992855405,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 4,
+     "reason": "below_theta_q",
+     "best_q": 0.4474160969257355,
+     "p_raw": 0.39888830509974404,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 5,
+     "reason": "below_theta_q",
+     "best_q": 0.5314974784851074,
+     "p_raw": 0.15310137918549027,
+     "inserted": false,
+     "point_selected": false
+    }
+   ],
+   "route": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "stop_called": true,
+    "point_source_mode": "raw_habitat_rgbd_accumulation",
+    "candidate_local_control_mode": "raw_rgbd_ptv3",
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "navigation_successful_point_updates": 0
+   },
+   "conf360_e1p1_same_identity": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 33
+   },
+   "control_acts": {
+    "raw_source": true,
+    "point_source_mode": "raw_habitat_rgbd_accumulation"
+   },
+   "scoring": {
+    "states": 5,
+    "dry_run_manifest_files": 182,
+    "dry_run_bytes": 134085070,
+    "consumed_files": 182,
+    "scorer_seconds": 21.1,
+    "last_state": [
+     {
+      "decision": 5,
+      "visible_ref": true,
+      "point_selected": false
+     }
+    ]
+   },
+   "passed": true
+  },
+  "abl_ws1": {
+   "run": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_abl_ws1/runs/chunk_000",
+   "completion": {
+    "exit_code": 0,
+    "decision": "ok",
+    "decisions": 6,
+    "gpu": 6,
+    "gpu_mib_peak": 11796,
+    "arm_audit": {
+     "decisions": 6,
+     "inserted": 0,
+     "point_selected": 0,
+     "ws_substitutions": 6
+    }
+   },
+   "minutes": 8.6,
+   "recorder": {
+    "decisions": 6,
+    "frames": 182,
+    "frame_bytes": 134085070,
+    "point_selected": 0,
+    "selected_points_files": 6
+   },
+   "p1": [
+    {
+     "decision": 0,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 1,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 2,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 3,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 4,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 5,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    }
+   ],
+   "route": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "stop_called": true,
+    "point_source_mode": "zplusm_reconstruction",
+    "candidate_local_control_mode": "none",
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "navigation_successful_point_updates": 56
+   },
+   "conf360_e1p1_same_identity": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 33
+   },
+   "control_acts": {
+    "donor_identity": "fd5b4d386e53826ed89f7499ace334e9ae0b081762204942f98aad5f25987305",
+    "donor_scene": "HfMobPm86Xn",
+    "episode_scene": "TEEsavR23oF",
+    "decisions_with_donor": 6
+   },
+   "scoring": {
+    "states": 5,
+    "dry_run_manifest_files": 182,
+    "dry_run_bytes": 134085070,
+    "consumed_files": 182,
+    "scorer_seconds": 21.3,
+    "last_state": [
+     {
+      "decision": 5,
+      "visible_ref": true,
+      "point_selected": false
+     }
+    ]
+   },
+   "passed": true
+  },
+  "abl_ws2": {
+   "run": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_abl_ws2/runs/chunk_000",
+   "completion": {
+    "exit_code": 0,
+    "decision": "ok",
+    "decisions": 6,
+    "gpu": 7,
+    "gpu_mib_peak": 11494,
+    "arm_audit": {
+     "decisions": 6,
+     "inserted": 0,
+     "point_selected": 0,
+     "ws_substitutions": 6
+    }
+   },
+   "minutes": 8.6,
+   "recorder": {
+    "decisions": 6,
+    "frames": 182,
+    "frame_bytes": 134085070,
+    "point_selected": 0,
+    "selected_points_files": 6
+   },
+   "p1": [
+    {
+     "decision": 0,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 1,
+     "reason": "below_theta_q",
+     "best_q": 0.07088495045900345,
+     "p_raw": 0.04053306869420036,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 2,
+     "reason": "below_theta_q",
+     "best_q": 0.12466736882925034,
+     "p_raw": 0.03303840693401574,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 3,
+     "reason": "below_theta_q",
+     "best_q": 0.06622713059186935,
+     "p_raw": 0.13491844506657208,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 4,
+     "reason": "below_theta_q",
+     "best_q": 0.17804227769374847,
+     "p_raw": 0.3988888771470467,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 5,
+     "reason": "below_theta_q",
+     "best_q": 0.5043041706085205,
+     "p_raw": 0.15310144547261492,
+     "inserted": false,
+     "point_selected": false
+    }
+   ],
+   "route": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "stop_called": true,
+    "point_source_mode": "zplusm_reconstruction",
+    "candidate_local_control_mode": "none",
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "navigation_successful_point_updates": 56
+   },
+   "conf360_e1p1_same_identity": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 33
+   },
+   "control_acts": {
+    "donor_identity": "1be2a591e50479308c404b47f1e0cc6b5d5f1fdee0092ad351ca91f0b4334b0c",
+    "donor_scene": "aRKASs4e8j1",
+    "episode_scene": "TEEsavR23oF",
+    "decisions_with_donor": 6
+   },
+   "scoring": {
+    "states": 5,
+    "dry_run_manifest_files": 182,
+    "dry_run_bytes": 134085070,
+    "consumed_files": 182,
+    "scorer_seconds": 21.0,
+    "last_state": [
+     {
+      "decision": 5,
+      "visible_ref": true,
+      "point_selected": false
+     }
+    ]
+   },
+   "passed": true
+  },
+  "abl_ws3": {
+   "run": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_abl_ws3/runs/chunk_000",
+   "completion": {
+    "exit_code": 0,
+    "decision": "ok",
+    "decisions": 6,
+    "gpu": 7,
+    "gpu_mib_peak": 11300,
+    "arm_audit": {
+     "decisions": 6,
+     "inserted": 0,
+     "point_selected": 0,
+     "ws_substitutions": 6
+    }
+   },
+   "minutes": 14.4,
+   "recorder": {
+    "decisions": 6,
+    "frames": 182,
+    "frame_bytes": 134085070,
+    "point_selected": 0,
+    "selected_points_files": 6
+   },
+   "p1": [
+    {
+     "decision": 0,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 1,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 2,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 3,
+     "reason": "below_theta_q",
+     "best_q": 0.043337151408195496,
+     "p_raw": 0.1349184898181424,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 4,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 5,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    }
+   ],
+   "route": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "stop_called": true,
+    "point_source_mode": "zplusm_reconstruction",
+    "candidate_local_control_mode": "none",
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "navigation_successful_point_updates": 56
+   },
+   "conf360_e1p1_same_identity": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 33
+   },
+   "control_acts": {
+    "donor_identity": "e81752b80431cdaf013573e786d09ef662611a029c598e06fb5447fdd563366e",
+    "donor_scene": "9h5JJxM6E5S",
+    "episode_scene": "TEEsavR23oF",
+    "decisions_with_donor": 6
+   },
+   "scoring": {
+    "states": 5,
+    "dry_run_manifest_files": 182,
+    "dry_run_bytes": 134085070,
+    "consumed_files": 182,
+    "scorer_seconds": 20.7,
+    "last_state": [
+     {
+      "decision": 5,
+      "visible_ref": true,
+      "point_selected": false
+     }
+    ]
+   },
+   "passed": true
+  },
+  "abl_nogate": {
+   "run": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_abl_nogate/runs/chunk_000",
+   "completion": {
+    "exit_code": 0,
+    "decision": "ok",
+    "decisions": 6,
+    "gpu": 7,
+    "gpu_mib_peak": 11616,
+    "arm_audit": {
+     "decisions": 6,
+     "inserted": 4,
+     "point_selected": 2,
+     "ws_substitutions": 0
+    }
+   },
+   "minutes": 8.3,
+   "recorder": {
+    "decisions": 6,
+    "frames": 182,
+    "frame_bytes": 134082061,
+    "point_selected": 2,
+    "selected_points_files": 6
+   },
+   "p1": [
+    {
+     "decision": 0,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 1,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 2,
+     "reason": "proposal_wins",
+     "best_q": 0.17306038737297058,
+     "p_raw": 0.03303845048679827,
+     "inserted": true,
+     "point_selected": false
+    },
+    {
+     "decision": 3,
+     "reason": "proposal_wins",
+     "best_q": 0.20214620232582092,
+     "p_raw": 0.13491844506657208,
+     "inserted": true,
+     "point_selected": false
+    },
+    {
+     "decision": 4,
+     "reason": "proposal_wins",
+     "best_q": 0.6899228096008301,
+     "p_raw": 0.3988885502628399,
+     "inserted": true,
+     "point_selected": true
+    },
+    {
+     "decision": 5,
+     "reason": "proposal_wins",
+     "best_q": 0.660081148147583,
+     "p_raw": 0.1531016111905294,
+     "inserted": true,
+     "point_selected": true
+    }
+   ],
+   "route": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "stop_called": true,
+    "point_source_mode": "zplusm_reconstruction",
+    "candidate_local_control_mode": "none",
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "navigation_successful_point_updates": 56
+   },
+   "conf360_e1p1_same_identity": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 33
+   },
+   "control_acts": {
+    "reasons": {
+     "no_points_above_tau": 2,
+     "proposal_wins": 4
+    },
+    "inserted": 4,
+    "inserted_with_q_le_praw": 0,
+    "inserted_with_q_below_0_6": 2,
+    "note": "q <= P_raw insertions demonstrate the dropped MTU3D comparison (0 possible on one route)"
+   },
+   "scoring": {
+    "states": 5,
+    "dry_run_manifest_files": 182,
+    "dry_run_bytes": 134082061,
+    "consumed_files": 182,
+    "scorer_seconds": 20.8,
+    "last_state": [
+     {
+      "decision": 5,
+      "visible_ref": true,
+      "point_selected": true
+     }
+    ]
+   },
+   "passed": true
+  },
+  "abl_fshuf": {
+   "run": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_abl_fshuf/runs/chunk_000",
+   "completion": {
+    "exit_code": 0,
+    "decision": "ok",
+    "decisions": 7,
+    "gpu": 4,
+    "gpu_mib_peak": 11616,
+    "arm_audit": {
+     "decisions": 7,
+     "inserted": 2,
+     "point_selected": 2,
+     "ws_substitutions": 0
+    }
+   },
+   "minutes": 9.4,
+   "recorder": {
+    "decisions": 7,
+    "frames": 199,
+    "frame_bytes": 146395472,
+    "point_selected": 2,
+    "selected_points_files": 7
+   },
+   "p1": [
+    {
+     "decision": 0,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 1,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 2,
+     "reason": "no_cluster",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 3,
+     "reason": "below_theta_q",
+     "best_q": 0.1681871861219406,
+     "p_raw": 0.13491829589476154,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 4,
+     "reason": "persistence_pending",
+     "best_q": 0.8458836674690247,
+     "p_raw": 0.39888871370493206,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 5,
+     "reason": "proposal_wins",
+     "best_q": 0.7794361114501953,
+     "p_raw": 0.15310147309225713,
+     "inserted": true,
+     "point_selected": true
+    },
+    {
+     "decision": 6,
+     "reason": "proposal_wins",
+     "best_q": 0.7572215795516968,
+     "p_raw": 0.1639911326892978,
+     "inserted": true,
+     "point_selected": true
+    }
+   ],
+   "route": {
+    "steps": 202,
+    "decisions": 7,
+    "success_010m": 1.0,
+    "stop_called": true,
+    "point_source_mode": "zplusm_reconstruction",
+    "candidate_local_control_mode": "none",
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 60,
+    "navigation_successful_point_updates": 59
+   },
+   "conf360_e1p1_same_identity": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 33
+   },
+   "control_acts": {
+    "p1_control_in_every_audit_row": true,
+    "permutation": "CPU worker test (setup_tests.json worker_control_tests)"
+   },
+   "scoring": {
+    "states": 5,
+    "dry_run_manifest_files": 199,
+    "dry_run_bytes": 146395472,
+    "consumed_files": 199,
+    "scorer_seconds": 22.0,
+    "last_state": [
+     {
+      "decision": 6,
+      "visible_ref": true,
+      "point_selected": true
+     }
+    ]
+   },
+   "passed": true
+  },
+  "abl_everyobs": {
+   "run": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_abl_everyobs/runs/chunk_000",
+   "completion": {
+    "exit_code": 0,
+    "decision": "ok",
+    "decisions": 6,
+    "gpu": 6,
+    "gpu_mib_peak": 11552,
+    "arm_audit": {
+     "decisions": 6,
+     "inserted": 0,
+     "point_selected": 0,
+     "ws_substitutions": 0
+    }
+   },
+   "minutes": 8.8,
+   "recorder": {
+    "decisions": 6,
+    "frames": 182,
+    "frame_bytes": 134085070,
+    "point_selected": 0,
+    "selected_points_files": 6
+   },
+   "p1": [
+    {
+     "decision": 0,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 1,
+     "reason": "no_points_above_tau",
+     "best_q": null,
+     "p_raw": null,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 2,
+     "reason": "below_theta_q",
+     "best_q": 0.31332963705062866,
+     "p_raw": 0.03303854848076172,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 3,
+     "reason": "below_theta_q",
+     "best_q": 0.4304564595222473,
+     "p_raw": 0.13491844009417617,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 4,
+     "reason": "persistence_pending",
+     "best_q": 0.6223070621490479,
+     "p_raw": 0.3988888771470467,
+     "inserted": false,
+     "point_selected": false
+    },
+    {
+     "decision": 5,
+     "reason": "below_theta_q",
+     "best_q": 0.4710087180137634,
+     "p_raw": 0.15310140128119584,
+     "inserted": false,
+     "point_selected": false
+    }
+   ],
+   "route": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "stop_called": true,
+    "point_source_mode": "zplusm_reconstruction",
+    "candidate_local_control_mode": "none",
+    "zplusm_navigation_update_schedule": "every_observation",
+    "navigation_point_map_commit_requests": 172,
+    "navigation_successful_point_updates": 164
+   },
+   "conf360_e1p1_same_identity": {
+    "steps": 185,
+    "decisions": 6,
+    "success_010m": 1.0,
+    "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+    "navigation_point_map_commit_requests": 57,
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 33
+   },
+   "control_acts": {
+    "update_schedule": "every_observation",
+    "turn_actions": 127,
+    "turn_actions_with_point_map_commit": 114
+   },
+   "scoring": {
+    "states": 5,
+    "dry_run_manifest_files": 182,
+    "dry_run_bytes": 134085070,
+    "consumed_files": 182,
+    "scorer_seconds": 21.2,
+    "last_state": [
+     {
+      "decision": 5,
+      "visible_ref": true,
+      "point_selected": false
+     }
+    ]
+   },
+   "passed": true
+  },
+  "deletion_copy_test": {
+   "passed": true,
+   "copy": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_deletion_test/abl_raw_chunk_000",
+   "files": 182,
+   "bytes": 134085070,
+   "original_untouched": true,
+   "manifest": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1/smoke_deletion_test/abl_raw_chunk_000/frame_deletion_manifest.jsonl"
+  }
+ }
+}

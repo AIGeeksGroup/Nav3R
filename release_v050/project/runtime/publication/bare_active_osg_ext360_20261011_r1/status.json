@@ -1,0 +1,38 @@
+{
+  "stage": "routes_complete_ready_semantic_scoring",
+  "mode": "production",
+  "phase": "full",
+  "expected_episodes": 720,
+  "completed_episodes": 720,
+  "completed_by_arm": {
+    "E1": 360,
+    "e1p1": 360
+  },
+  "active": [],
+  "pending_jobs": 0,
+  "pending_episodes": 0,
+  "retries": {
+    "e1p1": {
+      "185": 1
+    }
+  },
+  "failures": [],
+  "stop_requested": false,
+  "stop_reason": null,
+  "caps": {
+    "4": 4,
+    "6": 4,
+    "7": 4
+  },
+  "gpu_free_mib": {
+    "4": 12622,
+    "6": 45902,
+    "7": 37170
+  },
+  "arm_gate_mib": {
+    "E1": 7000,
+    "e1p1": 14000
+  },
+  "controller_pid": 500288,
+  "updated": 1791776930.0740044
+}

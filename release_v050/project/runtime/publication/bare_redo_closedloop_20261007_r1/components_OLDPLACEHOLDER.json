@@ -1,0 +1,107 @@
+{
+ "schema": "nav3r-redo-closedloop-components/v1",
+ "status": "PLACEHOLDER_OLD_DEPLOYED_NOT_FOR_PRODUCTION",
+ "placeholder": true,
+ "WARNING": "OLD (pre-redo, buggy-protocol-trained) deployed components of bare_depthspin_rerun_20261006_r1, ONLY for code / smoke tests of this package. run_redo_closedloop_v1.py schedule refuses placeholder components; never use for production numbers.",
+ "filled_by": "build-loop (2026-10-07)",
+ "notes": "values = the depthspin re-run arms (head_q_dec / p3mh_M5t09) exactly; confirm rule C0 = the rule all old runs used implicitly (no source: it was not a parameter then); every value with a source is cross-checked against the depthspin package_config.json (sha pinned).",
+ "confirm_rule": {
+  "value": {
+   "name": "C0"
+  },
+  "source": null
+ },
+ "bfix": "a+b",
+ "stop_flags_head_arms": {
+  "value": [
+   "--object-stop-rule",
+   "geometric",
+   "--object-stop-radius-m",
+   "1.25",
+   "--object-stop-min-logit",
+   "-1.2908495664596558",
+   "--object-confirmation-min-logit",
+   "-3.1944684982299805"
+  ],
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+   "sha256": "294e9dab5361af3ff9db75ce79852e2a687669662b1a9c2f255c8c584ae37f76",
+   "pointer": "stop_flags"
+  }
+ },
+ "identity_head": {
+  "checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+   "sha256": "5438dfc725d53319787214d004f43a1516c0e755a55a8a6585c2e518020c58b7"
+  },
+  "checkpoint_source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+   "sha256": "294e9dab5361af3ff9db75ce79852e2a687669662b1a9c2f255c8c584ae37f76",
+   "pointer": "arms.head_q_dec.head_checkpoint"
+  },
+  "inputs": "qfeat+logit",
+  "hidden": 256,
+  "qfeat_rounding": "fp16",
+  "theta_D": {
+   "value": -54.21,
+   "source": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+    "sha256": "294e9dab5361af3ff9db75ce79852e2a687669662b1a9c2f255c8c584ae37f76",
+    "pointer": "arms.head_q_dec.decision_override_theta"
+   }
+  }
+ },
+ "p1": {
+  "backbone_state": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_backbone.pt",
+   "sha256": "4d7f1ab9a3ddbf6b486b4fd9b1aa1be3c9446cbcba195295d2157eafa1b2c849"
+  },
+  "pointsem_checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_pointsem.pt",
+   "sha256": "828a85907370a826612e24d175dcea86d5fcf1ad490d78f456df2d333eca8a27"
+  },
+  "verifier_checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/verifier_mlp_hand_ptv3.pt",
+   "sha256": "ee4b3147342a28ffebdc15670da530c23d5823363bc65327b45aa37897f72937"
+  },
+  "calibration_json": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/calibration.json",
+   "sha256": "99c5b8065875fad0d4911e50b1f11b6298a6d3d67d8480fbfaec9ea96d81085f"
+  },
+  "platt": {
+   "a": 0.3590289485938021,
+   "b": -1.5542562110858977
+  },
+  "theta_q": {
+   "value": 0.8,
+   "source": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+    "sha256": "294e9dab5361af3ff9db75ce79852e2a687669662b1a9c2f255c8c584ae37f76",
+    "pointer": "arms.p3mh_M5t09.p1.theta_q"
+   }
+  },
+  "tau": 0.5,
+  "minpts": 30,
+  "max_proposals": 16
+ },
+ "memory_policy": {
+  "value": {
+   "name": "M5t09",
+   "kind": "protect",
+   "cap": 131072,
+   "tau_keep": 0.9,
+   "budget": 16384
+  },
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+   "sha256": "294e9dab5361af3ff9db75ce79852e2a687669662b1a9c2f255c8c584ae37f76",
+   "pointer": "arms.p3mh_M5t09.memory_policy"
+  }
+ },
+ "point_preprocess": {
+  "memory_evict": "lru",
+  "ptv3_conf_percentile": "5.0",
+  "ptv3_overcap": "uniform",
+  "recon_fix": "aspect"
+ }
+}

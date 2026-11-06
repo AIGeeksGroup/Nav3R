@@ -1,0 +1,116 @@
+{
+  "mismatches": [],
+  "score_active.radii_exact": true,
+  "score_active.observed_rate_exact": true,
+  "score_active.observed_conditional_success_exact": true,
+  "score_active.all_state_scores_multiset_exact": true,
+  "state_rows": 408,
+  "primary_osg_10cm": {
+    "baseline": 24,
+    "point": 21,
+    "difference": -0.08333333333333333,
+    "ci95": [
+      -0.19444444444444445,
+      0.027777777777777776
+    ]
+  },
+  "primary_osg_10cm_is_24_vs_21": true,
+  "strict_dominant_instance_observed": {
+    "0.05": {
+      "baseline_successes": 24,
+      "point_successes": 16,
+      "original_gate_successes": {
+        "baseline": 24,
+        "point": 16
+      },
+      "ci95": [
+        -0.3888888888888889,
+        -0.05555555555555555
+      ]
+    },
+    "0.1": {
+      "baseline_successes": 24,
+      "point_successes": 21,
+      "original_gate_successes": {
+        "baseline": 24,
+        "point": 21
+      },
+      "ci95": [
+        -0.19444444444444445,
+        0.027777777777777776
+      ]
+    },
+    "0.15": {
+      "baseline_successes": 24,
+      "point_successes": 25,
+      "original_gate_successes": {
+        "baseline": 24,
+        "point": 25
+      },
+      "ci95": [
+        -0.05555555555555555,
+        0.1388888888888889
+      ]
+    }
+  },
+  "strict_gate_10cm_unchanged_24_vs_21": true,
+  "object_choice.radii_exact": true,
+  "object_choice.same_state_exact": true,
+  "object_choice.per_episode_exact": true,
+  "object_choice.taxonomy_exact": true,
+  "object_choice.independent_audit_passed": true,
+  "category_dominance_10cm": {
+    "baseline": 26,
+    "point": 27,
+    "difference": 0.027777777777777776,
+    "ci95": [
+      -0.05555555555555555,
+      0.1111111111111111
+    ],
+    "rescue": 2,
+    "harm": 1
+  },
+  "category_dominance_10cm_is_26_vs_27": true,
+  "category_dominance_10cm_ci_is_-5.56_+11.11": true,
+  "by_category_0.1_category_correct": {
+    "bed": {
+      "n": 8,
+      "baseline": 8,
+      "point": 8
+    },
+    "chair": {
+      "n": 8,
+      "baseline": 6,
+      "point": 6
+    },
+    "plant": {
+      "n": 8,
+      "baseline": 3,
+      "point": 3
+    },
+    "sofa": {
+      "n": 8,
+      "baseline": 6,
+      "point": 7
+    },
+    "toilet": {
+      "n": 4,
+      "baseline": 3,
+      "point": 3
+    }
+  },
+  "identity.radii_exact": true,
+  "identity.same_state_exact": true,
+  "identity.per_episode_exact": true,
+  "identity_0.5m": {
+    "baseline": 0.6944444444444444,
+    "point": 0.6666666666666666,
+    "difference": -0.027777777777777776,
+    "ci95": [
+      -0.1388888888888889,
+      0.08333333333333333
+    ]
+  },
+  "bootstrap_audit_passed": true,
+  "all_exact": true
+}

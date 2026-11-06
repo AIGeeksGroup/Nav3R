@@ -1,0 +1,20 @@
+{
+ "schema": "nav3r-und-readout-components-e1p1/v1",
+ "status": "<FILL: FINAL after lead sign-off>",
+ "note": "no-head arm (raw MTU3D + P1) config, train-only selection by build-p1",
+ "base_components": {
+  "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_readout_20261007_r1/components.json",
+  "sha256": "e9884f0924e8541f14c6882f09da210349f096bb92a35bd171ed33d2bd02186b"
+ },
+ "p1_e1": {
+  "theta_q": "<FILL: theta_q of theta_q_e1p1.json>",
+  "persist": "<FILL: persist of theta_q_e1p1.json>",
+  "persist_radius_m": 1.0,
+  "min_decision_index": 4,
+  "rule_d": false,
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/theta_q_e1p1.json",
+   "sha256": "<FILL: sha256 of theta_q_e1p1.json>"
+  }
+ }
+}

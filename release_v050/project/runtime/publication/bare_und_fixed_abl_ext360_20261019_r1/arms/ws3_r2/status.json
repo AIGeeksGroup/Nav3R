@@ -1,0 +1,48 @@
+{
+  "stage": "complete",
+  "arm": "ws3",
+  "pid": 347589,
+  "started": 1792562779.0597875,
+  "smoke": false,
+  "child_pids": [
+    348375,
+    348389,
+    348392,
+    348393,
+    348394
+  ],
+  "episodes": 359,
+  "shards": 5,
+  "gpu5_free_at_start": 26533,
+  "validation": {
+    "passed": true,
+    "arm": "ws3",
+    "kind": "ws",
+    "relaxations": [
+      "no M5 protection update (nav skips it for wrong_scene); donor recorded per row",
+      "cache-reuse rule check as coord"
+    ],
+    "episodes": 359,
+    "states": 2040,
+    "decisions": 2931,
+    "m0_checked_decisions": 3048,
+    "same_input_exact": true,
+    "native_equals_head_cache": true,
+    "panel_states_without_deployment_row": 0,
+    "point_selected_states": 40,
+    "arm_encode_failed_rows": 0,
+    "p1_reasons": {
+      "persistence_pending": 622,
+      "proposal_wins": 103,
+      "below_theta_q": 818,
+      "no_points_above_tau": 1374,
+      "no_cluster": 12,
+      "mtu3d_more_confident": 2
+    },
+    "every_native_max_abs_diff": null,
+    "coord_nn_dmax": null,
+    "rolled_back_merges": 4,
+    "policy_dependent": 0
+  },
+  "finished": 1792567177.8301356
+}

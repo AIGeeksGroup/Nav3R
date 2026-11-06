@@ -1,0 +1,167 @@
+{
+ "v1": false,
+ "v1_1": true,
+ "same_gates_and_diagnostics": true,
+ "v1_rule_reproduced": true,
+ "native_diagnostics": {
+  "episodes_natives_outside_v1_tolerance": 1,
+  "episodes_candidate_sets_differ": 0,
+  "episodes_baseline_answer_differs": 0,
+  "decisions_candidate_set_differs": 0,
+  "decisions_baseline_answer_differs": 0,
+  "episodes_with_extra_inflow": 0
+ },
+ "max_native_abs_diff": {
+  "query_locs_mtu3d": 0.00039267539978027344,
+  "baseline_ground_logits": 0.0009059906005859375,
+  "baseline_decision_logits": 3.0279159545898438e-05
+ },
+ "v1_1_record": {
+  "validated": true,
+  "validator": "every_v1_1",
+  "episodes": 4,
+  "max_native_abs_diff": {
+   "query_locs_mtu3d": 0.00039267539978027344,
+   "baseline_ground_logits": 0.0009059906005859375,
+   "baseline_decision_logits": 3.0279159545898438e-05
+  },
+  "native_tol": {
+   "query_locs_mtu3d": 0.0001,
+   "baseline_ground_logits": 0.001,
+   "baseline_decision_logits": 0.001
+  },
+  "native_tol_role": "diagnostic only (v1.1)",
+  "native_diagnostics": {
+   "episodes_natives_outside_v1_tolerance": 1,
+   "episodes_candidate_sets_differ": 0,
+   "episodes_baseline_answer_differs": 0,
+   "decisions_candidate_set_differs": 0,
+   "decisions_baseline_answer_differs": 0,
+   "episodes_with_extra_inflow": 0
+  },
+  "inflow_merges": 606,
+  "original_inflow_merges": 232,
+  "per_episode": {
+   "6e2ad4f2e1e4b231184acbfaa74d89ecf0c9d3afb034e3d4a717a24eb76b39ca": {
+    "identity": "6e2ad4f2e1e4b231184acbfaa74d89ecf0c9d3afb034e3d4a717a24eb76b39ca",
+    "actions_identical": true,
+    "decision_steps_identical": true,
+    "decisions": 6,
+    "decision_count_identical": true,
+    "stop_identical": true,
+    "schedule": "every_observation",
+    "update_requests": 155,
+    "requests_without_commit": 0,
+    "frames": 166,
+    "frame_keys_identical": true,
+    "native_max_abs_diff": {
+     "query_locs_mtu3d": 1.6689300537109375e-06,
+     "baseline_ground_logits": 0.000423431396484375,
+     "baseline_decision_logits": 3.814697265625e-06
+    },
+    "candidate_sets_identical": true,
+    "baseline_answer_identical": true,
+    "inflow_merges": 158,
+    "original_inflow_merges": 57,
+    "inflow_complete": true,
+    "natives_within_v1_tolerance": true,
+    "decisions_candidate_set_differs": [],
+    "decisions_baseline_answer_differs": [],
+    "extra_inflow_decisions": [],
+    "natives_role": "diagnostic (v1.1)",
+    "validated": true,
+    "validated_v1_rule": true
+   },
+   "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a": {
+    "identity": "7c888a189a2e72cae617cd6ef35e2544f51bb0847ebf9f79f500ff901068792a",
+    "actions_identical": true,
+    "decision_steps_identical": true,
+    "decisions": 6,
+    "decision_count_identical": true,
+    "stop_identical": true,
+    "schedule": "every_observation",
+    "update_requests": 127,
+    "requests_without_commit": 0,
+    "frames": 136,
+    "frame_keys_identical": true,
+    "native_max_abs_diff": {
+     "query_locs_mtu3d": 1.9073486328125e-06,
+     "baseline_ground_logits": 0.00038242340087890625,
+     "baseline_decision_logits": 5.245208740234375e-06
+    },
+    "candidate_sets_identical": true,
+    "baseline_answer_identical": true,
+    "inflow_merges": 133,
+    "original_inflow_merges": 46,
+    "inflow_complete": true,
+    "natives_within_v1_tolerance": true,
+    "decisions_candidate_set_differs": [],
+    "decisions_baseline_answer_differs": [],
+    "extra_inflow_decisions": [],
+    "natives_role": "diagnostic (v1.1)",
+    "validated": true,
+    "validated_v1_rule": true
+   },
+   "987c9609573d356de9b3343507679b6761bf9b83e67793a3c88107b941e7d2ec": {
+    "identity": "987c9609573d356de9b3343507679b6761bf9b83e67793a3c88107b941e7d2ec",
+    "actions_identical": true,
+    "decision_steps_identical": true,
+    "decisions": 6,
+    "decision_count_identical": true,
+    "stop_identical": true,
+    "schedule": "every_observation",
+    "update_requests": 158,
+    "requests_without_commit": 0,
+    "frames": 162,
+    "frame_keys_identical": true,
+    "native_max_abs_diff": {
+     "query_locs_mtu3d": 0.00039267539978027344,
+     "baseline_ground_logits": 0.0009059906005859375,
+     "baseline_decision_logits": 1.6689300537109375e-05
+    },
+    "candidate_sets_identical": true,
+    "baseline_answer_identical": true,
+    "inflow_merges": 152,
+    "original_inflow_merges": 63,
+    "inflow_complete": true,
+    "natives_within_v1_tolerance": false,
+    "decisions_candidate_set_differs": [],
+    "decisions_baseline_answer_differs": [],
+    "extra_inflow_decisions": [],
+    "natives_role": "diagnostic (v1.1)",
+    "validated": true,
+    "validated_v1_rule": false
+   },
+   "aa61c09ddc17e74e7aedaca199c224228cae4c065c3c4f8c08b1277eed976bcb": {
+    "identity": "aa61c09ddc17e74e7aedaca199c224228cae4c065c3c4f8c08b1277eed976bcb",
+    "actions_identical": true,
+    "decision_steps_identical": true,
+    "decisions": 6,
+    "decision_count_identical": true,
+    "stop_identical": true,
+    "schedule": "every_observation",
+    "update_requests": 160,
+    "requests_without_commit": 0,
+    "frames": 171,
+    "frame_keys_identical": true,
+    "native_max_abs_diff": {
+     "query_locs_mtu3d": 3.337860107421875e-06,
+     "baseline_ground_logits": 0.0001773834228515625,
+     "baseline_decision_logits": 3.0279159545898438e-05
+    },
+    "candidate_sets_identical": true,
+    "baseline_answer_identical": true,
+    "inflow_merges": 163,
+    "original_inflow_merges": 66,
+    "inflow_complete": true,
+    "natives_within_v1_tolerance": true,
+    "decisions_candidate_set_differs": [],
+    "decisions_baseline_answer_differs": [],
+    "extra_inflow_decisions": [],
+    "natives_role": "diagnostic (v1.1)",
+    "validated": true,
+    "validated_v1_rule": true
+   }
+  }
+ }
+}

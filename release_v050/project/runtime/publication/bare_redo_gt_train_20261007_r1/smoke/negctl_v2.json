@@ -1,0 +1,20 @@
+{
+ "control": {
+  "detected": false,
+  "dtg_max_err": 0.0,
+  "ref_pose_max_err": 0.0
+ },
+ "skip_turn": {
+  "detected": true,
+  "message": "step 24: displacement differs by 0.008658990263938904"
+ },
+ "shipped_nav": {
+  "detected": true,
+  "message": "start snap distance differs by 0.06418410316109657"
+ },
+ "clipped": {
+  "detected": true,
+  "message": "sensor planes {'rgb': (0.5, 5.0), 'depth': (0.5, 5.0), 'semantic': (0.5, 5.0)}"
+ },
+ "all_ok": true
+}

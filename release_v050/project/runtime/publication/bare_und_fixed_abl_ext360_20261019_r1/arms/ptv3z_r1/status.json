@@ -1,0 +1,45 @@
+{
+  "stage": "complete",
+  "arm": "ptv3z",
+  "pid": 2668977,
+  "started": 1792447402.2878742,
+  "smoke": false,
+  "child_pids": [
+    2669179,
+    2669191,
+    2669199,
+    2669221,
+    2669232,
+    2669238,
+    2669244,
+    2669254
+  ],
+  "episodes": 359,
+  "shards": 8,
+  "gpu5_free_at_start": 59702,
+  "validation": {
+    "passed": true,
+    "arm": "ptv3z",
+    "kind": "feature",
+    "relaxations": [
+      "M5 protection via the nav nearest-neighbour realignment (exact here, dmax == 0 asserted in the replay) instead of R4 protect_update"
+    ],
+    "episodes": 359,
+    "states": 2040,
+    "decisions": 2931,
+    "m0_checked_decisions": 3048,
+    "same_input_exact": true,
+    "native_equals_head_cache": true,
+    "panel_states_without_deployment_row": 0,
+    "point_selected_states": 0,
+    "arm_encode_failed_rows": 0,
+    "p1_reasons": {
+      "no_points_above_tau": 2931
+    },
+    "every_native_max_abs_diff": null,
+    "coord_nn_dmax": null,
+    "rolled_back_merges": 4,
+    "policy_dependent": 0
+  },
+  "finished": 1792450288.4618316
+}

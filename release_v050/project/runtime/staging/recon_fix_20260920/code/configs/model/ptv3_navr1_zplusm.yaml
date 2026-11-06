@@ -1,0 +1,51 @@
+# zplusm reconstruction -> PTv3 -> checkpoint-compatible MTU3D navigation fusion
+source:
+  reconstruction: zplusm_phase3am
+  coordinate_frame: current_agent_metric_x_right_y_forward_z_up
+
+point_preprocess:
+  # The real 8-frame zplusm package retains 286 trusted voxels at 2 cm, but
+  # only 105 at 5 cm (below the enforced 128-point minimum).
+  sonata_grid_size_m: 0.02
+  geometry_gate_grid_size_m: 0.05
+  max_points: 32768
+  min_points: 128
+  min_confidence: 1.0e-5
+  confidence_percentile: 25.0
+  max_range_m: 12.0
+  feature_schema:
+    - red_normalized
+    - green_normalized
+    - blue_normalized
+    - zplusm_confidence_normalized
+    - agent_height_normalized
+    - agent_range_normalized
+
+ptv3:
+  implementation: Pointcept/PointTransformerV3
+  commit: 3229e9b7de1770c8ad17c316f8e349982de509f8
+  in_channels: 6
+  encoder_only: true
+  deepest_encoder_dim: 512
+  restore_hierarchy_features: true
+  hierarchy_merge_levels: 2
+  restored_multiscale_dim: 1088
+  initial_fusion_scale: 0.01
+  num_point_tokens: 64
+  navigation_backend: MTU3D/Query3DVLE
+  mtu3d_commit: c10335ce8effd881e481a5f669add7d040aec947
+  navigation_hidden_size: 768
+  enable_flash: false
+  patch_size: 128
+  production_initialization: facebook/sonata
+  freeze_backbone_warmup: true
+
+fusion:
+  method: append_point_tokens_to_existing_mv_cross_attention_memory
+  gate_mode: baseline_fused_logit_interpolation
+  coordinate_alignment: transform_query_locs_and_seg_center_to_current_agent_z_up
+  preserves_all_original_checkpoint_tensors: true
+  feeds_grounding_head: true
+  feeds_object_or_frontier_decision_head: true
+  low_level_motion: habitat_greedy_geodesic_follower
+  retain_correctnav_geometry_gate: true

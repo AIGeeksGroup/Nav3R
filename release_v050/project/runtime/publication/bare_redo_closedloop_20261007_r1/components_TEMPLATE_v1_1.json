@@ -1,0 +1,128 @@
+{
+ "schema": "nav3r-redo-closedloop-components/v1",
+ "status": "TEMPLATE",
+ "placeholder": false,
+ "HOWTO": [
+  "v1_1 template (components_v1_1.py; supersedes components_TEMPLATE.json): copy to components.json, fill every <...>, status PRODUCTION, placeholder false",
+  "then: components_v1_1.py check components.json --deep (worker python); run_redo_closedloop_v1_1.py setup --components components.json --caps 10,0,10,10 --replace",
+  "every source is REQUIRED for PRODUCTION and pinned by file name + pointer; a pointer that resolves to null is an ERROR",
+  "explicit null rules: memory_policy source adopted_memory_policy null => value must be {name M0, kind lru, cap 131072}; theta_D rule_choice.theta null => not loadable (rule D off needs user approval)",
+  "confirm_rule: source = confirm_select.json pointer choice.adopted (a vname string) mapped to {name, prm} with GRID / vname of cf_confirm_eval_v2_2.py (grid_module path + sha256)",
+  "stop flags: source = stop_params.json pointer runner_stop_flags, producer = select_stop_params_v2_2.py (path + sha256); stop_params.json confirm_rule must equal the closed-loop rule"
+ ],
+ "filled_by": "<who>",
+ "filled_utc": "<YYYY-mm-ddTHH:MM:SSZ>",
+ "notes": "",
+ "confirm_rule": {
+  "value": {
+   "name": "<C0|radius|box|overlap|halfdiag|memid>",
+   "prm": "<number or null; omit for C0/memid>"
+  },
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_confirm_select_20261007_r1/confirm_select.json",
+   "sha256": "<sha256>",
+   "pointer": "choice.adopted",
+   "grid_module": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_confirm_select_20261007_r1/cf_confirm_eval_v2_2.py",
+    "sha256": "<sha256>"
+   }
+  }
+ },
+ "bfix": "a+b",
+ "stop_flags_head_arms": {
+  "value": [
+   "--object-stop-rule",
+   "geometric",
+   "--object-stop-radius-m",
+   "<tau>",
+   "--object-stop-min-logit",
+   "<L, omit pair if none>",
+   "--object-confirmation-min-logit",
+   "<L_v, omit pair if none>"
+  ],
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_confirm_select_20261007_r1/stop_params.json",
+   "sha256": "<sha256>",
+   "pointer": "runner_stop_flags",
+   "producer": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_confirm_select_20261007_r1/select_stop_params_v2_2.py",
+    "sha256": "<sha256>"
+   }
+  }
+ },
+ "identity_head": {
+  "checkpoint": {
+   "path": "<ABSOLUTE PATH: bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s<median seed>/best_head.pt>",
+   "sha256": "<sha256>"
+  },
+  "checkpoint_source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/strict_median_runs_v2_detail.json",
+   "sha256": "<sha256>",
+   "pointer": "checkpoint"
+  },
+  "inputs": "qfeat+logit",
+  "hidden": 256,
+  "qfeat_rounding": "fp16",
+  "theta_D": {
+   "value": "<float, full precision, not rounded>",
+   "source": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/dec_override/dec_override_calibration_v2.json",
+    "sha256": "<sha256>",
+    "pointer": "rule_choice.theta"
+   }
+  }
+ },
+ "p1": {
+  "backbone_state": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt>",
+   "sha256": "<sha256>"
+  },
+  "pointsem_checkpoint": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt>",
+   "sha256": "<sha256>"
+  },
+  "verifier_checkpoint": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/verifier_v2_purity30/verifier_mlp_hand_ptv3.pt>",
+   "sha256": "<sha256>"
+  },
+  "calibration_json": {
+   "path": "<ABSOLUTE PATH: bare_redo_p1_20261007_r1/runs/verifier_v2_purity30/calibration.json>",
+   "sha256": "<sha256>"
+  },
+  "platt": {
+   "a": "<= calibration_json mtu3d_platt.a exactly>",
+   "b": "<= mtu3d_platt.b exactly>"
+  },
+  "theta_q": {
+   "value": "<float>",
+   "source": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_purity30/theta_q.json",
+    "sha256": "<sha256>",
+    "pointer": "theta_q"
+   }
+  },
+  "tau": 0.5,
+  "minpts": 30,
+  "max_proposals": 16
+ },
+ "memory_policy": {
+  "value": {
+   "name": "<M5t09 or M0>",
+   "kind": "<protect|lru>",
+   "cap": 131072,
+   "tau_keep": "<M5t09: 0.9>",
+   "budget": "<M5t09: 16384>"
+  },
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_m5select_20261007_r1/runs/<mh_eval_v2_1 output>.json",
+   "sha256": "<sha256>",
+   "pointer": "adopted_memory_policy"
+  }
+ },
+ "point_preprocess": {
+  "memory_evict": "lru",
+  "ptv3_conf_percentile": "5.0",
+  "ptv3_overcap": "uniform",
+  "recon_fix": "aspect"
+ }
+}

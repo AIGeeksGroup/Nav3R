@@ -1,0 +1,45 @@
+{
+ "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/components_OLDPLACEHOLDER.json",
+ "sha256": "e30ebb2f2a80d5028d11045a1de89a4ff1ce3ceac4c3ed0df0d3ebd77331ffdb",
+ "status": "PLACEHOLDER_OLD_DEPLOYED_NOT_FOR_PRODUCTION",
+ "placeholder": true,
+ "confirm_rule": {
+  "name": "C0"
+ },
+ "stop_flags_head_arms": [
+  "--object-stop-rule",
+  "geometric",
+  "--object-stop-radius-m",
+  "1.25",
+  "--object-stop-min-logit",
+  "-1.2908495664596558",
+  "--object-confirmation-min-logit",
+  "-3.1944684982299805"
+ ],
+ "expected_stop_rule": {
+  "object_stop_rule": "geometric",
+  "object_stop_radius_m": 1.25,
+  "object_stop_min_logit": -1.2908495664596558,
+  "object_confirmation_min_logit": -3.1944684982299805
+ },
+ "theta_D": -54.21,
+ "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+ "theta_q": 0.8,
+ "platt": {
+  "a": 0.3590289485938021,
+  "b": -1.5542562110858977
+ },
+ "memory_policy": {
+  "kind": "protect",
+  "cap": 131072,
+  "tau_keep": 0.9,
+  "budget": 16384,
+  "name": "M5t09"
+ },
+ "p1_files": {
+  "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_backbone.pt",
+  "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_pointsem.pt",
+  "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/verifier_mlp_hand_ptv3.pt",
+  "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/calibration.json"
+ }
+}

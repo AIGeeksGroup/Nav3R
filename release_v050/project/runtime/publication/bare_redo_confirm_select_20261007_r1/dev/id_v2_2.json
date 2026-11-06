@@ -1,0 +1,23 @@
+{
+ "schema": "nav3r-redo-confirm-select/v2_2",
+ "mode": "identity",
+ "runs": "runs/cap_train_chunk*",
+ "load": {
+  "n": 296,
+  "duplicates": 0,
+  "missing": 304
+ },
+ "runner_entry": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_train_capture_20261007_r1/redo_runner_entry_v1.py",
+ "identity": {
+  "counts": {
+   "ok": 296
+  },
+  "errors": [],
+  "n_errors": 0,
+  "geometry": {
+   "recovery_requested": 28,
+   "geom_mtu3d": 653
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,147 @@
+{
+ "schema": "nav3r-und-readout-components/v1",
+ "status": "OLD_PLACEHOLDER_CODE_TEST_ONLY",
+ "note": "Currently deployed PRE-REDO components (bare_depthspin_rerun_20261006_r1 arms_depthspin.json p3mh_M5t09). ONLY for code-path tests of R4-R6 on the smoke run. Numbers produced with this file are meaningless and must never be reported; R6 labels every result DIAGNOSTIC_NOT_ENDPOINT.",
+ "identity_head": {
+  "checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+   "sha256": "5438dfc725d53319787214d004f43a1516c0e755a55a8a6585c2e518020c58b7"
+  },
+  "inputs": "qfeat+logit",
+  "hidden": 256,
+  "theta_D": -54.21,
+  "theta_D_source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/arms_depthspin.json",
+   "sha256": "aec3f6a461db7366b449da508101e16396e44d862d31c95b1b1ec6d1f65bdff4"
+  },
+  "infer_code": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/f3_head_infer.py",
+   "sha256": "352eff5a486b18dc747fdfbefe02291c1597bc4dea60b6d505178dc0fb048411"
+  },
+  "query_feature_precision": "fp16_roundtrip"
+ },
+ "p1": {
+  "backbone_state": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_backbone.pt",
+   "sha256": "4d7f1ab9a3ddbf6b486b4fd9b1aa1be3c9446cbcba195295d2157eafa1b2c849"
+  },
+  "pointsem_checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_pointsem.pt",
+   "sha256": "828a85907370a826612e24d175dcea86d5fcf1ad490d78f456df2d333eca8a27"
+  },
+  "verifier_checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/verifier_mlp_hand_ptv3.pt",
+   "sha256": "ee4b3147342a28ffebdc15670da530c23d5823363bc65327b45aa37897f72937"
+  },
+  "calibration_json": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/calibration.json",
+   "sha256": "99c5b8065875fad0d4911e50b1f11b6298a6d3d67d8480fbfaec9ea96d81085f"
+  },
+  "platt": {
+   "a": 0.3590289485938021,
+   "b": -1.5542562110858977
+  },
+  "theta_q": 0.8,
+  "theta_q_source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/arms_depthspin.json",
+   "sha256": "aec3f6a461db7366b449da508101e16396e44d862d31c95b1b1ec6d1f65bdff4"
+  },
+  "tau": 0.5,
+  "minpts": 30,
+  "max_proposals": 16,
+  "vox": 0.1,
+  "proposer_code": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/p1_proposals.py",
+   "sha256": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146"
+  }
+ },
+ "memory": {
+  "reference": {
+   "name": "M0",
+   "kind": "lru",
+   "cap": 131072
+  },
+  "adopted": {
+   "name": "M5t09",
+   "kind": "protect",
+   "cap": 131072,
+   "tau_keep": 0.9,
+   "budget": 16384
+  },
+  "adopted_source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_depthspin_rerun_20261006_r1/mh_policy_patch.py",
+   "sha256": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c"
+  }
+ },
+ "preprocess": {
+  "grid_size_m": 0.02,
+  "min_points": 128,
+  "min_confidence": 1e-05,
+  "confidence_percentile": 5.0,
+  "max_range_m": 12.0,
+  "normal_neighbors": 16,
+  "max_points_rule": "PTv3 max_points = policy cap + coarse_cap (mh_policy_patch.apply); = 131072 for M0 / M5t09",
+  "env": {
+   "NAV3R_PTV3_OVERCAP": "uniform",
+   "NAV3R_PTV3_CONF_PERCENTILE": "5.0",
+   "NAV3R_MEMORY_EVICT": "lru",
+   "NAV3R_RECON_FIX": "aspect"
+  },
+  "source": "deployed worker preprocess (staging/memory_fix_20260921 worker, arms_depthspin.json p3mh_M5t09) = bare_redo_p1_20261007_r1/p1v2_common.DEPLOYED_PREP / DEPLOYED_ENV"
+ },
+ "encoder": {
+  "sonata_checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/checkpoints/sonata.pth",
+   "sha256": "c5ced5acdae30d1c469713398073a866e25e6e414e23feed5dc025373657ac50"
+  },
+  "kwargs": {
+   "hidden_size": 768,
+   "num_tokens": 64,
+   "freeze_backbone": true,
+   "enable_flash": false,
+   "patch_size": 128,
+   "shuffle_orders": false,
+   "deterministic_inference_seed": 20260805,
+   "initial_fusion_scale": 0.01,
+   "retain_high_resolution_cache": true
+  },
+  "source": "deployed PTV3TokenEncoder construction (= p1v2_common.ENCODER_KW / mh_replay_v3)"
+ },
+ "code": {
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "sonata_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/sonata",
+  "pins": {
+   "sonata_bridge": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code/nav3r/integration/sonata_bridge.py",
+    "sha256": "319dd938a93697ebfd961ede316865f62538233dd30ee0d4f0131a043e4e74a3"
+   },
+   "ptv3_bridge": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code/nav3r/integration/ptv3_bridge.py",
+    "sha256": "540424e3deb9b83398a82ae3ebcd67be565536b909668a2b3f0acd5a335ae493"
+   },
+   "ptv3_token_encoder": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code/nav3r/integration/ptv3_token_encoder.py",
+    "sha256": "f634fb028150f26a8fb75280e0b2733c3d076a74847d41877ba1827e118f28ed"
+   },
+   "objectnav_shared_counterfactual_v152": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code/nav3r/integration/objectnav_shared_counterfactual_v152.py",
+    "sha256": "e599e04e2cca2afbee4fc1d2e466f1a59b53e3f8ea5a06ad3a7f81db189c3481"
+   },
+   "worker": {
+    "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code/scripts/mtu3d_objectnav_worker.py",
+    "sha256": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06"
+   }
+  }
+ },
+ "route": {
+  "package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_route_20261007_r1",
+  "package_config": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_route_20261007_r1/package_config.json",
+   "sha256": "80737cd4b279402ba2c2551fc5ad8d3de82703643eb176ffa13844736cfb0385"
+  },
+  "selection180": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_route_20261007_r1/selection180.json",
+   "sha256": "d99dc34fda4c989735f4b2cf34fb2bee8444e669b125040a49f017f1470a027f"
+  }
+ }
+}

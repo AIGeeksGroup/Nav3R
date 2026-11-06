@@ -1,0 +1,567 @@
+{
+  "schema": "nav3r-redo-closedloop-package-config/v1",
+  "scheduler": "run_redo_closedloop_v1_1.py",
+  "created": "2026-10-07T18:49:16Z",
+  "runtime_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime",
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "provenance": {
+    "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json",
+    "file_sha256": "d4869e82a06a6f93980fc64366f3c26bb158c5c75621e6ed4665f0722eb85185",
+    "reference_frame": "bare_mtu3d",
+    "shared_task_adapter_sha256": null,
+    "synthetic_fixture": false,
+    "pipeline_smoke_only": false,
+    "selected_seed": 777,
+    "adapter_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+    "adapter_report_sha256": "09c0bc20c6f2047e6f57446efb0d2fc59c36ddb0f2e63401b0e750c5948139c4",
+    "adapter_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+    "adapter_checkpoint_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6",
+    "aggregate_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+    "aggregate_report_sha256": "ad798199d9e0fb8e5be7c935e2ccabd71ce31fd37189a011aafa6079da3e785a",
+    "mechanism_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+    "mechanism_report_sha256": "4ff73eb0395ad423b6aed7a74ad94ed7e04e539a7a0ba266c7adaf2cdab91b28",
+    "source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+    "teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+    "mechanism_evidence_source": "e4_offline_gate_evaluation",
+    "exploratory": true,
+    "confirmatory": false,
+    "selected_by": "exploratory_best_seed",
+    "preregistered_median_seed": 42,
+    "decision_change_gate_mode": "descriptive"
+  },
+  "point_pipeline_note": "v182b seed-777 provenance is used only to instantiate the point pipeline; its layer3->4 write is disabled (WriteControl), so the point branch output equals the frozen baseline before the identity head",
+  "stop_flags": null,
+  "selection_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/selection36.json",
+  "split": "val",
+  "navfix_navmesh_settings": {
+    "agent_height": 1.41,
+    "agent_radius": 0.17,
+    "agent_max_climb": 0.1,
+    "cell_height": 0.05
+  },
+  "navfix_expected_fp": {
+    "4ok3usBNeis": {
+      "area": 55.241,
+      "n_vert": 756,
+      "sha": "2f2c8ec1f319056d"
+    },
+    "5cdEh9F2hJL": {
+      "area": 58.573,
+      "n_vert": 1104,
+      "sha": "371d27b792bd3ee2"
+    },
+    "6s7QHgap2fW": {
+      "area": 55.676,
+      "n_vert": 1020,
+      "sha": "2453568140513c90"
+    },
+    "7MXmsvcQjpJ": {
+      "area": 68.307,
+      "n_vert": 1797,
+      "sha": "faf5e3708bca1a92"
+    },
+    "BAbdmeyTvMZ": {
+      "area": 50.287,
+      "n_vert": 969,
+      "sha": "9470315685594329"
+    },
+    "CrMo8WxCyVb": {
+      "area": 78.75,
+      "n_vert": 1458,
+      "sha": "c9612f1296552b78"
+    },
+    "DYehNKdT76V": {
+      "area": 41.56,
+      "n_vert": 906,
+      "sha": "d9071596d55c0478"
+    },
+    "Dd4bFSTQ8gi": {
+      "area": 62.492,
+      "n_vert": 1155,
+      "sha": "22a48c2b7458a39a"
+    },
+    "GLAQ4DNUx5U": {
+      "area": 95.98,
+      "n_vert": 1533,
+      "sha": "572e28deaf6c062f"
+    },
+    "HY1NcmCgn3n": {
+      "area": 136.441,
+      "n_vert": 1335,
+      "sha": "791aa284e705f643"
+    },
+    "LT9Jq6dN3Ea": {
+      "area": 216.276,
+      "n_vert": 2760,
+      "sha": "7fea17c42414f3c0"
+    },
+    "MHPLjHsuG27": {
+      "area": 22.821,
+      "n_vert": 654,
+      "sha": "efa2fb568c8cb2d9"
+    },
+    "Nfvxx8J5NCo": {
+      "area": 54.216,
+      "n_vert": 960,
+      "sha": "d322c973c207ea90"
+    },
+    "QaLdnwvtxbs": {
+      "area": 41.698,
+      "n_vert": 678,
+      "sha": "d8284f78b6f6d877"
+    },
+    "TEEsavR23oF": {
+      "area": 57.995,
+      "n_vert": 948,
+      "sha": "43065be6e71670b5"
+    },
+    "VBzV5z6i1WS": {
+      "area": 44.128,
+      "n_vert": 897,
+      "sha": "17a1e89e60b52a0d"
+    },
+    "XB4GS9ShBRE": {
+      "area": 28.325,
+      "n_vert": 657,
+      "sha": "4fe6542452f18b8e"
+    },
+    "a8BtkwhxdRV": {
+      "area": 39.816,
+      "n_vert": 1035,
+      "sha": "17c5d40baf47f4df"
+    },
+    "bCPU9suPUw9": {
+      "area": 45.72,
+      "n_vert": 999,
+      "sha": "21c70120dd5a98a5"
+    },
+    "bxsVRursffK": {
+      "area": 45.578,
+      "n_vert": 837,
+      "sha": "88df18c19e4d6fdd"
+    },
+    "cvZr5TUy5C5": {
+      "area": 156.821,
+      "n_vert": 2268,
+      "sha": "fee4b39ce3df4066"
+    },
+    "eF36g7L6Z9M": {
+      "area": 201.047,
+      "n_vert": 2418,
+      "sha": "1ed2d9bf0bedea48"
+    },
+    "h1zeeAwLh9Z": {
+      "area": 83.027,
+      "n_vert": 1200,
+      "sha": "d92c973ee488d0b5"
+    },
+    "k1cupFYWXJ6": {
+      "area": 171.523,
+      "n_vert": 1662,
+      "sha": "83bfd675e233fe9d"
+    },
+    "mL8ThkuaVTM": {
+      "area": 34.101,
+      "n_vert": 666,
+      "sha": "4a3575fc20398fb3"
+    },
+    "mv2HUxq3B53": {
+      "area": 113.322,
+      "n_vert": 1599,
+      "sha": "6cc8d16e8a73af8c"
+    },
+    "p53SfW6mjZe": {
+      "area": 159.983,
+      "n_vert": 2145,
+      "sha": "2418534a95c07097"
+    },
+    "q3zU7Yy5E5s": {
+      "area": 28.076,
+      "n_vert": 675,
+      "sha": "6d1b09a9ef4c027a"
+    },
+    "q5QZSEeHe5g": {
+      "area": 99.018,
+      "n_vert": 1998,
+      "sha": "8b3f9af9d5053421"
+    },
+    "qyAac8rV8Zk": {
+      "area": 60.12,
+      "n_vert": 843,
+      "sha": "8dacab4a70e03c36"
+    },
+    "svBbv1Pavdk": {
+      "area": 62.189,
+      "n_vert": 957,
+      "sha": "40fa3f24bbdaefe6"
+    },
+    "wcojb4TFT35": {
+      "area": 105.107,
+      "n_vert": 1422,
+      "sha": "8bcbb444a5d6c463"
+    },
+    "y9hTuugGdiq": {
+      "area": 116.425,
+      "n_vert": 1680,
+      "sha": "5bb6e6769c810712"
+    },
+    "yr17PDCnDDW": {
+      "area": 224.397,
+      "n_vert": 2586,
+      "sha": "c5668d7a4f9b3ac5"
+    },
+    "ziup5kvtCCR": {
+      "area": 47.637,
+      "n_vert": 951,
+      "sha": "57a206b02d9ac554"
+    },
+    "zt1RVoi7PcG": {
+      "area": 98.808,
+      "n_vert": 1578,
+      "sha": "6d80d8b66fbbb724"
+    }
+  },
+  "mh_policy_patch_sha256": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+  "arms": {
+    "E1": {
+      "runs": true,
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "policy": "mtu3d_baseline",
+      "worker_entry": "e1_worker_entry_redo_v1.py",
+      "stop_flags": [],
+      "component_sha256": {},
+      "description": "E1 bare MTU3D (no head / rule D / M1/M2 / P1) + confirmation rule {\"name\": \"C0\"} + BFIX a+b; fixed protocol; components components.json sha e1e59dfcf63e (PRODUCTION)"
+    },
+    "head_q_dec": {
+      "runs": true,
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "policy": "mtu3d_baseline",
+      "worker_entry": "f3_worker_entry_redo_v1.py",
+      "stop_flags": [
+        "--object-stop-rule",
+        "geometric",
+        "--object-stop-radius-m",
+        "1.0",
+        "--object-stop-min-logit",
+        "-2.837299108505249",
+        "--object-confirmation-min-logit",
+        "-2.837299108505249"
+      ],
+      "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt",
+      "head_inputs": "qfeat+logit",
+      "head_hidden": 256,
+      "decision_override_theta": -2.452245521545417,
+      "head_qfeat_rounding": "fp16",
+      "component_sha256": {
+        "head_checkpoint": "d61896e65d93616640cfde98e3049f16902878c575de2cdf3ed2f793443fd8dc"
+      },
+      "description": "identity head s_q_mlp (F4 fp16 qfeat) + rule D + M1/M2 + confirmation rule + BFIX a+b; fixed protocol; components components.json sha e1e59dfcf63e (PRODUCTION)"
+    },
+    "p3mh": {
+      "runs": true,
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "policy": "nav3r_zplusm_mtu3d",
+      "worker_entry": "p1_worker_entry_redo_v1.py",
+      "stop_flags": [
+        "--object-stop-rule",
+        "geometric",
+        "--object-stop-radius-m",
+        "1.0",
+        "--object-stop-min-logit",
+        "-2.837299108505249",
+        "--object-confirmation-min-logit",
+        "-2.837299108505249"
+      ],
+      "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt",
+      "head_inputs": "qfeat+logit",
+      "head_hidden": 256,
+      "decision_override_theta": -2.452245521545417,
+      "head_qfeat_rounding": "fp16",
+      "recon_fix": "aspect",
+      "p1": {
+        "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt",
+        "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt",
+        "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt",
+        "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json",
+        "tau": 0.5,
+        "minpts": 30,
+        "theta_q": 0.3,
+        "max_proposals": 16
+      },
+      "platt": {
+        "a": 0.3573775190704389,
+        "b": -1.1643000513971726
+      },
+      "memory_evict": "lru",
+      "ptv3_conf_percentile": "5.0",
+      "ptv3_overcap": "uniform",
+      "memory_policy": {
+        "kind": "protect",
+        "cap": 131072,
+        "tau_keep": 0.9,
+        "budget": 16384,
+        "name": "M5t09"
+      },
+      "component_sha256": {
+        "head_checkpoint": "d61896e65d93616640cfde98e3049f16902878c575de2cdf3ed2f793443fd8dc",
+        "p1:backbone_state": "b3a40f6c3e21ac20d81cd83938a8d67c0f92111773829f605d63796af135c544",
+        "p1:pointsem_checkpoint": "7fd17f6e9432c7f56b08e34c0285be6d61081ed09b5a122fc65267f83cafe859",
+        "p1:verifier_checkpoint": "0fd7856a5f60cba8bd489ba2297c06b93337828f8705751a1899d0c0fe111f85",
+        "p1:calibration_json": "bc3bfb39dd1a90875af67a3ebf6f91e8c37e98be66cd52f677b2976c8a2e3870"
+      },
+      "description": "P3 (head_q_dec stack + P1 point proposals) + memory policy M5t09 + confirmation rule + BFIX a+b; fixed protocol; components components.json sha e1e59dfcf63e (PRODUCTION)"
+    }
+  },
+  "components": {
+    "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/components.json",
+    "sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+    "status": "PRODUCTION",
+    "placeholder": false,
+    "confirm_rule": {
+      "name": "C0"
+    },
+    "expected_stop_rule_head_arms": {
+      "object_stop_rule": "geometric",
+      "object_stop_radius_m": 1.0,
+      "object_stop_min_logit": -2.837299108505249,
+      "object_confirmation_min_logit": -2.837299108505249
+    },
+    "summary": {
+      "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/components.json",
+      "sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+      "status": "PRODUCTION",
+      "placeholder": false,
+      "confirm_rule": {
+        "name": "C0"
+      },
+      "stop_flags_head_arms": [
+        "--object-stop-rule",
+        "geometric",
+        "--object-stop-radius-m",
+        "1.0",
+        "--object-stop-min-logit",
+        "-2.837299108505249",
+        "--object-confirmation-min-logit",
+        "-2.837299108505249"
+      ],
+      "expected_stop_rule": {
+        "object_stop_rule": "geometric",
+        "object_stop_radius_m": 1.0,
+        "object_stop_min_logit": -2.837299108505249,
+        "object_confirmation_min_logit": -2.837299108505249
+      },
+      "theta_D": -2.452245521545417,
+      "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt",
+      "theta_q": 0.3,
+      "platt": {
+        "a": 0.3573775190704389,
+        "b": -1.1643000513971726
+      },
+      "memory_policy": {
+        "kind": "protect",
+        "cap": 131072,
+        "tau_keep": 0.9,
+        "budget": 16384,
+        "name": "M5t09"
+      },
+      "p1_files": {
+        "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt",
+        "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt",
+        "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt",
+        "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json"
+      }
+    },
+    "deep_check": {
+      "interpreter": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-mtu3d/bin/python",
+      "ok": true
+    }
+  },
+  "component_maps": {
+    "E1": {
+      "components_file": "components.json",
+      "components_sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+      "components_status": "PRODUCTION",
+      "components_placeholder": "false",
+      "arm": "E1",
+      "arm_spec_sha256": "8e3391f57300b4ed053682d816a4f29f33b2ca612a2d45a9901bb1314207a69e",
+      "value:confirm_rule": "{\"name\": \"C0\"}",
+      "value:bfix": "a+b",
+      "value:stop_flags": "[]",
+      "code:components_v1_1.py": "533892f75005269a265f303a50e9f3ee8df4a5fec4fd228ddd0a05a68e488ef7",
+      "code:e1_worker_entry_redo_v1.py": "a0250ca0c41700a1ca9ef46e673d14b5c83f12f7c1e6a090babd1ca64f627836",
+      "code:f3_head_infer.py": "352eff5a486b18dc747fdfbefe02291c1597bc4dea60b6d505178dc0fb048411",
+      "code:f3_worker_entry_redo_v1.py": "70e1df934d5e0fa508ec62731f675fc04927c618e1520245e5d0995f8cde4721",
+      "code:f4_head_patch.py": "7fa3e85ff235cf53d137802f9cee1a458cf8fcf0819c224a0ffdf18dd03ab735",
+      "code:mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+      "code:nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+      "code:nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+      "code:nav3r/navigation/mtu3d_objectnav.py": "ec19ad1e1c77927118293f668d690342860695577a69d69f88b32a775b463454",
+      "code:navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+      "code:p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+      "code:p1_worker_entry_redo_v1.py": "272045f7424434e0d0b4f17fbfa41d5411ac3a55fff19f1d8877d488ca600f33",
+      "code:redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+      "code:run_redo_closedloop_v1_1.py": "3f56203e2f91d3f1c81843d8176ac491139d06827991ff6efe5e37651d7eddc3",
+      "code:scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+      "code:scripts/run_mtu3d_objectnav_ab.py": "6fdfde07483bd2ab698c0b3e8168fa630e92140785bc188e27fae1d138982065",
+      "code:scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+      "code:selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+      "code:third_party/MTU3D/hm3d-online/data_utils.py": "d8fdb788d5aed26f7db4b91b66d6f41c554dae25d2dd5275bcc2cdbe7da145d8",
+      "code:writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564"
+    },
+    "head_q_dec": {
+      "components_file": "components.json",
+      "components_sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+      "components_status": "PRODUCTION",
+      "components_placeholder": "false",
+      "arm": "head_q_dec",
+      "arm_spec_sha256": "eab7ba08dde7635205415f9957275406a81071bca3d7751115bc6ef3918e0377",
+      "value:confirm_rule": "{\"name\": \"C0\"}",
+      "value:bfix": "a+b",
+      "value:stop_flags": "[\"--object-stop-rule\", \"geometric\", \"--object-stop-radius-m\", \"1.0\", \"--object-stop-min-logit\", \"-2.837299108505249\", \"--object-confirmation-min-logit\", \"-2.837299108505249\"]",
+      "code:components_v1_1.py": "533892f75005269a265f303a50e9f3ee8df4a5fec4fd228ddd0a05a68e488ef7",
+      "code:e1_worker_entry_redo_v1.py": "a0250ca0c41700a1ca9ef46e673d14b5c83f12f7c1e6a090babd1ca64f627836",
+      "code:f3_head_infer.py": "352eff5a486b18dc747fdfbefe02291c1597bc4dea60b6d505178dc0fb048411",
+      "code:f3_worker_entry_redo_v1.py": "70e1df934d5e0fa508ec62731f675fc04927c618e1520245e5d0995f8cde4721",
+      "code:f4_head_patch.py": "7fa3e85ff235cf53d137802f9cee1a458cf8fcf0819c224a0ffdf18dd03ab735",
+      "code:mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+      "code:nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+      "code:nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+      "code:nav3r/navigation/mtu3d_objectnav.py": "ec19ad1e1c77927118293f668d690342860695577a69d69f88b32a775b463454",
+      "code:navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+      "code:p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+      "code:p1_worker_entry_redo_v1.py": "272045f7424434e0d0b4f17fbfa41d5411ac3a55fff19f1d8877d488ca600f33",
+      "code:redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+      "code:run_redo_closedloop_v1_1.py": "3f56203e2f91d3f1c81843d8176ac491139d06827991ff6efe5e37651d7eddc3",
+      "code:scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+      "code:scripts/run_mtu3d_objectnav_ab.py": "6fdfde07483bd2ab698c0b3e8168fa630e92140785bc188e27fae1d138982065",
+      "code:scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+      "code:selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+      "code:third_party/MTU3D/hm3d-online/data_utils.py": "d8fdb788d5aed26f7db4b91b66d6f41c554dae25d2dd5275bcc2cdbe7da145d8",
+      "code:writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+      "component:head_checkpoint": "d61896e65d93616640cfde98e3049f16902878c575de2cdf3ed2f793443fd8dc",
+      "value:theta_D": "-2.452245521545417",
+      "value:head_qfeat_rounding": "fp16",
+      "value:head": "{\"hidden\": 256, \"inputs\": \"qfeat+logit\"}"
+    },
+    "p3mh": {
+      "components_file": "components.json",
+      "components_sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+      "components_status": "PRODUCTION",
+      "components_placeholder": "false",
+      "arm": "p3mh",
+      "arm_spec_sha256": "3c4f45c733886d88b3d4b04899eda71a2317b7f23e8ef4fde370721d1100b7b7",
+      "value:confirm_rule": "{\"name\": \"C0\"}",
+      "value:bfix": "a+b",
+      "value:stop_flags": "[\"--object-stop-rule\", \"geometric\", \"--object-stop-radius-m\", \"1.0\", \"--object-stop-min-logit\", \"-2.837299108505249\", \"--object-confirmation-min-logit\", \"-2.837299108505249\"]",
+      "code:components_v1_1.py": "533892f75005269a265f303a50e9f3ee8df4a5fec4fd228ddd0a05a68e488ef7",
+      "code:e1_worker_entry_redo_v1.py": "a0250ca0c41700a1ca9ef46e673d14b5c83f12f7c1e6a090babd1ca64f627836",
+      "code:f3_head_infer.py": "352eff5a486b18dc747fdfbefe02291c1597bc4dea60b6d505178dc0fb048411",
+      "code:f3_worker_entry_redo_v1.py": "70e1df934d5e0fa508ec62731f675fc04927c618e1520245e5d0995f8cde4721",
+      "code:f4_head_patch.py": "7fa3e85ff235cf53d137802f9cee1a458cf8fcf0819c224a0ffdf18dd03ab735",
+      "code:mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+      "code:nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+      "code:nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+      "code:nav3r/navigation/mtu3d_objectnav.py": "ec19ad1e1c77927118293f668d690342860695577a69d69f88b32a775b463454",
+      "code:navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+      "code:p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+      "code:p1_worker_entry_redo_v1.py": "272045f7424434e0d0b4f17fbfa41d5411ac3a55fff19f1d8877d488ca600f33",
+      "code:redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+      "code:run_redo_closedloop_v1_1.py": "3f56203e2f91d3f1c81843d8176ac491139d06827991ff6efe5e37651d7eddc3",
+      "code:scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+      "code:scripts/run_mtu3d_objectnav_ab.py": "6fdfde07483bd2ab698c0b3e8168fa630e92140785bc188e27fae1d138982065",
+      "code:scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+      "code:selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+      "code:third_party/MTU3D/hm3d-online/data_utils.py": "d8fdb788d5aed26f7db4b91b66d6f41c554dae25d2dd5275bcc2cdbe7da145d8",
+      "code:writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+      "component:head_checkpoint": "d61896e65d93616640cfde98e3049f16902878c575de2cdf3ed2f793443fd8dc",
+      "component:p1:backbone_state": "b3a40f6c3e21ac20d81cd83938a8d67c0f92111773829f605d63796af135c544",
+      "component:p1:calibration_json": "bc3bfb39dd1a90875af67a3ebf6f91e8c37e98be66cd52f677b2976c8a2e3870",
+      "component:p1:pointsem_checkpoint": "7fd17f6e9432c7f56b08e34c0285be6d61081ed09b5a122fc65267f83cafe859",
+      "component:p1:verifier_checkpoint": "0fd7856a5f60cba8bd489ba2297c06b93337828f8705751a1899d0c0fe111f85",
+      "value:theta_D": "-2.452245521545417",
+      "value:head_qfeat_rounding": "fp16",
+      "value:head": "{\"hidden\": 256, \"inputs\": \"qfeat+logit\"}",
+      "value:theta_q": "0.3",
+      "value:platt": "{\"a\": 0.3573775190704389, \"b\": -1.1643000513971726}",
+      "value:p1_constants": "{\"max_proposals\": 16, \"minpts\": 30, \"tau\": 0.5}",
+      "value:memory_policy": "{\"budget\": 16384, \"cap\": 131072, \"kind\": \"protect\", \"name\": \"M5t09\", \"tau_keep\": 0.9}"
+    }
+  },
+  "allowed_gpus": [
+    4,
+    6,
+    7
+  ],
+  "max_point_jobs_per_gpu": {
+    "4": 10,
+    "5": 0,
+    "6": 10,
+    "7": 10
+  },
+  "min_free_mib": 8192,
+  "job_mib": {
+    "E1": 5000,
+    "head_q_dec": 4800,
+    "p3mh": 11800
+  },
+  "margin_mib": 2560,
+  "other_window_s": 7200,
+  "other_floor_mib": {
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "max_retries": 3,
+  "depthspin": {
+    "depth_clip_planes": "habitat_sim_default",
+    "mapper_depth": ">5m -> 5.0",
+    "per_decision_spin": 12
+  },
+  "redo": {
+    "confirm_rule": {
+      "name": "C0"
+    },
+    "bfix": "a+b",
+    "teacher": null,
+    "f4": "identity head sees mtu3d_query_features.half().float()",
+    "order_seed": 20261007,
+    "chunk": 4
+  },
+  "code_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+    "scripts/run_mtu3d_objectnav_ab.py": "6fdfde07483bd2ab698c0b3e8168fa630e92140785bc188e27fae1d138982065",
+    "scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+    "nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+    "nav3r/navigation/mtu3d_objectnav.py": "ec19ad1e1c77927118293f668d690342860695577a69d69f88b32a775b463454",
+    "third_party/MTU3D/hm3d-online/data_utils.py": "d8fdb788d5aed26f7db4b91b66d6f41c554dae25d2dd5275bcc2cdbe7da145d8",
+    "redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+    "e1_worker_entry_redo_v1.py": "a0250ca0c41700a1ca9ef46e673d14b5c83f12f7c1e6a090babd1ca64f627836",
+    "f3_worker_entry_redo_v1.py": "70e1df934d5e0fa508ec62731f675fc04927c618e1520245e5d0995f8cde4721",
+    "p1_worker_entry_redo_v1.py": "272045f7424434e0d0b4f17fbfa41d5411ac3a55fff19f1d8877d488ca600f33",
+    "f4_head_patch.py": "7fa3e85ff235cf53d137802f9cee1a458cf8fcf0819c224a0ffdf18dd03ab735",
+    "components_v1_1.py": "533892f75005269a265f303a50e9f3ee8df4a5fec4fd228ddd0a05a68e488ef7",
+    "f3_head_infer.py": "352eff5a486b18dc747fdfbefe02291c1597bc4dea60b6d505178dc0fb048411",
+    "p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+    "mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+    "writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+    "selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+    "navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+    "run_redo_closedloop_v1_1.py": "3f56203e2f91d3f1c81843d8176ac491139d06827991ff6efe5e37651d7eddc3"
+  },
+  "analysis_sha256": {
+    "depthspin_validate_v1.py": "9e6f738ee5acc8cc1edef2af00dd9ae71c7152ec7fde93eccfd389931d4652f0",
+    "redo_closedloop_validate_v1_1.py": "85ff50a8728876234c75454c89913587fd435a60aecb60091d8d35c14f9fa472",
+    "redo_closedloop_compare_v1.py": "f7da23b9e5fa79f93d8c7d891d1864af3eeff3dd4cecae48b5481f2a07d4bd34",
+    "PREREG_REDO_CLOSEDLOOP_ZH.md": "04a1a46de78a3b9d29eb3cf0f6b931859a1b431a15a8731ead7d72995f0607af",
+    "PREREG_REDO_CLOSEDLOOP_DRAFT_ZH.md": "36d4980707e4d90aef048e6b74c04b5b877e62242f4917b5a75cc08299aee9f7"
+  },
+  "active_experiment": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_e1p1_20261011_r1/EXPERIMENT_PLAN_ZH.md"
+}

@@ -1,0 +1,56 @@
+UND-ABL CONF360 active exploration (PREREG_UND_ABLATIONS_ZH.md section 4, experiment B) -- production commands.
+Built + smoke-tested only (2026-10-19).  Production NOT launched by the builder: the lead finalises the prereg, pins it, launches.
+
+Package : /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_und_abl_conf360_20261019_r1
+Python  : /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-habitat39/bin/python
+Below: P = package path, PY = that python (substitute literally; the remote login shell is zsh).
+
+0) Prereg pin (production `run` refuses without prereg_pin.json; the pin stores the prereg sha256 + the freeze.json sha256, so
+   any code re-setup after pinning is refused).  Final appendix = freeze.json (local_code_sha256, local_analysis_sha256_at_setup,
+   arm_file_sha256, source_sha256), build_manifest.json, this file.
+   ssh H100-1 'cd P && PY -B setup_and_run_und_abl.py pin-prereg --file <final PREREG_UND_ABLATIONS_ZH.md>'
+
+1) Pre-launch check.  The controller launches only on GPUs 4/6/7 and only when effective free >= max(arm gate, 14336 MiB)
+   (14 GiB floor, cannot be lowered); jobs younger than 300 s are counted at their full gate.
+   ssh H100-1 'nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv; df -h /mnt/einsia/aws01-nvme | tail -1'
+
+2) Launch (detached).  Pilot = chunk 0 of all 7 arms (7 shards x 3 routes) captured + validated + scored + score-validated +
+   frames deleted; only then the full queue starts.
+   ssh H100-1 'cd P && (setsid nohup PY -B setup_and_run_und_abl.py run --caps 4=6,6=6,7=6 --order interleaved --priority abl_raw,abl_ws1,abl_nogate,abl_fshuf,abl_everyobs,abl_ws2,abl_ws3 > controller.log 2>&1 </dev/null &)'
+   --order interleaved = chunk-major (all 7 arms advance together, priority order inside a chunk); --order arm-major = arm by arm.
+
+3) Live controls (JSON files in P, re-read every 30 s; rejected content is logged in controller_events.jsonl)
+   controller_caps.json        {"4": 6, "6": 6, "7": 6}                route shards per GPU (GPUs 4/6/7 only, 0..8)
+   controller_score_caps.json  {"4": 1, "6": 1, "7": 1}                scoring jobs per GPU
+   controller_gates.json       {"abl_raw": 8000, "abl_ws1": 14000, ..., "score": 6000, "floor": 14336}   MiB (defaults shown;
+                               smoke peaks incl. Habitat renderer: raw ~7.5 GB, ZPlusM arms ~11.7-12.2 GB -> 13000 is defensible)
+   controller_order.json       {"order": "arm-major", "priority": ["abl_raw", ...]}   re-sorts the pending queue
+   controller_disk.json        {"max_pending_frame_gib": 80, "est_chunk_frame_gib": 0.75, "min_fs_free_gib": 300}
+   touch P/STOP_REQUEST        no new launches; running shards and scoring jobs finish and are processed
+   Monitor: P/status.json (routes per arm, active shards with GPU peaks, scoring, pending frame GiB, deleted bytes, failures),
+            P/controller_events.jsonl
+   Resume after a stop / crash (adopts live shards and scorers, re-queues missing indices and unscored shards):
+   ssh H100-1 'cd P && rm -f STOP_REQUEST && (setsid nohup PY -B setup_and_run_und_abl.py resume --caps 4=6,6=6,7=6 > controller_resume.log 2>&1 </dev/null &)'
+
+4) Automatic per shard: capture validation (CONF360 validate/validate_partial verbatim + arm audit: configured arm control in every
+   audit row, audit rows == recorder rows, recorder point_selected == P1 inserted and decision >= 4) -> score_active_ref_v1.py on
+   that run dir (own GPU slot) -> und_abl_chunk_pipeline.process: every scorer-selected state of every complete identity scored,
+   same source point sha256 -> deletion of RUN/understanding/observed_frames/<identity>/*.npz (each file checked against the
+   recorder manifest sha256 first) with RUN/frame_deletion_manifest.jsonl + RUN/chunk_pipeline.json.  Scoring failure: 3 attempts,
+   then no new launches, frames of that shard kept.  Shard failure: no new launches, running work finishes.
+
+5) Analysis (ONCE, after status.json stage == routes_scored_frames_deleted_ready_analysis)
+   ssh H100-1 'cd P && PY -B analyze_und_abl_active_v1.py P/ANALYSIS_UND_ABL_CONF360.json --expect-pairs 360'
+   (CONF360 self-test runs first and must reproduce +3.69 [+1.67,+5.79] n=313 exactly; ~10-15 min CPU, 8 BLAS threads)
+
+COST (2520 routes)
+   per-route job-minutes: smoke (6-7 jobs, shared GPUs) ZPlusM arms 8.3-9.4 (ws3 14.4 when alone on a busy GPU), raw 13.2;
+   CONF360 e1p1 with the same recorder 8.74; navigation ablation (no recorder) 6.8-9.2.  Planning value 9.5 (8.5-11)
+   -> ~400 job-h (357-462).  Concurrency is memory-bound: with the other user's 18-36 GB on each of GPUs 4/6/7, the 14 GiB floor
+   allows 3-4 ZPlusM shards per GPU (~10-14 total; CONF360 averaged 13.6) -> ~29-40 h wall; with idle GPUs the 6/6/6 caps (18) -> ~22 h.
+   Scoring: ~21 s per route (smoke) -> ~15 job-h, 3 slots, overlapped (adds < 1 h at the tail).
+DISK
+   frames: 134-146 MB per route (smoke), CONF360 e1p1 mean 183 MB -> transient peak ~ in-flight shards x 3 routes x 0.18 GB
+   ~ 7-10 GB (+ any shard awaiting scoring); hard guard: no new launches above 80 GiB pending frames or below 300 GiB FS free.
+   retained: run dir without frames 1.3 MB/route (smoke) - 1.9 MB/route (CONF360 e1p1) + deletion manifest 0.1 MB + scores 0.025 MB
+   -> ~3.6-5.3 GB for 2520 routes (prereg target <= 40 GB).  Smoke dirs currently hold ~0.94 GB (smoke frames, not deleted).

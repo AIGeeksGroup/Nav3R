@@ -1,0 +1,77 @@
+{
+ "schema": "nav3r-und-actual-clusters-ext360-build-fix/v1",
+ "created": "2026-10-11T20:25:12Z",
+ "file": "audit_and_render.py",
+ "reason": "argparse namespace `a` shadowed by the original loop variable `a`; renamed to `cli`",
+ "replaced_sha256": "a4c1d272105db679dc4d1f74439d5425dcc17e39a0a58f894a15cbdc526b6578",
+ "source_sha256": "c691e2fb98245e1d0da5740e38a4ece222d079157caae64721eb3b03b7b2b865",
+ "patched_sha256": "2f213a615a47a569d6c0e65c4910727221496c9d6310c1286b0c2ee5f5a5e7de",
+ "patches": [
+  {
+   "label": "docstring",
+   "old": "\"\"\"Read-only independent score audit and deterministic actual-point figures.\"\"\"",
+   "new": "\"\"\"EXT360 copy (2026-10-11) of the original 2026-10-11 actual-clusters package file audit_and_render.py; string patches listed in build/build_manifest_clusters.json (+ build_manifest_clusters_fix1.json).\nPaths via --scores/--replay/--out, counts from the data.  Read-only independent score audit and deterministic actual-point figures.\"\"\"",
+   "count_before": 1
+  },
+  {
+   "label": "args / paths (namespace `cli`)",
+   "old": "def main():\n    assert not O.exists();O.mkdir();(O/'figures').mkdir()",
+   "new": "def main():\n    global S,O\n    import argparse;ap=argparse.ArgumentParser();ap.add_argument('--scores',default=str(S));ap.add_argument('--replay',required=True);ap.add_argument('--out',default=str(O));ap.add_argument('--expect-scenes',type=int,default=36);cli=ap.parse_args()\n    S=Path(cli.scores);O=Path(cli.out).resolve();assert H in O.parents,'outputs only inside this package'\n    assert not O.exists();O.mkdir();(O/'figures').mkdir()",
+   "count_before": 1
+  },
+  {
+   "label": "state count",
+   "old": "read_text());assert len(rows)==1010",
+   "new": "read_text());assert len(rows)==summary['states']",
+   "count_before": 1
+  },
+  {
+   "label": "replay path",
+   "old": "(H/'replay_full_r1/deployment.jsonl')",
+   "new": "(Path(cli.replay)/'deployment.jsonl')",
+   "count_before": 1
+  },
+  {
+   "label": "scene count",
+   "old": "assert len(scenes)==36",
+   "new": "assert len(scenes)==cli.expect_scenes",
+   "count_before": 1
+  },
+  {
+   "label": "bootstrap size from data",
+   "old": "w=rng.multinomial(36,np.ones(36)/36,size=10000)",
+   "new": "w=rng.multinomial(len(scenes),np.ones(len(scenes))/len(scenes),size=10000)",
+   "count_before": 1
+  },
+  {
+   "label": "audit state count",
+   "old": "audit={'states':1010,",
+   "new": "audit={'states':len(rows),",
+   "count_before": 1
+  },
+  {
+   "label": "no old map sha",
+   "old": "'map_sha_different':sum(not r['old_map_equal'] for r in rows),'map_sha_different_and_point_selected':sum(not r['old_map_equal'] and r['point_selected'] for r in rows),",
+   "new": "'native_from_head_cache':sum(r.get('native_source','deployment_replay')!='deployment_replay' for r in rows),",
+   "count_before": 1
+  },
+  {
+   "label": "contact sheets",
+   "old": "    for k in range(6):",
+   "new": "    for k in range((len(index)+5)//6):",
+   "count_before": 1
+  }
+ ],
+ "forbidden_absent": [
+  "1010",
+  "old_map_equal",
+  "multinomial(36",
+  "range(6)",
+  "H/'replay_full_r1",
+  "bare_understanding_actual_clusters_20261011_r1",
+  "a.expect_scenes",
+  "a.replay",
+  "a.scores"
+ ],
+ "fixer_sha256": "4bf3367512345ed4aea50078f14c68aee062fa4e7dfd673347c3ab53082a230a"
+}

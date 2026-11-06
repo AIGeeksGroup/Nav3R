@@ -1,0 +1,14 @@
+{
+  "code_sha256": {
+    "score_active.py": "15dc16e26636486853627fee5facabaa97deba44441cfea9cf4b479db1cbeacb",
+    "score_controller.py": "8ce9a8ed16c5082982404df424db028fe5e7f771a9d64225d4d0ea94efcb764f",
+    "ext360_common.py": "cbc71cc20e0979fb73388307803eca0bb0b85159f4a3a526ad36e575277e63d7",
+    "object_choice_review_r2.py": "ee5f9694c391cb36931ef216aeb8a8b3cfe7afbbecf167b1247a14102fe43fe3",
+    "score_identity_r1.py": "a1f7c1871d2de3d70d3a09531e3b9d0a6aa2aebe1a48f296dacf0d8ec4a4ce3a",
+    "test_metric_revision_r2.py": "8f727aad2a252d2baa40ec7ed25eff3950043971979dcfb8d8c557be330e8170"
+  },
+  "protocol_sha256": "4d6f3a688c653caa5a9db11f768e502804a6fb85ff1ad577ee6e806228009abe",
+  "selection_sha256": "09c7c92ff7501a31de237f7720108cf4810305ec57083b1f20f180b3656a0c10",
+  "bootstrap": "scene-cluster paired bootstrap: scenes resampled with replacement, 10000 draws, numpy default_rng(42); statistic = paired difference of scene-pooled means; 1 episode/scene == original row bootstrap",
+  "created": 1791752459.1829145
+}

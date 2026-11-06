@@ -1,0 +1,42 @@
+{
+  "stage": "complete_ready_report_visualization",
+  "pid": 1824659,
+  "started": 1791753412.8432696,
+  "route": "smoke_old",
+  "prefix": "smoke_route_",
+  "nshards": 2,
+  "panel": {
+    "states": 16,
+    "episodes": 4,
+    "missing": 0
+  },
+  "child_pids": [
+    1906601,
+    1906602
+  ],
+  "episodes": 4,
+  "shards": 2,
+  "gpu": 5,
+  "validation": {
+    "passed": true,
+    "route": {
+      "name": "smoke_old",
+      "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+      "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection_smoke_old.json",
+      "selection_sha256": "2d864098ed177f60177407f5a57d198c5f730e650df5ac88763af907781eea2e",
+      "selection_config_pin": "2d864098ed177f60177407f5a57d198c5f730e650df5ac88763af907781eea2e",
+      "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/smoke_runs/*"
+    },
+    "episodes": 4,
+    "states": 16,
+    "decisions": 24,
+    "m0_checked_decisions": 24,
+    "same_input_exact": true,
+    "native_equals_head_cache": true,
+    "panel_states_without_deployment_row": 0,
+    "point_selected_states": 3,
+    "rolled_back_merges": 0,
+    "policy_dependent": 0
+  },
+  "finished": 1791753522.9662979
+}

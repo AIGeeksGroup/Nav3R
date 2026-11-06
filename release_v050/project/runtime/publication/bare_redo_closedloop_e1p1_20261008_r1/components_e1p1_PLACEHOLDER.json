@@ -1,0 +1,73 @@
+{
+ "schema": "nav3r-redo-closedloop-e1p1-components/v1",
+ "status": "PLACEHOLDER_NOT_FOR_PRODUCTION",
+ "placeholder": true,
+ "filled_by": "build-loop (2026-10-08)",
+ "notes": "TEST PLACEHOLDER (theta_q 0.9, persist 1, no selection source); the scheduler refuses it for production.",
+ "confirm_rule": {
+  "value": {
+   "name": "C0"
+  },
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/components.json",
+   "sha256": "e1e59dfcf63e59b6a21592ec33cf9bcba93b4f71316ea84df9df5edccc6d2653",
+   "pointer": "confirm_rule.value"
+  }
+ },
+ "bfix": "a+b",
+ "stop_flags": [],
+ "p1": {
+  "backbone_state": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt",
+   "sha256": "b3a40f6c3e21ac20d81cd83938a8d67c0f92111773829f605d63796af135c544"
+  },
+  "pointsem_checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt",
+   "sha256": "7fd17f6e9432c7f56b08e34c0285be6d61081ed09b5a122fc65267f83cafe859"
+  },
+  "verifier_checkpoint": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt",
+   "sha256": "0fd7856a5f60cba8bd489ba2297c06b93337828f8705751a1899d0c0fe111f85"
+  },
+  "calibration_json": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json",
+   "sha256": "bc3bfb39dd1a90875af67a3ebf6f91e8c37e98be66cd52f677b2976c8a2e3870"
+  },
+  "platt": {
+   "a": 0.3573775190704389,
+   "b": -1.1643000513971726
+  },
+  "theta_q_e1p1": {
+   "value": 0.9,
+   "source": null
+  },
+  "persist": {
+   "value": 1,
+   "source": null
+  },
+  "persist_radius_m": 1.0,
+  "tau": 0.5,
+  "minpts": 30,
+  "max_proposals": 16
+ },
+ "memory_policy": {
+  "value": {
+   "kind": "protect",
+   "cap": 131072,
+   "tau_keep": 0.9,
+   "budget": 16384,
+   "name": "M5t09"
+  },
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_m5select_20261007_r1/runs/mh_eval_v2_3.json",
+   "sha256": "000ef49d18710875eff7caf0a5f6904dfbcb30fb15bbb5c372a7573e1f8196f0",
+   "pointer": "adopted_memory_policy"
+  }
+ },
+ "point_preprocess": {
+  "memory_evict": "lru",
+  "ptv3_conf_percentile": "5.0",
+  "ptv3_overcap": "uniform",
+  "recon_fix": "aspect"
+ }
+}

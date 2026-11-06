@@ -1,0 +1,109 @@
+{
+ "summary": {
+  "episodes": 3,
+  "totals": {
+   "ok": 6,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": 0,
+   "rollbacks": 0,
+   "points": 503358
+  },
+  "clouds_by_partition": {
+   "confirmation": 2,
+   "training": 4
+  },
+  "label_hist_unlab_then_7cls": [
+   604,
+   27077,
+   146341,
+   139915,
+   20924,
+   16783,
+   141120,
+   10594
+  ],
+  "bytes_out": 27724306,
+  "mb_per_cloud": 4.41,
+  "seconds": 4,
+  "label_source": "SYNTHETIC_STUB",
+  "deployed_prep": {
+   "grid_size_m": 0.02,
+   "max_points": 131072,
+   "min_points": 128,
+   "min_confidence": 1e-05,
+   "confidence_percentile": 5.0,
+   "max_range_m": 12.0
+  },
+  "deployed_env": {
+   "NAV3R_PTV3_OVERCAP": "uniform",
+   "NAV3R_PTV3_CONF_PERCENTILE": "5.0",
+   "NAV3R_MEMORY_EVICT": "lru",
+   "NAV3R_RECON_FIX": "aspect"
+  },
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "errors": []
+ },
+ "episodes": [
+  {
+   "identity": "01222cade8737a0a037b42325f2cda88019d44b81dfd7e014e5b05e5e3417d3e",
+   "scene": "nACV8wLu1u5",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    276,
+    6809,
+    53968,
+    63333,
+    6631,
+    6590,
+    6738,
+    3255
+   ],
+   "n_points": 147600,
+   "rollbacks": 0
+  },
+  {
+   "identity": "00ecf9ad0bc286542f003c2c4a3ef89ef8246c54dd1e211a6ea77eae16a0e465",
+   "scene": "w8GiikYuFRk",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    170,
+    0,
+    36221,
+    25774,
+    4362,
+    0,
+    134382,
+    2145
+   ],
+   "n_points": 203054,
+   "rollbacks": 0
+  },
+  {
+   "identity": "0803eb1649413aac2f9d0bfc05691287a5731dd5def0a1f66bbd072ec1a3243f",
+   "scene": "HZ2iMMBsBQ9",
+   "ok": 2,
+   "exists": 0,
+   "no_gt": 0,
+   "errors": [],
+   "label_hist": [
+    158,
+    20268,
+    56152,
+    50808,
+    9931,
+    10193,
+    0,
+    5194
+   ],
+   "n_points": 152704,
+   "rollbacks": 0
+  }
+ ]
+}

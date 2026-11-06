@@ -1,0 +1,54 @@
+{
+ "schema": "nav3r-und-ext360-validation-orig180/v1",
+ "primary_original": {
+  "baseline": 0.31193514115582816,
+  "point": 0.3357985613905849,
+  "difference": 0.023863420234756738,
+  "ci95": [
+   0.010257522396373493,
+   0.04133481501894994
+  ]
+ },
+ "primary_patched": {
+  "baseline": 0.31193514115582816,
+  "point": 0.3357985613905849,
+  "difference": 0.023863420234756738,
+  "ci95": [
+   0.010257522396373493,
+   0.04133481501894994
+  ]
+ },
+ "primary_rounded_pp": {
+  "baseline": 31.19,
+  "point": 33.58,
+  "difference": 2.39,
+  "ci95": [
+   1.03,
+   4.13
+  ]
+ },
+ "all_radii_metrics_bit_identical": true,
+ "radii_differences": [],
+ "other_summary_fields_equal": {
+  "states": true,
+  "visible": true,
+  "scenes": true,
+  "episodes": true,
+  "point_selected": true,
+  "per_category": true,
+  "no_visible_target": true
+ },
+ "state_rows": 1010,
+ "state_field_differences": {},
+ "native_from_head_cache": 0,
+ "rebuilt_panel": {
+  "original": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_understanding_actual_clusters_20261011_r1/panel.json",
+  "original_states": 1010,
+  "built_states": 1010,
+  "field_differences": {},
+  "identical_rows": 1010,
+  "identical_order": true,
+  "identical_json": true
+ },
+ "passed": true
+}

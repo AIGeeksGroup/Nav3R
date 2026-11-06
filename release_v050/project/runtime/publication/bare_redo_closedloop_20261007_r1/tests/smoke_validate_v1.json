@@ -1,0 +1,124 @@
+{
+ "pattern": "runs/smoke_*",
+ "smoke": true,
+ "validator_sha_matches_setup": true,
+ "components": {
+  "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1/components_OLDPLACEHOLDER.json",
+  "sha256": "e30ebb2f2a80d5028d11045a1de89a4ff1ce3ceac4c3ed0df0d3ebd77331ffdb",
+  "status": "PLACEHOLDER_OLD_DEPLOYED_NOT_FOR_PRODUCTION",
+  "placeholder": true,
+  "confirm_rule": {
+   "name": "C0"
+  },
+  "stop_flags_head_arms": [
+   "--object-stop-rule",
+   "geometric",
+   "--object-stop-radius-m",
+   "1.25",
+   "--object-stop-min-logit",
+   "-1.2908495664596558",
+   "--object-confirmation-min-logit",
+   "-3.1944684982299805"
+  ],
+  "expected_stop_rule": {
+   "object_stop_rule": "geometric",
+   "object_stop_radius_m": 1.25,
+   "object_stop_min_logit": -1.2908495664596558,
+   "object_confirmation_min_logit": -3.1944684982299805
+  },
+  "theta_D": -54.21,
+  "head_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_f3_input_fusion_20260919_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+  "theta_q": 0.8,
+  "platt": {
+   "a": 0.3590289485938021,
+   "b": -1.5542562110858977
+  },
+  "memory_policy": {
+   "kind": "protect",
+   "cap": 131072,
+   "tau_keep": 0.9,
+   "budget": 16384,
+   "name": "M5t09"
+  },
+  "p1_files": {
+   "backbone_state": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_backbone.pt",
+   "pointsem_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/s1_ft_e2/best_pointsem.pt",
+   "verifier_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/verifier_mlp_hand_ptv3.pt",
+   "calibration_json": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_s1_pointsem_finetune_20260921_r1/runs/verifier_ft_e2_purity30/calibration.json"
+  }
+ },
+ "errors": [],
+ "records": {
+  "E1": 2,
+  "head_q_dec": 2,
+  "p3mh": 2
+ },
+ "decisions": {
+  "E1": 12,
+  "head_q_dec": 10,
+  "p3mh": 10
+ },
+ "spin": {
+  "decisions": 32,
+  "spins": 26,
+  "spin_actions": 312
+ },
+ "navmesh_rows": 6,
+ "depth_rows": 6,
+ "audit_rows": 32,
+ "run_dirs": 3,
+ "per_arm_unique": {
+  "E1": 2,
+  "head_q_dec": 2,
+  "p3mh": 2
+ },
+ "depth_pool": {
+  "frames": 676,
+  "frames_gt5": 196,
+  "frames_lt05": 160
+ },
+ "diag": {
+  "E1": {
+   "clauses": {
+    "None": 2,
+    "C0": 2
+   },
+   "f4_decisions": 0,
+   "f4_native_dtype": {},
+   "f4_max_abs_diff": 0.0,
+   "f4_argmax_flips": 0,
+   "f4_override_flips": 0,
+   "rule_d_fired": 0,
+   "p1_inserted": 0
+  },
+  "head_q_dec": {
+   "clauses": {
+    "None": 2
+   },
+   "f4_decisions": 10,
+   "f4_native_dtype": {
+    "torch.float32": 10
+   },
+   "f4_max_abs_diff": 0.005126953125,
+   "f4_argmax_flips": 0,
+   "f4_override_flips": 0,
+   "rule_d_fired": 3,
+   "p1_inserted": 0
+  },
+  "p3mh": {
+   "clauses": {
+    "None": 2
+   },
+   "f4_decisions": 10,
+   "f4_native_dtype": {
+    "torch.float32": 10
+   },
+   "f4_max_abs_diff": 0.00516510009765625,
+   "f4_argmax_flips": 0,
+   "f4_override_flips": 0,
+   "rule_d_fired": 3,
+   "p1_inserted": 2
+  }
+ },
+ "ok": true
+}

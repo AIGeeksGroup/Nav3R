@@ -1,0 +1,131 @@
+{
+  "schema": "nav3r-bare-frame-E7-package-config/v1",
+  "program": "bare_frame_program_20260918",
+  "experiment_id": "E7X",
+  "generated": 1790701834.1897888,
+  "generated_by": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_paper_metrics_20260929_r1/make_e7x_package.py",
+  "runtime_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime",
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/bare_frame_20260918/code",
+  "v2_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_understanding_long_history_v2_20260915_r1",
+  "code_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "a069b5ddbaacbdbb49d678d13c9abc1d4ab703ee75ac6b3af054faa817d90d8b",
+    "scripts/run_mtu3d_objectnav_ab.py": "1147ae36e800af1e6ce8ff07be01040359e32f69b87591767cc6a737ed91e29a",
+    "scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+    "scripts/evaluate_e7_replay.py": "c9a7257be14caad7fe264a5b97d31ea9252050a1ddf575921b3e2cceced01e27",
+    "scripts/evaluate_v182b_offline_gate.py": "afdb815ef0be6bd3e7cb12742fb00cdb2d05592d3d9652d63c50f8667bb57776",
+    "scripts/train_online_candidate_local_ptv3_mtu3d_v26.py": "cedfb8032dfe57cf65ffae27c44784d9789e470692a66b30e44d835db22f2c41",
+    "scripts/make_bare_e7_package.py": "545bf60f583104b01b40e91d80a55353f65ef4a2aa1c7e2590a0b5b93cd3879f",
+    "nav3r/integration/mtu3d_ptv3_candidate_memory.py": "5b24bf470ff103e55fc9ab0e618ff0d97f4795f2c3af6e9290fbe75fac7ded4e",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+    "nav3r/integration/mtu3d_ptv3_active_class_safe_v183.py": "e0255f40d9a328f069212f160e74b59fcf7d08411f05a05e0da0e71b72b8f011",
+    "nav3r/integration/objectnav_shared_counterfactual_v152.py": "e599e04e2cca2afbee4fc1d2e466f1a59b53e3f8ea5a06ad3a7f81db189c3481",
+    "nav3r/integration/sonata_bridge.py": "319dd938a93697ebfd961ede316865f62538233dd30ee0d4f0131a043e4e74a3"
+  },
+  "v2_module_sha256": {
+    "source/long_history_support.py": "f216d1dadfbbe6bd378a76e370d2234dec6b56f06ba72182914ade995cc85e2c",
+    "source/evaluate_long_history.py": "067e41a36bfd07b584407490777c3bc2f70a9fb8067e244297e5ed7267400cd2",
+    "source/prepare_and_probe_semantics.py": "f80d90575c311a529e5b7325214da9012b2f5ba80c4be1f5273e6ecb1e276e46",
+    "overlay/paired_support.py": "4ddcd776057a558516a8591beaaef02260f0275fbe79d55f99e26018760902e5",
+    "overlay/semantic_support_export.py": "d3b8afa05ca8bee605dc668bac8d08e9a4ecac49b5f5938450a0573a8fe6d74f",
+    "overlay/selection36.json": "b768f2a0743e36c5765661a7cd5e1167f002443e28c4a4d631f694477af9aa4d",
+    "preregistration.json": "e07bc06e6d8e38b73084437c5156d8a05782134767777f7cb439b709ac602c90"
+  },
+  "selection_file": "selection144.json",
+  "selection_source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_e7x_understanding144_20260929_r1/selection144.json",
+  "selection_file_sha256": "8eb817b6909360e483ca3e62e2447a24e8e01b917d479346ad8cc569845e9b19",
+  "selection_canonical_sha256": "02cd50d184dc48fb4dda76a737c061b44b9c4c56b85d705207e5ec2b9cdf95bf",
+  "episode_count": 144,
+  "scene_count": 36,
+  "semantic_assets": {
+    "root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_understanding_long_history_v2_20260915_r1/assets/evaluation_scene_root",
+    "config": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_understanding_long_history_v2_20260915_r1/assets/evaluation_scene_root/hm3d_annotated_val_basis.scene_dataset_config.json",
+    "config_sha256": "dac516654419d5292f4777fb976fb12f32b81543c1306909903133fe4dcf9f5f",
+    "scenes": 36
+  },
+  "allowed_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs_per_gpu": 2,
+  "min_free_mib": 30720,
+  "smoke_max_used_mib": 60000,
+  "per_job_mib": 16384,
+  "launch_spacing_s": 180.0,
+  "gpu_sample_interval_s": 5.0,
+  "max_attempts_per_identity": 2,
+  "external_scheduler_status": [
+    "publication/bare_e1_full983_20260918_r1/scheduler_status.json"
+  ],
+  "e1_package": "publication/bare_e1_full983_20260918_r1",
+  "chunk_size": 4,
+  "formal_actions": 500,
+  "smoke_actions": 64,
+  "initial_scan_actions": 12,
+  "slots": [
+    [
+      12,
+      50
+    ],
+    [
+      50,
+      100
+    ],
+    [
+      100,
+      150
+    ],
+    [
+      150,
+      200
+    ],
+    [
+      200,
+      250
+    ],
+    [
+      250,
+      300
+    ],
+    [
+      300,
+      350
+    ],
+    [
+      350,
+      400
+    ],
+    [
+      400,
+      450
+    ],
+    [
+      450,
+      500
+    ]
+  ],
+  "stages": {
+    "early": "[12,100)",
+    "middle": "[100,200)",
+    "late": "[200,500)"
+  },
+  "policy": "mtu3d_baseline",
+  "rollout_policy": "frozen_mtu3d_baseline",
+  "task_adapter": null,
+  "point_adapter": null,
+  "v183": false,
+  "zplusm_navigation_update_schedule": "defer_commit_until_translation",
+  "unused_adapter_cli_path": "ptv3/objectnav_v182_layer34_gate_formal_r2_seed123_20260823/best_adapter_v182.pt",
+  "unused_adapter_sha256": "39650eb345273cb70ae827b91219573d3696d617a6480ea29b5afff3308b437b",
+  "weights": {
+    "mtu3d/checkpoints/stage1-pretrain-all/pytorch_model.bin": "8d064237059b673eb0d93594fcc9d1f927afa4e8bd4fbb9ec0199c87bef42de0",
+    "mtu3d/checkpoints/stage2-fine-tune-ovon/pytorch_model.bin": "cf3dd7762e3078407eea4a544cbac9d3df09b2bc60c8770b0eee320df2a03254",
+    "ptv3/checkpoints/sonata.pth": "c5ced5acdae30d1c469713398073a866e25e6e414e23feed5dc025373657ac50",
+    "zplusm/checkpoints/model.safetensors": "68d306536b2652ce9f4a0f70ab59ad8aa221cd989a144147dfe1a33eecfcade1",
+    "mvsplat/checkpoints/re10k.ckpt": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a",
+    "mvsplat/configs/costvolume_re10k.yaml": "0d527ab4f77c4c892ceca23341ec6cafebc1b8f51881812104e36a9eaa414f7d",
+    "fastsam/checkpoints/FastSAM-x.pt": "752cadc2828edb1cd4bc4f9eb587100631af06ea2108f4c9ed56df4755701e76"
+  },
+  "v132_anywhere": false
+}

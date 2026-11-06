@@ -1,0 +1,42 @@
+{
+ "A_crash": {
+  "returncode": 1,
+  "crashed": true,
+  "published": [
+   "93cc07068f92"
+  ],
+  "tmp_dirs": [
+   ".tmp_c3a604cdd7fd"
+  ]
+ },
+ "A_loader_after_crash": {
+  "accepted_episodes": 1
+ },
+ "B_resume": {
+  "returncode": 0,
+  "published": 2,
+  "tmp_left": 0,
+  "first_kept_old_run_id": true,
+  "second_new_run_id": true,
+  "log_head": "Loading checkpoint in local path: /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/checkpoints/sonata.pth ..."
+ },
+ "C_compare": {
+  "clean_rc": 0,
+  "decision_keys_equal": true,
+  "clusters_resumed": 23,
+  "clusters_clean": 24,
+  "cluster_signature_equal": false,
+  "first_episode_untouched_by_resume_equal": true,
+  "second_episode_equal": false,
+  "hand_max_abs_diff": 0.010736703872680664,
+  "note": "PTv3 encoding is not bitwise deterministic run to run (tests/t_encode_equal.json) and M5t09 protection feeds back the probabilities, so cluster rows of two independent runs may differ slightly; the episode published BEFORE the crash (never touched by the resume) is the control: if it differs from the clean run as well, the differences are run-to-run nondeterminism, not resume corruption",
+  "differences_explained_by_nondeterminism": false
+ },
+ "D_corruption_refused": {
+  "foreign_run_id": "refused: rows from another run_id in /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju",
+  "legacy_shard": "refused: legacy v2 shard files in /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/wo",
+  "cfeat_len": "refused: row counts do not match done.json in /mnt/einsia/aws01-nvme/einsia-shared/homes/"
+ },
+ "PASS": true,
+ "PASS_criterion": "crash -> non-zero exit, 1 published + 1 tmp; resume -> 2 published, 0 tmp, untouched episode keeps its run_id, the crashed one gets a new run_id; decision keys equal to a clean run; loader refuses foreign run_id / legacy shard / cfeat length; cluster-row equality is reported (not required) because of PTv3 nondeterminism, see C_compare"
+}

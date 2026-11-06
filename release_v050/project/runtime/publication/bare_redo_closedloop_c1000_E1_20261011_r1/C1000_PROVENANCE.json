@@ -1,0 +1,29 @@
+{
+ "built_by": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/c1000_build_20261011/build_c1000_v1.py",
+ "builder_sha256": "b2d92f9405e559f4a22cda629c8efd588268b72424377e2d5ed29694a2fd1415",
+ "source_package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_20261007_r1",
+ "copied": {
+  "redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+  "e1_worker_entry_redo_v1.py": "a0250ca0c41700a1ca9ef46e673d14b5c83f12f7c1e6a090babd1ca64f627836",
+  "f3_worker_entry_redo_v1.py": "70e1df934d5e0fa508ec62731f675fc04927c618e1520245e5d0995f8cde4721",
+  "p1_worker_entry_redo_v1.py": "272045f7424434e0d0b4f17fbfa41d5411ac3a55fff19f1d8877d488ca600f33",
+  "f4_head_patch.py": "7fa3e85ff235cf53d137802f9cee1a458cf8fcf0819c224a0ffdf18dd03ab735",
+  "components_v1_1.py": "533892f75005269a265f303a50e9f3ee8df4a5fec4fd228ddd0a05a68e488ef7",
+  "f3_head_infer.py": "352eff5a486b18dc747fdfbefe02291c1597bc4dea60b6d505178dc0fb048411",
+  "p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+  "mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+  "writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+  "selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+  "navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+  "depthspin_validate_v1.py": "9e6f738ee5acc8cc1edef2af00dd9ae71c7152ec7fde93eccfd389931d4652f0",
+  "redo_closedloop_validate_v1_1.py": "85ff50a8728876234c75454c89913587fd435a60aecb60091d8d35c14f9fa472",
+  "redo_closedloop_compare_v1.py": "f7da23b9e5fa79f93d8c7d891d1864af3eeff3dd4cecae48b5481f2a07d4bd34",
+  "PREREG_REDO_CLOSEDLOOP_ZH.md": "04a1a46de78a3b9d29eb3cf0f6b931859a1b431a15a8731ead7d72995f0607af",
+  "PREREG_REDO_CLOSEDLOOP_DRAFT_ZH.md": "36d4980707e4d90aef048e6b74c04b5b877e62242f4917b5a75cc08299aee9f7"
+ },
+ "runner": {
+  "source_sha256": "3f56203e2f91d3f1c81843d8176ac491139d06827991ff6efe5e37651d7eddc3",
+  "patched_sha256": "029d4b3c980cb3f6909e9c4603437931f05f95cdb1b2b5b8fcea848837be4719"
+ },
+ "addendum_sha256": "d45bbeb6cec94dc49d690356abbbf352f90da56708105764ae23d85edc3d9a52"
+}

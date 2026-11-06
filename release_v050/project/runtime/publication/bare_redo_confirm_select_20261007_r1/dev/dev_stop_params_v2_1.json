@@ -1,0 +1,428 @@
+{
+ "schema": "nav3r-redo-stop-params/v1",
+ "confirm_rule": {
+  "name": "C0",
+  "prm": null,
+  "adopted": "C0"
+ },
+ "load": {
+  "n": 28,
+  "duplicates": 0,
+  "missing": 572
+ },
+ "n_select": 24,
+ "n_confirmation": 4,
+ "logit_grid": [
+  -1000000000.0,
+  -7.0312018394470215,
+  -6.097230434417725,
+  -2.990123748779297,
+  -1.5270802974700928,
+  -1.1059876680374146,
+  -0.243691086769104,
+  2.676650285720825
+ ],
+ "M1": {
+  "tau": 1.0,
+  "L": null,
+  "select": {
+   "std": 79.167,
+   "stop025": 79.167,
+   "spl": 26.056,
+   "mtu3d025": 79.167,
+   "ferr": 0,
+   "m1_stops": 23
+  },
+  "select_noM1": {
+   "std": 79.167,
+   "stop025": 79.167,
+   "spl": 21.471,
+   "mtu3d025": 79.167
+  },
+  "select_delta_vs_noM1": {
+   "std": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stop025": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spl": [
+    4.585,
+    1.243,
+    9.936
+   ]
+  },
+  "confirmation": {
+   "std": 50.0,
+   "stop025": 50.0,
+   "spl": 13.915,
+   "mtu3d025": 50.0,
+   "ferr": 0,
+   "m1_stops": 4
+  },
+  "confirmation_noM1": {
+   "std": 50.0,
+   "stop025": 50.0,
+   "spl": 13.333,
+   "mtu3d025": 50.0
+  },
+  "confirmation_delta_vs_noM1": {
+   "std": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stop025": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spl": [
+    0.583,
+    0.0,
+    1.165
+   ]
+  },
+  "grid": {
+   "0.75|-1000000000.0000": {
+    "std": 75.0,
+    "stop025": 79.167,
+    "spl": 23.834,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 16
+   },
+   "0.75|-7.0312": {
+    "std": 75.0,
+    "stop025": 79.167,
+    "spl": 23.834,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 16
+   },
+   "0.75|-6.0972": {
+    "std": 75.0,
+    "stop025": 79.167,
+    "spl": 23.834,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 15
+   },
+   "0.75|-2.9901": {
+    "std": 75.0,
+    "stop025": 79.167,
+    "spl": 23.834,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 12
+   },
+   "0.75|-1.5271": {
+    "std": 75.0,
+    "stop025": 79.167,
+    "spl": 23.596,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 11
+   },
+   "0.75|-1.1060": {
+    "std": 75.0,
+    "stop025": 79.167,
+    "spl": 23.596,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 11
+   },
+   "0.75|-0.2437": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 24.323,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 8
+   },
+   "0.75|2.6767": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 24.083,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 7
+   },
+   "1.0|-1000000000.0000": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 26.056,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 23
+   },
+   "1.0|-7.0312": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 26.056,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 23
+   },
+   "1.0|-6.0972": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 26.056,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 22
+   },
+   "1.0|-2.9901": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 25.958,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 19
+   },
+   "1.0|-1.5271": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 25.684,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 18
+   },
+   "1.0|-1.1060": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 25.664,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 15
+   },
+   "1.0|-0.2437": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 25.019,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 12
+   },
+   "1.0|2.6767": {
+    "std": 79.167,
+    "stop025": 79.167,
+    "spl": 24.541,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 10
+   },
+   "1.25|-1000000000.0000": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 23.327,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 23
+   },
+   "1.25|-7.0312": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 23.327,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 23
+   },
+   "1.25|-6.0972": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 23.327,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 22
+   },
+   "1.25|-2.9901": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 23.23,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 19
+   },
+   "1.25|-1.5271": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 22.934,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 18
+   },
+   "1.25|-1.1060": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 22.881,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 15
+   },
+   "1.25|-0.2437": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 22.156,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 12
+   },
+   "1.25|2.6767": {
+    "std": 70.833,
+    "stop025": 79.167,
+    "spl": 21.594,
+    "mtu3d025": 79.167,
+    "ferr": 0,
+    "m1_stops": 10
+   },
+   "1.5|-1000000000.0000": {
+    "std": 54.167,
+    "stop025": 66.667,
+    "spl": 19.032,
+    "mtu3d025": 66.667,
+    "ferr": 0,
+    "m1_stops": 23
+   },
+   "1.5|-7.0312": {
+    "std": 54.167,
+    "stop025": 66.667,
+    "spl": 19.032,
+    "mtu3d025": 66.667,
+    "ferr": 0,
+    "m1_stops": 23
+   },
+   "1.5|-6.0972": {
+    "std": 54.167,
+    "stop025": 66.667,
+    "spl": 19.032,
+    "mtu3d025": 66.667,
+    "ferr": 0,
+    "m1_stops": 22
+   },
+   "1.5|-2.9901": {
+    "std": 54.167,
+    "stop025": 66.667,
+    "spl": 18.934,
+    "mtu3d025": 66.667,
+    "ferr": 0,
+    "m1_stops": 19
+   },
+   "1.5|-1.5271": {
+    "std": 58.333,
+    "stop025": 66.667,
+    "spl": 19.681,
+    "mtu3d025": 66.667,
+    "ferr": 0,
+    "m1_stops": 18
+   },
+   "1.5|-1.1060": {
+    "std": 62.5,
+    "stop025": 70.833,
+    "spl": 20.734,
+    "mtu3d025": 70.833,
+    "ferr": 0,
+    "m1_stops": 15
+   },
+   "1.5|-0.2437": {
+    "std": 62.5,
+    "stop025": 70.833,
+    "spl": 19.933,
+    "mtu3d025": 70.833,
+    "ferr": 0,
+    "m1_stops": 12
+   },
+   "1.5|2.6767": {
+    "std": 66.667,
+    "stop025": 75.0,
+    "spl": 20.696,
+    "mtu3d025": 75.0,
+    "ferr": 0,
+    "m1_stops": 10
+   }
+  }
+ },
+ "M2": {
+  "L_v": -2.990123748779297,
+  "right_stops_select": 19,
+  "wrong_stops_select": 3,
+  "table_select": {
+   "-7.0312": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 0
+   },
+   "-6.0972": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 1
+   },
+   "-2.9901": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 2
+   },
+   "-1.5271": {
+    "right_cancelled": 1,
+    "wrong_cancelled": 2
+   },
+   "-1.1060": {
+    "right_cancelled": 2,
+    "wrong_cancelled": 3
+   },
+   "-0.2437": {
+    "right_cancelled": 5,
+    "wrong_cancelled": 3
+   },
+   "2.6767": {
+    "right_cancelled": 12,
+    "wrong_cancelled": 3
+   }
+  },
+  "right_stops_confirmation": 2,
+  "wrong_stops_confirmation": 2,
+  "table_confirmation": {
+   "-7.0312": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 0
+   },
+   "-6.0972": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 0
+   },
+   "-2.9901": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 2
+   },
+   "-1.5271": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 2
+   },
+   "-1.1060": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 2
+   },
+   "-0.2437": {
+    "right_cancelled": 0,
+    "wrong_cancelled": 2
+   },
+   "2.6767": {
+    "right_cancelled": 1,
+    "wrong_cancelled": 2
+   }
+  }
+ },
+ "runner_stop_flags": [
+  "--object-stop-rule",
+  "geometric",
+  "--object-stop-radius-m",
+  "1.0",
+  "--object-confirmation-min-logit",
+  "-2.990123748779297"
+ ],
+ "diag": {
+  "action_logit_missing_stop": 26
+ },
+ "note": "logits = recorded current_target_logit (frozen MTU3D ground logit of the selected candidate = runner gate input)"
+}

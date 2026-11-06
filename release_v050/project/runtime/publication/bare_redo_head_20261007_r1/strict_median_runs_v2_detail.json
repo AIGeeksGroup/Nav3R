@@ -1,0 +1,107 @@
+{
+ "schema": "nav3r-redo-median-seed/v2",
+ "created": "2026-10-07T16:19:36Z",
+ "family": "s_q_mlp (fixed in advance)",
+ "rule": "sorted([(selection pick_correct_new, run name)])[len // 2] (= f3_summarize_v1.median_seed)",
+ "sorted_candidates": [
+  [
+   0.8722222222222222,
+   "s_q_mlp_s123"
+  ],
+  [
+   0.8796296296296297,
+   "s_q_mlp_s777"
+  ],
+  [
+   0.8833333333333333,
+   "s_q_mlp_s42"
+  ]
+ ],
+ "median_run": "s_q_mlp_s777",
+ "checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt",
+ "checkpoint_sha256": "d61896e65d93616640cfde98e3049f16902878c575de2cdf3ed2f793443fd8dc",
+ "runs": {
+  "s_q_mlp_s42": {
+   "seed": 42,
+   "sel_pick": 0.8833333333333333,
+   "sel_base": 0.8407407407407408,
+   "sel_n": 540,
+   "best_epoch": 20,
+   "conf_pick": 0.8048780487804879,
+   "conf_base": 0.740418118466899,
+   "conf_n": 574,
+   "conf_net": 37,
+   "conf_ci": [
+    -16.0,
+    106.0
+   ],
+   "checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s42/best_head.pt",
+   "checkpoint_sha256": "cc627761c7d76331851bf24cb854dbf5bd6e2eba6d8f676611e5543b60f78a4f",
+   "g0": {
+    "source": "v2: cached live-forward qfeat/logits of the redo capture; no frozen forward (slim cache has no batch)",
+    "g0prime_max_abs_real": 0.005054473876953125,
+    "g0prime_max_abs_all": 0.005054473876953125,
+    "g0prime_tol": 0.01,
+    "rows": 6340,
+    "qrows_sha256": "4f0affb274706e6daacc04a94f059275e20733c30bba179b00cb40678b66282e",
+    "smoke": false
+   }
+  },
+  "s_q_mlp_s123": {
+   "seed": 123,
+   "sel_pick": 0.8722222222222222,
+   "sel_base": 0.8407407407407408,
+   "sel_n": 540,
+   "best_epoch": 39,
+   "conf_pick": 0.8083623693379791,
+   "conf_base": 0.740418118466899,
+   "conf_n": 574,
+   "conf_net": 39,
+   "conf_ci": [
+    -13.0,
+    107.0
+   ],
+   "checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s123/best_head.pt",
+   "checkpoint_sha256": "fd31984abf3a2462093d170f491ff11e56127422ca69f51f9aa34676210f5dc2",
+   "g0": {
+    "source": "v2: cached live-forward qfeat/logits of the redo capture; no frozen forward (slim cache has no batch)",
+    "g0prime_max_abs_real": 0.005054473876953125,
+    "g0prime_max_abs_all": 0.005054473876953125,
+    "g0prime_tol": 0.01,
+    "rows": 6340,
+    "qrows_sha256": "4f0affb274706e6daacc04a94f059275e20733c30bba179b00cb40678b66282e",
+    "smoke": false
+   }
+  },
+  "s_q_mlp_s777": {
+   "seed": 777,
+   "sel_pick": 0.8796296296296297,
+   "sel_base": 0.8407407407407408,
+   "sel_n": 540,
+   "best_epoch": 26,
+   "conf_pick": 0.813588850174216,
+   "conf_base": 0.740418118466899,
+   "conf_n": 574,
+   "conf_net": 42,
+   "conf_ci": [
+    -5.0,
+    106.0
+   ],
+   "checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt",
+   "checkpoint_sha256": "d61896e65d93616640cfde98e3049f16902878c575de2cdf3ed2f793443fd8dc",
+   "g0": {
+    "source": "v2: cached live-forward qfeat/logits of the redo capture; no frozen forward (slim cache has no batch)",
+    "g0prime_max_abs_real": 0.005054473876953125,
+    "g0prime_max_abs_all": 0.005054473876953125,
+    "g0prime_tol": 0.01,
+    "rows": 6340,
+    "qrows_sha256": "4f0affb274706e6daacc04a94f059275e20733c30bba179b00cb40678b66282e",
+    "smoke": false
+   }
+  }
+ },
+ "strict_positives": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/strict_labels/strict_positives.json",
+ "strict_positives_sha256": "714473e86fe551ec39ed361bf704185c1bfa2bb6abbaa365c08a49a099385769",
+ "feature_cache_sha256": "85cd62e6225a3a8bf863f4caa0eee685c7b14fa36acb6e9e76dfd86fad76c0cd",
+ "script_sha256": "f7c0a9be860a1e0f6f4f938506f0e61397635bee82e6200eaa566a8bd2321126"
+}

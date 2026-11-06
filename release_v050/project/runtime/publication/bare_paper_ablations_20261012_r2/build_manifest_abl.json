@@ -1,0 +1,68 @@
+{
+ "schema": "nav3r-paper-ablations-build/v1",
+ "created": 1791823232.1323407,
+ "builder_sha256": "d04cfa871fd97989f6b2d4fb44fc0a86273e418f4aa0dd12882107c2b8aa5aff",
+ "source": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_e1p1_20261008_r1",
+ "copies": {
+  "redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+  "components_e1p1_v1.py": "937705a32e67ebcc23ab2e9916c7f280efac3c0a93cb94f96334ee8d51117086",
+  "components_v1_1.py": "533892f75005269a265f303a50e9f3ee8df4a5fec4fd228ddd0a05a68e488ef7",
+  "p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+  "mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+  "writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+  "selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+  "navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+  "depthspin_validate_v1.py": "9e6f738ee5acc8cc1edef2af00dd9ae71c7152ec7fde93eccfd389931d4652f0",
+  "redo_closedloop_validate_e1p1_v1.py": "a01cfa2416ecbf03aba0891c4779f30733112d2fcdeff7212be6ba9f3e3b3e3f",
+  "redo_closedloop_compare_e1p1_v1.py": "15f7784789de3ce65f6cc907155e2652e1a43094371ea9467fc843491c7050ae"
+ },
+ "patched": {
+  "run_paper_ablations_v1.py": {
+   "source_sha256": "cc0df67b01e3b2fb7d6fc2a22e57d5533b82e27ca42dcf127117fc77b6de35e0",
+   "sha256": "d045fa4cc112dc51a88e22ded788898024a0706100389d660b37291293ac846c",
+   "patches": [
+    "docstring",
+    "shm",
+    "pkg entry",
+    "pkg files",
+    "prereg final",
+    "prereg draft",
+    "abl_arms",
+    "arms derive x2",
+    "job_mib",
+    "config env",
+    "smoke sig",
+    "smoke shard",
+    "smoke cli",
+    "arm-major"
+   ]
+  },
+  "e1p1abl_worker_entry_v1.py": {
+   "source_sha256": "8ae75269c8815686bc6c555ea1651829ae78211161c0eb2fae13b9b159d32df5",
+   "sha256": "1d8e9ec145925649b804c550c3a7dd49fe21fcaa6a79e7b7e08ae38b713f6cac",
+   "patches": [
+    "docstring",
+    "arm",
+    "proposer sha",
+    "text patches",
+    "import abl proposer",
+    "point control",
+    "abl setup",
+    "p1 control",
+    "protect off for ws",
+    "protect feats",
+    "audit fields"
+   ]
+  },
+  "p1_proposals_abl.py": {
+   "source_sha256": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+   "sha256": "d36c0bec44ca025638148e699d3a7e888b1cc11aaac06bc10cae6937cdbe4a04",
+   "patches": [
+    "compare flag",
+    "compare gate"
+   ]
+  }
+ },
+ "ablation_arms_sha256": "78904087c988e17bf956842f08f79c4961e0348f77ad9a60722b122afcc48560",
+ "prereg_sha256": "70f90bc613dd4b810f11e009de0d185035ad78d961e7a55726e6460c30b9d843"
+}

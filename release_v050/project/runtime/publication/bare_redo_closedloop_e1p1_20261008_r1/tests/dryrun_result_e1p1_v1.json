@@ -1,0 +1,126 @@
+{
+ "ok": true,
+ "checks": {
+  "identical:redo_runner_entry_v1.py": {
+   "ok": true,
+   "info": "5ab0be69f676"
+  },
+  "identical:p1_proposals.py": {
+   "ok": true,
+   "info": "0a40ed5f75ac"
+  },
+  "identical:mh_policy_patch.py": {
+   "ok": true,
+   "info": "61a0593dd54d"
+  },
+  "identical:writeoff_control.py": {
+   "ok": true,
+   "info": "acd893145c52"
+  },
+  "identical:selection1000.json": {
+   "ok": true,
+   "info": "307ec8e44c23"
+  },
+  "identical:navfix_expected_fp.json": {
+   "ok": true,
+   "info": "bacfdeec6b1e"
+  },
+  "identical:depthspin_validate_v1.py": {
+   "ok": true,
+   "info": "9e6f738ee5ac"
+  },
+  "identical:components_v1_1.py": {
+   "ok": true,
+   "info": "533892f75005"
+  },
+  "compile:components_e1p1_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:e1p1_worker_entry_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:run_redo_closedloop_e1p1_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:redo_closedloop_validate_e1p1_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:redo_closedloop_compare_e1p1_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "compile:tests/test_dryrun_e1p1_v1.py": {
+   "ok": true,
+   "info": null
+  },
+  "components:derive_arms==package_config": {
+   "ok": true,
+   "info": null
+  },
+  "components:maps==package_config": {
+   "ok": true,
+   "info": null
+  },
+  "components_load:components_e1p1.json": {
+   "ok": true,
+   "info": {
+    "status": "PRODUCTION",
+    "theta_q": 0.6,
+    "persist": 2
+   }
+  },
+  "components_load:components_e1p1_PLACEHOLDER.json": {
+   "ok": true,
+   "info": {
+    "status": "PLACEHOLDER_NOT_FOR_PRODUCTION",
+    "theta_q": 0.9,
+    "persist": 1
+   }
+  },
+  "runner_dryrun:C0": {
+   "ok": true,
+   "info": [
+    "patched runner compiled: /mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_e1p1_20261008_r1/tests/dryrun/patched_runner_C0.py ef2acd00bc7c9fb98f26b3f519a2a5e7206569b6bde840b5302d130140745c13"
+   ]
+  },
+  "worker_dryrun:e1p1": {
+   "ok": true,
+   "info": {
+    "tail": [
+     "patched e1p1 worker compiled: b2ef35e8e1d55ee0694e7b757bb7ae406f18da0880e0eb42e42017938148b008"
+    ],
+    "missing": [],
+    "banned_present": []
+   }
+  },
+  "grep:no_head_or_m1m2_paths_values": {
+   "ok": true,
+   "info": {}
+  },
+  "scheduler:env": {
+   "ok": true,
+   "info": null
+  },
+  "scheduler:gpu5_refused": {
+   "ok": true,
+   "info": null
+  },
+  "scheduler:config_written_by_this_scheduler": {
+   "ok": true,
+   "info": "run_redo_closedloop_e1p1_v1.py"
+  },
+  "setup:analysis_pinned": {
+   "ok": true,
+   "info": [
+    "PREREG_E1P1_ADDENDUM_DRAFT_ZH.md",
+    "depthspin_validate_v1.py",
+    "redo_closedloop_compare_e1p1_v1.py",
+    "redo_closedloop_validate_e1p1_v1.py"
+   ]
+  }
+ }
+}

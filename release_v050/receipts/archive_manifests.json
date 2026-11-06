@@ -1,0 +1,352 @@
+{
+"repo": "ZplusM/Nav3R-archive",
+"type": "dataset",
+"commit": "c4ee3884ff3142075c1f4954adb6286b596b851f",
+"files": {
+"release_v050/manifests/bare_fixed_cloud_capture_20260920_r1.files.sha256.zst": {
+"size": 35863,
+"sha256": "5fa4ab12023d566298752ed3096045f0b671b14106875a7fba193d4785528ed4"
+},
+"release_v050/manifests/t3.bare_active_und_abl_conf360_20261019_r1.files.sha256.zst": {
+"size": 306617,
+"sha256": "639c23557dd76347fc244238a43791538b164468aa05e0b1704eacde1ebe9c03"
+},
+"release_v050/manifests/bare_active_osg_ext360_20261011_r1.files.sha256.zst": {
+"size": 183440,
+"sha256": "56137790b315838996fa89b73bb68cbaaa7c85e74f80a6ebe98a3e51783f272c"
+},
+"release_v050/manifests/bare_redo_closedloop_20261007_r1.files.sha256.zst": {
+"size": 188185,
+"sha256": "9c2d8ad3fd2b80fbca5f94dfeee9b1a7dda623a1a7e3090f762c580d6e06f5dd"
+},
+"release_v050/manifests/bare_farfill_inflow_train_20261002_r1.files.sha256.zst": {
+"size": 24624,
+"sha256": "07ce7480281fdac15aa3bc8c7405d22597b39741dca1e9f9252c86db814ef135"
+},
+"release_v050/manifests/bare_memhorizon_inflow_20261001_r1.files.sha256.zst": {
+"size": 11584,
+"sha256": "d752405d7e7269b85af7a607bce5e88c536790495ae9bb30857e3a3fcfa51710"
+},
+"release_v050/manifests/bare_active_und_abl_conf360_20261019_r1.files.sha256.zst": {
+"size": 633834,
+"sha256": "5d8f7b8783825d7c3e2aef54eaf58b396ba5f145757188490bc8951c50d6089d"
+},
+"release_v050/manifests/bare_redo_train_capture_20261007_r1.000.files.sha256.zst": {
+"size": 322697,
+"sha256": "7df54d96988b445f43ebbaf8fa6a6b675eb2b866242b94a18bbb32c68a02f1d0"
+},
+"release_v050/manifests/runtime_vlnce.files.sha256.zst": {
+"size": 23651,
+"sha256": "5151540e2c6de95904231e9897228ce9a06dd54c67d7478b923c232ff2711908"
+},
+"release_v050/manifests/bare_p15_theta070_20260924_r1.files.sha256.zst": {
+"size": 28806,
+"sha256": "145538931079d06a9097cca76ceb45d0afaa458819d4a6664e0395e446a91d0e"
+},
+"release_v050/manifests/bare_und_fixed_abl_ext360_20261019_r1.files.sha256.zst": {
+"size": 32583,
+"sha256": "2df2acd00af68124ee1708ea4afac4733adef0b796f5e107d4106bf21b064a97"
+},
+"release_v050/manifests/bare_f3_closedloop_20260919_r1.files.sha256.zst": {
+"size": 58961,
+"sha256": "6a726da92765f8d8f6e479add9afc7c09156adeb2bff4b1e06f431615264c64d"
+},
+"release_v050/manifests/bare_redo_closedloop_c1000_e1p1_20261011_r1.files.sha256.zst": {
+"size": 19462,
+"sha256": "262fed13f4de5b7e59511183695e39477f500fc8f9e3370304889468e9f29e9b"
+},
+"release_v050/manifests/bare_m3v2_pcveto_gateonly_half0_20260927_r1.files.sha256.zst": {
+"size": 28228,
+"sha256": "34e9237dd9555a4674f2066d17ffcb91411f8f0c565b2df92d6468188d17195a"
+},
+"release_v050/manifests/bare_understanding_actual_clusters_ext360_20261011_r1.files.sha256.zst": {
+"size": 122353,
+"sha256": "8cd5b4979bc5d1e82c2f56f1a2e1b808b1c54c3994ac71aaa42f024123cd30c7"
+},
+"release_v050/manifests/runtime_objectnav_hm3d_v2.files.sha256.zst": {
+"size": 177499,
+"sha256": "29e648c2e210ee1c91f916a885b0b35c204ef45f59dd943ed08c471f3c54d187"
+},
+"release_v050/manifests/bare_m3v2_pcveto_gateonly_20260927_r1.files.sha256.zst": {
+"size": 28833,
+"sha256": "2ebdc6befde035716489d09fd7c996eae710dbf45a7a28239204c515ba57aeb8"
+},
+"release_v050/manifests/hf_objectnav_v182_v191_20260824.files.sha256.zst": {
+"size": 17068,
+"sha256": "fbccab88639e7690febb2358ad86163b9b86191e59b261d008900c4f08f5b650"
+},
+"release_v050/manifests/bare_p12_fusion_capture_20260923_r1.files.sha256.zst": {
+"size": 40743,
+"sha256": "83a9151a51249a524c60e981688a771709ab7b9916313ca733492204c6c39d7a"
+},
+"release_v050/manifests/runtime_ptv3.files.sha256.zst": {
+"size": 202902,
+"sha256": "e31a3e49cb8df489bd40ac4413b7629155db96c0323d962cd08262e562995be1"
+},
+"release_v050/manifests/bare_p1_point_proposals_half0_20260920_r1.files.sha256.zst": {
+"size": 55991,
+"sha256": "5743f1fd10f03aa486d34f7bc51cbbed7b5fe3c1acee7bb2ba85b8e26bccd94c"
+},
+"release_v050/manifests/bare_active_osg_e1p1_20261011_r1.000.files.sha256.zst": {
+"size": 897764,
+"sha256": "1b944d3e37c103bdaba84b537416b46a5796e32c085db3ac72a1b8f765a8a272"
+},
+"release_v050/manifests/bare_p3mh_M5t09_half0_20261002_r1.files.sha256.zst": {
+"size": 28664,
+"sha256": "1be5ecfd2992e2f2c211ba5f791c5e1e3749e88147880ec31d510de8a2b29e4d"
+},
+"release_v050/manifests/bare_farext_pilot_20261016_r2.files.sha256.zst": {
+"size": 33936,
+"sha256": "b18a34c52c48cdea8e4ecc268ff62fa443ef3c4a210df432a8853098705017d0"
+},
+"release_v050/manifests/bare_und_route_ext360_every_20261019_r1.000.files.sha256.zst": {
+"size": 223614,
+"sha256": "d9b4cd68a6d5fc32add08ec0f76aa4fe769aa6a8523ec2af544e190e6a9e8c35"
+},
+"release_v050/manifests/bare_redo_closedloop_e1p1_20261008_r1.files.sha256.zst": {
+"size": 68030,
+"sha256": "b6241165bfa94a77430d4e632534320135870e9cb89e75eb3a48500b220453c2"
+},
+"release_v050/manifests/bare_und_route_ext360_every_20261019_r1.files.sha256.zst": {
+"size": 76836,
+"sha256": "b82805e72c245e95aa8c9773b715d44ab7ff0f430879e8931b12369b7dfb27b7"
+},
+"release_v050/manifests/bare_m3_pcveto_closedloop_20260926_r1.files.sha256.zst": {
+"size": 29575,
+"sha256": "30b24d5bc6c5920b7f68c16ba895107c619eae5c3b06bda950b63ec624246489"
+},
+"release_v050/manifests/bare_stoprules_closedloop_20260919_r1.files.sha256.zst": {
+"size": 43350,
+"sha256": "6e1aa24eddd4487e0b14821acf618cb8fdab00d396d63f0ec77ecab5a4dae854"
+},
+"release_v050/manifests/bare_p1b_persist_20260920_r1.files.sha256.zst": {
+"size": 28873,
+"sha256": "241337a5d6edd7b69f41afcfb7e733b7379b83d5cc3abb64cae2e34a1ef19b36"
+},
+"release_v050/manifests/bare_paper_ablations_20261012_r2.000.files.sha256.zst": {
+"size": 503850,
+"sha256": "9ce473ee9241c5c4ebced54d7fe2e01bf64b16350c7229a2d93ada83a5a8c8eb"
+},
+"release_v050/manifests/t3.bare_redo_und_route_20261007_r1.files.sha256.zst": {
+"size": 293446,
+"sha256": "02f98a35c15cb9866410e7446302ecc65ad4ad86c20c346f1bdcb58dd6b45431"
+},
+"release_v050/manifests/bare_active_osg_e1p1_20261011_r1.001.files.sha256.zst": {
+"size": 134184,
+"sha256": "5cd36c96fa6794e61da481b2e0a4b579be5802cffa159ec8a5a6db8a50f622c3"
+},
+"release_v050/manifests/bare_df2_rawargmax_20260927_r1.files.sha256.zst": {
+"size": 28749,
+"sha256": "38171a1237cbdcce11c228aef4cb9146c63f97fa095bcd616ba53048f12b76e9"
+},
+"release_v050/manifests/bare_e1_full983_20260918_r1.files.sha256.zst": {
+"size": 37423,
+"sha256": "07724f79fb8c9b9a614ff1868080bdb6cfef725ed0de18bb68eab3a6ae270dd5"
+},
+"release_v050/manifests/bare_und_route_ext360_every_20261019_r1.001.files.sha256.zst": {
+"size": 177790,
+"sha256": "4b0444137a3b03120a6d23abab1603fd6ad3ae92789417934717465e483c414b"
+},
+"release_v050/manifests/bare_p17_ruled_override_20260924_r1.files.sha256.zst": {
+"size": 28889,
+"sha256": "5755c509ac1321bc65ccff6baa070920b6bde8156e6fd199a8eaa7a85407db1f"
+},
+"release_v050/manifests/bare_paper_ablations_20261012_r2.001.files.sha256.zst": {
+"size": 231202,
+"sha256": "e9aceca6b924125d653fcabbc8caac3d24d66dfe4bf580cd012e56c7c38ff206"
+},
+"release_v050/manifests/bare_abl_noptv3_half0_20260929_r1.files.sha256.zst": {
+"size": 28151,
+"sha256": "52a2edc8fba5539969dab95a43005086b686dc0729de21d3191b8ad23ce4e2ce"
+},
+"release_v050/manifests/bare_active_osg_conf360_20261012_r1.files.sha256.zst": {
+"size": 175750,
+"sha256": "38d72e802578b7c950b955af1578391b099875682a637ee281297085dff966bb"
+},
+"release_v050/manifests/bare_p5prime_reachable_20260923_r1.files.sha256.zst": {
+"size": 29119,
+"sha256": "06138c23b420aade4c5e370d50bd39009e98b5b5fdb2bd41dff79852fc286d75"
+},
+"release_v050/manifests/bare_h1_holefill_20260926_r1.files.sha256.zst": {
+"size": 25973,
+"sha256": "6826bc4196e08d441fa2da07ea5e53bec709b2b34b5c083708083c21b6bd6913"
+},
+"release_v050/manifests/bare_navfix_rerun_20261005_r1.files.sha256.zst": {
+"size": 214879,
+"sha256": "b361f261668c1238f290a0439d7d66e1c938c5ed48256209dd3f201e59262fc7"
+},
+"release_v050/manifests/bare_redo_train_capture_20261007_r1.001.files.sha256.zst": {
+"size": 130813,
+"sha256": "a340a0aa3a73159b42d3d66cb143042bd03c9dc49a20bd2f63576dbaf04a0d2c"
+},
+"release_v050/manifests/bare_p1c_strict_20260920_r1.files.sha256.zst": {
+"size": 28712,
+"sha256": "6154609264441bb005ba79aba9ebf47deb516e59062575a1b3a18e0eab53917c"
+},
+"release_v050/manifests/bare_redo_train_capture_sup_20261007_r1.files.sha256.zst": {
+"size": 109876,
+"sha256": "dc8d287264a859fee7fa7a3d7edf6d630df0f947ffc470e539a60cb7ce22252e"
+},
+"release_v050/manifests/runtime_staging.files.sha256.zst": {
+"size": 930823,
+"sha256": "2401f4d0eb92df0609de57753f4110999aa36b4d4eb459c6c28ad54daf7c0e8f"
+},
+"release_v050/manifests/t3.bare_und_fixed_abl_ext360_20261019_r1.files.sha256.zst": {
+"size": 80446,
+"sha256": "433060d7772d25e1c0191c97fceb452db0b0c13c557f4157b014e39f06f4a1e8"
+},
+"release_v050/manifests/bare_p1_point_proposals_20260920_r1.files.sha256.zst": {
+"size": 29607,
+"sha256": "07a0a4ed9cfd84f7902678b69eb7643bdcc1f8a7582cc0b6f434f7530f488d27"
+},
+"release_v050/manifests/small_packages.000.files.sha256.zst": {
+"size": 1078828,
+"sha256": "ee8d253ab44b26b694fa5c3d2fe1fb465b941527d6b0f8fe1a8ee7cb0cd69cee"
+},
+"release_v050/manifests/bare_p1d_finetuned_20260921_r1.files.sha256.zst": {
+"size": 28892,
+"sha256": "b58ec94100c1d31cc9dee53ed8a608dc6864d0013dfa702c936a8c54b5fddb42"
+},
+"release_v050/manifests/system_snapshot.txt": {
+"size": 104801,
+"sha256": "e6d8ea507113544bbff903a801e5464ea85b713545acaacb4d1057f2879725b1"
+},
+"release_v050/manifests/bare_und_route_ext360_20261011_r1.000.files.sha256.zst": {
+"size": 304563,
+"sha256": "3d8a61c35199fd2d9e55277cbd8035b7e59ec6bfe506a7c3972c716812002359"
+},
+"release_v050/manifests/bare_redo_und_route_20261007_r1.files.sha256.zst": {
+"size": 92197,
+"sha256": "8c2a730947c51c19e55ff9dbc45b0d4d0836fd1c5491aa9ad29ab0278be80ea6"
+},
+"release_v050/manifests/bare_depthspin_rerun_20261006_r1.files.sha256.zst": {
+"size": 248649,
+"sha256": "6f1f9e0978fcc7090209ed8a27d0affc50cbf73fa727adcb44b77818f2fcb975"
+},
+"release_v050/manifests/bare_e7x_understanding144_20260929_r1.files.sha256.zst": {
+"size": 56099,
+"sha256": "ecbf4e5332470efa06aea905b6fe9b65cb72313ca56ce61bf51364db9f45ca04"
+},
+"release_v050/manifests/bare_redo_head_20261007_r1.files.sha256.zst": {
+"size": 907,
+"sha256": "7cdfc590c20f25ae0134cf0c5cec186267b688cc0889e82e87d9a53e10b28fcc"
+},
+"release_v050/manifests/bare_redo_gt_train_20261007_r1.files.sha256.zst": {
+"size": 229689,
+"sha256": "5b71646e9bb6f156074376f8f1f2dbc0ab7cb6ec91481d629821057344ddc7ca"
+},
+"release_v050/manifests/bare_memfix_capture_train600_20260921_r1.files.sha256.zst": {
+"size": 37516,
+"sha256": "fbf7ffc99819e8bc6db6bd9f346709709059f73c62c26104d3db48483a5f0eb5"
+},
+"release_v050/manifests/bare_m2_goalkeep_heldout_20260926_r1.files.sha256.zst": {
+"size": 13264,
+"sha256": "5792a884d8e94ad6259e690ca61e92d787af71f75216fa7a8ec9b434a39f82e7"
+},
+"release_v050/manifests/bare_p3ff_F8a_half1_20261003_r1.files.sha256.zst": {
+"size": 28608,
+"sha256": "2cd2f471c39cae8da630ab4d56a79ac18aa970e28ea440aaf09daf22552e7f8a"
+},
+"release_v050/manifests/paper_ws_bank_20261012.files.sha256.zst": {
+"size": 49878,
+"sha256": "00f402ef3980e3bde3a1e8150fc2e7de93176232ef0a745f7e164908c29f546b"
+},
+"release_v050/manifests/bare_s1_pointsem_finetune_20260921_r1.files.sha256.zst": {
+"size": 3883,
+"sha256": "c7d73208eef0a179ec78c33ef7d3131256d53245ffe5bea486168aa65f45118d"
+},
+"release_v050/manifests/bare_p5_cloud_frontier_20260922_r1.files.sha256.zst": {
+"size": 29107,
+"sha256": "377496b1945f6a967ad0d42b9d9ac61e787639c70211f49e4ad679011294da95"
+},
+"release_v050/manifests/bare_p18_hybrid_nav_20260924_r1.files.sha256.zst": {
+"size": 28468,
+"sha256": "704e2b6929d674c798b60aa3c19f30859a414dc9638ea9c7080c7a2a2cda3972"
+},
+"release_v050/manifests/bare_redo_train_capture_pts2_20261008_r1.files.sha256.zst": {
+"size": 59653,
+"sha256": "6cfeef8a86a6fbb70d06ce34090f78236ea923595bcfe014301716f6bb72ea1c"
+},
+"release_v050/manifests/bare_p3_seeds_half0_20260929_r1.files.sha256.zst": {
+"size": 58009,
+"sha256": "f1b29d178b35a3e43889dfd6134eb0412065317b4310cbb1b49141468df281cf"
+},
+"release_v050/manifests/bare_und_route_ext360_20261011_r1.001.files.sha256.zst": {
+"size": 275654,
+"sha256": "d2dbce6e1abccfc56feba85a2d339421ae6e886fa607ac310354e85387f89bb6"
+},
+"release_v050/manifests/nav3r_v030_supplement_20260911.files.sha256.zst": {
+"size": 460289,
+"sha256": "ccf0811eeb6941d764e37bf0b18464eb6e1ebdbecb670be1983fd774e254f513"
+},
+"release_v050/manifests/bare_redo_p1_20261007_r1.files.sha256.zst": {
+"size": 122146,
+"sha256": "231a3d49e0ec23a8101c794a15c9dcff6205320d90add97283cffbb96adbaa05"
+},
+"release_v050/manifests/t2.small_packages.000.files.sha256.zst": {
+"size": 195,
+"sha256": "49d90f127528ffe74b3bff28c8eda0c5c4da0d7abbe5161bd3e07423826e88a1"
+},
+"release_v050/manifests/bare_abl_components_half0_20260929_r1.files.sha256.zst": {
+"size": 56131,
+"sha256": "a4b27ce18c9a3e0d20a52401240a378ec3f38658183951c79e7a3b6b8eeb0dc3"
+},
+"release_v050/manifests/bare_p3_memfix_closedloop_20260921_r1.files.sha256.zst": {
+"size": 28717,
+"sha256": "e054df662b5c63d88ebbbf7eadc5814ee360afd742b64c6eb9cd6cd838535ec5"
+},
+"release_v050/manifests/bare_decision_override_20260920_r1.files.sha256.zst": {
+"size": 49140,
+"sha256": "3f37351176495320918f393b35201baa0cd08dba77b21e498d07cbf4d46d7c8b"
+},
+"release_v050/manifests/bare_und_route_ext360_20261011_r1.files.sha256.zst": {
+"size": 178161,
+"sha256": "19ab1feba35cbcb0253b8f15628c754aaeb47feee4831ff1b2ba0953faa263c8"
+},
+"release_v050/manifests/t3.small_packages.000.files.sha256.zst": {
+"size": 282921,
+"sha256": "c08cd0cdb0409bd67c697198cebcb01aac64576e1bf83a68bf4e14669676a742"
+},
+"release_v050/manifests/bare_farext_vftrain_20261016_r1.files.sha256.zst": {
+"size": 17557,
+"sha256": "f18ceb3d0189971277fe8cfd056bb4a13bfed1ef681bf1d66aebd7911b6b728e"
+},
+"release_v050/manifests/bare_p3_memfix_closedloop_half0_20260921_r1.files.sha256.zst": {
+"size": 28218,
+"sha256": "467699fcb104f4ebd8035f25a448f8f15cd2b159e13c1083dfba5010e77dc537"
+},
+"release_v050/manifests/bare_e5x_panel66_20260919_r1.files.sha256.zst": {
+"size": 12759,
+"sha256": "ac378a53b5a8304952fb8b71a7307477a72322cc67d89f64cd11b78757ebe553"
+},
+"release_v050/manifests/bare_understanding_actual_clusters_20261011_r1.files.sha256.zst": {
+"size": 54189,
+"sha256": "0ae439de3d6be0e69fe24ba3e961ce01f675dd392d3d34bc5e08ced0ed9ca189"
+},
+"release_v050/manifests/bare_p6cap_closedloop_20260922_r1.files.sha256.zst": {
+"size": 28770,
+"sha256": "1414e08d4b093c373fe8899d9abf7470d45b745275fc01cb9f0f26891669ac9e"
+},
+"release_v050/manifests/bare_p3mh_M5t09_half1_20261001_r1.files.sha256.zst": {
+"size": 29659,
+"sha256": "dcf8d56367b13361774bb495ca66b9c02f5db7c751c528bf4cab0fbf5faf3cb4"
+},
+"release_v050/manifests/bare_farfill_inflow_20261002_r1.files.sha256.zst": {
+"size": 10936,
+"sha256": "091361c6ec0b02b5b88833041b9b45c8e051f538893422d82da5c96058d96417"
+},
+"release_v050/manifests/physbench_objectnav_direct_vs_bare_scene_priority917_20260915_r1.files.sha256.zst": {
+"size": 266130,
+"sha256": "f4a82073c635a43de7a29b6e96f84c1e3eed06a75113a07fd813cc468a7a7631"
+},
+"release_v050/manifests/bare_redo_train_capture_20261007_r1.files.sha256.zst": {
+"size": 54890,
+"sha256": "a349ecc7abb5393cdb0c4cbc543dbe711874768f813aefb80eba69c918e51825"
+},
+"release_v050/manifests/bare_memhorizon_inflow_val_20261001_r1.files.sha256.zst": {
+"size": 10729,
+"sha256": "b348f56eea40f6f46369d3c190a323e618fb819d58bad3abe916c32d5e944eed"
+}
+},
+"mismatched": []
+}

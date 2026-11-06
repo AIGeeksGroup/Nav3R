@@ -1,0 +1,33 @@
+{
+ "schema": "nav3r-und-abl-active-analysis/v1",
+ "analysis_sha256": "5a912ffa48df8cc9d22a43ce5f1470f3c18d757659a0ba56f780d85713ea4bec",
+ "imported": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/active_redesign_20261012/analyze_active_ref_v1.py",
+ "imported_sha256": "9e5ee745c88d5e1ca67e197ea82295ecb60829a56711aadcc28b2c6d939c1536",
+ "self_test": {
+  "passed": true,
+  "reproduced_primary": {
+   "n": 313,
+   "difference_pp": 3.69,
+   "ci95_pp": [
+    1.67,
+    5.79
+   ],
+   "signflip_p": 0.001085
+  },
+  "published_primary": {
+   "n": 313,
+   "difference_pp": 3.69,
+   "ci95_pp": [
+    1.67,
+    5.79
+   ]
+  },
+  "exact_primary": true,
+  "exact_all_secondaries": true,
+  "n_secondaries": 67,
+  "exact_via_relabel_compare": true,
+  "exact_ws_single_donor": true,
+  "exact_ws_duplicate_donors": true,
+  "holm_test": true
+ }
+}

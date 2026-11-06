@@ -1,0 +1,26 @@
+{
+ "built_by": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/c1000_build_20261011/build_c1000_v1.py",
+ "builder_sha256": "b2d92f9405e559f4a22cda629c8efd588268b72424377e2d5ed29694a2fd1415",
+ "source_package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_closedloop_e1p1_20261008_r1",
+ "copied": {
+  "redo_runner_entry_v1.py": "5ab0be69f676a184f9ca9910af5a0f63eeac14db7388f98f732a1e8ce884a27c",
+  "e1p1_worker_entry_v1.py": "8ae75269c8815686bc6c555ea1651829ae78211161c0eb2fae13b9b159d32df5",
+  "components_e1p1_v1.py": "937705a32e67ebcc23ab2e9916c7f280efac3c0a93cb94f96334ee8d51117086",
+  "components_v1_1.py": "533892f75005269a265f303a50e9f3ee8df4a5fec4fd228ddd0a05a68e488ef7",
+  "p1_proposals.py": "0a40ed5f75aca6f155eda17b9ef6ab27b42c0dfbcb1d1b5a5524e7242ce5a146",
+  "mh_policy_patch.py": "61a0593dd54d7ad310b6af94f7aed94d61a1b4622e553543155a6c0fadd6a15c",
+  "writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+  "selection1000.json": "307ec8e44c2392870d8f9098b4d3de34afc7657184e781331a86b0dad63004a6",
+  "navfix_expected_fp.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+  "depthspin_validate_v1.py": "9e6f738ee5acc8cc1edef2af00dd9ae71c7152ec7fde93eccfd389931d4652f0",
+  "redo_closedloop_validate_e1p1_v1.py": "a01cfa2416ecbf03aba0891c4779f30733112d2fcdeff7212be6ba9f3e3b3e3f",
+  "redo_closedloop_compare_e1p1_v1.py": "15f7784789de3ce65f6cc907155e2652e1a43094371ea9467fc843491c7050ae",
+  "PREREG_E1P1_ADDENDUM_ZH.md": "0ebf5c614c34eae444751dfd16cb0af1e69fd1a596d7536e6d43f6cb087955ba",
+  "PREREG_E1P1_ADDENDUM_DRAFT_ZH.md": "f475d970accb3218b8275c72057fc0c998fb865b6d988f8f119056057f098fb2"
+ },
+ "runner": {
+  "source_sha256": "cc0df67b01e3b2fb7d6fc2a22e57d5533b82e27ca42dcf127117fc77b6de35e0",
+  "patched_sha256": "dd6b3b356325dfe06de90ea67a36dbd486162c281b696b44f4ec454782bf954e"
+ },
+ "addendum_sha256": "d45bbeb6cec94dc49d690356abbbf352f90da56708105764ae23d85edc3d9a52"
+}

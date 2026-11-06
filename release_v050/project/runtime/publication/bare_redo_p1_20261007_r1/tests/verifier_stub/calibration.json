@@ -1,0 +1,49 @@
+{
+ "mtu3d_platt": {
+  "a": 0.35512611596872223,
+  "b": -2.36602645602877,
+  "n_candidates": 1121,
+  "n_positive": 6,
+  "n_decisions": 12,
+  "auroc": 0.9632286995515695,
+  "reliability": [
+   {
+    "lo": 0,
+    "hi": 0.1,
+    "n": 1107,
+    "mean_p": 0.003199813545175967,
+    "frac_pos": 0.0036133694670280035
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 10,
+    "mean_p": 0.14347107724011182,
+    "frac_pos": 0.0
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 4,
+    "mean_p": 0.2557739082722723,
+    "frac_pos": 0.5
+   }
+  ],
+  "logit_quantiles": {
+   "0.05": -17.51446,
+   "0.25": -15.55487,
+   "0.5": -13.68126,
+   "0.75": -11.36976,
+   "0.95": -5.52345
+  },
+  "partition": "training",
+  "alignment_checks": {
+   "step_mismatch": 0,
+   "positive_not_real": 0,
+   "no_label": 0
+  },
+  "rows": "tests/stream_stub_full",
+  "labels": "tests/stub_labels"
+ },
+ "note": "v2: training-partition decisions with a point cloud (M5t09 replay rows) + label v2 positives"
+}

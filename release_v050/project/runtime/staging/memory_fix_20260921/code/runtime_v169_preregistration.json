@@ -1,0 +1,78 @@
+{
+  "schema": "nav3r-v169-selective-poe-preregistration/v1",
+  "date": "2026-08-20",
+  "status": "locked_before_formal_oof_training",
+  "objective": "first establish stable offline evidence that real ZPlusM point-cloud information encoded by frozen PTv3 improves the frozen MTU3D online-action baseline",
+  "architecture": {
+    "point_source": "real-time cumulative ZPlusM reconstruction encoded by frozen PTv3 and frozen fold-specific v140",
+    "fusion_scope": "rerank only candidates in the exact frozen-MTU3D selected object/frontier class",
+    "fusion_rule": "active-class log-probability product-of-experts with a bounded candidate-local learned correction",
+    "reliability": "decision-level hard rescue-harm gate with exact abstention",
+    "gate_target": "whether the frozen-v140 PoE anchor rescues the frozen MTU3D online action; never the evolving expert",
+    "frozen_modules": ["ZPlusM", "PTv3", "v140", "MTU3D", "v132 task adapter"],
+    "trainable_modules": ["candidate-local context reader", "bounded expert correction", "hard advantage gate", "evidence scale"],
+    "ptv3_zero_contract": "exact bitwise frozen MTU3D baseline",
+    "decision_contract": "MTU3D decision logits are never modified",
+    "goal_coordinates_used": false
+  },
+  "data_protocol": {
+    "dataset": "official HM3D train teacher cache only",
+    "scene_count": 145,
+    "folds": 5,
+    "seeds": [42, 123, 777],
+    "external_oof": true,
+    "fold_specific_sources": ["v132", "v140", "v169"],
+    "maximum_decisions_per_scene": 96,
+    "development_split_touched": false,
+    "formal_validation_touched": false,
+    "checkpoint_selection": "inner-selection online-action rescue-minus-harm with baseline preservation",
+    "external_fold_used_for_selection": false
+  },
+  "training": {
+    "steps": 6000,
+    "selection_interval": 500,
+    "bridge_learning_rate": 0.0002,
+    "gate_learning_rate": 0.001,
+    "ranking_weight": 0.25,
+    "expert_loss_weight": 1.0,
+    "advantage_gate_weight": 1.0,
+    "causal_hard_negative_weight": 0.5,
+    "control_abstention_weight": 0.1,
+    "baseline_preservation_weight": 1.0,
+    "rescue_weight": 1.0,
+    "gate_sparsity_weight": 0.01,
+    "decision_wrong_abstention_weight": 1.0,
+    "causal_hard_negative_margin": 0.05,
+    "raw_gate_warmup_steps": 0,
+    "multi_positive_ground_loss": "listwise"
+  },
+  "causal_controls": [
+    "coordinate_shuffle",
+    "candidate_binding_shuffle",
+    "wrong_scene",
+    "ptv3_backbone_zero"
+  ],
+  "final_gate": {
+    "all_15_seed_fold_reports_present": true,
+    "every_seed_correct_above_baseline": true,
+    "every_seed_correct_above_coordinate": true,
+    "minimum_mean_correct_gain_over_baseline": 0.01,
+    "minimum_mean_correct_gain_over_coordinate": 0.01,
+    "correct_baseline_scene_cluster_bootstrap_ci95_low_above": 0.0,
+    "correct_coordinate_scene_cluster_bootstrap_ci95_low_above": 0.0,
+    "rescue_exceeds_harm": true,
+    "minimum_coordinate_action_change_rate": 0.02,
+    "correct_gate_activation_rate_range": [0.005, 0.25],
+    "minimum_wrong_decision_prediction_preservation": 0.95,
+    "decision_logits_exact_baseline_all_conditions": true,
+    "ptv3_zero_exact_baseline_every_record": true
+  },
+  "next_stage_rule": "ObjectNav online testing is forbidden unless every offline final gate passes",
+  "gpu_policy": "use GPU4,5,6,7 only; run independent seed-fold jobs concurrently without changing preregistered hyperparameters",
+  "code_sha256": {
+    "nav3r/integration/mtu3d_ptv3_selective_poe_v169.py": "c0ded30bfba0bff59f96d7ef0b6e59dae0ee16c76b813b289ad19b1375a2a5c9",
+    "scripts/train_mtu3d_ptv3_pretrained_ranker_fusion_v44.py": "feb42cfff8f47cc160e5a6be13fe668c4a6aaf5c762c14bdbccca55f7f0d692e",
+    "scripts/launch_objectnav_v169_selective_poe_oof_pipeline_h100.sh": "1333f072e5c316ca664c42736637f4d6a23cf3756f9bf919d878a941f93f76d0",
+    "scripts/aggregate_objectnav_v169_selective_poe_oof.py": "9be5d23e856eb6e9c94d110e02b0116bf5d0d36a3ea2ed786150f554ffdfd9fe"
+  }
+}

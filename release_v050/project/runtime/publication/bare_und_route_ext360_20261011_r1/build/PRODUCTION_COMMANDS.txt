@@ -1,0 +1,29 @@
+EXT360 production command sequence (NOT launched by the builder; lead launches after review).  2026-10-11.
+Prereg: prereg/PREREG_UND_FIXEDSTATE_EXT360_ZH.md (sha256 9e30fa8a...).  Selection: selection360.json.
+
+R=/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime
+K=$R/publication/bare_und_route_ext360_20261011_r1
+H=$R/publication/bare_understanding_actual_clusters_ext360_20261011_r1
+PYH=$R/physbench_envs/envs/physbench-objectnav-habitat39/bin/python      # route scheduler / habitat
+PYM=$R/physbench_envs/envs/physbench-objectnav-mtu3d/bin/python          # replay / scoring / audit
+
+0. pre-checks (configs must name selection360.json; 90 chunks of 4; no runs/ yet):
+   cd $K && $PYH -B run_und_capture_v1_2.py plan | head -5
+   python3 -c "import json;c=json.load(open('$K/package_config_v1_2.json'));print(c['selection_file'],c['max_point_jobs_per_gpu'],c['other_window_s'])"
+   nvidia-smi --query-gpu=index,memory.free --format=csv,noheader     # habitat only on 4/6/7 (GPU5 cap 0)
+
+1. route capture (habitat; GPUs 4/6/7; per job ~11 GiB, budget 12500 MiB + 2560 margin vs other users' 1800 s peak):
+   cd $K && (PYTHONDONTWRITEBYTECODE=1 setsid nohup $PYH -B run_und_capture_v1_2.py schedule --arms und_route > scheduler_v1_2.log 2>&1 < /dev/null &)
+   caps: package_config_v1_2.json max_point_jobs_per_gpu {"4":6,"5":0,"6":6,"7":6} (re-read every 30 s; edit to throttle;
+   touch STOP_REQUEST to stop launching).  Status: scheduler_status.json; per chunk runs/und_route_chunkNNNN_gG/completion.json.
+   Repair of a post-failed run: $PYH -B run_und_capture_v1_2.py repair --gpu {4|6|7}
+
+2. replay + validation + scoring (GPU5 only, pure PTv3/torch; ~2.2 GiB per shard, needs >= 4200 MiB x nshards free):
+   cd $H && (PYTHONDONTWRITEBYTECODE=1 setsid nohup $PYM -B run_pipeline.py --route ext360 --nshards 8 > pipeline.log 2>&1 < /dev/null &)
+   -> panel.json (+panel_meta.json), replay_smoke_r1/ (3 ids), replay_full_r1/shard00..07 + merged/, smoke_/full_validation.json,
+      scores_actual_r1/{state_scores.jsonl,summary.json,point_sets/}; status.json
+
+3. independent audit + figures (CPU):
+   cd $H && $PYM -B audit_and_render.py --scores scores_actual_r1 --replay replay_full_r1/merged --out delivery_r1 --expect-scenes 36
+
+Primary endpoint (prereg s.5): scores_actual_r1/summary.json radii["0.1"]["category"]["overlap"] (difference, ci95).

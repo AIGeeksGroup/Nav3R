@@ -1,0 +1,20 @@
+{
+ "schema": "nav3r-und-readout-components-e1p1/v1",
+ "status": "FINAL",
+ "note": "final no-head arm config (lead: theta_q 0.6, persist 2, train-only selection by build-p1); copy to components_e1p1.json after sign-off",
+ "base_components": {
+  "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_readout_20261007_r1/components.json",
+  "sha256": "e9884f0924e8541f14c6882f09da210349f096bb92a35bd171ed33d2bd02186b"
+ },
+ "p1_e1": {
+  "theta_q": 0.6,
+  "persist": 2,
+  "persist_radius_m": 1.0,
+  "min_decision_index": 4,
+  "rule_d": false,
+  "source": {
+   "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/theta_q_e1p1.json",
+   "sha256": "e0cfa97785bf12e1dac91fddad6ceefbcd3493a963eb23fd1d38e50daeb190f9"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "baseline": {
+  "passed": true,
+  "detail": "exit codes 0,0; identical numbers across runs: True"
+ },
+ "old_paper": {
+  "passed": true,
+  "detail": "1 string flagged, about 309--315: True"
+ },
+ "older_paper": {
+  "passed": true,
+  "detail": "7 strings flagged, all about 31.2, 61.1 or 309--315: True"
+ },
+ "paper_digit": {
+  "passed": true,
+  "detail": "exit 1"
+ },
+ "paper_text": {
+  "passed": true,
+  "detail": "exit 1"
+ },
+ "nav_episode": {
+  "passed": true,
+  "detail": "exit 1; missing 12, frozen 30"
+ },
+ "fixed_state": {
+  "passed": true,
+  "detail": "exit 1; missing 8, frozen 30"
+ },
+ "active_state": {
+  "passed": true,
+  "detail": "exit 1; missing 10, frozen 30"
+ },
+ "manifest": {
+  "passed": true,
+  "detail": "exit 1"
+ }
+}

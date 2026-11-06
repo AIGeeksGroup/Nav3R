@@ -1,0 +1,393 @@
+{
+  "schema": "nav3r-release-closure-roots/v4",
+  "paper_version": "v049",
+  "base": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814",
+  "note": "Paths are relative to base. Each group maps a part of the paper to the directories that produced it. Bulk output trees are summarised, not listed; see BULK_DIR_NAMES in build_file_closure.py.",
+  "runtime_trace": {
+    "code_root": "runtime/staging/memory_fix_20260921/code",
+    "entries": [
+      "scripts/mtu3d_objectnav_worker.py",
+      "scripts/run_mtu3d_objectnav_ab.py"
+    ],
+    "search_dirs": [
+      ".",
+      "scripts",
+      "third_party/MTU3D",
+      "third_party/MTU3D/hm3d-online"
+    ]
+  },
+  "groups": {
+    "deployed_runtime": {
+      "paper": "Method III-D..III-F; every Nav3R run",
+      "roots": [
+        "runtime/staging/memory_fix_20260921/code"
+      ]
+    },
+    "nav_main": {
+      "paper": "Table III, navigation results text, admission statistics",
+      "roots": [
+        "runtime/publication/bare_redo_closedloop_20261007_r1",
+        "runtime/publication/bare_redo_closedloop_e1p1_20261008_r1",
+        "runtime/publication/bare_redo_closedloop_c1000_E1_20261011_r1",
+        "runtime/publication/bare_redo_closedloop_c1000_e1p1_20261011_r1",
+        "runtime/publication/c1000_build_20261011",
+        "runtime/publication/paper_tables_20261012"
+      ]
+    },
+    "nav_ablations": {
+      "paper": "Tables IV-VI, navigation columns",
+      "roots": [
+        "runtime/publication/bare_paper_ablations_20261012_r2",
+        "runtime/publication/paper_abl_build_20261012",
+        "runtime/publication/paper_ws_bank_build_20261012"
+      ]
+    },
+    "und_fixed": {
+      "paper": "Table I fixed trajectory, development panel +2.39, single-instance read-out -3.93",
+      "roots": [
+        "runtime/publication/bare_und_route_ext360_20261011_r1",
+        "runtime/publication/bare_understanding_actual_clusters_ext360_20261011_r1",
+        "runtime/publication/bare_understanding_actual_clusters_20261011_r1",
+        "runtime/publication/bare_redo_und_route_20261007_r1",
+        "runtime/publication/bare_redo_und_readout_20261007_r1",
+        "runtime/publication/und_ext_prereg_20261011",
+        "runtime/publication/und_ext_report_20261012"
+      ]
+    },
+    "und_active": {
+      "paper": "Table I active exploration, read-outs -10.6 and +1.39",
+      "roots": [
+        "runtime/publication/bare_active_osg_conf360_20261012_r1",
+        "runtime/publication/active_redesign_20261012",
+        "runtime/publication/bare_active_osg_ext360_20261011_r1",
+        "runtime/publication/bare_active_osg_e1p1_20261011_r1"
+      ]
+    },
+    "und_ablations": {
+      "paper": "Tables IV-V, understanding columns",
+      "roots": [
+        "runtime/publication/bare_und_fixed_abl_ext360_20261019_r1",
+        "runtime/publication/bare_und_route_ext360_every_20261019_r1",
+        "runtime/publication/bare_und_ext360_rawframes_20261019_r1",
+        "runtime/publication/bare_active_und_abl_conf360_20261019_r1",
+        "runtime/publication/und_abl_prereg_20261019",
+        "runtime/publication/und_abl_build_20261019"
+      ]
+    },
+    "training": {
+      "paper": "Experimental setup: Training (point branch, memory policy, stopping parameters)",
+      "roots": [
+        "runtime/publication/bare_redo_train_capture_20261007_r1",
+        "runtime/publication/bare_redo_train_capture_sup_20261007_r1",
+        "runtime/publication/bare_redo_gt_train_20261007_r1",
+        "runtime/publication/bare_redo_p1_20261007_r1",
+        "runtime/publication/bare_redo_m5select_20261007_r1",
+        "runtime/publication/bare_redo_confirm_select_20261007_r1"
+      ]
+    }
+  },
+  "dependency_files": [
+    {
+      "path": "runtime/publication/bare_r2_pointwise_semantics_20260920_r1/runs/pointsem_v2_prelim/best_pointsem.pt",
+      "group": "training",
+      "role": "point-head initialisation of the S1 fine-tune (--head-init); trained on the S2 training scenes"
+    },
+    {
+      "path": "runtime/publication/bare_r2_pointwise_semantics_20260920_r1/r2_train_pointsem_v2.py",
+      "group": "training",
+      "role": "trains the initial point head"
+    },
+    {
+      "path": "runtime/publication/bare_r2_pointwise_semantics_20260920_r1/r2_encode_clouds_v2.py",
+      "group": "training",
+      "role": "feature encoding for the initial point head"
+    },
+    {
+      "path": "runtime/publication/bare_r2_pointwise_semantics_20260920_r1/r1_train_verifier_v1.py",
+      "group": "training",
+      "role": "verifier trainer, sha-pinned source of the copy in bare_redo_p1"
+    },
+    {
+      "path": "runtime/publication/bare_r2_pointwise_semantics_20260920_r1/r1_calibrate_proposals_v1.py",
+      "group": "training",
+      "role": "calibration, sha-pinned source"
+    },
+    {
+      "path": "runtime/publication/bare_r2_pointwise_semantics_20260920_r1/PREREG_R1R2_ZH.md",
+      "group": "training",
+      "role": "preregistration of the initial head"
+    },
+    {
+      "path": "runtime/publication/bare_s1_pointsem_finetune_20260921_r1/s1_finetune_pointsem_v1.py",
+      "group": "training",
+      "role": "S1 trainer, sha-pinned source of the copy in bare_redo_p1"
+    },
+    {
+      "path": "runtime/ptv3/bare_v182b_scene_split_S2_20260919.json",
+      "group": "training",
+      "role": "train-scene split 101/20/24 used by the point branch, verifier and M5 selection"
+    },
+    {
+      "path": "runtime/publication/bare_train_semantic_labels_20260920_r1/scene_root/hm3d_annotated_train_basis.scene_dataset_config.json",
+      "group": "training",
+      "role": "HM3D semantic scene config for training labels"
+    },
+    {
+      "path": "runtime/publication/bare_memhorizon_20261001_r1/mh_policy_patch.py",
+      "group": "training",
+      "role": "M5 policy, sha-pinned source"
+    },
+    {
+      "path": "runtime/publication/bare_memhorizon_20261001_r1/mh_replay_v3.py",
+      "group": "training",
+      "role": "M5 replay, sha-pinned source"
+    },
+    {
+      "path": "runtime/publication/bare_memhorizon_20261001_r1/mh_eval_v1.py",
+      "group": "training",
+      "role": "M5 evaluation, sha-pinned source"
+    },
+    {
+      "path": "runtime/publication/bare_memhorizon_20261001_r1/PREREG_MEMHORIZON_ZH.md",
+      "group": "training",
+      "role": "M5 preregistration"
+    },
+    {
+      "path": "runtime/publication/bare_memhorizon_inflow_20261001_r1/panel_identities_ta.json",
+      "group": "training",
+      "role": "train panel of the M5 selection"
+    },
+    {
+      "path": "runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+      "group": "deployed_runtime",
+      "role": "instantiates the point pipeline; its write is disabled"
+    },
+    {
+      "path": "runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+      "group": "deployed_runtime",
+      "role": "adapter provenance, sha-pinned"
+    },
+    {
+      "path": "runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json",
+      "group": "deployed_runtime",
+      "role": "provenance required at start-up"
+    },
+    {
+      "path": "runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+      "group": "deployed_runtime",
+      "role": "provenance required at start-up, sha-pinned"
+    },
+    {
+      "path": "runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+      "group": "deployed_runtime",
+      "role": "provenance required at start-up, sha-pinned"
+    },
+    {
+      "path": "runtime/publication/bare_depthspin_rerun_20261006_r1/package_config.json",
+      "group": "nav_main",
+      "role": "template read when building the closed-loop packages"
+    },
+    {
+      "path": "runtime/publication/bare_depthspin_rerun_20261006_r1/arms_depthspin.json",
+      "group": "nav_main",
+      "role": "arm definitions the packages derive from"
+    },
+    {
+      "path": "runtime/publication/bare_depthspin_rerun_20261006_r1/p1_proposals.py",
+      "group": "nav_main",
+      "role": "sha-pinned source of p1_proposals.py"
+    },
+    {
+      "path": "runtime/publication/bare_e5x_panel66_20260919_r1/package_config.json",
+      "group": "nav_ablations",
+      "role": "E5X_CFG read by run_paper_ablations_v1.py"
+    },
+    {
+      "path": "runtime/publication/bare_e5x_panel66_20260919_r1/writeoff_control.py",
+      "group": "nav_ablations",
+      "role": "source of writeoff_control.py"
+    },
+    {
+      "path": "runtime/publication/bare_analysis4_stop_rules_offline_20260919_r1/params_half0.json",
+      "group": "nav_main",
+      "role": "defines the half0/half1 episode split reported in the text; sha-pinned"
+    },
+    {
+      "path": "runtime/publication/paper_ws_bank_20261012/ws_catalog.json",
+      "group": "nav_ablations",
+      "role": "wrong-scene donor catalogue (episodes, maps, sha); the maps themselves stay out"
+    },
+    {
+      "path": "runtime/publication/bare_e1_full983_20260918_r1/selection983.json",
+      "group": "nav_main",
+      "role": "lineage of the validation episode list"
+    },
+    {
+      "path": "runtime/publication/bare_navfix_rerun_20261005_r1/selection1000.json",
+      "group": "nav_main",
+      "role": "1000-episode list; input of the EXT360 selection"
+    },
+    {
+      "path": "runtime/publication/bare_e7_understanding36_20260918_r3/selection36.json",
+      "group": "und_fixed",
+      "role": "development panel selection, part 1"
+    },
+    {
+      "path": "runtime/publication/bare_e7x_understanding144_20260929_r1/selection144.json",
+      "group": "und_fixed",
+      "role": "development panel selection, part 2"
+    },
+    {
+      "path": "runtime/publication/bare_e7x_understanding144_20260929_r1/package_config.json",
+      "group": "und_fixed",
+      "role": "template read by run_und_capture"
+    },
+    {
+      "path": "runtime/publication/bare_paper_metrics_20260929_r1/make_e7x_package.py",
+      "group": "und_fixed",
+      "role": "selection rule reused by make_selection360"
+    },
+    {
+      "path": "runtime/publication/bare_understanding_point_overlap_20261011_r1/score_points.py",
+      "group": "und_fixed",
+      "role": "reference-surface scorer used by both understanding experiments"
+    },
+    {
+      "path": "runtime/publication/bare_understanding_aabb_fix_e1p1_20261009_r1/cluster_diagnosis_r1/replay_clusters.py",
+      "group": "und_fixed",
+      "role": "cluster instrument"
+    },
+    {
+      "path": "runtime/publication/bare_understanding_iou_e1p1_20261009_r1/extract_gt_boxes.py",
+      "group": "und_fixed",
+      "role": "generates the GT boxes"
+    },
+    {
+      "path": "runtime/publication/bare_understanding_iou_e1p1_20261009_r1/gt_boxes_glb_v3",
+      "group": "und_fixed",
+      "role": "GT boxes (HM3D-derived; regenerate, do not redistribute)"
+    },
+    {
+      "path": "runtime/publication/physbench_understanding_long_history_v2_20260915_r1/source",
+      "group": "und_fixed",
+      "role": "semantic support and evaluation sources"
+    },
+    {
+      "path": "runtime/publication/physbench_understanding_long_history_v2_20260915_r1/overlay",
+      "group": "und_fixed",
+      "role": "semantic support overlay"
+    },
+    {
+      "path": "runtime/publication/physbench_understanding_long_history_v2_20260915_r1/assets/evaluation_scene_root",
+      "group": "und_fixed",
+      "role": "validation semantic scene configs (HM3D-Semantics derived; regenerate, do not redistribute)"
+    },
+    {
+      "path": "runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt",
+      "group": "training",
+      "role": "identity head used only as the rule-D proxy inside the M5 retention selection; not loaded by Nav3R at run time"
+    },
+    {
+      "path": "runtime/publication/bare_redo_head_20261007_r1/dec_override/dec_override_calibration_v2.json",
+      "group": "training",
+      "role": "theta_D of the rule-D proxy in the M5 selection"
+    },
+    {
+      "path": "runtime/publication/bare_redo_head_20261007_r1/strict_median_runs_v2_detail.json",
+      "group": "training",
+      "role": "median-seed choice of that head"
+    },
+    {
+      "path": "runtime/publication/bare_depthspin_rerun_20261006_r1/f3_head_infer.py",
+      "group": "training",
+      "role": "head inference, sha-pinned by m5_common_v2.py"
+    },
+    {
+      "path": "runtime/publication/bare_understanding_actual_clusters_20261011_r1/panel.json",
+      "group": "und_fixed",
+      "role": "development panel definition, input of the EXT360 read-out"
+    },
+    {
+      "path": "runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt",
+      "group": "deployed_runtime",
+      "role": "FINAL WEIGHTS: PTv3 backbone (fine-tuned from Sonata)"
+    },
+    {
+      "path": "runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt",
+      "group": "deployed_runtime",
+      "role": "FINAL WEIGHTS: point-wise goal head"
+    },
+    {
+      "path": "runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt",
+      "group": "deployed_runtime",
+      "role": "FINAL WEIGHTS: cluster verifier"
+    },
+    {
+      "path": "runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json",
+      "group": "deployed_runtime",
+      "role": "FINAL: Platt calibration"
+    },
+    {
+      "path": "runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/theta_q_e1p1.json",
+      "group": "deployed_runtime",
+      "role": "FINAL: gate threshold and persistence selection"
+    },
+    {
+      "path": "runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/theta_q.json",
+      "group": "training",
+      "role": "theta_q selection with the rule-D proxy"
+    },
+    {
+      "path": "runtime/publication/bare_redo_m5select_20261007_r1/runs/mh_eval_v2_3.json",
+      "group": "training",
+      "role": "retention policy selection result"
+    }
+  ],
+  "external_classes": [
+    {
+      "class": "external_dataset",
+      "regex": "^runtime/(objectnav_hm3d_v2/data|habitat/data)|^runtime/publication/physbench_understanding_semantic36_4h_20260914/assets",
+      "action": "obtained by the reproducer (HM3D, HM3D-Semantics, ObjectNav-HM3D v2)"
+    },
+    {
+      "class": "external_weights",
+      "regex": "^runtime/(ptv3/checkpoints|ptv3/sonata|mtu3d|fastsam|mvsplat|zplusm)",
+      "action": "third party; link and sha in REPRODUCE"
+    },
+    {
+      "class": "environment",
+      "regex": "^runtime/physbench_envs|^runtime$|^runtime/publication$|^runtime/staging",
+      "action": "environment or workspace root; rebuilt from the environment lists"
+    },
+    {
+      "class": "not_a_path",
+      "regex": "DEPLOYED_PREP|/source:$",
+      "action": "text that only looks like a path"
+    },
+    {
+      "class": "run_output",
+      "regex": "/(runs|arms|rollout|ref_scores|ref_scores_r1|replay_full_r1|out|rescore_dev|paired_scoring_r2|scores_actual_r[12]|frames_r1|frames_every_r1|gt_clouds|clouds|prepared_train[a-z0-9_]*|smoke[a-z0-9_]*)(/|$)",
+      "action": "generated output; covered by the results bundle or regenerated"
+    },
+    {
+      "class": "wrong_scene_maps",
+      "regex": "^runtime/publication/paper_ws_bank_20261012",
+      "action": "HM3D-derived maps; rebuilt by build_ws_bank_v1.py from ws_catalog.json"
+    },
+    {
+      "class": "lineage_record",
+      "regex": "^runtime/publication/physbench_(active|understanding|intermediate|objectnav)_|^runtime/objectnav_hm3d_v2/(bare_onpolicy|online_candidate)|^runtime/ptv3/bare_v182b_R0_L0|^runtime/publication/bare_e1_full983_20260918_r1/(preregistration|scheduler_status)|^runtime/publication/bare_depthspin_rerun_20261006_r1/(mh_policy_patch|selection1000)|^runtime/publication/bare_frame_program",
+      "action": "provenance string inside a frozen record; not read at run time"
+    },
+    {
+      "class": "not_used_by_paper_arms",
+      "regex": "^runtime/publication/(bare_redo_head_20261007_r1|bare_f3_input_fusion_20260919_r1|bare_s1_pointsem_finetune_20260921_r1)",
+      "action": "configured for arms outside the paper, or the old-S1 gate baseline; private archive only"
+    },
+    {
+      "class": "package_reference",
+      "regex": "^runtime/publication/[A-Za-z0-9_]+$",
+      "action": "directory named as a whole; the files actually used are listed individually"
+    }
+  ]
+}

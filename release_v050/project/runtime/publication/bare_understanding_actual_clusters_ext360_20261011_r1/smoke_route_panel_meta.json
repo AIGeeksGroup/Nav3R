@@ -1,0 +1,51 @@
+{
+ "schema": "nav3r-und-ext360-panel-meta/v1",
+ "route": {
+  "name": "smoke_old",
+  "route": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1",
+  "selection": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/selection_smoke_old.json",
+  "selection_sha256": "2d864098ed177f60177407f5a57d198c5f730e650df5ac88763af907781eea2e",
+  "selection_config_pin": "2d864098ed177f60177407f5a57d198c5f730e650df5ac88763af907781eea2e",
+  "runs": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/smoke_runs/*"
+ },
+ "selection_episodes": 4,
+ "complete_episodes": 4,
+ "missing_identities": [],
+ "states": 16,
+ "visible_states": 10,
+ "observed_states": 10,
+ "scenes": 1,
+ "episodes_with_states": 4,
+ "stages": {
+  "early": 8,
+  "middle": 8
+ },
+ "categories": {
+  "bed": 4,
+  "sofa": 4,
+  "chair": 4,
+  "plant": 4
+ },
+ "subsets": {
+  "e7x": 16
+ },
+ "run_resolution": {
+  "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/smoke_runs/smoke_old4_formal_g6": {
+   "source": "completion",
+   "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_20261011_r1/smoke_runs/smoke_old4_formal_g6/completion.json",
+   "label_subdir": "semantic_evaluation_v3_2",
+   "gt_subdir": "gt_clouds_v2_1",
+   "post_version": null,
+   "sha256": "f22e243fc8f93ce3b87513144c32be5c087e288e3a8ba551a0a0a53fb581649d",
+   "n_post_files": 0,
+   "label_schema": "v3.2",
+   "labeler_sha256": "046d4124c658b7ad11d42bdf4702c333f5c2523fc5ad7cf2ad334c263cbf96ea",
+   "gt_exporter_sha256": "e79c818cd5e04bb6658f4929b532b3fc29444b96fd29d6a58779a2c822499527",
+   "gt_schema": "nav3r-und-gt-cloud/v2.1-done",
+   "paired_rows_sha256": "84e76ae19d1f9fb6bc6199eba5c2fa58f3d806867bca9273e37aec8543913463"
+  }
+ },
+ "seconds": 0.1,
+ "rule": "every label-slot state (first natural decision per 50-action slot, v2 select_rows) of every complete episode; fields = iou_e1p1 prepare_panel.py",
+ "panel_sha256": "d77fcd2efbfc0c3689c21675546506c393d80e113fb2328741112d8d0bb8e3ec"
+}

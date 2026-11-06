@@ -1,0 +1,116 @@
+{
+ "passed": false,
+ "tests": {
+  "pins_and_nav_config": {
+   "passed": true,
+   "seconds": 0.01,
+   "detail": {
+    "nav_arms": [
+     "abl_coord",
+     "abl_everyobs",
+     "abl_fshuf",
+     "abl_nogate",
+     "abl_ptv3zero",
+     "abl_raw",
+     "abl_ws1",
+     "abl_ws2",
+     "abl_ws3"
+    ],
+    "priority": [
+     "abl_raw",
+     "abl_ws1",
+     "abl_coord",
+     "abl_nogate",
+     "abl_ptv3zero",
+     "abl_fshuf",
+     "abl_everyobs",
+     "abl_ws2",
+     "abl_ws3"
+    ]
+   }
+  },
+  "verbatim_extraction": {
+   "passed": true,
+   "seconds": 0.21,
+   "detail": {
+    "raw_patch_old_sha": [
+     "d75453bf4f9b4e3b",
+     "e83300bffcbafb9d"
+    ],
+    "nav_block_lines": 76
+   }
+  },
+  "feature_controls": {
+   "passed": true,
+   "seconds": 1.37,
+   "detail": {
+    "ptv3_zero": true,
+    "feature_shuffle": true,
+    "none": true
+   }
+  },
+  "coordinate_control": {
+   "passed": true,
+   "seconds": 0.19,
+   "detail": {
+    "changed_fraction": 1.0
+   }
+  },
+  "raw_map_patch_and_protection": {
+   "passed": true,
+   "seconds": 1.37,
+   "detail": {
+    "protected": 286
+   }
+  },
+  "protect_update_equivalence": {
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/tests/test_cpu_abl.py\", line 22, in test\n    out = fn(); RES[fn.__name__] = dict(passed=True, seconds=round(time.time() - t0, 2), detail=out)\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/tests/test_cpu_abl.py\", line 131, in protect_update_equivalence\n    ns = A.load_raw_namespace(spec)\n  File \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_fixed_abl_ext360_20261019_r1/abl_common.py\", line 195, in load_raw_namespace\n    assert {k: v for k, v in memory_policy.items() if k != 'name'} == mh.POLICY_SPECS[memory_policy['name']]\nAssertionError\n"
+  },
+  "wrong_scene_donors": {
+   "passed": true,
+   "seconds": 0.07,
+   "detail": {
+    "1": {
+     "donor_identity": "54ae3ef212d5b682b91964d3872d7d95cef10ec7cf96c619a2000de64fbb1222",
+     "donor_scene": "u9rPN5cHWBg",
+     "donor_decision": 6,
+     "n_points": 131072,
+     "current_decision": 99
+    },
+    "2": {
+     "donor_identity": "93cc07068f92cf718b37c580c0be0b13b9c0b93c31d55f178ba589f0944f0000",
+     "donor_scene": "92vYG1q49FY",
+     "donor_decision": 6,
+     "n_points": 131072,
+     "current_decision": 99
+    },
+    "3": {
+     "donor_identity": "832d13517db619fb161ecbaeeec430724508bfba724d43b480b09fc8b8d06c0a",
+     "donor_scene": "ooq3SnvC79d",
+     "donor_decision": 6,
+     "n_points": 131072,
+     "current_decision": 99
+    }
+   }
+  },
+  "nogate_proposer_cpu": {
+   "passed": true,
+   "seconds": 0.76,
+   "detail": {
+    "reason": "no_cluster",
+    "n_proposals": 0
+   }
+  },
+  "encode_decision_rule_capture": {
+   "passed": true,
+   "seconds": 13.83,
+   "detail": {
+    "episodes": 24,
+    "decisions": 192,
+    "reused_cache_decisions": 5,
+    "full": false
+   }
+  }
+ }
+}

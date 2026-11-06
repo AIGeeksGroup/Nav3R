@@ -1,0 +1,548 @@
+"""UND route scheduler (2026-10-07, build-und; reports/redo_20261007/recipes/recipe_und.md R1-R3, PLAN_REDO_ZH.md s.4).
+= run_redo_capture_v1.py (bare_redo_train_capture_20261007_r1, sha b705237f...) adapted for the single-run understanding
+route on the SAME 180 val identities as E7 (val-36 + E7X-144, selection180.json, manifest order, chunks of 4, no shuffle):
+  * navigation: bare-driven write-disabled nav3r_zplusm_mtu3d (trajectory == bare MTU3D asserted per decision), fixed
+    protocol (depthspin + navmesh re-bake + BFIX a+b + C0), runner = und_runner_entry_v1.py (v2 long-history row per
+    natural decision), worker = und_capture_worker_entry_v1.py (inflow + transaction sidecars + head caches + E7 exports);
+    split=val, TEACH off (NAV3R_TEACHER_PATH is never set), no --capture-training-root;
+  * per shard, after navigation, on the same GPU: label_v3.py (semantic GT, slot states) then gt_cloud_v2.py (GT clouds,
+    slot states); CPU validation; then (formal runs only, config und.delete_observed_frames_after_label) observed_frames/
+    is deleted (the manifest with pose + sha256 of every frame stays) and the semantic_support files of non-slot
+    decisions are pruned (sha manifest kept);
+  * scheduling = run_redo_capture_v1 (budget against the other users' recent peak, OOM re-queue of missing indices only).
+Modes: setup --arms-json A [--caps c4,c5,c6,c7] | plan | smoke --arm A --gpu G --indices i[,j] [--kind smoke64|formal]
+       | schedule --arms A | shard (internal) | post --run RUN --gpu G (re-run label/GT/validate on one run) | audit."""
+import argparse, collections, hashlib, json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+P = Path(__file__).resolve().parent; R = P.parents[1]
+E5X_CFG = R / 'publication/bare_e5x_panel66_20260919_r1/package_config.json'
+CODE = R / 'staging/memory_fix_20260921/code'
+V2 = R / 'publication/physbench_understanding_long_history_v2_20260915_r1'
+E7X_CFG = R / 'publication/bare_e7x_understanding144_20260929_r1/package_config.json'
+SEM_ROOT = V2 / 'assets/evaluation_scene_root'
+SEM_CONFIG = SEM_ROOT / 'hm3d_annotated_val_basis.scene_dataset_config.json'
+NAV_SCENE_ROOT = R / 'habitat/data/scene_datasets/hm3d/val'
+DRIVER_PY = R / 'physbench_envs/envs/physbench-objectnav-habitat39/bin/python'
+NAVFIX = {"agent_height": 1.41, "agent_radius": 0.17, "agent_max_climb": 0.1, "cell_height": 0.05}
+CHUNK = 4
+SHM = Path('/dev/shm/nav3r_und_route_20261007')
+PKG_FILES = ('und_runner_entry_v1.py', 'und_capture_worker_entry_v1.py', 'und_support.py', 'writeoff_control.py', 'label_v3.py',
+             'gt_cloud_v2.py', 'selection180.json', 'expected_fp_val36.json')
+CODE_FILES = ('scripts/mtu3d_objectnav_worker.py', 'scripts/run_mtu3d_objectnav_ab.py', 'scripts/run_objectnav_v26_eval_h100.sh',
+              'nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py', 'nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py',
+              'nav3r/integration/objectnav_shared_counterfactual_v152.py', 'nav3r/navigation/mtu3d_objectnav.py',
+              'third_party/MTU3D/hm3d-online/data_utils.py', 'third_party/MTU3D/hm3d-online/merge_utils.py')
+V2_PINS = ('source/long_history_support.py', 'overlay/paired_support.py', 'source/evaluate_long_history.py', 'source/prepare_and_probe_semantics.py')
+AUDIT_INVARIANTS = ('task_adapter_absent', 'baseline_ground_exact_native', 'baseline_decision_exact_native', 'write_disabled_verified',
+                    'final_decision_exact_native', 'final_ground_exact_native', 'frozen_versions_unchanged', 'no_gradient_graph')
+EXEC_OLD = 'exec "$driver" "$code/scripts/run_mtu3d_objectnav_ab.py" \\\n'
+EXEC_NEW = 'exec "$driver" "$NAV3R_NAVFIX_RUNNER" \\\n'
+ENV_STRIP = ('OBJECTNAV_', 'NAV3R_MATCHED_', 'NAV3R_CPL_', 'NAV3R_BARE_', 'NAV3R_UNDERSTANDING_', 'NAV3R_LONG_HISTORY_', 'NAV3R_ACTIVE_SEMANTIC_',
+             'NAV3R_NO_TASK_', 'NAV3R_NAVFIX_', 'NAV3R_DEPTHSPIN_', 'NAV3R_CONFIRM_', 'NAV3R_BFIX', 'NAV3R_TEACHER_', 'NAV3R_CAPTURE_',
+             'NAV3R_COMPONENT_', 'NAV3R_UND_', 'NAV3R_E7_')
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda: f.read(8 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def save(p, j):
+    t = p.with_suffix(p.suffix + '.tmp'); t.write_text(json.dumps(j, indent=2)); os.replace(t, p)
+
+
+def cfg():
+    return json.loads((P / 'package_config.json').read_text())
+
+
+def setup(arms_spec, caps):
+    e5 = json.loads(E5X_CFG.read_text())
+    e7x = json.loads(E7X_CFG.read_text())
+    files = {k: sha(CODE / k) for k in CODE_FILES}
+    for f in PKG_FILES + (Path(__file__).name,):
+        files[f] = sha(P / f)
+    v2 = {rel: sha(V2 / rel) for rel in V2_PINS}
+    for rel, h in v2.items():  # the SAME v2 module versions as E7X (labeler, slot rule, row writer)
+        assert e7x['v2_module_sha256'][rel] == h, ('v2 module differs from the E7X pin', rel)
+    for a_, s in arms_spec.items():
+        assert (P / s['worker_entry']).is_file(), s['worker_entry']
+        assert s['policy'] == 'nav3r_zplusm_mtu3d' and s['write_disabled'] and s['und_exports'] and s['point_control'] == 'none', s
+    sel = json.loads((P / 'selection180.json').read_text())
+    c4, c5, c6, c7 = [int(x) for x in caps.split(',')]
+    j = dict(schema='nav3r-und-route-package-config/v1', created=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), runtime_root=str(R), code_root=str(CODE),
+             provenance=e5['provenance'], point_pipeline_note='v182b seed-777 provenance is used only to instantiate the point pipeline; its layer3->4 write is disabled (WriteControl), so the point branch output equals the frozen baseline (no F3 head, no P1 on this route)',
+             stop_flags=[], selection_file=str(P / 'selection180.json'), selection_canonical_sha256=sel['selection_sha256'], split='val', navfix_navmesh_settings=NAVFIX,
+             navfix_expected_fp=json.loads((P / 'expected_fp_val36.json').read_text()),
+             arms=arms_spec, allowed_gpus=[4, 5, 6, 7], max_point_jobs_per_gpu={'4': c4, '5': c5, '6': c6, '7': c7}, min_free_mib=8192, job_mib={a_: 12500 for a_ in arms_spec},
+             margin_mib=2560, other_window_s=7200, other_floor_mib={'4': 0, '5': 0, '6': 0, '7': 0}, max_retries=3,
+             depthspin=dict(depth_clip_planes='habitat_sim_default', mapper_depth='>5m -> 5.0', per_decision_spin=12),
+             redo=dict(confirm_rule={'name': 'C0'}, bfix='a+b', teacher=None, head_cache='qfeat fp16 + logits + query_locs + mask', inflow=True,
+                       inflow_transactions='inflowtx sidecar: snapshot / rollback log + rolled-back merge inputs; inflow = committed merges only'),
+             und=dict(v2_root=str(V2), semantic_scene_root=str(SEM_ROOT), semantic_scene_config=str(SEM_CONFIG), semantic_scene_config_sha256=sha(SEM_CONFIG),
+                      nav_scene_root=str(NAV_SCENE_ROOT), habitat_python=str(DRIVER_PY), observed_pixels=231, min_support=50,
+                      label_out='semantic_evaluation_v3', gt_out='gt_clouds_v2', gt_range_m=[0.03, 12.0], gt_stride=4, gt_dtg_tol_m=1e-3, gt_pos_tol_m=1e-4,
+                      gt_sim_mode='single', delete_observed_frames_after_label=True, prune_nonslot_support=True, chunk=CHUNK, order='manifest (val-36 then E7X-144), no shuffle'),
+             v2_root=str(V2), v2_module_sha256=v2, code_sha256=files)
+    save(P / 'package_config.json', j)
+    print(json.dumps({k: v for k, v in j.items() if k not in ('code_sha256', 'navfix_expected_fp', 'provenance')}, indent=1)[:5000])
+
+
+def episodes():
+    return json.loads(Path(cfg()['selection_file']).read_text())['episodes']
+
+
+def chunks():
+    n = len(episodes()); ix = list(range(n))
+    return [ix[i:i + CHUNK] for i in range(0, n, CHUNK)]
+
+
+def verify_pins(c):
+    for k, h in c['code_sha256'].items():
+        assert sha((CODE / k) if '/' in k else (P / k)) == h, ('pinned file drifted', k)
+    for rel, h in c['v2_module_sha256'].items():
+        assert sha(V2 / rel) == h, ('pinned v2 module drifted', rel)
+    assert sha(SEM_CONFIG) == c['und']['semantic_scene_config_sha256']
+
+
+def config(arm, gpu, tag, kind, root):
+    c = cfg(); spec = c['arms'][arm]; prov = c['provenance']; out = root / tag
+    assert kind in ('formal', 'smoke64'), kind
+    env = {k: v for k, v in os.environ.items() if not k.startswith(ENV_STRIP)}
+    env.update(OBJECTNAV_V26_CODE_ROOT=str(CODE), OBJECTNAV_V26_EVAL_SELECTION=str(c['selection_file']), OBJECTNAV_V26_EVAL_SPLIT=c['split'],
+               OBJECTNAV_V26_EVAL_ROOT=str(out), OBJECTNAV_V26_POINT_CONTROL=spec.get('point_control', 'none'), OBJECTNAV_V26_TASK_ADAPTER='',
+               OBJECTNAV_V26_ADAPTER_REPORT=prov['adapter_report'], OBJECTNAV_V182_AGGREGATE_REPORT=prov['aggregate_report'],
+               OBJECTNAV_V182B_BARE_ADAPTER='1', OBJECTNAV_V182B_EXPLORATORY='1', OBJECTNAV_V183_ACTIVE_CLASS_SAFE='0', OBJECTNAV_V183_MECHANISM_REPORT='',
+               OBJECTNAV_V26_SHARED_COUNTERFACTUAL_AUDIT_V152='0', OBJECTNAV_V26_MAX_STEPS='64' if kind == 'smoke64' else '500',
+               OBJECTNAV_V26_ZPLUSM_UPDATE_SCHEDULE='defer_commit_until_translation',
+               OBJECTNAV_V26_CUDA_VISIBLE_DEVICES=str(gpu), OBJECTNAV_V26_HABITAT_GPU_INDEX='0', NAV3R_CPL_ALLOW_NO_POINT_BASELINE_ABSTENTION='1',
+               NAV3R_BARE_ARM=arm, NAV3R_BARE_ARM_SPEC=json.dumps(spec, sort_keys=True), NAV3R_BARE_WORKER=str(P / spec['worker_entry']), NAV3R_RECON_FIX=spec.get('recon_fix', 'none'),
+               NAV3R_BARE_AUDIT_PATH=str(out / 'actual_execution_audit.jsonl'), OMP_NUM_THREADS='4', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='4',
+               NAV3R_MEMORY_EVICT=spec['memory_evict'], NAV3R_PTV3_CONF_PERCENTILE=str(spec['ptv3_conf_percentile']), NAV3R_PTV3_OVERCAP=spec['ptv3_overcap'],
+               NAV3R_NAVFIX_RUNNER=str(P / 'und_runner_entry_v1.py'), NAV3R_NAVFIX_AUDIT_PATH=str(out / 'navfix_navmesh_audit.jsonl'),
+               NAV3R_DEPTHSPIN_AUDIT_PATH=str(out / 'depthspin_depth_audit.jsonl'),
+               NAV3R_CONFIRM_RULE=json.dumps(c['redo']['confirm_rule']), NAV3R_BFIX=c['redo']['bfix'],
+               NAV3R_CAPTURE_ROOT=str(out / 'clouds'), NAV3R_COMPONENT_SHAS=json.dumps({k: v for k, v in c['code_sha256'].items()}, sort_keys=True),
+               NAV3R_NAVFIX_REQUEST_ROOT=str(SHM / tag),
+               NAV3R_UNDERSTANDING_OUTPUT=str(out), NAV3R_UND_AUDIT_PATH=str(out / 'und_audit.jsonl'),
+               NAV3R_LONG_HISTORY_RUN_KIND='smoke' if kind == 'smoke64' else 'formal', PYTHONDONTWRITEBYTECODE='1')
+    assert 'NAV3R_TEACHER_PATH' not in env
+    text = (CODE / 'scripts/run_objectnav_v26_eval_h100.sh').read_text()
+    old = '--worker-script "$code/scripts/mtu3d_objectnav_worker.py"'; assert text.count(old) == 1
+    text = text.replace(old, '--worker-script "$NAV3R_BARE_WORKER"')
+    old2 = '  --video-fps 6 \\\n'; assert text.count(old2) == 1
+    flags = spec['stop_flags'] if 'stop_flags' in spec else c['stop_flags']
+    text = text.replace(old2, '  --video-fps 6 ' + ' '.join(flags) + ' \\\n')
+    assert text.count(EXEC_OLD) == 1; text = text.replace(EXEC_OLD, EXEC_NEW)
+    assert '--capture-training-root' not in text
+    return out, env, text, prov, flags
+
+
+_REC_CACHE = {}
+_STATUS_RE = re.compile(r'"status": "([a-z_]+)"'); _ID_RE = re.compile(r'"identity_sha256": "([0-9a-f]{64})"')
+
+
+def _complete_ids(f):
+    st = f.stat().st_size; ent = _REC_CACHE.get(f)
+    if ent is not None and ent[0] == st:
+        return ent[1]
+    ids = set()
+    for l in f.open():
+        if not l.endswith('\n') or not l.strip(): continue
+        head = l[:600]; ms = _STATUS_RE.search(head); mi = _ID_RE.search(head)
+        if ms and mi:
+            if ms.group(1) == 'complete': ids.add(mi.group(1))
+        else:
+            r = json.loads(l)
+            if r.get('status') == 'complete': ids.add(r['identity_sha256'])
+    _REC_CACHE[f] = (st, ids)
+    return ids
+
+
+def complete(run_dir=None, arm_override=None):
+    out = {a: {} for a in cfg()['arms']}
+    files = run_dir.glob('rollout/records_*.jsonl') if run_dir is not None else P.glob('runs/*_chunk*/rollout/records_*.jsonl')
+    for f in files:
+        arm = arm_override if arm_override is not None else f.parts[-3].split('_chunk')[0]
+        if arm not in out: continue
+        for i in _complete_ids(f):
+            out[arm].setdefault(i, True)
+    return out
+
+
+def run_post_step(script, out, gpu, extra, log_name):
+    c = cfg()
+    env = {k: v for k, v in os.environ.items() if not k.startswith(ENV_STRIP)}
+    env.update(CUDA_VISIBLE_DEVICES=str(gpu), MAGNUM_LOG='quiet', HABITAT_SIM_LOG='quiet', PYTHONDONTWRITEBYTECODE='1',
+               OPENBLAS_NUM_THREADS='2', OMP_NUM_THREADS='4')
+    cmd = [c['und']['habitat_python'], str(P / script), str(out)] + list(extra)
+    with (out / f'{log_name}.{int(time.time())}').open('x') as log:
+        proc = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        return proc.wait()
+
+
+def post(out, gpu, kind, indices, *, cleanup_allowed=True):
+    """label v3 -> GT clouds v2 -> CPU validation -> (formal) frame deletion + non-slot support pruning."""
+    c = cfg(); u = c['und']; j = {}
+    j['label_exit'] = run_post_step('label_v3.py', out, gpu, ['--out-name', u['label_out']], 'label_v3.log')
+    if j['label_exit'] == 0:
+        j['gt_exit'] = run_post_step('gt_cloud_v2.py', out, gpu, ['--out-name', u['gt_out'], '--range-min', str(u['gt_range_m'][0]), '--range-max', str(u['gt_range_m'][1]),
+                                                                  '--stride', str(u['gt_stride']), '--dtg-tol', str(u['gt_dtg_tol_m']), '--pos-tol', str(u['gt_pos_tol_m']),
+                                                                  '--sim-mode', u['gt_sim_mode']], 'gt_cloud_v2.log')
+    try:
+        j['validation'] = validate_run(out, indices, kind=kind, require_post=(j.get('gt_exit') == 0))
+        j['validated'] = bool(j['label_exit'] == 0 and j.get('gt_exit') == 0)
+    except Exception as e:  # noqa: BLE001 - recorded; the scheduler stops launching on a failed shard
+        j['validated'] = False; j['validation_error'] = repr(e)[:2000]
+    if j['validated'] and kind == 'formal' and cleanup_allowed and c['und']['delete_observed_frames_after_label']:
+        j['cleanup'] = cleanup(out)
+    return j
+
+
+def slot_keys(out):
+    """(identity, decision_index) of the slot states of complete episodes, by the v2 rule (pinned select_rows)."""
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(P))
+    import und_support
+    import label_v3
+    _, lhs, _ = label_v3.v2_modules()
+    _, rows = label_v3.load_rows(out)
+    sel, kept, _ = label_v3.slot_rows(rows, label_v3.complete_records(out), lhs.select_rows)
+    return {(r['pair']['episode_identity_sha256'], int(r['pair']['decision_index'])) for r in sel}, rows, und_support
+
+
+def cleanup(out):
+    """Storage rule: delete observed_frames/ (frames this package wrote; manifest with pose + sha kept) and prune the
+    semantic_support files of non-slot decisions (sha list kept).  Runs only after a validated label + GT step."""
+    keys, rows, und_support = slot_keys(out)
+    pruned = []
+    for r in (rows if cfg()['und']['prune_nonslot_support'] else []):
+        k = (r['pair']['episode_identity_sha256'], int(r['pair']['decision_index']))
+        p = Path(r['support']['support_path'])
+        assert p.parent == out / 'semantic_support', p
+        if k not in keys and p.exists():
+            pruned.append(dict(path=p.name, sha256=r['support']['support_sha256'], bytes=p.stat().st_size))
+            p.unlink()
+    (out / 'semantic_support_pruned.json').write_text(json.dumps(dict(rule='non-slot decisions pruned after validated label v3', files=pruned), indent=1))
+    fr = out / 'observed_frames'
+    n_files = sum(1 for _ in fr.rglob('*.npz')) if fr.exists() else 0
+    n_bytes = sum(f.stat().st_size for f in fr.rglob('*.npz')) if fr.exists() else 0
+    if fr.exists():
+        assert fr.resolve().parent == out.resolve() and fr.name == 'observed_frames'
+        shutil.rmtree(fr)
+    return dict(observed_frames_deleted=n_files, observed_frames_bytes=n_bytes, support_pruned=len(pruned), support_pruned_bytes=sum(x['bytes'] for x in pruned))
+
+
+def shard(arm, gpu, tag, indices, kind='formal', root=None):
+    c = cfg(); verify_pins(c)
+    root = root or (P / 'runs')
+    eps = episodes(); assert indices and len(indices) == len(set(indices)) and all(0 <= i < len(eps) for i in indices)
+    out, env, text, prov, flags = config(arm, gpu, tag, kind, root); out.mkdir(parents=True, exist_ok=False)
+    policy = c['arms'][arm]['policy']
+    command = ['bash', '-s', '--', policy, prov['adapter_checkpoint'], str(gpu), ','.join(map(str, indices)), 'rollout']
+    j = dict(arm=arm, spec=c['arms'][arm], gpu=gpu, indices=indices, kind=kind, started=time.time(), command=command, policy=policy, stop_flags=flags,
+             code_root=str(CODE), navfix=c['navfix_navmesh_settings'], depthspin=c['depthspin'], redo=c['redo'], und=c['und'], scheduler=Path(__file__).name)
+    save(out / 'launch.json', j)
+    with (out / 'navigation.log').open('x') as log:
+        proc = subprocess.Popen(command, env=env, stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT)
+        j['pid'] = proc.pid; save(out / 'launch.json', j); proc.communicate(text.encode())
+    shutil.rmtree(SHM / tag, ignore_errors=True)
+    done = complete(out, arm)[arm]
+    j.update(exit_code=proc.returncode, navigation_finished=time.time(), missing_indices=[i for i in indices if eps[i]['identity_sha256'] not in done])
+    save(out / 'completion.json', j)
+    if done:  # label / GT / validate the complete episodes even when an OOM left some indices missing (re-queued elsewhere)
+        j.update(post(out, gpu, kind, [i for i in indices if eps[i]['identity_sha256'] in done], cleanup_allowed=(root == P / 'runs')))
+    else:
+        j['validated'] = False
+    j['finished'] = time.time()
+    save(out / 'completion.json', j)
+    return int(proc.returncode != 0 or bool(j['missing_indices']) or not j.get('validated'))
+
+
+_AUDIT_CACHE = {}
+
+
+def audit_ok():
+    c = cfg(); n = 0; exp = c['navfix_expected_fp']
+    for f in [x for pat in ('navfix_navmesh_audit.jsonl', 'actual_execution_audit.jsonl', 'depthspin_depth_audit.jsonl', 'und_audit.jsonl') for x in P.glob('runs/*/' + pat)]:
+        st = f.stat().st_size; ent = _AUDIT_CACHE.get(f)
+        if ent is not None and ent[0] == st:
+            n += ent[1]; continue
+        k = _audit_file(f, c, exp); _AUDIT_CACHE[f] = (st, k); n += k
+    return n
+
+
+def _audit_file(f, c, exp):
+    n = 0
+    for l in f.open():
+        if not l.endswith('\n'): continue
+        x = json.loads(l); n += 1
+        if f.name == 'depthspin_depth_audit.jsonl':
+            assert x['schema'] == 'nav3r-depthspin-depth-audit/v1', x
+            assert x['depth_near'] is not None and x['depth_near'] <= 0.0101 and x['depth_far'] >= 999.0, x
+            assert x['frames'] > 0 and (x['min_pos_depth'] is None or x['min_pos_depth'] >= 0.0), x
+        elif f.name == 'navfix_navmesh_audit.jsonl':
+            assert x['schema'] == 'nav3r-navfix-navmesh-audit/v1' and x['settings'] == c['navfix_navmesh_settings'], x
+            e = exp[x['scene']]; assert x['sha'] == e['sha'] and x['n_vert'] == e['n_vert'], (x, e)
+        elif f.name == 'und_audit.jsonl':
+            assert x['schema'] == 'nav3r-und-route-audit/v1' and x['executed_equals_raw_bare_logits'] is True, x
+            assert x['pair_decision_index'] == x['decision_index'] and x['gt_loaded'] is False and x['goal_coordinates_used'] is False, x
+        else:
+            assert x['schema'] == 'nav3r-global-cloud-capture-audit/v1', x
+            for k in AUDIT_INVARIANTS:
+                assert x[k] is True, (k, x)
+            assert x['arbitration_enabled'] is False and x['f3_applied'] is False and x.get('head_cache_path') and x['v132_anywhere'] is False, x
+    return n
+
+
+def _jsonl(p):
+    return [json.loads(l) for l in Path(p).open() if l.endswith('\n') and l.strip()] if Path(p).exists() else []
+
+
+def validate_run(run, indices, *, kind='formal', require_post=True):
+    """CPU checks of one run (complete episodes of `indices`).  Never outcome-based."""
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(P))
+    import und_support
+    c = cfg(); eps = episodes(); budget = 64 if kind == 'smoke64' else 500
+    expected = {eps[i]['identity_sha256'] for i in indices}
+    recs = {}
+    for f in sorted((run / 'rollout').glob('records_*.jsonl')):
+        for x in _jsonl(f):
+            if x.get('status') == 'complete' and x['identity_sha256'] in expected:
+                assert x['identity_sha256'] not in recs, 'duplicate complete record'
+                recs[x['identity_sha256']] = x
+    assert set(recs) == expected, ('missing complete records', sorted(i[:12] for i in expected - set(recs)))
+    assert not (run / 'teacher_labels.jsonl').exists() and not list(run.rglob('teacher_labels*.jsonl')), 'teacher labels must not exist on the val route'
+    for name in ('navfix_navmesh_audit.jsonl', 'actual_execution_audit.jsonl', 'depthspin_depth_audit.jsonl', 'und_audit.jsonl'):
+        assert (run / name).exists() and _audit_file(run / name, c, c['navfix_expected_fp']) > 0, ('audit file missing / empty', name)
+    audit = _jsonl(run / 'actual_execution_audit.jsonl'); uaud = _jsonl(run / 'und_audit.jsonl')
+    rows = _jsonl(run / 'rollout/paired_evaluation.jsonl')
+    stats = collections.Counter()
+    for k, r in recs.items():
+        assert r['policy'] == 'nav3r_zplusm_mtu3d' and r['maximum_episode_steps'] == budget and r['initial_scan_steps'] == 12, k
+        assert r['stop_called'] or r['steps'] == budget, k
+        assert [float(v) for v in r['depth_range_m']] == [0.01, 1000.0], r['depth_range_m']
+        pr = r['nav3r_protocol']
+        assert pr['per_decision_spin'] is True and pr['confirm_rule'] == {'name': 'C0'} and pr['bfix'] == 'a+b', pr
+        assert r['zplusm_navigation_update_schedule'] == 'defer_commit_until_translation' and r['candidate_local_control_mode'] == 'none'
+        assert not r['official_goal_coordinates_passed_to_policy'] and not r['simulator_semantic_sensor_enabled']
+        n = r['decision_count']
+        a = [x for x in audit if x['identity_sha256'] == k]; ua = [x for x in uaud if x['identity_sha256'] == k]
+        rr = sorted((x for x in rows if x['pair']['episode_identity_sha256'] == k), key=lambda x: x['pair']['decision_index'])
+        assert len(a) == n and len(ua) == n and len(rr) == n, (k[:12], len(a), len(ua), len(rr), n)
+        assert [x['pair']['decision_index'] for x in rr] == list(range(n)), k
+        last = 0
+        man = und_support.read_manifest(run / 'observed_frames_manifest' / f'{k}.jsonl')
+        for d, x in zip(r['decision_trace'], rr):
+            pair, sup, lh = x['pair'], x['support'], x['long_history']
+            assert pair['executed_equals_raw_bare_logits'] is True and pair['same_state'] and not pair['teacher_used_by_model']
+            assert pair['candidate_snapshot_sha256'] == d['details']['understanding_pair']['candidate_snapshot_sha256']
+            assert lh['initial_scan_actions'] == 12 and lh['action_count'] == int(d['step']) and lh['action_count'] < budget, (lh, d['step'])
+            assert lh['additional_actions'] == 0 and not lh['uses_future_observations'] and lh['scope'] == ('smoke' if kind == 'smoke64' else 'formal')
+            assert last <= sup['observed_frame_count'] <= len(man); last = sup['observed_frame_count']
+            assert sha(pair['cache_path']) == pair['cache_sha256']
+            if Path(sup['support_path']).exists():
+                assert sha(sup['support_path']) == sup['support_sha256']
+            if pair['inflow_path'] is not None:
+                assert sha(pair['inflow_path']) == pair['inflow_sha256'] and sha(pair['inflow_tx_path']) == pair['inflow_tx_sha256']
+                t = und_support.check_tx_against_inflow(pair['inflow_path'], pair['inflow_tx_path'])
+                stats['inflow_files'] += 1; stats['rolled_back_merges'] += t['rolled_back_merges']
+            stats['decisions'] += 1
+        stats['episodes'] += 1; stats['frames'] += len(man)
+    if require_post:
+        u = c['und']
+        lab = json.loads((run / u['label_out'] / 'evaluation_complete.json').read_text())
+        assert lab['status'] == ('complete_snapshot') and lab['source_rows_sha256'] == sha(run / 'rollout/paired_evaluation.jsonl'), lab.get('status')
+        assert lab['min_depth_fraction_within_1mm'] is None or lab['min_depth_fraction_within_1mm'] >= 0.999
+        labelled = {(f.split('_')[0], int(f.split('_')[1].split('.')[0])) for f in lab['results']}
+        gidx = _jsonl(run / u['gt_out'] / 'index.jsonl')
+        assert {g['identity'] for g in gidx} >= set(recs), 'GT clouds missing for an episode'
+        gt_states = {(g['identity'], w['decision_index']) for g in gidx for w in g['written']}
+        assert labelled == gt_states, ('label states != GT cloud states', len(labelled), len(gt_states))
+        stats['slot_states'] = len(labelled)
+    return dict(stats)
+
+
+def gpu_cards():
+    raw = subprocess.check_output(['nvidia-smi', '--query-gpu=index,memory.free,memory.used,memory.total,utilization.gpu', '--format=csv,noheader,nounits'], text=True)
+    return [dict(zip(('gpu', 'free', 'used', 'total', 'util'), map(int, l.split(',')))) for l in raw.splitlines()]
+
+
+def our_gpu_mib():
+    uu = {l.split(',')[1].strip(): int(l.split(',')[0]) for l in subprocess.check_output(['nvidia-smi', '--query-gpu=index,uuid', '--format=csv,noheader'], text=True).splitlines()}
+    me = os.environ.get('USER') or subprocess.check_output(['id', '-un'], text=True).strip()
+    out = collections.Counter()
+    for l in subprocess.check_output(['nvidia-smi', '--query-compute-apps=gpu_uuid,pid,used_memory', '--format=csv,noheader,nounits'], text=True).splitlines():
+        if not l.strip():
+            continue
+        g, p, m = [x.strip() for x in l.split(',')]
+        try:
+            u = subprocess.check_output(['ps', '-o', 'user=', '-p', p], text=True).strip()
+            args_ = subprocess.check_output(['ps', '-o', 'args=', '-p', p], text=True)
+        except subprocess.CalledProcessError:
+            continue
+        if u == me and str(P) in args_:  # only THIS package's processes are "ours"
+            out[uu[g]] += int(m)
+    return out
+
+
+OOM_SIGNS = ('out of memory', 'OutOfMemoryError', 'cudaErrorMemoryAllocation', 'CUDA error: out of memory')
+
+
+def _is_oom(run_dir):
+    txt = ''
+    for f in [run_dir / 'navigation.log'] + list(run_dir.glob('rollout/*.stderr.log')):
+        try:
+            txt += f.read_text(errors='replace')[-20000:]
+        except FileNotFoundError:
+            pass
+    return any(s in txt for s in OOM_SIGNS)
+
+
+def schedule(arms):
+    """= run_redo_capture_v1.schedule (budget vs. the other users' recent peak, OOM re-queue of missing indices only),
+    manifest-order chunks (no shuffle).  A shard whose label / GT / validation fails is fatal (stop launching)."""
+    c = cfg()
+    with (P / 'scheduler.lock').open('x') as f:
+        f.write(str(os.getpid()))
+    eps = episodes(); done = complete(); chs = chunks()
+    target = {a: min(len(eps), int(c['arms'][a].get('limit') or len(eps))) for a in arms}
+    inflight_ids = set(); inflight_mib = collections.Counter()
+    for d in P.glob('runs/*_chunk*'):
+        if d.is_dir() and not (d / 'completion.json').exists():
+            try:
+                lj = json.loads((d / 'launch.json').read_text())
+                inflight_ids |= {(lj['arm'], i) for i in lj['indices']}
+                inflight_mib[int(lj['gpu'])] += int(c['job_mib'][lj['arm']])
+            except Exception:
+                pass
+    pending = []
+    for k, ch in enumerate(chs):
+        for a in arms:
+            if k * CHUNK >= target[a]:
+                continue
+            miss = [i for i in ch if eps[i]['identity_sha256'] not in done[a] and (a, i) not in inflight_ids]
+            if miss:
+                pending.append((a, miss))
+    if (P / 'STOP_REQUEST').exists():
+        pending = []
+    state = dict(status='running', scheduler=Path(__file__).name, pid=os.getpid(), started=time.time(), arms=arms, panel_size=len(eps), panel_target=target,
+                 jobs=[], pending=len(pending), gpu_samples=[], other_hist={}, retries={}, oom_requeued=0)
+    old = P / 'scheduler_status.json'
+    if old.exists():
+        try:
+            o = json.loads(old.read_text())
+            state['other_hist'] = o.get('other_hist', {}); state['retries'] = o.get('retries', {}); state['oom_requeued'] = o.get('oom_requeued', 0)
+        except Exception:
+            pass
+    active = []; failed = False
+    while pending or active:
+        c = cfg()
+        caps = {int(k): int(v) for k, v in c['max_point_jobs_per_gpu'].items()}
+        job_mib = {a_: int(v) for a_, v in c['job_mib'].items()}
+        margin = int(c['margin_mib']); window = float(c['other_window_s'])
+        floor = {int(k): int(v) for k, v in c['other_floor_mib'].items()}
+        for item in list(active):
+            proc, j, log = item
+            rc = proc.poll()
+            if rc is None:
+                continue
+            log.close(); j.update(exit_code=rc, finished=time.time()); active.remove(item)
+            if rc:
+                rd = P / 'runs' / j['tag']; miss = []; cj = {}
+                try:
+                    cj = json.loads((rd / 'completion.json').read_text()); miss = cj.get('missing_indices') or []
+                except Exception:
+                    miss = list(j['indices'])
+                post_ok = cj.get('validated', False) or not (set(j['indices']) - set(miss))
+                if miss and post_ok and _is_oom(rd) and all(state['retries'].get(f"{j['arm']}:{i}", 0) < int(c['max_retries']) for i in miss):
+                    for i in miss:
+                        state['retries'][f"{j['arm']}:{i}"] = state['retries'].get(f"{j['arm']}:{i}", 0) + 1
+                    pending.insert(0, (j['arm'], miss)); state['oom_requeued'] += 1; j['requeued_oom'] = miss
+                else:
+                    failed = True; j['fatal'] = True
+        try:
+            audited = audit_ok() > 0
+        except Exception as e:
+            state['audit_failure'] = (type(e).__name__ + ': ' + str(e))[:800]; failed = True; audited = False
+        state['audit_rows_ok'] = audited
+        if (P / 'STOP_REQUEST').exists() and pending:
+            state['stop_requested'] = time.time(); pending = []
+        cards = {x['gpu']: x for x in gpu_cards()}; ours = our_gpu_mib(); now = time.time()
+        for g in caps:
+            h = [x for x in state['other_hist'].get(str(g), []) if now - x[0] <= window] + [[now, max(0, cards[g]['used'] - ours[g])]]
+            state['other_hist'][str(g)] = h
+        if failed:
+            state['status'] = 'failure_draining_inflight'
+            if not active:
+                break
+        elif pending and (not state['jobs'] or audited):
+            acc = collections.Counter(); n_act = collections.Counter()
+            for _, j, _ in active:
+                acc[j['gpu']] += job_mib[j['arm']]; n_act[j['gpu']] += 1
+            for g, m in inflight_mib.items():
+                acc[g] += m
+            budget = {}
+            for g in caps:
+                other_peak = max([x[1] for x in state['other_hist'][str(g)]] + [floor.get(g, 0)])
+                budget[g] = cards[g]['total'] - margin - other_peak - acc[g]
+            state['budget_mib'] = budget
+            for g in sorted(caps, key=lambda g: -budget[g]):
+                if caps[g] <= 0:
+                    continue
+                while pending and n_act[g] < caps[g]:
+                    k = next((k for k, (a_, _) in enumerate(pending) if job_mib[a_] <= budget[g]), None)
+                    if k is None:
+                        break
+                    arm, ids = pending.pop(k); budget[g] -= job_mib[arm]; n_act[g] += 1
+                    tag = f'{arm}_chunk{ids[0]:04d}_g{g}'
+                    if (P / 'runs' / tag).exists():
+                        tag += f'_{int(time.time())}'
+                    log = (P / 'controller_logs' / (tag + '.log')); log.parent.mkdir(exist_ok=True); log = log.open('a')
+                    proc = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), 'shard', '--gpu', str(g), '--tag', tag, '--arm', arm, '--indices', ','.join(map(str, ids))],
+                                            stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+                    j = dict(tag=tag, arm=arm, gpu=g, indices=ids, pid=proc.pid, started=time.time()); state['jobs'].append(j); active.append((proc, j, log))
+                    time.sleep(3)
+                    if not audited:
+                        break
+                if not audited:
+                    break
+        inflight_mib = collections.Counter()
+        for d in P.glob('runs/*_chunk*'):
+            if d.is_dir() and not (d / 'completion.json').exists() and d.name not in {j['tag'] for j in state['jobs']}:
+                try:
+                    lj = json.loads((d / 'launch.json').read_text()); inflight_mib[int(lj['gpu'])] += int(job_mib[lj['arm']])
+                except Exception:
+                    pass
+        done = complete()
+        state['gpu_samples'] = (state['gpu_samples'] + [dict(t=now, cards=[cards[g] for g in caps], ours={str(k): v for k, v in ours.items()})])[-240:]
+        state.update(updated=time.time(), pending=len(pending), active=len(active), completed={a: len(done[a]) for a in arms})
+        save(P / 'scheduler_status.json', state)
+        if pending or active:
+            time.sleep(30)
+    done = complete()
+    state.update(status='complete' if all(len(done[a]) >= target[a] for a in arms) and not failed else ('stopped' if (P / 'STOP_REQUEST').exists() else 'needs_diagnosis'),
+                 completed={a: len(done[a]) for a in arms}, finished=time.time())
+    save(P / 'scheduler_status.json', state); (P / 'scheduler.lock').unlink(missing_ok=True)
+    return int(state['status'] != 'complete')
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(); p.add_argument('mode', choices=['setup', 'plan', 'schedule', 'shard', 'smoke', 'post', 'audit'])
+    p.add_argument('--gpu', type=int); p.add_argument('--tag'); p.add_argument('--arm'); p.add_argument('--arms', default=''); p.add_argument('--indices'); p.add_argument('--arms-json')
+    p.add_argument('--caps', default='4,0,4,4'); p.add_argument('--kind', default='smoke64', choices=['smoke64', 'formal']); p.add_argument('--run')
+    a = p.parse_args()
+    if a.mode == 'setup': setup(json.loads(Path(a.arms_json).read_text()), a.caps); sys.exit(0)
+    if a.mode == 'audit': print('audit rows ok', audit_ok()); sys.exit(0)
+    if a.mode == 'plan':
+        print(json.dumps(dict(episodes=len(episodes()), chunk=CHUNK, chunks=chunks(), done={k: len(v) for k, v in complete().items()}, not_launched=True), indent=1)); sys.exit(0)
+    if a.mode == 'smoke':
+        sys.exit(shard(a.arm, a.gpu, a.tag or f'smoke_{a.arm}_{a.kind}_g{a.gpu}_{int(time.time())}', [int(i) for i in a.indices.split(',')], kind=a.kind, root=P / 'smoke_runs'))
+    if a.mode == 'post':
+        rd = Path(a.run).resolve(); lj = json.loads((rd / 'launch.json').read_text())
+        print(json.dumps(post(rd, a.gpu, lj.get('kind', 'formal'), lj['indices'], cleanup_allowed=(rd.parent == P / 'runs')), indent=1)); sys.exit(0)
+    sys.exit(schedule(a.arms.split(',')) if a.mode == 'schedule' else shard(a.arm, a.gpu, a.tag, [int(i) for i in a.indices.split(',')]))

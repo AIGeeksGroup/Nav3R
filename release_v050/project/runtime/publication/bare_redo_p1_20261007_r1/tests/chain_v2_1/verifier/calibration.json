@@ -1,0 +1,56 @@
+{
+ "mtu3d_platt": {
+  "a": 0.35512611596872223,
+  "b": -2.36602645602877,
+  "n_candidates": 1121,
+  "n_positive": 6,
+  "n_decisions": 12,
+  "auroc": 0.9632286995515695,
+  "reliability": [
+   {
+    "lo": 0,
+    "hi": 0.1,
+    "n": 1107,
+    "mean_p": 0.003199813545175967,
+    "frac_pos": 0.0036133694670280035
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 10,
+    "mean_p": 0.14347107724011182,
+    "frac_pos": 0.0
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 4,
+    "mean_p": 0.2557739082722723,
+    "frac_pos": 0.5
+   }
+  ],
+  "logit_quantiles": {
+   "0.05": -17.51446,
+   "0.25": -15.55487,
+   "0.5": -13.68126,
+   "0.75": -11.36976,
+   "0.95": -5.52345
+  },
+  "partition": "training",
+  "alignment_checks": {
+   "step_mismatch": 0,
+   "positive_not_real": 0,
+   "no_label": 0
+  },
+  "rows": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/tests/stream_v2_1",
+  "labels": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/tests/chain_v2_1/labels",
+  "rows_run_ids": [
+   "14e2e9826da9494b"
+  ],
+  "label_stub": [
+   true
+  ],
+  "script_sha256": "8ebae84882c63ed68366c632405b8b033abea00e0780d7f3d056b8eb3c24e0fb"
+ },
+ "note": "v2_1: training-partition decisions with a point cloud (M5t09 replay rows) + label v2 positives; alignment errors are fatal"
+}

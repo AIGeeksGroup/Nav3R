@@ -1,0 +1,337 @@
+{
+  "schema": "nav3r-und-route-package-config/v1.1",
+  "created": "2026-10-07T10:30:32Z",
+  "runtime_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime",
+  "code_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/staging/memory_fix_20260921/code",
+  "provenance": {
+    "file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/deployment_provenance.json",
+    "file_sha256": "d4869e82a06a6f93980fc64366f3c26bb158c5c75621e6ed4665f0722eb85185",
+    "reference_frame": "bare_mtu3d",
+    "shared_task_adapter_sha256": null,
+    "synthetic_fixture": false,
+    "pipeline_smoke_only": false,
+    "selected_seed": 777,
+    "adapter_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/training_report.json",
+    "adapter_report_sha256": "09c0bc20c6f2047e6f57446efb0d2fc59c36ddb0f2e63401b0e750c5948139c4",
+    "adapter_checkpoint": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_R0S2_L0_seed777_20260919/gate/best_adapter_v182b.pt",
+    "adapter_checkpoint_sha256": "24355a73fc9bc2436fb5d7b3175fffa0bfe480c0ce481669f53961d2c62831c6",
+    "aggregate_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_three_seed_aggregate.json",
+    "aggregate_report_sha256": "ad798199d9e0fb8e5be7c935e2ccabd71ce31fd37189a011aafa6079da3e785a",
+    "mechanism_report": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/ptv3/bare_v182b_provenance_exploratory_seed777_20260919_r2/v182b_bare_mechanism_report.json",
+    "mechanism_report_sha256": "4ff73eb0395ad423b6aed7a74ad94ed7e04e539a7a0ba266c7adaf2cdab91b28",
+    "source_adapter_sha256": "27ec8fdd80f0dcff1b96f3b06497c967cec1755f9598d39cdf4e83ccbde6eb58",
+    "teacher_label_sha256": "90073165443988306e206987403d33e36a58b3ec53850acedd1645eab877ccc6",
+    "mechanism_evidence_source": "e4_offline_gate_evaluation",
+    "exploratory": true,
+    "confirmatory": false,
+    "selected_by": "exploratory_best_seed",
+    "preregistered_median_seed": 42,
+    "decision_change_gate_mode": "descriptive"
+  },
+  "point_pipeline_note": "v182b seed-777 provenance is used only to instantiate the point pipeline; its layer3->4 write is disabled (WriteControl), so the point branch output equals the frozen baseline (no F3 head, no P1 on this route)",
+  "stop_flags": [],
+  "selection_file": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_und_route_20261007_r1/selection180.json",
+  "selection_canonical_sha256": "29877c9982a105f1b69bcbf8ed95a209db37025a45ff824d10f016e9f2ea1c29",
+  "split": "val",
+  "navfix_navmesh_settings": {
+    "agent_height": 1.41,
+    "agent_radius": 0.17,
+    "agent_max_climb": 0.1,
+    "cell_height": 0.05
+  },
+  "navfix_expected_fp": {
+    "4ok3usBNeis": {
+      "area": 55.241,
+      "n_vert": 756,
+      "sha": "2f2c8ec1f319056d"
+    },
+    "5cdEh9F2hJL": {
+      "area": 58.573,
+      "n_vert": 1104,
+      "sha": "371d27b792bd3ee2"
+    },
+    "6s7QHgap2fW": {
+      "area": 55.676,
+      "n_vert": 1020,
+      "sha": "2453568140513c90"
+    },
+    "7MXmsvcQjpJ": {
+      "area": 68.307,
+      "n_vert": 1797,
+      "sha": "faf5e3708bca1a92"
+    },
+    "BAbdmeyTvMZ": {
+      "area": 50.287,
+      "n_vert": 969,
+      "sha": "9470315685594329"
+    },
+    "CrMo8WxCyVb": {
+      "area": 78.75,
+      "n_vert": 1458,
+      "sha": "c9612f1296552b78"
+    },
+    "DYehNKdT76V": {
+      "area": 41.56,
+      "n_vert": 906,
+      "sha": "d9071596d55c0478"
+    },
+    "Dd4bFSTQ8gi": {
+      "area": 62.492,
+      "n_vert": 1155,
+      "sha": "22a48c2b7458a39a"
+    },
+    "GLAQ4DNUx5U": {
+      "area": 95.98,
+      "n_vert": 1533,
+      "sha": "572e28deaf6c062f"
+    },
+    "HY1NcmCgn3n": {
+      "area": 136.441,
+      "n_vert": 1335,
+      "sha": "791aa284e705f643"
+    },
+    "LT9Jq6dN3Ea": {
+      "area": 216.276,
+      "n_vert": 2760,
+      "sha": "7fea17c42414f3c0"
+    },
+    "MHPLjHsuG27": {
+      "area": 22.821,
+      "n_vert": 654,
+      "sha": "efa2fb568c8cb2d9"
+    },
+    "Nfvxx8J5NCo": {
+      "area": 54.216,
+      "n_vert": 960,
+      "sha": "d322c973c207ea90"
+    },
+    "QaLdnwvtxbs": {
+      "area": 41.698,
+      "n_vert": 678,
+      "sha": "d8284f78b6f6d877"
+    },
+    "TEEsavR23oF": {
+      "area": 57.995,
+      "n_vert": 948,
+      "sha": "43065be6e71670b5"
+    },
+    "VBzV5z6i1WS": {
+      "area": 44.128,
+      "n_vert": 897,
+      "sha": "17a1e89e60b52a0d"
+    },
+    "XB4GS9ShBRE": {
+      "area": 28.325,
+      "n_vert": 657,
+      "sha": "4fe6542452f18b8e"
+    },
+    "a8BtkwhxdRV": {
+      "area": 39.816,
+      "n_vert": 1035,
+      "sha": "17c5d40baf47f4df"
+    },
+    "bCPU9suPUw9": {
+      "area": 45.72,
+      "n_vert": 999,
+      "sha": "21c70120dd5a98a5"
+    },
+    "bxsVRursffK": {
+      "area": 45.578,
+      "n_vert": 837,
+      "sha": "88df18c19e4d6fdd"
+    },
+    "cvZr5TUy5C5": {
+      "area": 156.821,
+      "n_vert": 2268,
+      "sha": "fee4b39ce3df4066"
+    },
+    "eF36g7L6Z9M": {
+      "area": 201.047,
+      "n_vert": 2418,
+      "sha": "1ed2d9bf0bedea48"
+    },
+    "h1zeeAwLh9Z": {
+      "area": 83.027,
+      "n_vert": 1200,
+      "sha": "d92c973ee488d0b5"
+    },
+    "k1cupFYWXJ6": {
+      "area": 171.523,
+      "n_vert": 1662,
+      "sha": "83bfd675e233fe9d"
+    },
+    "mL8ThkuaVTM": {
+      "area": 34.101,
+      "n_vert": 666,
+      "sha": "4a3575fc20398fb3"
+    },
+    "mv2HUxq3B53": {
+      "area": 113.322,
+      "n_vert": 1599,
+      "sha": "6cc8d16e8a73af8c"
+    },
+    "p53SfW6mjZe": {
+      "area": 159.983,
+      "n_vert": 2145,
+      "sha": "2418534a95c07097"
+    },
+    "q3zU7Yy5E5s": {
+      "area": 28.076,
+      "n_vert": 675,
+      "sha": "6d1b09a9ef4c027a"
+    },
+    "q5QZSEeHe5g": {
+      "area": 99.018,
+      "n_vert": 1998,
+      "sha": "8b3f9af9d5053421"
+    },
+    "qyAac8rV8Zk": {
+      "area": 60.12,
+      "n_vert": 843,
+      "sha": "8dacab4a70e03c36"
+    },
+    "svBbv1Pavdk": {
+      "area": 62.189,
+      "n_vert": 957,
+      "sha": "40fa3f24bbdaefe6"
+    },
+    "wcojb4TFT35": {
+      "area": 105.107,
+      "n_vert": 1422,
+      "sha": "8bcbb444a5d6c463"
+    },
+    "y9hTuugGdiq": {
+      "area": 116.425,
+      "n_vert": 1680,
+      "sha": "5bb6e6769c810712"
+    },
+    "yr17PDCnDDW": {
+      "area": 224.397,
+      "n_vert": 2586,
+      "sha": "c5668d7a4f9b3ac5"
+    },
+    "ziup5kvtCCR": {
+      "area": 47.637,
+      "n_vert": 951,
+      "sha": "57a206b02d9ac554"
+    },
+    "zt1RVoi7PcG": {
+      "area": 98.808,
+      "n_vert": 1578,
+      "sha": "6d80d8b66fbbb724"
+    }
+  },
+  "arms": {
+    "und_route": {
+      "runs": true,
+      "policy": "nav3r_zplusm_mtu3d",
+      "point_control": "none",
+      "v183": false,
+      "write_disabled": true,
+      "capture_global_cloud": true,
+      "capture_local_memory": false,
+      "inflow_dump": true,
+      "head_cache_dump": true,
+      "und_exports": true,
+      "recon_fix": "aspect",
+      "memory_evict": "lru",
+      "ptv3_conf_percentile": "5.0",
+      "ptv3_overcap": "uniform",
+      "stop_flags": [],
+      "worker_entry": "und_capture_worker_entry_v1.py",
+      "description": "UND route (val 180 = val-36 + E7X-144): bare-driven trajectory (write-disabled point pipeline, asserted == bare MTU3D) under the fixed protocol + BFIX a+b + C0; per decision inflow (committed merges) + transaction sidecar, slim identity-head cache, same-state pair, MTU3D support export, every observed frame (+ manifest); v2 long-history row; no teacher"
+    }
+  },
+  "allowed_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "max_point_jobs_per_gpu": {
+    "4": 4,
+    "5": 0,
+    "6": 4,
+    "7": 4
+  },
+  "min_free_mib": 8192,
+  "job_mib": {
+    "und_route": 12500
+  },
+  "margin_mib": 2560,
+  "other_window_s": 7200,
+  "other_floor_mib": {
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "max_retries": 3,
+  "depthspin": {
+    "depth_clip_planes": "habitat_sim_default",
+    "mapper_depth": ">5m -> 5.0",
+    "per_decision_spin": 12
+  },
+  "redo": {
+    "confirm_rule": {
+      "name": "C0"
+    },
+    "bfix": "a+b",
+    "teacher": null,
+    "head_cache": "qfeat fp16 + logits + query_locs + mask",
+    "inflow": true,
+    "inflow_transactions": "inflowtx sidecar: snapshot / rollback log + rolled-back merge inputs; inflow = committed merges only"
+  },
+  "und": {
+    "v2_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_understanding_long_history_v2_20260915_r1",
+    "semantic_scene_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_understanding_long_history_v2_20260915_r1/assets/evaluation_scene_root",
+    "semantic_scene_config": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_understanding_long_history_v2_20260915_r1/assets/evaluation_scene_root/hm3d_annotated_val_basis.scene_dataset_config.json",
+    "semantic_scene_config_sha256": "dac516654419d5292f4777fb976fb12f32b81543c1306909903133fe4dcf9f5f",
+    "nav_scene_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/habitat/data/scene_datasets/hm3d/val",
+    "habitat_python": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/physbench_envs/envs/physbench-objectnav-habitat39/bin/python",
+    "observed_pixels": 231,
+    "min_support": 50,
+    "label_out": "semantic_evaluation_v3_1",
+    "gt_out": "gt_clouds_v2_1",
+    "gt_range_m": [
+      0.03,
+      12.0
+    ],
+    "gt_stride": 4,
+    "gt_dtg_tol_m": 0.001,
+    "gt_pos_tol_m": 0.0001,
+    "gt_sim_mode": "single",
+    "delete_observed_frames_after_label": true,
+    "prune_nonslot_support": true,
+    "chunk": 4,
+    "order": "manifest (val-36 then E7X-144), no shuffle"
+  },
+  "v2_root": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/physbench_understanding_long_history_v2_20260915_r1",
+  "v2_module_sha256": {
+    "source/long_history_support.py": "f216d1dadfbbe6bd378a76e370d2234dec6b56f06ba72182914ade995cc85e2c",
+    "overlay/paired_support.py": "4ddcd776057a558516a8591beaaef02260f0275fbe79d55f99e26018760902e5",
+    "source/evaluate_long_history.py": "067e41a36bfd07b584407490777c3bc2f70a9fb8067e244297e5ed7267400cd2",
+    "source/prepare_and_probe_semantics.py": "f80d90575c311a529e5b7325214da9012b2f5ba80c4be1f5273e6ecb1e276e46"
+  },
+  "code_sha256": {
+    "scripts/mtu3d_objectnav_worker.py": "a7c52c11921fef7d84c4afdb5c10861447ddf20e324a04456700881372f46a06",
+    "scripts/run_mtu3d_objectnav_ab.py": "6fdfde07483bd2ab698c0b3e8168fa630e92140785bc188e27fae1d138982065",
+    "scripts/run_objectnav_v26_eval_h100.sh": "c3d28a6f6d93d56eb967e772af1d6fca792c7f7b2e535384fedc9a378728d403",
+    "nav3r/integration/mtu3d_ptv3_bare_frame_v182b.py": "a6cb98cb3876ef89b8ad6bcd889d3c460bad8f97e3430fb104b5892c9b3c3f55",
+    "nav3r/integration/mtu3d_ptv3_layer34_quality_gate_v182.py": "19b5a9231b7f956a51842246756d951f9d8a23eb2826f9ebbf86897dbbaf55af",
+    "nav3r/integration/objectnav_shared_counterfactual_v152.py": "e599e04e2cca2afbee4fc1d2e466f1a59b53e3f8ea5a06ad3a7f81db189c3481",
+    "nav3r/navigation/mtu3d_objectnav.py": "ec19ad1e1c77927118293f668d690342860695577a69d69f88b32a775b463454",
+    "third_party/MTU3D/hm3d-online/data_utils.py": "d8fdb788d5aed26f7db4b91b66d6f41c554dae25d2dd5275bcc2cdbe7da145d8",
+    "third_party/MTU3D/hm3d-online/merge_utils.py": "0f08906310128ee3512b1b858991e9fd7c19a4bee696c56526db3b8f1ea424e2",
+    "und_runner_entry_v1.py": "fb52a4ece7571e05d728fe95344891b076f812869c19784ab22022aeac5c9bf5",
+    "und_capture_worker_entry_v1.py": "e459ba0b6175ca60d18ac6dc9ed14f014479e45d8036d1ae17ab404bac4edaf5",
+    "und_support.py": "08b5eaaf6a79175d55b1216028ae8552b098cee41d623d5a648f5bbe5a14daf6",
+    "writeoff_control.py": "acd893145c52ff09416a0347e86362dcea742185657af8d06537e73361573564",
+    "label_v3_1.py": "90817a0f47b326ac0d75d22f420a9a6d4db1df7f553535223942fdc16fa3a0e3",
+    "gt_cloud_v2_1.py": "e79c818cd5e04bb6658f4929b532b3fc29444b96fd29d6a58779a2c822499527",
+    "selection180.json": "d99dc34fda4c989735f4b2cf34fb2bee8444e669b125040a49f017f1470a027f",
+    "expected_fp_val36.json": "bacfdeec6b1ea34d042681a25d0d6e7081c2356edcde7dc8aca753cf0362c619",
+    "package_config.json": "80737cd4b279402ba2c2551fc5ad8d3de82703643eb176ffa13844736cfb0385",
+    "run_und_capture_v1_1.py": "4f09f4c56bc355b98326498f60f0c1453a2cc3d5d56d0b353ebfcfe8822c0a01"
+  }
+}

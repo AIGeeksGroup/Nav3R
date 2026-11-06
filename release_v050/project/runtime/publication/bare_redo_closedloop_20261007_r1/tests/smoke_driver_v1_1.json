@@ -1,0 +1,67 @@
+{
+ "indices": "367,361",
+ "arms": [
+  "E1",
+  "head_q_dec",
+  "p3mh"
+ ],
+ "runs": [
+  {
+   "arm": "E1",
+   "gpu": 4,
+   "attempt": 0,
+   "free_mib_at_launch": 79022,
+   "capture_headroom_mib": null,
+   "smoke_mib": 5000,
+   "t_start": 1791398993.9944851,
+   "rc": 0,
+   "t_end": 1791399083.5320897,
+   "minutes": 1.5,
+   "run_dir": [
+    "smoke_E1_g4_1791398994"
+   ],
+   "tail": "",
+   "oom": false
+  },
+  {
+   "arm": "head_q_dec",
+   "gpu": 4,
+   "attempt": 0,
+   "free_mib_at_launch": 70060,
+   "capture_headroom_mib": null,
+   "smoke_mib": 4800,
+   "t_start": 1791399083.6620865,
+   "rc": 0,
+   "t_end": 1791399189.3342917,
+   "minutes": 1.8,
+   "run_dir": [
+    "smoke_head_q_dec_g4_1791399083"
+   ],
+   "tail": "",
+   "oom": false
+  },
+  {
+   "arm": "p3mh",
+   "gpu": 4,
+   "attempt": 0,
+   "free_mib_at_launch": 69382,
+   "capture_headroom_mib": null,
+   "smoke_mib": 11800,
+   "t_start": 1791399189.4603872,
+   "rc": 0,
+   "t_end": 1791399537.135843,
+   "minutes": 5.8,
+   "run_dir": [
+    "smoke_p3mh_g4_1791399189"
+   ],
+   "tail": "",
+   "oom": false
+  }
+ ],
+ "started": 1791398993.8687608,
+ "validate_rc": 0,
+ "validate_tail": ": 1.0,\n   \"object_stop_min_logit\": -2.837299108505249,\n   \"object_confirmation_min_logit\": -2.837299108505249\n  },\n  \"theta_D\": -2.452245521545417,\n  \"head_checkpoint\": \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_head_20261007_r1/runs_strict/s_q_mlp_s777/best_head.pt\",\n  \"theta_q\": 0.3,\n  \"platt\": {\n   \"a\": 0.3573775190704389,\n   \"b\": -1.1643000513971726\n  },\n  \"memory_policy\": {\n   \"kind\": \"protect\",\n   \"cap\": 131072,\n   \"tau_keep\": 0.9,\n   \"budget\": 16384,\n   \"name\": \"M5t09\"\n  },\n  \"p1_files\": {\n   \"backbone_state\": \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_backbone.pt\",\n   \"pointsem_checkpoint\": \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/s1_ft_v2/best_pointsem.pt\",\n   \"verifier_checkpoint\": \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/verifier_mlp_hand_ptv3.pt\",\n   \"calibration_json\": \"/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_redo_p1_20261007_r1/runs/verifier_v2_1_purity30/calibration.json\"\n  }\n },\n \"errors\": [],\n \"records\": {\n  \"E1\": 2,\n  \"head_q_dec\": 2,\n  \"p3mh\": 2\n },\n \"decisions\": {\n  \"E1\": 12,\n  \"head_q_dec\": 10,\n  \"p3mh\": 10\n },\n \"spin\": {\n  \"decisions\": 32,\n  \"spins\": 26,\n  \"spin_actions\": 312\n },\n \"navmesh_rows\": 6,\n \"depth_rows\": 6,\n \"audit_rows\": 32,\n \"run_dirs\": 6,\n \"skipped_other_components_or_scheduler\": [\n  \"smoke_E1_g6_1791372778\",\n  \"smoke_head_q_dec_g4_1791372876\",\n  \"smoke_p3mh_g7_1791372968\"\n ],\n \"per_arm_unique\": {\n  \"E1\": 2,\n  \"head_q_dec\": 2,\n  \"p3mh\": 2\n },\n \"depth_pool\": {\n  \"frames\": 690,\n  \"frames_gt5\": 196,\n  \"frames_lt05\": 168\n },\n \"diag\": {\n  \"E1\": {\n   \"clauses\": {\n    \"None\": 2,\n    \"C0\": 2\n   },\n   \"near_checked\": 4,\n   \"near_true\": 2,\n   \"recovery_true\": 0,\n   \"f4_decisions\": 0,\n   \"f4_native_dtype\": {},\n   \"f4_max_abs_diff\": 0.0,\n   \"f4_argmax_flips\": 0,\n   \"f4_override_flips\": 0,\n   \"rule_d_fired\": 0,\n   \"p1_inserted\": 0\n  },\n  \"head_q_dec\": {\n   \"clauses\": {\n    \"None\": 2\n   },\n   \"near_checked\": 2,\n   \"near_true\": 0,\n   \"recovery_true\": 0,\n   \"f4_decisions\": 10,\n   \"f4_native_dtype\": {\n    \"torch.float32\": 10\n   },\n   \"f4_max_abs_diff\": 0.005218505859375,\n   \"f4_argmax_flips\": 0,\n   \"f4_override_flips\": 0,\n   \"rule_d_fired\": 6,\n   \"p1_inserted\": 0\n  },\n  \"p3mh\": {\n   \"clauses\": {\n    \"None\": 2\n   },\n   \"near_checked\": 2,\n   \"near_true\": 0,\n   \"recovery_true\": 0,\n   \"f4_decisions\": 10,\n   \"f4_native_dtype\": {\n    \"torch.float32\": 10\n   },\n   \"f4_max_abs_diff\": 0.005298614501953125,\n   \"f4_argmax_flips\": 0,\n   \"f4_override_flips\": 0,\n   \"rule_d_fired\": 6,\n   \"p1_inserted\": 0\n  }\n },\n \"ok\": true\n}\n",
+ "compare_rc": 0,
+ "compare_tail": ": 0.0 pp [0.0, 0.0], scene sign-flip p 1.0\n- head_q_dec-E1: 0.0 pp [0.0, 0.0], scene sign-flip p 1.0\n\n## all\n\n| arm | n | std SR | StopSR@0.25 | MTU3D SR | SPL | SoftSPL | DTG med | steps | decisions | spins |\n|---|---|---|---|---|---|---|---|---|---|---|\n| E1 | 2 | 100.0 | 100.0 | 100.0 | 48.77 | 48.2 | 0.039 | 126.0 | 6.0 | 5.0 |\n| head_q_dec | 2 | 100.0 | 100.0 | 100.0 | 53.82 | 53.16 | 0.042 | 109.5 | 5.0 | 4.0 |\n| p3mh | 2 | 100.0 | 100.0 | 100.0 | 53.82 | 53.16 | 0.042 | 109.5 | 5.0 | 4.0 |\n\n| pair | std [CI] (p) | StopSR@0.25 [CI] (p) | SPL [CI] (p) | MTU3D SR [CI] (p) |\n|---|---|---|---|---|\n| p3mh-head_q_dec | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) |\n| head_q_dec-E1 | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [5.05, 1.16, 8.94] (0.49955) | [0.0, 0.0, 0.0] (1.0) |\n| p3mh-E1 | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [5.05, 1.16, 8.94] (0.49955) | [0.0, 0.0, 0.0] (1.0) |\n\n## half1\n\n| arm | n | std SR | StopSR@0.25 | MTU3D SR | SPL | SoftSPL | DTG med | steps | decisions | spins |\n|---|---|---|---|---|---|---|---|---|---|---|\n| E1 | 2 | 100.0 | 100.0 | 100.0 | 48.77 | 48.2 | 0.039 | 126.0 | 6.0 | 5.0 |\n| head_q_dec | 2 | 100.0 | 100.0 | 100.0 | 53.82 | 53.16 | 0.042 | 109.5 | 5.0 | 4.0 |\n| p3mh | 2 | 100.0 | 100.0 | 100.0 | 53.82 | 53.16 | 0.042 | 109.5 | 5.0 | 4.0 |\n\n| pair | std [CI] (p) | StopSR@0.25 [CI] (p) | SPL [CI] (p) | MTU3D SR [CI] (p) |\n|---|---|---|---|---|\n| p3mh-head_q_dec | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) |\n| head_q_dec-E1 | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [5.05, 1.16, 8.94] (0.49955) | [0.0, 0.0, 0.0] (1.0) |\n| p3mh-E1 | [0.0, 0.0, 0.0] (1.0) | [0.0, 0.0, 0.0] (1.0) | [5.05, 1.16, 8.94] (0.49955) | [0.0, 0.0, 0.0] (1.0) |\n\n## new (redo) vs old (depthspin re-run, old components) per arm, same identities (descriptive)\n\n| arm | n | std old -> new [delta CI] | StopSR@0.25 old -> new | SPL old -> new | MTU3D SR old -> new | steps | decisions |\n|---|---|---|---|---|---|---|---|\n| E1 | 2 | 100.0 -> 100.0 [0.0, 0.0, 0.0] | 100.0 -> 100.0 | 48.77 -> 48.77 | 100.0 -> 100.0 | 126.0 -> 126.0 | 6.0 -> 6.0 |\n| head_q_dec | 2 | 100.0 -> 100.0 [0.0, 0.0, 0.0] | 100.0 -> 100.0 | 56.24 -> 53.82 | 100.0 -> 100.0 | 106.0 -> 109.5 | 5.0 -> 5.0 |\n| p3mh | 2 | 100.0 -> 100.0 [0.0, 0.0, 0.0] | 100.0 -> 100.0 | 56.24 -> 53.82 | 100.0 -> 100.0 | 106.0 -> 109.5 | 5.0 -> 5.0 |\n\n## per category std SR (new / old), descriptive\n\n- E1: sofa 100.0 / 100.0 (n=1), tv_monitor 100.0 / 100.0 (n=1)\n- head_q_dec: sofa 100.0 / 100.0 (n=1), tv_monitor 100.0 / 100.0 (n=1)\n- p3mh: sofa 100.0 / 100.0 (n=1), tv_monitor 100.0 / 100.0 (n=1)\n\n## notes\n\n- half0/half1 = seed-20260919 scene halves kept for continuity; all redo parameters were selected on TRAIN, so neither half is a selection or dev half\n- primary: p3mh - head_q_dec and head_q_dec - E1 on std SR@0.10 over all common episodes; everything else secondary / descriptive\n",
+ "finished": 1791399569.5373633
+}

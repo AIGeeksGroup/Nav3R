@@ -1,0 +1,105 @@
+{
+ "built": 1792445551.3318012,
+ "source": {
+  "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_every_20261019_r1/run_every_capture_v1.py",
+  "sha256": "e94e06e5260207a15181f816831c25fc8bb373ba3096ccdee85ee2943c491c38"
+ },
+ "output": {
+  "path": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_und_route_ext360_every_20261019_r1/run_every_capture_v1_1.py",
+  "sha256": "c5348a042800524b251ac4703218454cc99790ab431efedd36d9fe0dc88f5ce1"
+ },
+ "patches": [
+  {
+   "name": "docstring",
+   "old_sha256": "43ac01578d2c13de64a504462f72391c6bc0be2c6c494f1d156a82ef00e2fd7a",
+   "new_sha256": "850313b1ecda28e0f2b56759a189af74676210ee99fd72f5a163dc8401ccfed1",
+   "old_head": "\"\"\"EVERY re-capture scheduler (2026-10-19, bare_und_route_ext360_every_20261019_r1;",
+   "new_head": "\"\"\"EVERY re-capture scheduler v1.1 (2026-10-19): = run_every_capture_v1.py (sha e94e06e5.."
+  },
+  {
+   "name": "pkg_files",
+   "old_sha256": "585efa5085d6496c7843f7d8b83bf5c30d1a092f20e58ed9751d46a101bdb446",
+   "new_sha256": "687e6accd0238c95671ad7d31e1da5cd9da62040a2becb922204b09d21656618",
+   "old_head": "PKG_FILES = ('und_runner_entry_v1.py', 'und_capture_worker_entry_v1.py', 'und_support.py',",
+   "new_head": "PKG_FILES = ('und_runner_entry_v1.py', 'und_capture_worker_entry_v1.py', 'und_support.py',"
+  },
+  {
+   "name": "config_name",
+   "old_sha256": "88b2aa860b1381e2b82b965ddb9268ce2eb9a4d17190a9ea3a9df7007454e772",
+   "new_sha256": "a9f08f513d07ddaa150a69340ef6aae2169787c69870ee01f19edbfb37a3d3a1",
+   "old_head": "CONFIG_NAME = 'package_config_every_v1.json'",
+   "new_head": "CONFIG_NAME = 'package_config_every_v1_1.json'"
+  },
+  {
+   "name": "post_import",
+   "old_sha256": "6833a06a0ce2d4e252f6e2775110f4244307a76da6e03c15d3aef13cfe439e01",
+   "new_sha256": "3b2159e2819b4b2c22f96dd4e42453e1941ef26e7b8bf8ba5a9581f88cf69abe",
+   "old_head": "        sys.path.insert(0, str(P)); import validate_every_v1 as VE",
+   "new_head": "        sys.path.insert(0, str(P)); import validate_every_v1_1 as VE  # v1.1: natives are "
+  },
+  {
+   "name": "post_record",
+   "old_sha256": "808da91fa889da8a7146f8e0a85952a2bd440c69cfeb1b7cb48d8540e0e4b048",
+   "new_sha256": "0a5bbfbc9f91f3308d3c5b95b3904d3a09d7f158155ceddc851faf4d05074071",
+   "old_head": "    vp = out / f'every_validation_{int(time.time())}.json'; assert not vp.exists()",
+   "new_head": "    vp = out / f'every_validation_v1_1_{int(time.time())}.json'; assert not vp.exists()"
+  },
+  {
+   "name": "cleanup_manifest",
+   "old_sha256": "9d54c4d2f9f83b6f2f35b9637253dcc2b3004441449c6261206eca97cccf34df",
+   "new_sha256": "93977c246a3ebcc78d53d13f7dd5d48d288c276f448e261765731aa2079cc114",
+   "old_head": "    (out / 'semantic_support_deleted.json').write_text(",
+   "new_head": "    (out / f'semantic_support_deleted_v1_1_{int(time.time())}.json').write_text("
+  },
+  {
+   "name": "lock",
+   "old_sha256": "dd08d44162613640fd90e9b1aa7556bdd36b31ef88a0975be5bc0a9cbe9929bb",
+   "new_sha256": "bce656ae80e2686fe557406ec97c430260235fca64bab7dccfccfb6e730dac20",
+   "old_head": "    with (P / 'scheduler.lock').open('x') as f:\n",
+   "new_head": "    assert not (P / 'scheduler.lock').exists(), 'the v1 scheduler is still running (schedu"
+  },
+  {
+   "name": "status_read",
+   "old_sha256": "5ee97a5246dcc6a4bbff17e1ae69c5cb457b433d8037278f5fcdce2ccc4f5102",
+   "new_sha256": "67ee3ba76d4dead84969a2d1c3c3cb12960ef4a2f46260bf4f4e003567e2abbf",
+   "old_head": "    old = P / 'scheduler_status.json'\n",
+   "new_head": "    old = P / 'scheduler_status_v1_1.json' if (P / 'scheduler_status_v1_1.json').exists() "
+  },
+  {
+   "name": "status_save_loop",
+   "old_sha256": "6fa64403ce74b7a831e787eabe6bcc9a3e6907f14c21cccec94641a3fdd25142",
+   "new_sha256": "53ddc6282d6a79511221976200b05a6b90a6393647e6b386f99deee99b6a9498",
+   "old_head": "        save(P / 'scheduler_status.json', state)\n",
+   "new_head": "        save(P / 'scheduler_status_v1_1.json', state)\n"
+  },
+  {
+   "name": "status_save_end",
+   "old_sha256": "9ebfc8eacfcf853e0f85ca17094aa3c4c8ca3d1395fac3ac32a4287e92af6bb4",
+   "new_sha256": "6a7db84b01a4035ee52d057b1c937575f70832dfe4854d5525c45f1c23a2c39a",
+   "old_head": "    save(P / 'scheduler_status.json', state); (P / 'scheduler.lock').unlink(missing_ok=Tru",
+   "new_head": "    save(P / 'scheduler_status_v1_1.json', state); (P / 'scheduler_v1_1.lock').unlink(miss"
+  },
+  {
+   "name": "needing_post",
+   "old_sha256": "c3715883acbcd63ec78752c25a368ece9c3fb390229843ad56ec00d82a4f1ff1",
+   "new_sha256": "37fe7abcd56b199f0c4a8193f3f57252a64b4b519f66c8b64e65471a6eb0d608",
+   "old_head": "        if any(json.loads(f.read_text()).get('validated') for f in d.glob('completion_post",
+   "new_head": "        if any(json.loads(f.read_text()).get('validated') for pat in ('completion_post_v1_"
+  },
+  {
+   "name": "post_run_name",
+   "old_sha256": "45c25eaf90fec787f0ecb25a0cb6910464bbd79bec95a103aa2c06a24a71040e",
+   "new_sha256": "037607bb39f0f7a3dfd273dc647eca08ee90e266fe659e397bede2669aa2473d",
+   "old_head": "    save(rd / f'completion_post_v1_2_{int(t0)}.json', j)",
+   "new_head": "    save(rd / f'completion_post_every_v1_1_{int(t0)}.json', j)"
+  },
+  {
+   "name": "repair_wait",
+   "old_sha256": "1abe09c8d9513d0f3f8f72f8ac01d58430d9f98d42d965a9df2bf43581d0cf43",
+   "new_sha256": "1b43670cc2cc4656d83a946deabb72ed01c38b32f308c9a4ae5cf36d98938ba7",
+   "old_head": "            while gpu_free_mib(a.gpu) < POST_MIN_FREE_MIB:\n                time.sleep(60)\n",
+   "new_head": "            pass  # v1.1: the EVERY post is CPU only (no GPU memory wait)\n"
+  }
+ ],
+ "builder_sha256": "b4fe90d44f16877dcc7c5d89fca41bd56ac8ad260c3dc25231c0f0e31da62f8b"
+}

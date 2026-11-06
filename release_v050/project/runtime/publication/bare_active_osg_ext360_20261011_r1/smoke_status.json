@@ -1,0 +1,34 @@
+{
+  "stage": "smoke_routes_complete",
+  "mode": "smoke",
+  "phase": "full",
+  "expected_episodes": 6,
+  "completed_episodes": 6,
+  "completed_by_arm": {
+    "E1": 3,
+    "e1p1": 3
+  },
+  "active": [],
+  "pending_jobs": 0,
+  "pending_episodes": 0,
+  "retries": {},
+  "failures": [],
+  "stop_requested": false,
+  "stop_reason": null,
+  "caps": {
+    "4": 4,
+    "6": 4,
+    "7": 4
+  },
+  "gpu_free_mib": {
+    "4": 24786,
+    "6": 10903,
+    "7": 22256
+  },
+  "arm_gate_mib": {
+    "E1": 7000,
+    "e1p1": 14000
+  },
+  "controller_pid": 3369628,
+  "updated": 1791752164.0717053
+}

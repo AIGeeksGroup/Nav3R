@@ -1,0 +1,24 @@
+{
+ "schema": "nav3r-conf360-build/v1",
+ "created": 1791793395.1205256,
+ "builder_sha256": "0f0be937c24efc978b96917d17e3c4891591e6acfc8cba942860f8118b28efc4",
+ "source_package": "/mnt/einsia/aws01-nvme/einsia-shared/homes/gaomingju/workspace/physbench_nav3r_objectnav_20260814/runtime/publication/bare_active_osg_ext360_20261011_r1",
+ "copies": {
+  "active_capture.py": "adce4bb99cf65c7c82be5ebb372ad447083e8d48047aca49d5b55f57e1fffaf5",
+  "ext360_common.py": "cbc71cc20e0979fb73388307803eca0bb0b85159f4a3a526ad36e575277e63d7",
+  "source_refs/e1p1_worker_entry_v1.py": "8ae75269c8815686bc6c555ea1651829ae78211161c0eb2fae13b9b159d32df5",
+  "source_refs/e1_worker_entry_redo_v1.py": "a0250ca0c41700a1ca9ef46e673d14b5c83f12f7c1e6a090babd1ca64f627836",
+  "provenance_ext360/setup_and_run.py": "7cb436fda91235dca59d6cc841d4d0a9f7e05fcf336ef273fbd24a7068dd5018",
+  "provenance_ext360/freeze.json": "77bfdc771448fe382d4d62b1e968e54c4ffea107c730d2e833c4fa8c6dccc6b6",
+  "provenance_ext360/build_manifest.json": "7c19ce989a151613c2a764dbef853dc42024a0fe0d4339afa97bb53748f92f6a",
+  "provenance_ext360/selection360.json": "09c7c92ff7501a31de237f7720108cf4810305ec57083b1f20f180b3656a0c10"
+ },
+ "protocol": {
+  "file": "PROTOCOL_ACTIVE_CONF360_CAPTURE_ZH.md",
+  "sha256": "42d2a32873e33c49b0963c86754245d01830db309f1cb9f6e16a9f6cf441f061"
+ },
+ "setup_and_run": {
+  "source_sha256": "7cb436fda91235dca59d6cc841d4d0a9f7e05fcf336ef273fbd24a7068dd5018",
+  "patched_sha256": "8b8b20414b40cd758e4b2f5c80d31a4fdce54a36263643fda0c1327f39f31ccc"
+ }
+}

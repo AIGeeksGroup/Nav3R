@@ -1,0 +1,15 @@
+{
+  "states": 1010,
+  "visible": 661,
+  "array_checks": 2020,
+  "primary_means_and_bootstrap_independently_equal": true,
+  "instance_overlap_improved": 76,
+  "instance_overlap_worsened": 61,
+  "instance_overlap_unchanged": 524,
+  "native_from_head_cache": 0,
+  "unmatched_predicted_point_fraction_state_mean": {
+    "baseline": 0.0031511102741486234,
+    "point": 0.028220905886920018
+  },
+  "notes": "unmatched fractions are supplementary, exclude empty predictions; primary scores are reference-surface masks, not raw predicted-point purity"
+}

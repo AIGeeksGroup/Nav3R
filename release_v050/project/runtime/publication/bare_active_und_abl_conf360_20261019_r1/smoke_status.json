@@ -1,0 +1,145 @@
+{
+  "stage": "smoke_complete",
+  "mode": "smoke",
+  "phase": "full",
+  "arms": [
+    "abl_raw",
+    "abl_ws1",
+    "abl_ws2",
+    "abl_ws3",
+    "abl_nogate",
+    "abl_fshuf",
+    "abl_everyobs"
+  ],
+  "expected_routes": 7,
+  "completed_routes": 7,
+  "completed_by_arm": {
+    "abl_raw": 1,
+    "abl_ws1": 1,
+    "abl_ws2": 1,
+    "abl_ws3": 1,
+    "abl_nogate": 1,
+    "abl_fshuf": 1,
+    "abl_everyobs": 1
+  },
+  "active": [],
+  "scoring_active": [],
+  "pending_jobs": 0,
+  "pending_episodes": 0,
+  "scoring_pending": 0,
+  "pipeline_done_runs": 7,
+  "pipeline_totals": {
+    "deleted_bytes": 0,
+    "deleted_files": 0,
+    "scored_states": 35,
+    "scored_runs": 7
+  },
+  "pending_frame_gib": 0.0,
+  "fs_free_gib": 1015.6,
+  "disk_block": null,
+  "retries": {},
+  "failures": [],
+  "stop_requested": false,
+  "stop_reason": null,
+  "caps": {
+    "4": 2,
+    "6": 2,
+    "7": 2
+  },
+  "score_caps": {
+    "4": 1,
+    "6": 1,
+    "7": 1
+  },
+  "gates": {
+    "abl_raw": 8000,
+    "abl_ws1": 14000,
+    "abl_ws2": 14000,
+    "abl_ws3": 14000,
+    "abl_nogate": 14000,
+    "abl_fshuf": 14000,
+    "abl_everyobs": 14000,
+    "score": 6000,
+    "floor": 14336
+  },
+  "disk": {
+    "max_pending_frame_gib": 80.0,
+    "est_chunk_frame_gib": 0.75,
+    "min_fs_free_gib": 300.0
+  },
+  "order": "interleaved",
+  "priority": [
+    "abl_raw",
+    "abl_ws1",
+    "abl_nogate",
+    "abl_fshuf",
+    "abl_everyobs",
+    "abl_ws2",
+    "abl_ws3"
+  ],
+  "gpu_free_mib": {
+    "4": 61227,
+    "6": 55909,
+    "7": 57829
+  },
+  "recent_job_peaks": [
+    {
+      "arm": "abl_nogate",
+      "tag": "chunk_000",
+      "gpu": 7,
+      "peak_mib": 11616,
+      "routes": 1,
+      "minutes": 8.31
+    },
+    {
+      "arm": "abl_ws1",
+      "tag": "chunk_000",
+      "gpu": 6,
+      "peak_mib": 11796,
+      "routes": 1,
+      "minutes": 8.57
+    },
+    {
+      "arm": "abl_ws2",
+      "tag": "chunk_000",
+      "gpu": 7,
+      "peak_mib": 11494,
+      "routes": 1,
+      "minutes": 8.57
+    },
+    {
+      "arm": "abl_everyobs",
+      "tag": "chunk_000",
+      "gpu": 6,
+      "peak_mib": 11552,
+      "routes": 1,
+      "minutes": 8.83
+    },
+    {
+      "arm": "abl_fshuf",
+      "tag": "chunk_000",
+      "gpu": 4,
+      "peak_mib": 11616,
+      "routes": 1,
+      "minutes": 9.36
+    },
+    {
+      "arm": "abl_raw",
+      "tag": "chunk_000",
+      "gpu": 4,
+      "peak_mib": 7128,
+      "routes": 1,
+      "minutes": 13.22
+    },
+    {
+      "arm": "abl_ws3",
+      "tag": "chunk_000",
+      "gpu": 7,
+      "peak_mib": 11300,
+      "routes": 1,
+      "minutes": 14.4
+    }
+  ],
+  "controller_pid": 2375267,
+  "updated": 1792437019.6087475
+}
