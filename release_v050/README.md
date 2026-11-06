@@ -48,9 +48,9 @@ bash release_v050/restore_from_hf.sh /path/to/new_empty_dir
 ## 表 II
 
 - 复现环境要用 `runtime/publication/nav3r_v030_supplement_20260911/reconstruction_dependency_overlay_r2_20260912/`。不加这个 overlay 时，E4 评测器在 `in_domain.py:853` 段错误（numpy 2.0.1 与 open3d 0.17）。
-- 重建测试输入 `reconstruction_test_inputs.tar.gz` 只含 1 个完整测试场景。其余 HM3D 场景和外部序列需要 HF 私有数据集里的 `data.tar.gz`（36.5 GB）。
+- 33 个序列的输入包在 HF 私有数据集 `ZplusM/Nav3R-archive` 的 `release_v050/table2_inputs/`（71 MB，版本 `57feee850a2b79574ae857fd807071a77e579069`）。包内零字节文件是帧计数占位，只能用于这 33 个序列。完整原数据是 `data.tar.gz`（36.5 GB）。
 - Binary 权重要用公开初始权重和 `nav3r_binary5_retrained_baseline_20260912` 的 adapter 重建，脚本是 `restore_adapter_weight.py`。`external_sha256.tsv.gz` 里的 `restored_from_hub.safetensors` 不在 HF 上。
-- 表 II 数字来自 7 月的运行。Binary 原权重已丢失；Nav3R 在现有环境上的单场景结果与 7 月最多差 0.46%，与 9 月记录完全一致。
+- 论文印刷的表 II 来自 7 月运行。2026-11-06 在现有环境完整重跑 33 个序列：六项增益全部为正，变化不超过 0.04 个百分点，逐序列胜负数与 7 月相同；12 个印刷值有 10 个在四位小数上不同，相对差最大 0.146%。Binary 原权重已丢失，重训版本与 9 月全量记录逐位一致。详情见 `receipts/trials/table2/full/`。
 
 ## 重跑时的注意事项
 
