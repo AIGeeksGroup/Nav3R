@@ -469,7 +469,7 @@ def frozen_checks(R, F):
 # Numbers in the checked sections that are protocol constants, counts of the design, or references rather than results.
 CONSTANTS = [
     r'0\.10\\,m', r'0\.10 or 0\.25\\,m', r'SR@0\.10', r'SPL@0\.10', r'SR@0\.25', r'SPL@0\.25', r'Prox@0\.25', r'1,000', r'10,000', r'27 external', r'5\\,cm', r'10\\,cm', r'15\\,cm',
-    r'50-action', r'640\\!\\times\\!360', r'42\^\\circ', r'1\.31\\,m', r'0\.25\\,m', r'30\^\\circ', r'12\\times30\^\\circ', r'500-action', r'0\.5 and 5\\,m', r'3\\,cm', r'131,072',
+    r'50-action', r'640\\!\\times\\!360', r'360\\!\\times\\!640', r'42\^\\circ', r'1\.31\\,m', r'0\.25\\,m', r'30\^\\circ', r'12\\times30\^\\circ', r'500-action', r'0\.5 and 5\\,m', r'3\\,cm', r'131,072',
     r'360 ', r'720 ', r'36 HM3D', r'seven', r'\$d_0', r'd_T', r'd_0', r'\(0,1', r'1-d_T', r'3D', r'0\.10\b', r'0\.25\b', r'6--12', r'~\\cite\{[^}]*\}', r'\\ref\{[^}]*\}', r'\\label\{[^}]*\}',
     r'\\multicolumn\{\d+\}', r'95\\%', r'\$>0\$', r'12\\times', r'Wrong scene 1--3', r'p<0\.005',
     r'\\vspace\*?\{[^}]*\}', r'\\resizebox\{[^}]*\}', r'\\setlength\{[^}]*\}\{[^}]*\}', r'\\renewcommand\{[^}]*\}\{[^}]*\}', r'\\addlinespace\[[^\]]*\]', r'\\includegraphics\[[^\]]*\]\{[^}]*\}', r'\{[lcr@\\{}a-z]*\}',

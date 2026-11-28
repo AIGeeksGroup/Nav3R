@@ -1,13 +1,16 @@
-# Nav3R v050 复现包
+# Nav3R 复现包（当前论文 v053）
 
-这里说明论文 v050 的代码、数据和权重存放在哪里，以及如何恢复。原开发服务器之后会被清空，这个目录和下表的 HF 仓库就是保存下来的内容。
+这里说明论文的代码、数据和权重存放在哪里，以及如何恢复。原开发服务器之后会被清空，这个目录和下表的 HF 仓库就是保存下来的内容。
+
+目录名仍是 `release_v050`：v050 之后论文只改了文字和图 2，没有新实验，代码、数据和权重都与 v050 相同。改动见下文“论文 v050 → v053”。
 
 ## 内容位置
 
 | 内容 | 位置 | 可见性 |
 |---|---|---|
 | 论文链路代码、配置、预注册和小型记录 | 本目录 `project/`，路径与原项目根目录相同 | 私有 |
-| 论文源文件和 PDF | 本目录 `paper_v050/` | 私有 |
+| 论文源文件和 PDF | 本目录 `paper_v053/`（当前版）；`paper_v050/` 保留作记录 | 私有 |
+| 图 2 生成脚本和素材 | 本目录 `paper_v053/figure_sources/nav3r_pipeline/` | 私有 |
 | 一键重算、文件闭包和保存审计 | 本目录 `docs/reports/` | 私有 |
 | 第 1 档：完整代码、配置、记录和权重原件 | HF 数据集 `AIGeeksGroup/Nav3R`，`release_v050/tier1/` | 私有 |
 | 逐文件 sha256 清单 | 上面的仓库，`release_v050/manifests/` | 私有 |
@@ -28,8 +31,22 @@ HF 模型仓库 `main` 上移除的旧内容仍在历史版本 `e9dbe7a4a8b77606
 
 ```bash
 cd release_v050/docs/reports/release_prep_20261105/repro
-python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v050/root.tex --out /tmp/nav3r_recompute
+python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v053/root.tex --out /tmp/nav3r_recompute
 ```
+
+对 v053 的运行结果在 `receipts/recompute_v053/`：61 处、307 个数字一致，逻辑 20、冻结 418 全部通过，覆盖 0 遗漏，退出码 0。脚本的协议常数加了 v053 的 `360\!\times\!640` 写法，对 `paper_v050/root.tex` 仍然通过。
+
+## 论文 v050 → v053
+
+只改文字和图 2，数字、表格数据和其余图片不变（`paper_v053/` 与 `paper_v050/` 的模板、参考文献和图 1、3、4 逐字节相同）。
+
+| 位置 | v050 | v053 |
+|---|---|---|
+| III-D 第一句、式 (4) | 用预测内参 $\widehat K_t$ 反投影，配点图头置信度 | 用已知传感器内参 $K_t$ 反投影预测的轴向深度，配深度头置信度 |
+| 导航协议 | $640\times360$ RGB-D | $360\times640$ RGB-D（宽×高） |
+| 式 (6) | 含 $\mathbf 1[t\geq4]$ | 去掉该项；表 VI 图注注明计数包含前四次决策中不起作用的插入 |
+| 定性结果段 | the same indoor sequence | an HM3D indoor sequence |
+| 图 2 | 面板 (c) 是旧方法的层间注入结构 | 按式 (6)、(7) 重画：冻结策略整体运行，门控 $q\geq0.6$、$q>P(\ell^\star)$，否则使用冻结输出；生成脚本见 `paper_v053/figure_sources/nav3r_pipeline/`（reportlab 5.0.1，需要 Windows 的 Times New Roman 字体） |
 
 ## 恢复完整项目
 

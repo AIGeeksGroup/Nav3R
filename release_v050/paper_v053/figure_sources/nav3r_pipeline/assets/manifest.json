@@ -1,0 +1,532 @@
+[
+  {
+    "name": "input_rgb",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0086.npz",
+    "source_sha256": "075894895691c71293ae35b9697f9cfaba4d033c6b9df7f51a73f9a947ba2d50",
+    "sha256": "7fede77a1e747a78cdf6e229cd2633e10248e16dea2e796b9be118c6242c78f4",
+    "array": "rgb",
+    "step": 86,
+    "crop": [
+      0,
+      290,
+      360,
+      493
+    ]
+  },
+  {
+    "name": "rgb_a",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0085.npz",
+    "source_sha256": "81cd788ceadd138404e239cfdf19a9d27e2bb1cc4ad7e471557eb9535f3f9ba7",
+    "sha256": "2a2ec84ea69f8ef18a443f403567491d59b02c926437fb0eede3a5c805676f46",
+    "array": "rgb",
+    "step": 85,
+    "crop": [
+      0,
+      270,
+      360,
+      552
+    ]
+  },
+  {
+    "name": "rgb_b",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0086.npz",
+    "source_sha256": "075894895691c71293ae35b9697f9cfaba4d033c6b9df7f51a73f9a947ba2d50",
+    "sha256": "ddef666716cd1e21422b4ee2e54b5eac2ac3b1f1e6a83c33829d26bd7fef07ba",
+    "array": "rgb",
+    "step": 86,
+    "crop": [
+      0,
+      270,
+      360,
+      530
+    ]
+  },
+  {
+    "name": "prior_a",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0032.npz",
+    "source_sha256": "7f092d52a38d577561062fb93bba9106532dd865bc1e3fa2f02b00164cc1a7b8",
+    "sha256": "fc4c5987f924efa717e619949c115685fa859b0931a84e19cd6607ed24402e1c",
+    "array": "rgb",
+    "step": 32,
+    "crop": [
+      0,
+      225,
+      360,
+      465
+    ],
+    "role": "same-scene views illustrating the optional offline prior; this replay used sensor depth"
+  },
+  {
+    "name": "prior_b",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0044.npz",
+    "source_sha256": "cbdb8730ff1aca996d7b5a6db09e3d8b0544bc136a116abdc07385f965e3ce87",
+    "sha256": "330508299de8f3c4b94a5f9c332103fe3887ea5ea4ecd22cd8f7086849a68e43",
+    "array": "rgb",
+    "step": 44,
+    "crop": [
+      0,
+      275,
+      360,
+      523
+    ],
+    "role": "same-scene views illustrating the optional offline prior; this replay used sensor depth"
+  },
+  {
+    "name": "input_depth",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0086.npz",
+    "source_sha256": "075894895691c71293ae35b9697f9cfaba4d033c6b9df7f51a73f9a947ba2d50",
+    "sha256": "a5b4b97d0cb8ff5cb033324298a1fa3a5ad18dc564aea68d1fe1a661c65e6d6d",
+    "array": "depth",
+    "step": 86,
+    "crop": [
+      0,
+      290,
+      360,
+      493
+    ],
+    "color_scale": {
+      "cmap": "viridis",
+      "meters": [
+        0.4,
+        4.0
+      ]
+    }
+  },
+  {
+    "name": "sensor_depth",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0086.npz",
+    "source_sha256": "075894895691c71293ae35b9697f9cfaba4d033c6b9df7f51a73f9a947ba2d50",
+    "sha256": "a5b4b97d0cb8ff5cb033324298a1fa3a5ad18dc564aea68d1fe1a661c65e6d6d",
+    "array": "depth",
+    "step": 86,
+    "crop": [
+      0,
+      290,
+      360,
+      493
+    ],
+    "color_scale": {
+      "cmap": "viridis",
+      "meters": [
+        0.4,
+        4.0
+      ]
+    }
+  },
+  {
+    "name": "reconstructed_depth",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\same_scene_heads\\heads_0086.npz",
+    "source_sha256": "547537569cd283d626eba3f5a1c6e77207d01ea9bb01dbfab434653dd37e648c",
+    "sha256": "370c42edff0cc029bd7436eb2a661d21274b98c323f27c7f4c37d2c2f448fcb0",
+    "array": "depth",
+    "step": 86,
+    "calibration": {
+      "scale": 2.5302564719079816,
+      "offset_m": 0.022088622608650813,
+      "source": "original production replay robust affine calibration"
+    },
+    "crop": [
+      0,
+      290,
+      360,
+      493
+    ],
+    "color_scale": {
+      "cmap": "viridis",
+      "meters": [
+        0.4,
+        4.0
+      ]
+    }
+  },
+  {
+    "name": "memory_depth",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\same_scene_heads\\heads_0086.npz",
+    "source_sha256": "547537569cd283d626eba3f5a1c6e77207d01ea9bb01dbfab434653dd37e648c",
+    "sha256": "370c42edff0cc029bd7436eb2a661d21274b98c323f27c7f4c37d2c2f448fcb0",
+    "array": "depth",
+    "step": 86,
+    "calibration": {
+      "scale": 2.5302564719079816,
+      "offset_m": 0.022088622608650813,
+      "source": "original production replay robust affine calibration"
+    },
+    "crop": [
+      0,
+      290,
+      360,
+      493
+    ],
+    "color_scale": {
+      "cmap": "viridis",
+      "meters": [
+        0.4,
+        4.0
+      ]
+    }
+  },
+  {
+    "name": "confidence",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\same_scene_heads\\heads_0086.npz",
+    "source_sha256": "547537569cd283d626eba3f5a1c6e77207d01ea9bb01dbfab434653dd37e648c",
+    "sha256": "c7ba61b81f819a8643ad2b8c62ef957b05d33712f3edec7626724183d6e6fd68",
+    "array": "current_confidence (world_points_conf)",
+    "step": 86,
+    "crop": [
+      0,
+      290,
+      360,
+      493
+    ],
+    "color_scale": {
+      "cmap": "magma",
+      "log_confidence_percentiles": [
+        2,
+        98
+      ],
+      "limits": [
+        0.02166165467351675,
+        1.0739269137382508
+      ]
+    },
+    "meaning": "uncalibrated model confidence, not a probability"
+  },
+  {
+    "name": "memory_conf",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\same_scene_heads\\heads_0086.npz",
+    "source_sha256": "547537569cd283d626eba3f5a1c6e77207d01ea9bb01dbfab434653dd37e648c",
+    "sha256": "c7ba61b81f819a8643ad2b8c62ef957b05d33712f3edec7626724183d6e6fd68",
+    "array": "current_confidence (world_points_conf)",
+    "step": 86,
+    "crop": [
+      0,
+      290,
+      360,
+      493
+    ],
+    "color_scale": {
+      "cmap": "magma",
+      "log_confidence_percentiles": [
+        2,
+        98
+      ],
+      "limits": [
+        0.02166165467351675,
+        1.0739269137382508
+      ]
+    },
+    "meaning": "uncalibrated model confidence, not a probability"
+  },
+  {
+    "name": "accepted_scene",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\clouds\\0086.npz",
+    "source_sha256": "67c4a8ad4c5e65f4f1a716c3bac9c3f44f914b3efce897baf79c3fb7578995f9",
+    "sha256": "b13f1d164316e9d70df36f6116dc47cd1597d1ffa7bd5960325ddf2dd2c43d4e",
+    "step": 86,
+    "projection": {
+      "basis": [
+        [
+          0.8660254037844387,
+          0.2113091308703497,
+          0.4531538935183249
+        ],
+        [
+          0.0,
+          0.9063077870366499,
+          -0.42261826174069944
+        ],
+        [
+          -0.49999999999999994,
+          0.36599815077066683,
+          0.7848855672213958
+        ]
+      ],
+      "center": [
+        6.425626277923584,
+        1.2726914882659912,
+        -0.07630801200866699
+      ],
+      "limits": [
+        -4.145858220128887,
+        3.8635549309458694,
+        -1.5244918622769585,
+        1.7326694858267757
+      ],
+      "yaw": 30,
+      "pitch": 25,
+      "point_count": 80327,
+      "point_size": 1.8
+    },
+    "operation": "orthographic rendering of existing XYZ/RGB points; no geometry completion",
+    "display_point_count": 80327
+  },
+  {
+    "name": "reconstructed_scene",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\clouds\\0086.npz",
+    "source_sha256": "67c4a8ad4c5e65f4f1a716c3bac9c3f44f914b3efce897baf79c3fb7578995f9",
+    "sha256": "565683f3edd40a3d2cc7838f0f7d4bd406fea56fd903cdfb2875571673f83def",
+    "step": 86,
+    "projection": {
+      "basis": [
+        [
+          0.8660254037844387,
+          0.2113091308703497,
+          0.4531538935183249
+        ],
+        [
+          0.0,
+          0.9063077870366499,
+          -0.42261826174069944
+        ],
+        [
+          -0.49999999999999994,
+          0.36599815077066683,
+          0.7848855672213958
+        ]
+      ],
+      "center": [
+        6.425626277923584,
+        1.2726914882659912,
+        -0.07630801200866699
+      ],
+      "limits": [
+        -3.6437155600181272,
+        3.3614122708351095,
+        -1.5244918622769585,
+        1.7326694858267757
+      ],
+      "yaw": 30,
+      "pitch": 25,
+      "point_count": 80327,
+      "point_size": 1.6
+    },
+    "operation": "orthographic rendering of existing XYZ/RGB points; no geometry completion",
+    "display_point_count": 80327
+  },
+  {
+    "name": "shell_neighborhood",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\clouds\\0086.npz",
+    "source_sha256": "67c4a8ad4c5e65f4f1a716c3bac9c3f44f914b3efce897baf79c3fb7578995f9",
+    "sha256": "39f8fedfbdddbe22766ed19283c634cb41de486b5f4d29f7afc439ae6613805a",
+    "step": 86,
+    "projection": {
+      "basis": [
+        [
+          0.7071067811865476,
+          0.40557978767263886,
+          0.5792279653395692
+        ],
+        [
+          0.0,
+          0.8191520442889918,
+          -0.5735764363510462
+        ],
+        [
+          -0.7071067811865476,
+          0.40557978767263886,
+          0.5792279653395692
+        ]
+      ],
+      "center": [
+        5.559140205383301,
+        0.4760633409023285,
+        1.2260198593139648
+      ],
+      "limits": [
+        -3.1,
+        3.1,
+        -2.6,
+        3.5
+      ],
+      "yaw": 45,
+      "pitch": 35,
+      "point_count": 48181,
+      "point_size": 1.8
+    },
+    "operation": "orthographic rendering of existing XYZ/RGB points; no geometry completion",
+    "display_point_count": 48181,
+    "candidate_index": 74
+  },
+  {
+    "name": "ranking_scene",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source/case_04_chair_mL8ThkuaVTM/observations/0088.npz",
+    "source_sha256": "817d94df9bdf2f1e6ffbadb11bdcfb9d022482a62d9e24366308b7488433c1ad",
+    "sha256": "bdad78f6a762401072366848d2d25d03a36c48e5b2230e36377ba2ebb2c689e5",
+    "array": "rgb",
+    "step": 88,
+    "crop": [
+      0,
+      260,
+      360,
+      560
+    ]
+  },
+  {
+    "name": "object_1",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0088.npz",
+    "source_sha256": "817d94df9bdf2f1e6ffbadb11bdcfb9d022482a62d9e24366308b7488433c1ad",
+    "sha256": "a37f191b168186ba1dc1ad50ed4cda1641475f9631d72a82352659545cd88e62",
+    "step": 88,
+    "rank": 1,
+    "candidate_index": 74,
+    "decision_step": 88,
+    "ground_logit": -3.02272367477417,
+    "candidate_world": [
+      5.559140205383301,
+      0.4760633409023285,
+      1.2260198593139648
+    ],
+    "projected_pixel": [
+      234.18438115951324,
+      531.4545923944919
+    ],
+    "candidate_depth_m": 1.902519589494819,
+    "sensor_depth_at_center": 1.9860538244247437,
+    "crop": [
+      134,
+      381,
+      334,
+      581
+    ],
+    "role": "observed RGB context around projected candidate; overlapping candidates may refer to the same physical chair"
+  },
+  {
+    "name": "object_2",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0044.npz",
+    "source_sha256": "cbdb8730ff1aca996d7b5a6db09e3d8b0544bc136a116abdc07385f965e3ce87",
+    "sha256": "94c610b7611745038a033eb03c08aa1c5245ca2e04926d25c7c6cb9096a07336",
+    "step": 44,
+    "rank": 2,
+    "candidate_index": 71,
+    "decision_step": 88,
+    "ground_logit": -3.0966997146606445,
+    "candidate_world": [
+      5.850106239318848,
+      0.48814186453819275,
+      1.2028640508651733
+    ],
+    "projected_pixel": [
+      239.394722316938,
+      475.6058229048999
+    ],
+    "candidate_depth_m": 2.6140632365858636,
+    "sensor_depth_at_center": 2.730487108230591,
+    "crop": [
+      139,
+      325,
+      339,
+      525
+    ],
+    "role": "observed RGB context around projected candidate; overlapping candidates may refer to the same physical chair"
+  },
+  {
+    "name": "object_3",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\observations\\0086.npz",
+    "source_sha256": "075894895691c71293ae35b9697f9cfaba4d033c6b9df7f51a73f9a947ba2d50",
+    "sha256": "2d8d18fc48ce8b5b5c3ad2d9a6b04593c3c242314e9733c045dc20625fecd7bb",
+    "step": 86,
+    "rank": 3,
+    "candidate_index": 66,
+    "decision_step": 88,
+    "ground_logit": -3.500649929046631,
+    "candidate_world": [
+      5.192765235900879,
+      0.44649478793144226,
+      1.6892738342285156
+    ],
+    "projected_pixel": [
+      102.39865052823764,
+      544.2193137000778
+    ],
+    "candidate_depth_m": 1.856047393831659,
+    "sensor_depth_at_center": 1.6182982921600342,
+    "crop": [
+      2,
+      394,
+      202,
+      594
+    ],
+    "role": "observed RGB context around projected candidate; overlapping candidates may refer to the same physical chair"
+  },
+  {
+    "name": "navigation_scene",
+    "scene": "mL8ThkuaVTM",
+    "episode": 0,
+    "source": "../nav3r_pipeline_remote_v2_20260915/source\\case_04_chair_mL8ThkuaVTM\\clouds\\0086.npz",
+    "source_sha256": "67c4a8ad4c5e65f4f1a716c3bac9c3f44f914b3efce897baf79c3fb7578995f9",
+    "sha256": "5b19ec6daabac79354b3c54d8fe8a5decbd9509cc5acc9d8f23a3f7c5855ceca",
+    "step": 86,
+    "projection": {
+      "basis": [
+        [
+          -0.42261826174069933,
+          0.6735179422261547,
+          0.6064382790875886
+        ],
+        [
+          0.0,
+          0.6691306063588582,
+          -0.7431448254773944
+        ],
+        [
+          -0.90630778703665,
+          -0.31406657436485175,
+          -0.2827868137368808
+        ]
+      ],
+      "center": [
+        4.175658702850342,
+        1.2726914882659912,
+        -0.07630801200866699
+      ],
+      "limits": [
+        -4.296612843244803,
+        2.6831113384547316,
+        -4.2694040033362395,
+        4.283215768605444
+      ],
+      "yaw": 115,
+      "pitch": 48,
+      "point_count": 131072,
+      "point_size": 1.9
+    },
+    "operation": "orthographic rendering of existing XYZ/RGB points; no geometry completion",
+    "display_point_count": 131072
+  }
+]
