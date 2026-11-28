@@ -2,7 +2,7 @@
 
 这里说明论文的代码、数据和权重存放在哪里，以及如何恢复。原开发服务器之后会被清空，这个目录和下表的 HF 仓库就是保存下来的内容。
 
-目录名仍是 `release_v050`：v050 之后论文只改了文字和图 2，没有新实验，代码、数据和权重都与 v050 相同。改动见下文“论文 v050 → v053”。
+本目录原名 `release_v050`，2026-11-28 改为 `release_v053`。v050 之后论文只改了文字和图 2，没有新实验，代码、数据和权重都与 v050 相同，改动见下文“论文 v050 → v053”。HF 存档里的路径（`release_v050/tier1/` 等）没有改名；`restore_from_hf.sh`、`receipts/` 和 `docs/` 里出现的 `release_v050` 指的是这些 HF 路径或当时的目录，保持原样。
 
 ## 内容位置
 
@@ -30,7 +30,7 @@ HF 模型仓库 `main` 上移除的旧内容仍在历史版本 `e9dbe7a4a8b77606
 不需要 GPU，也不需要 HF 数据，只需要带 numpy 的 Python：
 
 ```bash
-cd release_v050/docs/reports/release_prep_20261105/repro
+cd release_v053/docs/reports/release_prep_20261105/repro
 python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v053/root.tex --out /tmp/nav3r_recompute
 ```
 
@@ -51,7 +51,7 @@ python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v053/ro
 ## 恢复完整项目
 
 ```bash
-bash release_v050/restore_from_hf.sh /path/to/new_empty_dir
+bash release_v053/restore_from_hf.sh /path/to/new_empty_dir
 ```
 
 看到 `RESTORE_OK` 才算成功。恢复后约 190 GiB，下载约 102 GB。脚本需要 `hf`、`zstd`、`tar`，账号要能读两个私有仓库。

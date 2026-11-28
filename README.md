@@ -9,7 +9,7 @@ This is the official repository for the paper:
 >
 > <sup>*</sup>Equal contribution. <sup>†</sup>Project lead. <sup>‡</sup>Corresponding author.
 >
-> ### [Paper](release_v050/paper_v053/root.pdf) | [Website](https://aigeeksgroup.github.io/Nav3R/) | [Model](https://huggingface.co/AIGeeksGroup/Nav3R)
+> ### [Paper](release_v053/paper_v053/root.pdf) | [Website](https://aigeeksgroup.github.io/Nav3R/) | [Model](https://huggingface.co/AIGeeksGroup/Nav3R)
 
 ## 🎥 Nav3R
 
@@ -40,16 +40,16 @@ The paper evaluates reconstruction on held-out HM3D and 27 external sequences, E
 
 | Resource | Location | Use |
 | --- | --- | --- |
-| Paper (current version v053) | `release_v050/paper_v053/` | LaTeX source, PDF, figures, and the Figure 2 generator |
-| Paper pipeline: code, configs, pre-registrations, records | `release_v050/project/` | Snapshot of the project tree that produced every reported number; paths match the original server |
-| Number check | `release_v050/docs/reports/release_prep_20261105/repro/` | Recomputes all 307 result numbers in the paper from a 25-file bundle, CPU only |
-| Full restore | `release_v050/restore_from_hf.sh`, `release_v050/README.md` | Restores the complete project (about 190 GiB) from the Hugging Face archives |
+| Paper (current version v053) | `release_v053/paper_v053/` | LaTeX source, PDF, figures, and the Figure 2 generator |
+| Paper pipeline: code, configs, pre-registrations, records | `release_v053/project/` | Snapshot of the project tree that produced every reported number; paths match the original server |
+| Number check | `release_v053/docs/reports/release_prep_20261105/repro/` | Recomputes all 307 result numbers in the paper from a 25-file bundle, CPU only |
+| Full restore | `release_v053/restore_from_hf.sh`, `release_v053/README.md` | Restores the complete project (about 190 GiB) from the Hugging Face archives |
 | Reconstruction front end | `stream3r/`, `nav3r/`, `mvsplat/`, `configs/`, `eval/`, `app.py` | Streaming reconstruction with sparse-view hints: training, export, evaluation, and a Gradio demo (see `nav3r/README.md`) |
 | Earlier releases | `supplements/`, `releases/` | Evidence for earlier paper versions; not needed for the current paper |
 | Weights | [Hugging Face `AIGeeksGroup/Nav3R`](https://huggingface.co/AIGeeksGroup/Nav3R) | `nav3r/model_mvsplat_prior_zplusm.safetensors` (deployed reconstruction), `nav3r_v050/s1_ft_v2/` (point backbone and point head), `stream3r/` (STream3R), `nav3r/model_mvsplat_prior.safetensors` and `experiments/nav3r_binary5_retrained_baseline_20260912/` (binary-hint baseline of Table II) |
 | Archives | Hugging Face datasets `AIGeeksGroup/Nav3R` and `ZplusM/Nav3R-archive` (private) | Original code, records and weights, including the cluster verifier; training captures, routes, and environments |
 
-HM3D, MTU3D, Sonata, and other public assets are not redistributed; `release_v050/external_sha256.tsv.gz` lists the expected checksums.
+HM3D, MTU3D, Sonata, and other public assets are not redistributed; `release_v053/external_sha256.tsv.gz` lists the expected checksums.
 
 ## 🧩Method
 
@@ -81,10 +81,10 @@ pip install -e .
 **Full paper pipeline.** Restore the project and its conda environments from the Hugging Face archives (requires `hf`, `zstd`, `tar`, and read access to both private datasets):
 
 ```bash
-bash release_v050/restore_from_hf.sh /path/to/new_empty_dir   # succeeds only if it prints RESTORE_OK
+bash release_v053/restore_from_hf.sh /path/to/new_empty_dir   # succeeds only if it prints RESTORE_OK
 ```
 
-The pipeline scripts hard-code absolute paths and GPU indices. Place the restored tree at its original path (or bind it there with bwrap), add the public HM3D and model files listed in `external_sha256.tsv.gz`, and install the NVIDIA EGL configuration. See `release_v050/README.md`.
+The pipeline scripts hard-code absolute paths and GPU indices. Place the restored tree at its original path (or bind it there with bwrap), add the public HM3D and model files listed in `external_sha256.tsv.gz`, and install the NVIDIA EGL configuration. See `release_v053/README.md`.
 
 ## 🔥Training
 
@@ -96,7 +96,7 @@ python stream3r/train.py experiment=nav3r/nav3r model.nav3r_prior_source=mvsplat
 
 The paper's six-channel model adds a 100-step frozen-backbone stage for the confidence channel and uses step 400 of a 500-step schedule. Its exact training code was not preserved; the released `nav3r/model_mvsplat_prior_zplusm.safetensors` is the reference checkpoint.
 
-**Point branch, verifier, and gate.** Each stage is a self-contained package under `release_v050/project/runtime/publication/` with its pre-registration and scripts:
+**Point branch, verifier, and gate.** Each stage is a self-contained package under `release_v053/project/runtime/publication/` with its pre-registration and scripts:
 
 | Stage | Package |
 | --- | --- |
@@ -134,11 +134,11 @@ The gains are +2.66 points ([+1.88, +3.49]) and +3.69 points ([+1.67, +5.79]).
 Recompute every result number of the paper from the bundled per-episode and per-state records:
 
 ```bash
-cd release_v050/docs/reports/release_prep_20261105/repro
+cd release_v053/docs/reports/release_prep_20261105/repro
 python recompute_paper_tables.py --bundle bundle --tex ../../../../paper_v053/root.tex --out /tmp/nav3r_recompute
 ```
 
-Full reruns use the restored packages: `bare_redo_closedloop_c1000_E1_20261011_r1` and `bare_redo_closedloop_c1000_e1p1_20261011_r1` (navigation), `bare_paper_ablations_20261012_r2` (navigation ablations), `bare_und_route_ext360_20261011_r1` and `bare_active_osg_conf360_20261012_r1` (understanding). The Table II rerun is described in `release_v050/README.md`. Results are not bit-identical across runs because the PTv3 encoder is nondeterministic.
+Full reruns use the restored packages: `bare_redo_closedloop_c1000_E1_20261011_r1` and `bare_redo_closedloop_c1000_e1p1_20261011_r1` (navigation), `bare_paper_ablations_20261012_r2` (navigation ablations), `bare_und_route_ext360_20261011_r1` and `bare_active_osg_conf360_20261012_r1` (understanding). The Table II rerun is described in `release_v053/README.md`. Results are not bit-identical across runs because the PTv3 encoder is nondeterministic.
 
 ## 🤖Visualization and real-robot demonstrations
 
@@ -150,8 +150,8 @@ The paper includes a qualitative real-world sequence of a quadruped robot approa
 
 ## 🧪Verification
 
-- The number check above exits with 0 only if all 307 numbers, 20 logic checks, 418 frozen checks, and the coverage scan pass. The receipt for paper v053 is in `release_v050/receipts/recompute_v053/`.
-- `release_v050/receipts/restore_gate_r1/` records a fresh restore from the pinned archives, and `release_v050/receipts/trials/` records small reruns of every pipeline and the full Table II rerun.
+- The number check above exits with 0 only if all 307 numbers, 20 logic checks, 418 frozen checks, and the coverage scan pass. The receipt for paper v053 is in `release_v053/receipts/recompute_v053/`.
+- `release_v053/receipts/restore_gate_r1/` records a fresh restore from the pinned archives, and `release_v053/receipts/trials/` records small reruns of every pipeline and the full Table II rerun.
 
 ## 🫶Acknowledgements
 
